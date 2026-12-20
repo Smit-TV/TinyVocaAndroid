@@ -15,8 +15,10 @@ MAIN=app/src/main
 mkdir -p build
 
 # Android SDK and NDK: ANDROID_HOME, else sdk.dir in local.properties, else ~/Android/Sdk
-SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$(sed -n 's/^sdk\.dir=//p' local.properties 2>/dev/null)}}
+SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
+[ -n "$SDK" ] || [ ! -f local.properties ] || SDK=$(sed -n 's/^sdk\.dir=//p' local.properties)
 SDK=${SDK:-$HOME/Android/Sdk}
+[ -d "$SDK" ] || { echo "Android SDK not found: set ANDROID_HOME"; exit 1; }
 [ -f local.properties ] || echo "sdk.dir=$SDK" > local.properties
 export NDK=${NDK:-$(ls -d "$SDK"/ndk/* 2>/dev/null | sort -V | tail -1)}
 [ -d "$NDK" ] || { echo "Android NDK not found: install it with the SDK manager, or set NDK"; exit 1; }

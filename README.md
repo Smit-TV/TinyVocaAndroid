@@ -64,25 +64,34 @@ See [SECURITY.md](SECURITY.md) for details.
 
 ## Building
 
-Requirements:
-* JDK 17 or newer, and Gradle
-* Android SDK (platform 36) and NDK
-* Python 3 on the PC; Chaquopy uses it to build the Python part
+The repository has everything the app needs: the desktop add-on is not required.
 
-Create `local.properties` with your SDK path:
+Requirements:
+* Linux or macOS (the scripts are Bash; Gradle alone also works on Windows)
+* JDK 17 or newer
+* Android SDK with platform 36; the NDK is needed only to rebuild the native libraries
+* Python 3.14 on the PC: Chaquopy uses it to build the Python part. If it isn't on `PATH` as
+  `python3.14`, pass `-PbuildPython=/path/to/python3.14`.
+
+Gradle itself is fetched by the wrapper (`./gradlew`, Gradle 9.9.3, with a checked hash).
+
+### Quick build with Gradle
+
+Tell Gradle where the SDK is, either with `ANDROID_HOME` or with a `local.properties` file:
 
 ```
 sdk.dir=/path/to/Android/Sdk
 ```
 
-Everything the app needs is in the repository, so it builds with Gradle directly:
+Then build:
 
 ```sh
-gradle assembleRelease -Pabi=arm64-v8a   # phones
-gradle assembleDebug   -Pabi=x86_64      # emulator
+./gradlew assembleRelease -Pabi=arm64-v8a   # phones
+./gradlew assembleDebug   -Pabi=x86_64      # emulator
 ```
 
-The release build is signed with the debug key, so it installs without a keystore. Install it with:
+This uses the prebuilt native libraries in `app/src/main/jniLibs`. The release build is signed with
+the debug key, so it installs without a keystore. Install it with:
 
 ```sh
 adb install -r app/build/outputs/apk/release/app-release.apk
@@ -91,25 +100,40 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 Once installed, open the app, download a voice, and choose Tiny Voca Fast as the preferred engine in
 Android's text-to-speech settings.
 
-### Maintainer build (`scripts/build.sh`)
+### Full build (`scripts/build.sh`)
 
-`scripts/build.sh` refreshes the bundled parts and then builds `dist/TinyVocaFast-<version>-arm64.apk`.
-It needs the desktop version of Tiny Voca Fast (the Linda/NVDA add-on) installed at
-`~/.config/linda/addons/tinyVocaFast`: the Python libraries, language front ends and voice catalog are
-copied from there.
+```sh
+scripts/build.sh                    # phones -> dist/TinyVocaFast-<version>-arm64.apk
+ABI=x86_64 scripts/build.sh         # emulator
+REBUILD_NATIVE=1 scripts/build.sh   # also rebuild the native libraries from source
+```
 
-| Step | What it does |
+It finds the SDK through `ANDROID_HOME`, `local.properties` or `~/Android/Sdk`, and then:
+
+1. **Native libraries** (when missing, or with `REBUILD_NATIVE=1`): builds eSpeak NG 1.52.0 and
+   `libtvfspeed.so` with the NDK. `libtvfspeed.so` is Rubber Band 4.0.0 and Sonic, built by
+   `scripts/build_speed.sh`. Sources are downloaded into `native/` and checked against a pinned
+   SHA-256 or git commit.
+2. **Python checks:**
+   * `scripts/verify_python.py` confirms the bundled libraries are byte-identical to their published
+     packages.
+   * `scripts/audit_frontend.py` lists every risky line of Python and must match
+     `scripts/audit_reviewed.txt`, or the build stops.
+3. **Catalog:** merges any change in `scripts/extra_catalog.json` into `assets/catalog.json`.
+4. **APK:** builds it with the Gradle wrapper.
+
+Optional steps:
+
+| Option | What it does |
 |---|---|
-| eSpeak NG | builds 1.52.0 for Android with the NDK (source downloaded into `native/`) |
-| Python security audit | runs `scripts/audit_frontend.py` and compares it with `scripts/audit_reviewed.txt`; stops on any unreviewed line |
 | `DICTIONARIES=1` | rebuilds the pronunciation dictionaries from their pinned sources with `scripts/make_dictionaries.py` (downloads about 1 GB once, into `build/`) |
-| `VENV_PYTHON=/path/to/python` | regenerates the voice samples; needs a Python with onnxruntime, and ffmpeg |
-| `ABI=x86_64` | builds for the emulator |
+| Desktop add-on installed (`ADDON`, default `~/.config/linda/addons/tinyVocaFast`) | refreshes the Python libraries, language front ends, eSpeak data and the base catalog from it |
+| `VENV_PYTHON=/path/to/python` | regenerates the voice samples; needs the add-on, a Python with onnxruntime, and ffmpeg |
 
-Other scripts in `scripts/`:
-* `extra_packages.py` and `hf_packages.py`: define voices that aren't in the add-on, and pin their
-  revisions and hashes.
-* `make_catalog.py`: merges them into the catalog.
+Adding a voice:
+* Define it in `scripts/extra_packages.py`.
+* Run `scripts/hf_packages.py` to pin its revision and file hashes into `extra_catalog.json`.
+* Run `scripts/build.sh`.
 
 ## Licenses
 
