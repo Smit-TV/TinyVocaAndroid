@@ -1,0 +1,6 @@
+[console_scripts]
+tiny-voca-ru-convert = tiny_voca_ru.checkpoint:main
+tiny-voca-ru-export = tiny_voca_ru.export:main
+tiny-voca-ru-prepare = tiny_voca_ru.train.prepare:main
+tiny-voca-ru-speak = tiny_voca_ru.infer:main
+tiny-voca-ru-train = tiny_voca_ru.train.train:main

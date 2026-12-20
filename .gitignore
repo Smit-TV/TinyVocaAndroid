@@ -1,0 +1,21 @@
+# build outputs
+build/
+app/build/
+dist/
+.gradle/
+.kotlin/
+__pycache__/
+*.pyc
+
+# machine-specific (Android SDK path)
+local.properties
+
+# third-party sources and builds that scripts/build.sh downloads or makes itself
+native/build-*/
+native/*.log
+native/*.tar.gz
+native/*.tar.bz2
+native/espeak-ng-1.52.0/
+native/rubberband-4.0.0/
+native/sonic/
+*.o

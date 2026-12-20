@@ -1,0 +1,100 @@
+!	point d’exclamation	all
+"	guillemet	all
+#	symbole dièse	some
+$	dollar	some
+%	pourcent	some
+&	esperluette	some
+'	apostrophe dactylographique	all
+(	parenthèse ouvrante	all
+)	parenthèse fermante	all
+*	astérisque	some
++	signe plus	some
+,	virgule	all
+-	trait d’union-moins	all
+.	point	all
+/	slash	some
+:	deux-points	all
+;	point-virgule	all
+<	inférieur à	some
+=	égal	some
+>	supérieur à	some
+?	point d’interrogation	all
+@	arobase	some
+[	crochet ouvrant	all
+\	antislash	some
+]	crochet fermant	all
+^	accent circonflexe	some
+_	trait de soulignement	some
+`	accent grave	some
+{	accolade ouvrante	all
+|	ligne verticale	some
+}	accolade fermante	all
+~	tilde	some
+¡	point d’exclamation inversé	some
+¢	cent	some
+£	livre	some
+¥	yen	some
+§	section	some
+¨	diérèse	some
+©	symbole copyright	some
+«	guillemet gauche	all
+¬	négation	some
+®	marque déposée	some
+°	degré	some
+±	plus-moins	some
+´	accent aigu	some
+¶	marque de paragraphe	some
+·	point médian	all
+»	guillemet droit	all
+¿	point d’interrogation inversé	some
+×	signe de multiplication	some
+÷	signe de division	some
+،	virgule arabe	all
+؛	point-virgule arabe	all
+؟	point d’interrogation arabe	all
+‐	trait d’union	all
+–	tiret demi-cadratin	all
+—	tiret cadratin	all
+―	barre horizontale	all
+‘	apostrophe gauche	all
+’	apostrophe droite	all
+‚	apostrophe droite basse	all
+“	guillemet droit gauche	all
+”	guillemet droit droit	all
+„	guillemet droit bas	all
+†	obèle	some
+‡	double obèle	some
+•	puce	some
+…	points de suspension	all
+‧	point de coupure de mot	some
+‰	pour mille	some
+′	prime	some
+″	double prime	some
+‴	triple prime	some
+‸	caret	some
+※	marque de référence	some
+‼	double point d’exclamation	some
+‽	point exclarrogatif	some
+‾	trait suscrit	some
+⁂	astérisme	some
+⁄	barre oblique de fraction	some
+⁉	points d’exclamation et d’interrogation	some
+⁻	exposant moins	some
+₢	cruzeiro	some
+₣	franc français	some
+₤	lire	some
+₥	mill	some
+₨	roupie	some
+₩	won	some
+€	euro	some
+₰	penny allemand	some
+₱	peso	some
+₳	austral	some
+₶	livre tournois	some
+₷	spesmilo	some
+₹	roupie indienne	some
+₽	rouble	some
+₿	bitcoin	some
+№	numéro	some
+℗	copyright phonographique	some
+™	marque commerciale déposée	some

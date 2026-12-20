@@ -1,0 +1,100 @@
+!	exclamación de cierre	all
+"	comillas	all
+#	almohadilla	some
+$	dólar	some
+%	porcentaje	some
+&	ampersand	some
+'	comillas rectas	all
+(	paréntesis de apertura	all
+)	paréntesis de cierre	all
+*	asterisco	some
++	signo más	some
+,	coma	all
+-	guion menos	all
+.	punto	all
+/	barra	some
+:	dos puntos	all
+;	punto y coma	all
+<	menor que	some
+=	igual	some
+>	mayor que	some
+?	interrogación de cierre	all
+@	arroba	some
+[	corchete de apertura	all
+\	barra invertida	some
+]	corchete de cierre	all
+^	acento circunflejo	some
+_	guion bajo	some
+`	acento grave	some
+{	llave de apertura	all
+|	línea vertical	some
+}	llave de cierre	all
+~	virgulilla	some
+¡	exclamación de apertura	some
+¢	céntimo	some
+£	libra esterlina	some
+¥	yen	some
+§	signo de sección	some
+¨	diéresis	some
+©	copyright	some
+«	comillas latinas de apertura	all
+¬	negación	some
+®	marca registrada	some
+°	grado	some
+±	signo más/menos	some
+´	acento agudo	some
+¶	calderón	some
+·	punto medio	all
+»	comillas latinas de cierre	all
+¿	interrogación de apertura	some
+×	signo de multiplicación	some
+÷	signo de división	some
+،	coma árabe	all
+؛	punto y coma árabe	all
+؟	interrogación árabe	all
+‐	guion	all
+–	guion corto	all
+—	raya	all
+―	barra horizontal	all
+‘	apóstrofo izquierdo	all
+’	apóstrofo derecho	all
+‚	apóstrofo derecho bajo	all
+“	comillas dobles izquierdas	all
+”	comillas dobles derechas	all
+„	comillas dobles derechas bajas	all
+†	signo de cruz	some
+‡	signo de cruz doble	some
+•	bolo	some
+…	puntos suspensivos	all
+‧	punto de unión con guion	some
+‰	por mil	some
+′	prima	some
+″	doble prima	some
+‴	triple prima	some
+‸	intercalación	some
+※	marca de referencia	some
+‼	exclamación doble	some
+‽	exclarrogativo	some
+‾	línea superpuesta	some
+⁂	asterismo	some
+⁄	barra de fracción	some
+⁉	exclamación e interrogación	some
+⁻	menos en superíndice	some
+₢	cruceiro	some
+₣	franco francés	some
+₤	lira	some
+₥	milésimo	some
+₨	rupia	some
+₩	won	some
+€	euro	some
+₰	penique alemán	some
+₱	peso	some
+₳	austral	some
+₶	libra tornesa	some
+₷	spesmilo	some
+₹	rupia india	some
+₽	rublo	some
+₿	bitcóin	some
+№	número	some
+℗	copyright de grabación de sonido	some
+™	símbolo de marca comercial	some

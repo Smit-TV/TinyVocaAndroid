@@ -1,0 +1,1 @@
+ar	{}	oddadmix/tiny-voca-arabic-v2.1 code/ (Apache-2.0); needs catt_tashkeel and the ar-diacritizer package

@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "dictionaries": {
+  "en-mfa": {
+   "language": "en",
+   "name": "Montreal Forced Aligner (US English)",
+   "name_ru": "Montreal Forced Aligner (американский английский)",
+   "license": "CC BY 4.0",
+   "author": "Montreal Corpus Tools: english_us_arpa v3.0.0",
+   "url": "https://github.com/MontrealCorpusTools/mfa-models",
+   "entries": 128259,
+   "size": 1035368,
+   "sha256": "4c3c03b03f155554b5bddad597186ea8f69eea3341338721e8875970771a2b12",
+   "sources": {
+    "mfa-english_us_arpa.dict": "46a65feb1bcb0c77a60ca4ff86be5d5889d352054e2985547f8c575e12ae10a9"
+   }
+  },
+  "en-britfone": {
+   "language": "en",
+   "name": "Britfone (British English)",
+   "name_ru": "Britfone (британский английский)",
+   "license": "MIT",
+   "author": "Jose Llarena: Britfone 3.0.1",
+   "url": "https://github.com/JoseLlarena/Britfone",
+   "entries": 8377,
+   "size": 70868,
+   "sha256": "0ce3a0d8ac6f56d44bef8f4cfbb08e94942600d3a70a89c27dad5b4a95bb412d",
+   "sources": {
+    "britfone.main.3.0.1.csv": "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920"
+   }
+  },
+  "ru-ruaccent": {
+   "language": "ru",
+   "name": "RUAccent, full dictionary",
+   "name_ru": "RUAccent, полный словарь",
+   "license": "MIT",
+   "author": "Denis Petrov: ruaccent/accentuator",
+   "url": "https://huggingface.co/ruaccent/accentuator",
+   "entries": 2815465,
+   "size": 9824791,
+   "sha256": "aae18b4a25b6f1cd98a9ff97ba8e5ebb74eb36db225636785d48d1cd679c47d7",
+   "sources": {
+    "ruaccent-accents.json.gz": "aa460ebba90de00fbbf3d41d121961f605b98667e45efb7920f127473b15515e"
+   }
+  },
+  "ru-wiktionary": {
+   "language": "ru",
+   "name": "Wiktionary (Russian)",
+   "name_ru": "Викисловарь (русский)",
+   "license": "CC BY-SA 4.0",
+   "author": "Wiktionary contributors, extracted by kaikki.org (wiktextract)",
+   "url": "https://kaikki.org/dictionary/Russian/",
+   "entries": 673145,
+   "size": 2349798,
+   "sha256": "1cf80e1d05e0db826f5ee0f9d5e6873fb9d271b5ad4e3267da49d2cf3903aec6",
+   "sources": {
+    "kaikki-ru.jsonl": "9078947aa21ed33ccfe9ada814fa70605c282a26bc0b7d60e388865da17984b7"
+   }
+  },
+  "ru-openrussian": {
+   "language": "ru",
+   "name": "OpenRussian",
+   "name_ru": "OpenRussian",
+   "license": "CC BY-SA 4.0",
+   "author": "openrussian.org, exported by Badestrand/russian-dictionary",
+   "url": "https://github.com/Badestrand/russian-dictionary",
+   "entries": 358825,
+   "size": 1317044,
+   "sha256": "7a236090f34fa338bba476ef65e008c28fd529bc1744944ee156484ac23a057b",
+   "sources": {
+    "openrussian-nouns.csv": "c388f9e6dde51932832be8d7e9afdbe9f0acee72fcf70677f0fe25ea61293c84",
+    "openrussian-adjectives.csv": "89ab5d10dcd2f21f6b485de704aef372f32251468e3aa96f18b21e259f26b80a",
+    "openrussian-verbs.csv": "8659de6799b949fb35f080b08088fb7d347ed300490954ebb380a31642646e1d",
+    "openrussian-others.csv": "9f22a16b17fc9a564298112168b667fced11aafb254ccebf5b7544fc37cdaa92"
+   }
+  }
+ }
+}

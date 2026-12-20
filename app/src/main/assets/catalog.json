@@ -1,0 +1,1044 @@
+{
+ "format": 1,
+ "packages": {
+  "en-phonemizer": {
+   "repo": "n4ze3m/tiny-voca",
+   "rev": "5fe06641d0afecb3c04bc9faca2cf64d9b2b1600",
+   "hidden": true,
+   "language": "en",
+   "name": "English pronunciation dictionary (dizione)",
+   "license": "Apache-2.0; CMUdict and homograph data, see sources.json",
+   "files": [
+    {
+     "src": "phonemizer/align.json",
+     "dest": "phonemizer/align.json",
+     "size": 29729,
+     "sha256": "864763dbd558a864950266b2c30627f1cad203e75062ee842ee63c653e823b75"
+    },
+    {
+     "src": "phonemizer/g2p.json",
+     "dest": "phonemizer/g2p.json",
+     "size": 834,
+     "sha256": "c518fd839ea0109c0b2b4f778c17506bf0d7653557b8b8c97a4c8dd9883d4432"
+    },
+    {
+     "src": "phonemizer/g2p.npz",
+     "dest": "phonemizer/g2p.npz",
+     "size": 1840104,
+     "sha256": "eb3fd519ff00e72d850928d2fccb968adc36134bca2f3bda09de7e794c2ed01b"
+    },
+    {
+     "src": "phonemizer/homographs.json",
+     "dest": "phonemizer/homographs.json",
+     "size": 51956,
+     "sha256": "9c3a96fcdf79fa27d1b3686dc6a507c37e4f754966928608ee9ddb617ba39192"
+    },
+    {
+     "src": "phonemizer/lexicon.json",
+     "dest": "phonemizer/lexicon.json",
+     "size": 245,
+     "sha256": "4d67c1f94b86405a5b8766fb13b8cd92a1371204767dd709582a337e8e0ab334"
+    },
+    {
+     "src": "phonemizer/lexicon.tsv",
+     "dest": "phonemizer/lexicon.tsv",
+     "size": 3454357,
+     "sha256": "3fc930345c6b3cabc533981c4b212fa309eec83913fcdbd42919338270d64b06"
+    },
+    {
+     "src": "phonemizer/sources.json",
+     "dest": "phonemizer/sources.json",
+     "size": 213,
+     "sha256": "f4c54924d30a5bc0bc1e3d7b058adb924484b3fab8541bc8d8bcecfb028fdbad"
+    },
+    {
+     "src": "phonemizer/LICENSE.cmudict",
+     "dest": "phonemizer/LICENSE.cmudict",
+     "size": 1754,
+     "sha256": "bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a"
+    },
+    {
+     "src": "phonemizer/LICENSE.homograph-data",
+     "dest": "phonemizer/LICENSE.homograph-data",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 5390550,
+   "locale": "en-US"
+  },
+  "en-tinyvoca": {
+   "repo": "n4ze3m/tiny-voca",
+   "rev": "5fe06641d0afecb3c04bc9faca2cf64d9b2b1600",
+   "requires": [
+    "en-phonemizer"
+   ],
+   "language": "en",
+   "name": "English: tiny-voca (F2, M2)",
+   "license": "Apache-2.0",
+   "frontend": "en",
+   "voices": [
+    [
+     "en-F2",
+     "English F2 (female)",
+     "female",
+     0
+    ],
+    [
+     "en-M2",
+     "English M2 (male)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21386372,
+     "sha256": "fe6d918791a15b82e37465981d7f27a070e46b46635e5a3482fc8dff87a1ae46"
+    },
+    {
+     "src": "config.json",
+     "dest": "config.json",
+     "size": 2129,
+     "sha256": "27bcbf322fc428581f0e959be1c141dd7751c61f4fed5eded326e779b215f69c"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 21399859,
+   "locale": "en-US"
+  },
+  "en-styles": {
+   "repo": "oddadmix/tiny-voca-english",
+   "rev": "fdc1245c29917d7fc71192ebf7103370ca2a3195",
+   "requires": [
+    "en-phonemizer"
+   ],
+   "language": "en",
+   "name": "English: tiny-voca-english, 8 styles",
+   "license": "Apache-2.0",
+   "frontend": "en",
+   "voices": [
+    [
+     "en-a000",
+     "English Assistant (female)",
+     "female",
+     0
+    ],
+    [
+     "en-am6",
+     "English Assistant (male)",
+     "male",
+     1
+    ],
+    [
+     "en-nf2",
+     "English News (female)",
+     "female",
+     2
+    ],
+    [
+     "en-nm2",
+     "English News (male)",
+     "male",
+     3
+    ],
+    [
+     "en-sf1",
+     "English Story (female)",
+     "female",
+     4
+    ],
+    [
+     "en-sm3",
+     "English Story (male)",
+     "male",
+     5
+    ],
+    [
+     "en-pf4",
+     "English Promo (female)",
+     "female",
+     6
+    ],
+    [
+     "en-pm2",
+     "English Promo (male)",
+     "male",
+     7
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21395588,
+     "sha256": "2c84805b5982956c35f26095d3649449bbff40f4c6a018bc1e02354c716a7adf"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 1102,
+     "sha256": "b9dead564033c20ecddb0effcc34a1b6c0f1d272a8593cb9fa8b4463beb1a801"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 21408048,
+   "locale": "en-US"
+  },
+  "en-micro": {
+   "repo": "oddadmix/micro-voca-english",
+   "rev": "6656fde34e341069bf168724e19e4044bd733fb3",
+   "requires": [
+    "en-phonemizer"
+   ],
+   "language": "en",
+   "name": "English: micro-voca-english, 8 styles (smaller model)",
+   "license": "Apache-2.0",
+   "frontend": "en",
+   "voices": [
+    [
+     "en-micro-a000",
+     "English Micro Assistant (female)",
+     "female",
+     0
+    ],
+    [
+     "en-micro-am6",
+     "English Micro Assistant (male)",
+     "male",
+     1
+    ],
+    [
+     "en-micro-nf2",
+     "English Micro News (female)",
+     "female",
+     2
+    ],
+    [
+     "en-micro-nm2",
+     "English Micro News (male)",
+     "male",
+     3
+    ],
+    [
+     "en-micro-sf1",
+     "English Micro Story (female)",
+     "female",
+     4
+    ],
+    [
+     "en-micro-sm3",
+     "English Micro Story (male)",
+     "male",
+     5
+    ],
+    [
+     "en-micro-pf4",
+     "English Micro Promo (female)",
+     "female",
+     6
+    ],
+    [
+     "en-micro-pm2",
+     "English Micro Promo (male)",
+     "male",
+     7
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 12393754,
+     "sha256": "c71c7c21f93daafb4d83f9a643cf24df4465ec9f578bc0fe478c5fd3ab91783e"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 1102,
+     "sha256": "b9dead564033c20ecddb0effcc34a1b6c0f1d272a8593cb9fa8b4463beb1a801"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 12406214,
+   "locale": "en-US"
+  },
+  "en-sobbie": {
+   "repo": "PatnaikAshish/SobbieTTS",
+   "rev": "6b6132c6d34b5fc163d8f5553580678a60532ac3",
+   "requires": [
+    "en-phonemizer"
+   ],
+   "language": "en",
+   "name": "English: SobbieTTS (F, M)",
+   "license": "Apache-2.0",
+   "frontend": "en",
+   "voices": [
+    [
+     "en-sobbieF",
+     "English Sobbie (female)",
+     "female",
+     0
+    ],
+    [
+     "en-sobbieM",
+     "English Sobbie (male)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21386372,
+     "sha256": "eafb38b736c17872091c0f05de87814257925a9c3c5aeff168c74afc496d9317"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 1332,
+     "sha256": "9649c7401ebbb999e8cf204af4ee6eee2ea152fcb99df6679f7b7cb8f866d01b"
+    }
+   ],
+   "size": 21387704,
+   "locale": "en-US"
+  },
+  "ru-tinyvoca": {
+   "repo": "egnch/tiny-voca-ru",
+   "rev": "406538817cc365e55b6571c12b81ca74e4cb878c",
+   "language": "ru",
+   "name": "Русский: tiny-voca-ru (F, M)",
+   "license": "Apache-2.0",
+   "frontend": "ru",
+   "voices": [
+    [
+     "ru-F",
+     "Русский, женский (F)",
+     "female",
+     0
+    ],
+    [
+     "ru-M",
+     "Русский, мужской (M)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21398935,
+     "sha256": "52427c7cba5cd0ae92634d93fd52ed7fb42935617bb3393f0d89a9d069210f42"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 928,
+     "sha256": "7d2e5e81352cc4bf84dad569dc52ce5d1e444e3010685564bdb68b38c68d5ee7"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+     "src": "NOTICE",
+     "dest": "NOTICE",
+     "size": 1167,
+     "sha256": "b4aa174906ece3851ad63e42f219e00ea289a30ffc37b8d11b812de15b60e3dd"
+    }
+   ],
+   "size": 21412388,
+   "locale": "ru-RU"
+  },
+  "ru-vanya-f1": {
+   "repo": "region23/tiny-vanya",
+   "rev": "4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20",
+   "language": "ru",
+   "name": "Русский: Tiny Vanya, женский (F1)",
+   "license": "Dialogs OpenRAIL (use restrictions)",
+   "frontend": "vanya",
+   "bilingual": true,
+   "voices": [
+    [
+     "ru-vanyaF1",
+     "Tiny Vanya, женский (F1)",
+     "female",
+     0
+    ]
+   ],
+   "files": [
+    {
+     "src": "web/v0.4.2/f1.onnx",
+     "dest": "model.onnx",
+     "size": 43792080,
+     "sha256": "1bac837879172a3785d6810ee73ac998fe70e14b3bf4551acecce9e5f1462bc7"
+    },
+    {
+     "src": "onnx/f1.json",
+     "dest": "model.json",
+     "size": 4555279,
+     "sha256": "8c9d12916a86f21d6bc6b80b374946bf3542b1cd02f583adff68df86dfd25e22"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+     "src": "LICENSE-Dialogs-OpenRAIL.md",
+     "dest": "LICENSE-Dialogs-OpenRAIL.md",
+     "size": 3736,
+     "sha256": "e136a6af001dd43a9002f20f39dd56d200afa9a6d408e28a625d90c9a0c22143"
+    },
+    {
+     "src": "NOTICE",
+     "dest": "NOTICE",
+     "size": 1548,
+     "sha256": "d3bab51d4b1f34b13a80520ce2541828a6d3550aa45c94642bbd0396904057c2"
+    }
+   ],
+   "size": 48364001,
+   "locale": "ru-RU"
+  },
+  "ru-vanya-m1": {
+   "repo": "region23/tiny-vanya",
+   "rev": "4c2bd5ccae1fd397c192d4bcb2d9962a2c6acc20",
+   "language": "ru",
+   "name": "Русский: Tiny Vanya, мужской (M1)",
+   "license": "Dialogs OpenRAIL (use restrictions)",
+   "frontend": "vanya",
+   "bilingual": true,
+   "voices": [
+    [
+     "ru-vanyaM1",
+     "Tiny Vanya, мужской (M1)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "web/v0.4.2/m1.onnx",
+     "dest": "model.onnx",
+     "size": 43792080,
+     "sha256": "3eb516a2baa03e33f2a4462d88aa3b379bd5274c0036847194a9aed11cf5d625"
+    },
+    {
+     "src": "onnx/m1.json",
+     "dest": "model.json",
+     "size": 4555279,
+     "sha256": "207c6fda01ca01edd05cda434178994d8c9d5801816ad0feb36832089979da56"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+     "src": "LICENSE-Dialogs-OpenRAIL.md",
+     "dest": "LICENSE-Dialogs-OpenRAIL.md",
+     "size": 3736,
+     "sha256": "e136a6af001dd43a9002f20f39dd56d200afa9a6d408e28a625d90c9a0c22143"
+    },
+    {
+     "src": "NOTICE",
+     "dest": "NOTICE",
+     "size": 1548,
+     "sha256": "d3bab51d4b1f34b13a80520ce2541828a6d3550aa45c94642bbd0396904057c2"
+    }
+   ],
+   "size": 48364001,
+   "locale": "ru-RU"
+  },
+  "fr-tinyvoca": {
+   "repo": "DanielSuncost/tiny-voca-fr",
+   "rev": "d64bedcddfbe06f6d7f74f127fef29499a58e0c0",
+   "language": "fr",
+   "name": "Français: tiny-voca-fr (FR_F1, FR_M1)",
+   "license": "Apache-2.0",
+   "frontend": "fork:fr",
+   "voices": [
+    [
+     "fr-F1",
+     "Français, femme (FR_F1)",
+     "female",
+     0
+    ],
+    [
+     "fr-M1",
+     "Français, homme (FR_M1)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21368019,
+     "sha256": "698249cf63768ecd6011d9ddc4137ed16b4d2856a3bc3ba1ab7e1e4e153fc727"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 818,
+     "sha256": "b36144a5aeefc07a1ed94d40d20f9bf8514d962236ffd3dee39f0be8a6d9c459"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 21380195,
+   "locale": "fr-FR"
+  },
+  "es-tinyvoca": {
+   "repo": "marcosmaceo/tiny-voca-es",
+   "rev": "9898eaef9b245d7a5240156eed919ee1bd2a9b84",
+   "language": "es",
+   "name": "Español: tiny-voca-es (F2, M2)",
+   "license": "Apache-2.0",
+   "frontend": "fork:es",
+   "voices": [
+    [
+     "es-F2",
+     "Español, mujer (F2)",
+     "female",
+     0
+    ],
+    [
+     "es-M2",
+     "Español, hombre (M2)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "tiny-voca-es.onnx",
+     "dest": "model.onnx",
+     "size": 21383998,
+     "sha256": "b4a9ca3becb9c7e6138c96ca8f7dceae760ccccf9305fbea9a6990667ff23a6c"
+    },
+    {
+     "src": "tiny-voca-es.json",
+     "dest": "model.json",
+     "size": 920,
+     "sha256": "bec46d85ccf80f746f7052c8532c9e74d04c00763831620c47f5442b52afc05f"
+    }
+   ],
+   "size": 21384918,
+   "locale": "es-ES"
+  },
+  "nl-tinyvoca": {
+   "repo": "xxy998/tiny-voca-nl",
+   "rev": "ba761f35b72b76d473af2f1daea079944601c69f",
+   "language": "nl",
+   "name": "Nederlands: tiny-voca-nl (Alex)",
+   "license": "Apache-2.0",
+   "frontend": "fork:nl",
+   "voices": [
+    [
+     "nl-alex",
+     "Nederlands, Alex",
+     "",
+     0
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 22469180,
+     "sha256": "e892f027d2d378748bfcd1b061894219f513f2e42490aeeccb3c779e0387483c"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 1111,
+     "sha256": "48bfb1b1d5a22f16f989d7b740cefe32a3abff15f2a0578e58a22227fb06caf9"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 22481649,
+   "locale": "nl-NL"
+  },
+  "tr-tinyvoca": {
+   "repo": "oddadmix/tiny-voca-turkish",
+   "rev": "857b4d0948d654a0f9d486d87d8c1c0a98ca8775",
+   "language": "tr",
+   "name": "Türkçe: tiny-voca-turkish (kadın, erkek)",
+   "license": "Apache-2.0",
+   "frontend": "fork:tr",
+   "voices": [
+    [
+     "tr-female",
+     "Türkçe, kadın",
+     "female",
+     1
+    ],
+    [
+     "tr-male",
+     "Türkçe, erkek",
+     "male",
+     0
+    ]
+   ],
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21371959,
+     "sha256": "cd6b6e023e63e777131a095fa47dd9dc86289dbc9435ba4024aedb6679c5d346"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 868,
+     "sha256": "01d198d6bb302f6afd2fbcbbe843901226a53e0a5b8a17d0994467f3cc2b2ac8"
+    },
+    {
+     "src": "LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 21384185,
+   "locale": "tr-TR"
+  },
+  "si-tinyvoca": {
+   "repo": "eminduperera/tiny-voca-sinhala",
+   "rev": "c54a456ed65ac8173a666a69b81d99c4ac882dd6",
+   "language": "si",
+   "name": "සිංහල (Sinhala): tiny-voca-sinhala (F1, M1)",
+   "license": "GPL-3.0",
+   "frontend": "fork:si",
+   "voices": [
+    [
+     "si-F1",
+     "සිංහල, female (F1)",
+     "female",
+     1
+    ],
+    [
+     "si-M1",
+     "සිංහල, male (M1)",
+     "male",
+     0
+    ]
+   ],
+   "files": [
+    {
+     "src": "tiny-voca-si.onnx",
+     "dest": "model.onnx",
+     "size": 21384062,
+     "sha256": "6003a2017de8e42907fc445e00656d35d23dd2594986c042f2c95ec3c9b229c0"
+    },
+    {
+     "src": "tiny-voca-si.json",
+     "dest": "model.json",
+     "size": 1021,
+     "sha256": "63a864b7cd46f4242d62a77273066ffab5eeb897c9fe656e0a3bb97d4a5fe5b4"
+    }
+   ],
+   "size": 21385083,
+   "locale": "si-LK"
+  },
+  "lg-tinyvoca": {
+   "repo": "henryhale/tiny-voca-lg",
+   "rev": "e9af16e91b2839fed080035fba85af0e058ea9c8",
+   "language": "lg",
+   "name": "Luganda: tiny-voca-lg (F2, M2)",
+   "license": "CC BY-SA 4.0 (weights), Apache-2.0 (code)",
+   "frontend": "fork:lg",
+   "voices": [
+    [
+     "lg-F2",
+     "Luganda, female (F2)",
+     "female",
+     0
+    ],
+    [
+     "lg-M2",
+     "Luganda, male (M2)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "model.onnx",
+     "dest": "model.onnx",
+     "size": 21386372,
+     "sha256": "a5a6235e1dbfaf068324ff586c5f079c0052adc5987aae94482f8cbe0abeba9d"
+    },
+    {
+     "src": "model.json",
+     "dest": "model.json",
+     "size": 1045,
+     "sha256": "3b27b8cfe44474c04b4fd600fc6e8f6a9cea8f64a70ddd1811e5979e0866f6af"
+    }
+   ],
+   "size": 21387417,
+   "locale": "lg-UG"
+  },
+  "ar-diacritizer": {
+   "repo": "Messam174/tiny-voca-arabic-TTS-saudi",
+   "hidden": true,
+   "language": "ar",
+   "locale": "ar-001",
+   "name": "Arabic diacritizer (CATT)",
+   "license": "Apache-2.0 (abjadai/catt)",
+   "rev": "6ec34ec160c4c1d9aed056ea3bcbaaeabb570312",
+   "files": [
+    {
+     "src": "code/catt_tashkeel/onnx_models/ed_model/encoder.onnx",
+     "dest": "encoder.onnx",
+     "size": 40049261,
+     "sha256": "988a91ec817bc50a7857a9851a5edd80d6a4c2f594b7ba6fea615b4ebe336590"
+    },
+    {
+     "src": "code/catt_tashkeel/onnx_models/ed_model/decoder.onnx",
+     "dest": "decoder.onnx",
+     "size": 52699358,
+     "sha256": "9ab419f6e48b25f81e08e64479fc1caa6921a88dbba9932a901fc64ce8cf1240"
+    },
+    {
+     "src": "code/catt_tashkeel/LICENSE",
+     "dest": "LICENSE",
+     "size": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+   ],
+   "size": 92759977
+  },
+  "ar-tinyvoca": {
+   "repo": "oddadmix/tiny-voca-arabic-v2.1",
+   "requires": [
+    "ar-diacritizer"
+   ],
+   "language": "ar",
+   "locale": "ar-001",
+   "name": "العربية: tiny-voca-arabic v2.1, 8 styles",
+   "license": "Apache-2.0",
+   "frontend": "fork:ar",
+   "voices": [
+    [
+     "ar-a000",
+     "Arabic Assistant (female)",
+     "female",
+     0
+    ],
+    [
+     "ar-am6",
+     "Arabic Assistant (male)",
+     "male",
+     1
+    ],
+    [
+     "ar-nf2",
+     "Arabic News (female)",
+     "female",
+     2
+    ],
+    [
+     "ar-nm2",
+     "Arabic News (male)",
+     "male",
+     3
+    ],
+    [
+     "ar-sf1",
+     "Arabic Story (female)",
+     "female",
+     4
+    ],
+    [
+     "ar-sm3",
+     "Arabic Story (male)",
+     "male",
+     5
+    ],
+    [
+     "ar-pf4",
+     "Arabic Promo (female)",
+     "female",
+     6
+    ],
+    [
+     "ar-pm2",
+     "Arabic Promo (male)",
+     "male",
+     7
+    ]
+   ],
+   "rev": "8562a4eabc31f6d01f3c65ac96df4ad9f6af254b",
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21374796,
+     "sha256": "5e4d26c9188345142080dd84f1382678e8ec066798bdf36607a42ad23ab2d1ca"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 871,
+     "sha256": "e622c35c3a872633b6655da174fd20fc26572816f321678c3c379d9f8031a984"
+    }
+   ],
+   "size": 21375667
+  },
+  "ar-micro": {
+   "repo": "oddadmix/micro-voca-arabic",
+   "requires": [
+    "ar-diacritizer"
+   ],
+   "language": "ar",
+   "locale": "ar-001",
+   "name": "العربية: micro-voca-arabic, 8 styles (smaller model)",
+   "license": "Apache-2.0",
+   "frontend": "fork:ar",
+   "voices": [
+    [
+     "ar-micro-a000",
+     "Arabic Micro Assistant (female)",
+     "female",
+     0
+    ],
+    [
+     "ar-micro-am6",
+     "Arabic Micro Assistant (male)",
+     "male",
+     1
+    ],
+    [
+     "ar-micro-nf2",
+     "Arabic Micro News (female)",
+     "female",
+     2
+    ],
+    [
+     "ar-micro-nm2",
+     "Arabic Micro News (male)",
+     "male",
+     3
+    ],
+    [
+     "ar-micro-sf1",
+     "Arabic Micro Story (female)",
+     "female",
+     4
+    ],
+    [
+     "ar-micro-sm3",
+     "Arabic Micro Story (male)",
+     "male",
+     5
+    ],
+    [
+     "ar-micro-pf4",
+     "Arabic Micro Promo (female)",
+     "female",
+     6
+    ],
+    [
+     "ar-micro-pm2",
+     "Arabic Micro Promo (male)",
+     "male",
+     7
+    ]
+   ],
+   "rev": "3d500a194691bf53b6790d48118a486dbaab2f85",
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 12379874,
+     "sha256": "21b005d4e5de6b6b6d317847764be075913909ee0222d053f34f1e988560e7ee"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 871,
+     "sha256": "e622c35c3a872633b6655da174fd20fc26572816f321678c3c379d9f8031a984"
+    }
+   ],
+   "size": 12380745
+  },
+  "ar-tinyvoca-v1": {
+   "repo": "oddadmix/tiny-voca-arabic",
+   "requires": [
+    "ar-diacritizer"
+   ],
+   "language": "ar",
+   "locale": "ar-001",
+   "name": "العربية: tiny-voca-arabic v1 (a000)",
+   "license": "Apache-2.0",
+   "frontend": "fork:ar",
+   "voices": [
+    [
+     "ar-v1-a000",
+     "Arabic v1 (female)",
+     "female",
+     0
+    ]
+   ],
+   "rev": "a0123ed20dacf837d3fbfe686523bf563f4c5d84",
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21364044,
+     "sha256": "1eb04ad05ec96808eac3cb761ddb7fc0e17edb636deb3263ccb13d99f725ab8f"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 808,
+     "sha256": "c00789356049545702f7e42624b1bdef1b105c22c38832eaec364d4d5ea007cc"
+    }
+   ],
+   "size": 21364852
+  },
+  "ar-msa": {
+   "repo": "kadzaki/tiny-voca-msa",
+   "requires": [
+    "ar-diacritizer"
+   ],
+   "language": "ar",
+   "locale": "ar-001",
+   "name": "العربية: tiny-voca-msa (kadzaki)",
+   "license": "Apache-2.0",
+   "frontend": "fork:ar",
+   "voices": [
+    [
+     "ar-msa-a000",
+     "Arabic MSA, kadzaki (female)",
+     "female",
+     0
+    ]
+   ],
+   "rev": "d65cce2960f1f17e700d88ee600f3609185405df",
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21358121,
+     "sha256": "199d39e9c1298468ab652f4ceeca9b65f15bc225fb64e0ae0622a71c05add778"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 1085,
+     "sha256": "50077f22870da6759bdf28deecb69be4172eee1d70b986de2a85f14f70d9646c"
+    }
+   ],
+   "size": 21359206
+  },
+  "ar-saudi": {
+   "repo": "Messam174/tiny-voca-arabic-TTS-saudi",
+   "requires": [
+    "ar-diacritizer"
+   ],
+   "language": "ar",
+   "locale": "ar-SA",
+   "name": "العربية: Saudi male voice (Messam174)",
+   "license": "Apache-2.0",
+   "frontend": "fork:ar",
+   "voices": [
+    [
+     "ar-saudi",
+     "Arabic, Saudi (male)",
+     "male",
+     0
+    ]
+   ],
+   "rev": "6ec34ec160c4c1d9aed056ea3bcbaaeabb570312",
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21358121,
+     "sha256": "e9bee7ebe5ef07b7488e58fd201da6ba9c810c1f36262920066a0d128ea564fb"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 883,
+     "sha256": "ab6fbdec4ea90f1cada463765f51282ad2429d48b09ad61ddee8747097095628"
+    }
+   ],
+   "size": 21359004
+  },
+  "ru-vlapky": {
+   "repo": "vlapky/tiny-voca-ru",
+   "language": "ru",
+   "locale": "ru-RU",
+   "name": "Русский: tiny-voca-ru, vlapky (F, M)",
+   "license": "Apache-2.0 (ruaccent stress data: MIT)",
+   "frontend": "ru",
+   "voices": [
+    [
+     "ru-vlapkyF",
+     "Русский, vlapky, женский (F)",
+     "female",
+     0
+    ],
+    [
+     "ru-vlapkyM",
+     "Русский, vlapky, мужской (M)",
+     "male",
+     1
+    ]
+   ],
+   "rev": "932c7067d651b3fbe828d888c6c2f329fde34c83",
+   "files": [
+    {
+     "src": "onnx/model.onnx",
+     "dest": "model.onnx",
+     "size": 21398935,
+     "sha256": "52427c7cba5cd0ae92634d93fd52ed7fb42935617bb3393f0d89a9d069210f42"
+    },
+    {
+     "src": "onnx/model.json",
+     "dest": "model.json",
+     "size": 928,
+     "sha256": "7d2e5e81352cc4bf84dad569dc52ce5d1e444e3010685564bdb68b38c68d5ee7"
+    }
+   ],
+   "size": 21399863
+  }
+ }
+}

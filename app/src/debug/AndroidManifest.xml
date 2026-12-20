@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only: adb shell am broadcast -a org.tinyvoca.fast.DEBUG_SPEAK -n org.tinyvoca.fast/.DebugSpeak \-\-es text "..." [\-\-es voice ID] -->
+        <receiver android:name=".DebugSpeak" android:exported="true" />
+    </application>
+</manifest>

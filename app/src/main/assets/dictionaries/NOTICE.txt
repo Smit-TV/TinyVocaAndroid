@@ -1,0 +1,35 @@
+Pronunciation dictionaries of Tiny Voca Fast (Settings > Pronunciation dictionaries)
+
+Each file is converted from the source below to the notation of the app's text front end, and only
+the entries that change what the app says are kept (scripts/make_dictionaries.py). The converted
+files are under the licence of their source.
+
+en-mfa.tvd         Montreal Forced Aligner, english_us_arpa dictionary v3.0.0, Montreal Corpus Tools.
+                   https://github.com/MontrealCorpusTools/mfa-models  Licence: CC BY 4.0
+                   https://creativecommons.org/licenses/by/4.0/
+en-britfone.tvd    Britfone 3.0.1, Copyright (c) 2017 Jose Llarena. https://github.com/JoseLlarena/Britfone
+                   Licence: MIT. IPA mapped to the American phone inventory of the English voices.
+ru-ruaccent.tvd    RUAccent stress dictionary, Copyright 2026 Denis Petrov.
+                   https://huggingface.co/ruaccent/accentuator  Licence: MIT
+ru-wiktionary.tvd  Wiktionary contributors, extracted by kaikki.org (wiktextract).
+                   https://kaikki.org/dictionary/Russian/  Licence: CC BY-SA 4.0
+                   https://creativecommons.org/licenses/by-sa/4.0/
+ru-openrussian.tvd openrussian.org, exported by https://github.com/Badestrand/russian-dictionary
+                   Licence: CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+
+The MIT License (Britfone, RUAccent)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

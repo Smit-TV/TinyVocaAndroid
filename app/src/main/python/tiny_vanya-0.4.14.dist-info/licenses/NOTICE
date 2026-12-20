@@ -1,0 +1,24 @@
+Tiny Vanya is derived from tiny-voca by Muhammed Nazeem, Apache License 2.0.
+Upstream: https://github.com/n4ze3m/tiny-voca
+Revision: b510350aaf6839aca2f2a413223fab2ac973332c
+
+The acoustic network, source-filter synthesis, losses, training loop and ONNX
+export are derived from the referenced revision. This fork changes the
+package name, language, phoneme inventory, data recipe and evaluation. The
+eSpeak NG runtime is a separate dependency under its own license.
+
+Fiato by Caleb Fahlgren (https://huggingface.co/cfahlgren1/fiato) was studied
+as a second recipe. No Fiato code, data or weights are included.
+
+Since v0.4 the Python package bundles dizione (https://github.com/n4ze3m/dizione,
+commit 8cd889e4de7be6bd1dd2e6891344a0729fa14dd4, Apache License 2.0) as a
+dependency and its built data (tiny-voca revision 5fe06641) under
+tiny_vanya/dizione_data, with LICENSE.cmudict and LICENSE.homograph-data.
+Since v0.4.13 tiny_vanya/dizione_fixes holds dizione's engine.py, morphology.py and
+normalize.py with the English reading fixes of oddadmix/tiny-voca-english
+(https://huggingface.co/oddadmix/tiny-voca-english, code/dizione, Apache License 2.0);
+they replace dizione's own files at synthesis. Each file carries a notice of the change.
+Homograph stress labels were made with RUAccent (https://github.com/Den4ikAI/ruaccent).
+Since v0.4.11 tiny_vanya/yo_words.json (words always written with ё) is taken from
+RUAccent's yo_words (https://huggingface.co/ruaccent/accentuator, MIT License),
+without the words the stress dictionary already covers.

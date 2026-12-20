@@ -1,0 +1,150 @@
+package org.tinyvoca.fast
+
+import android.content.Context
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.first
+
+private val Context.dataStore by preferencesDataStore("settings")
+
+data class SettingsState(
+    val autoSwitch: Boolean = true,
+    /** script name -> speaker id ("" or missing: chosen automatically) */
+    val scriptVoices: Map<String, String> = emptyMap(),
+    /** scripts added to the settings beyond Latin and Cyrillic, in the order they were added */
+    val extraScripts: List<String> = emptyList(),
+    val readEmoji: Boolean = true,
+    val splitSentences: Boolean = true,
+    val splitSymbols: String = DEFAULT_SYMBOLS,
+    /** how speech faster than normal is made: [Speedup.Method] id */
+    val speedMethod: String = Speedup.Method.DEFAULT.id,
+    /** [SymbolLevel] id */
+    val symbolLevel: String = SymbolLevel.VOICE.id,
+    /** [CapitalMode] id */
+    val capitals: String = CapitalMode.NONE.id,
+    /** how much higher a capital letter is said with [CapitalMode.PITCH], in percent */
+    val capitalPitch: Int = 30,
+    /** read common abbreviations in full (max -> maximum) */
+    val expandAbbreviations: Boolean = false,
+    /** the user's dictionary, JSON ([DictionaryEntry]) */
+    val dictionary: String = "[]",
+    /** the equalizer ([Equalizer]): on, preset id, and the custom gains in dB ("0,0,0,0,0") */
+    val eqEnabled: Boolean = false,
+    val eqPreset: String = Equalizer.Preset.CLARITY.id,
+    val eqGains: String = "0,0,0,0,0",
+    /** where the voice models run: [Processor] id */
+    val processor: String = Processor.CPU.id,
+    /** language -> extra pronunciation dictionary ([Dictionaries]) */
+    val dictionaries: Map<String, DictionaryChoice> = emptyMap(),
+) {
+    fun dictionaryChoice(language: String) = dictionaries[language] ?: DictionaryChoice()
+
+    val dictionaryEntries: List<DictionaryEntry> get() = DictionaryEntry.listFromJson(dictionary)
+
+    companion object {
+        const val DEFAULT_SYMBOLS = ".!?…;:"
+    }
+}
+
+class Settings(private val context: Context, scope: CoroutineScope) {
+    private object Keys {
+        val autoSwitch = booleanPreferencesKey("auto_switch")
+        val scriptVoices = stringSetPreferencesKey("script_voices")   // "Script=speakerId"
+        val extraScripts = stringPreferencesKey("extra_scripts")      // "Han,Arabic"
+        val readEmoji = booleanPreferencesKey("read_emoji")
+        val splitSentences = booleanPreferencesKey("split_sentences")
+        val splitSymbols = stringPreferencesKey("split_symbols")
+        val speedMethod = stringPreferencesKey("speed_method")
+        val symbolLevel = stringPreferencesKey("symbol_level")
+        val capitals = stringPreferencesKey("capitals")
+        val capitalPitch = intPreferencesKey("capital_pitch")
+        val expandAbbreviations = booleanPreferencesKey("expand_abbreviations")
+        val dictionary = stringPreferencesKey("dictionary")
+        val processor = stringPreferencesKey("processor")
+        val eqEnabled = booleanPreferencesKey("eq_enabled")
+        val eqPreset = stringPreferencesKey("eq_preset")
+        val eqGains = stringPreferencesKey("eq_gains")
+        fun dictionaryOn(lang: String) = booleanPreferencesKey("dictionary_${lang}_on")
+        fun dictionaryId(lang: String) = stringPreferencesKey("dictionary_${lang}_id")
+        fun dictionaryPrefer(lang: String) = booleanPreferencesKey("dictionary_${lang}_prefer")
+    }
+
+    private fun read(p: Preferences) = SettingsState(
+        autoSwitch = p[Keys.autoSwitch] ?: true,
+        scriptVoices = (p[Keys.scriptVoices] ?: emptySet()).mapNotNull {
+            val eq = it.indexOf('='); if (eq > 0) it.substring(0, eq) to it.substring(eq + 1) else null
+        }.toMap(),
+        extraScripts = (p[Keys.extraScripts] ?: "").split(',').filter { it.isNotBlank() },
+        readEmoji = p[Keys.readEmoji] ?: true,
+        splitSentences = p[Keys.splitSentences] ?: true,
+        splitSymbols = p[Keys.splitSymbols] ?: SettingsState.DEFAULT_SYMBOLS,
+        speedMethod = p[Keys.speedMethod] ?: Speedup.Method.DEFAULT.id,
+        symbolLevel = p[Keys.symbolLevel] ?: SymbolLevel.VOICE.id,
+        capitals = p[Keys.capitals] ?: CapitalMode.NONE.id,
+        capitalPitch = p[Keys.capitalPitch] ?: 30,
+        expandAbbreviations = p[Keys.expandAbbreviations] ?: false,
+        dictionary = p[Keys.dictionary] ?: "[]",
+        processor = p[Keys.processor] ?: Processor.CPU.id,
+        eqEnabled = p[Keys.eqEnabled] ?: false,
+        eqPreset = p[Keys.eqPreset] ?: Equalizer.Preset.CLARITY.id,
+        eqGains = p[Keys.eqGains] ?: "0,0,0,0,0",
+        dictionaries = Dictionaries.LANGUAGES.associateWith { lang ->
+            DictionaryChoice(p[Keys.dictionaryOn(lang)] ?: false, p[Keys.dictionaryId(lang)] ?: "", p[Keys.dictionaryPrefer(lang)] ?: false)
+        },
+    )
+
+    val state: StateFlow<SettingsState> = context.dataStore.data.map(::read)
+        .stateIn(scope, SharingStarted.Eagerly, runBlocking { read(context.dataStore.data.first()) })
+
+    val current: SettingsState get() = state.value
+
+    suspend fun setAutoSwitch(on: Boolean) = context.dataStore.edit { it[Keys.autoSwitch] = on }
+    suspend fun setReadEmoji(on: Boolean) = context.dataStore.edit { it[Keys.readEmoji] = on }
+    suspend fun setSplitSentences(on: Boolean) = context.dataStore.edit { it[Keys.splitSentences] = on }
+    suspend fun setSplitSymbols(symbols: String) = context.dataStore.edit { it[Keys.splitSymbols] = symbols }
+    suspend fun setSpeedMethod(id: String) = context.dataStore.edit { it[Keys.speedMethod] = id }
+    suspend fun setSymbolLevel(id: String) = context.dataStore.edit { it[Keys.symbolLevel] = id }
+    suspend fun setCapitals(id: String) = context.dataStore.edit { it[Keys.capitals] = id }
+    suspend fun setCapitalPitch(percent: Int) = context.dataStore.edit { it[Keys.capitalPitch] = percent.coerceIn(0, 100) }
+    suspend fun setExpandAbbreviations(on: Boolean) = context.dataStore.edit { it[Keys.expandAbbreviations] = on }
+    suspend fun setDictionary(entries: List<DictionaryEntry>) =
+        context.dataStore.edit { it[Keys.dictionary] = DictionaryEntry.listToJson(entries) }
+
+    suspend fun setEqEnabled(on: Boolean) = context.dataStore.edit { it[Keys.eqEnabled] = on }
+    suspend fun setEqPreset(id: String) = context.dataStore.edit { it[Keys.eqPreset] = id }
+    suspend fun setEqGains(gains: IntArray) = context.dataStore.edit { it[Keys.eqGains] = gains.joinToString(",") }
+    suspend fun setProcessor(id: String) = context.dataStore.edit { it[Keys.processor] = id }
+    suspend fun setDictionaryChoice(language: String, choice: DictionaryChoice) = context.dataStore.edit {
+        it[Keys.dictionaryOn(language)] = choice.enabled
+        it[Keys.dictionaryId(language)] = choice.id
+        it[Keys.dictionaryPrefer(language)] = choice.prefer
+    }
+
+    suspend fun setScriptVoice(script: String, speakerId: String?) = context.dataStore.edit { p ->
+        val map = read(p).scriptVoices.toMutableMap()
+        if (speakerId.isNullOrEmpty()) map.remove(script) else map[script] = speakerId
+        p[Keys.scriptVoices] = map.map { "${it.key}=${it.value}" }.toSet()
+    }
+
+    suspend fun addScript(script: String) = context.dataStore.edit { p ->
+        val list = read(p).extraScripts
+        if (script !in list) p[Keys.extraScripts] = (list + script).joinToString(",")
+    }
+
+    suspend fun removeScript(script: String) = context.dataStore.edit { p ->
+        p[Keys.extraScripts] = (read(p).extraScripts - script).joinToString(",")
+        val map = read(p).scriptVoices - script
+        p[Keys.scriptVoices] = map.map { "${it.key}=${it.value}" }.toSet()
+    }
+}

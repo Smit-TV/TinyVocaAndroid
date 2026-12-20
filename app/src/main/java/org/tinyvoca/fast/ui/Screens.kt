@@ -1,0 +1,935 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
+package org.tinyvoca.fast.ui
+
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import android.text.format.Formatter
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.tinyvoca.fast.BuildConfig
+import org.tinyvoca.fast.CapitalMode
+import org.tinyvoca.fast.Catalog
+import org.tinyvoca.fast.DictionaryEntry
+import org.tinyvoca.fast.SettingsGroup
+import org.tinyvoca.fast.SymbolLevel
+import org.tinyvoca.fast.MainViewModel
+import org.tinyvoca.fast.R
+import org.tinyvoca.fast.Screen
+import org.tinyvoca.fast.SettingsState
+import org.tinyvoca.fast.TextPrep
+import org.tinyvoca.fast.VoicePackage
+
+@Composable
+fun AppRoot(model: MainViewModel, onExit: () -> Unit) {
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(Unit) { model.messages.collect { snackbar.showSnackbar(it) } }
+    BackHandler(enabled = model.stack.size > 1) { model.back() }
+    val importing by model.importing.collectAsStateWithLifecycle()
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) model.import(uri)
+    }
+    when (val screen = model.stack.last()) {
+        Screen.Languages -> LanguagesScreen(model, snackbar, onImport = {
+            picker.launch(arrayOf("application/zip", "application/x-zip-compressed"))
+        })
+        is Screen.Voices -> VoicesScreen(model, snackbar, screen.locale)
+        Screen.Settings -> SettingsScreen(model, snackbar)
+        is Screen.SettingsPage -> SettingsPageScreen(model, snackbar, screen.group)
+        Screen.Dictionary -> DictionaryScreen(model, snackbar)
+        Screen.About -> AboutScreen(model)
+    }
+    if (importing) {
+        AlertDialog(
+            onDismissRequest = {},
+            confirmButton = {},
+            title = { Text(stringResource(R.string.importing)) },
+            text = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(Modifier.size(24.dp))
+                    Spacer(Modifier.width(16.dp))
+                    Text(stringResource(R.string.importing_text))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun BackButton(model: MainViewModel) {
+    IconButton(onClick = { model.back() }) {
+        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+    }
+}
+
+@Composable
+private fun Title(text: String) {
+    Text(text, modifier = Modifier.semantics { heading() })
+}
+
+// ---- languages ----
+
+@Composable
+private fun LanguagesScreen(model: MainViewModel, snackbar: SnackbarHostState, onImport: () -> Unit) {
+    val version by model.catalogVersion.collectAsStateWithLifecycle()
+    val installed by model.installed.collectAsStateWithLifecycle()
+    var menu by remember { mutableStateOf(false) }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Title(stringResource(R.string.app_name)) },
+                actions = {
+                    Box {
+                        IconButton(onClick = { menu = true }) {
+                            Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.more_options))
+                        }
+                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.settings)) },
+                                onClick = { menu = false; model.open(Screen.Settings) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.import_voice)) },
+                                onClick = { menu = false; onImport() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.about)) },
+                                onClick = { menu = false; model.open(Screen.About) })
+                        }
+                    }
+                },
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        val languages = remember(version) { model.languages() }
+        LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+            items(languages, key = { it.first }) { (locale, name) ->
+                val count = model.packages(locale).count { it.id in installed }
+                ListItem(
+                    headlineContent = { Text(name) },
+                    supportingContent = if (count > 0) {
+                        { Text(pluralStringResource(R.plurals.installed_count, count, count)) }
+                    } else null,
+                    modifier = Modifier.clickable(role = Role.Button) { model.open(Screen.Voices(locale)) },
+                )
+            }
+        }
+    }
+}
+
+// ---- voices of a language ----
+
+@Composable
+private fun VoicesScreen(model: MainViewModel, snackbar: SnackbarHostState, locale: String) {
+    val version by model.catalogVersion.collectAsStateWithLifecycle()
+    val installed by model.installed.collectAsStateWithLifecycle()
+    val downloads by model.downloads.collectAsStateWithLifecycle()
+    val playing by model.playing.collectAsStateWithLifecycle()
+    var license by remember { mutableStateOf<VoicePackage?>(null) }
+    var removing by remember { mutableStateOf<VoicePackage?>(null) }
+    Scaffold(
+        topBar = { TopAppBar(title = { Title(Catalog.displayName(locale)) }, navigationIcon = { BackButton(model) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        val packages = remember(version, locale) { model.packages(locale) }
+        LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+            items(packages, key = { it.id }) { p ->
+                VoiceItem(
+                    p = p,
+                    installed = p.id in installed,
+                    progress = downloads[p.id],
+                    playing = playing == p.id,
+                    size = model.downloadSize(p),
+                    onPlay = { model.playSample(p) },
+                    onInstall = { if (p.license.isNotBlank()) license = p else model.install(p) },
+                    onCancel = { model.cancel(p) },
+                    onUninstall = { removing = p },
+                )
+                HorizontalDivider()
+            }
+        }
+    }
+    removing?.let { p ->
+        ConfirmDialog(stringResource(R.string.uninstall_confirm_title, p.name), stringResource(R.string.uninstall_confirm_text),
+            stringResource(R.string.uninstall), onDismiss = { removing = null }) { model.uninstall(p) }
+    }
+    license?.let { p ->
+        AlertDialog(
+            onDismissRequest = { license = null },
+            title = { Text(stringResource(R.string.license_title, p.name)) },
+            text = {
+                Column {
+                    Text(p.license, style = MaterialTheme.typography.bodyLarge)
+                    if (p.repo.isNotEmpty() && p.repo != "local") {
+                        Spacer(Modifier.height(8.dp))
+                        Text(stringResource(R.string.license_source, p.repo), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { license = null; model.install(p) }) { Text(stringResource(R.string.accept_install)) } },
+            dismissButton = { TextButton(onClick = { license = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+}
+
+@Composable
+private fun VoiceItem(
+    p: VoicePackage, installed: Boolean, progress: Float?, playing: Boolean, size: Long,
+    onPlay: () -> Unit, onInstall: () -> Unit, onCancel: () -> Unit, onUninstall: () -> Unit,
+) {
+    val context = LocalContext.current
+    val genders = p.genders.joinToString(", ") {
+        context.getString(when (it) { "female" -> R.string.female; "male" -> R.string.male; else -> R.string.gender_unknown })
+    }
+    val sizeText = Formatter.formatShortFileSize(context, size)
+    val speakers = pluralStringResource(R.plurals.speakers, p.speakers.size, p.speakers.size)
+    val status = when {
+        progress != null -> stringResource(R.string.downloading_percent, (progress * 100).toInt())
+        installed -> stringResource(R.string.installed)
+        else -> stringResource(R.string.not_installed)
+    }
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(
+                Modifier.weight(1f).semantics(mergeDescendants = true) { stateDescription = status },
+            ) {
+                Text(p.name, style = MaterialTheme.typography.titleMedium)
+                Text("$genders · $sizeText · $speakers", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            IconButton(onClick = onPlay) {
+                Icon(if (playing) Icons.Filled.Close else Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(if (playing) R.string.stop_sample else R.string.play_sample, p.name))
+            }
+            when {
+                progress != null -> OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+                installed -> OutlinedButton(onClick = onUninstall, modifier = Modifier.semantics {
+                    contentDescription = context.getString(R.string.uninstall_named, p.name)
+                }) {
+                    Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.uninstall))
+                }
+                else -> Button(onClick = onInstall, modifier = Modifier.semantics {
+                    contentDescription = context.getString(R.string.install_named, p.name)
+                }) { Text(stringResource(R.string.install)) }
+            }
+        }
+        if (progress != null) {
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 8.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
+}
+
+// ---- settings ----
+
+@Composable
+private fun SettingsScreen(model: MainViewModel, snackbar: SnackbarHostState) {
+    Scaffold(
+        topBar = { TopAppBar(title = { Title(stringResource(R.string.settings)) }, navigationIcon = { BackButton(model) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+            val groups = listOf(
+                Triple(SettingsGroup.VOICES, R.string.settings_voices, R.string.settings_voices_summary),
+                Triple(SettingsGroup.READING, R.string.settings_reading, R.string.settings_reading_summary),
+                Triple(SettingsGroup.PRONUNCIATION, R.string.settings_pronunciation, R.string.settings_pronunciation_summary),
+                Triple(SettingsGroup.SOUND, R.string.settings_sound, R.string.settings_sound_summary),
+                Triple(SettingsGroup.SPEED, R.string.settings_speed, R.string.settings_speed_summary),
+                Triple(SettingsGroup.SYSTEM, R.string.settings_system, R.string.settings_system_summary),
+            )
+            items(groups, key = { it.first }) { (group, title, summary) ->
+                ListItem(
+                    headlineContent = { Text(stringResource(title)) },
+                    supportingContent = { Text(stringResource(summary)) },
+                    modifier = Modifier.clickable(role = Role.Button) { model.open(Screen.SettingsPage(group)) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsPageScreen(model: MainViewModel, snackbar: SnackbarHostState, group: SettingsGroup) {
+    val title = stringResource(when (group) {
+        SettingsGroup.VOICES -> R.string.settings_voices; SettingsGroup.READING -> R.string.settings_reading
+        SettingsGroup.PRONUNCIATION -> R.string.settings_pronunciation
+        SettingsGroup.SOUND -> R.string.settings_sound
+        SettingsGroup.SPEED -> R.string.settings_speed; SettingsGroup.SYSTEM -> R.string.settings_system
+    })
+    Scaffold(
+        topBar = { TopAppBar(title = { Title(title) }, navigationIcon = { BackButton(model) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            when (group) {
+                SettingsGroup.VOICES -> VoicesSettings(model)
+                SettingsGroup.READING -> ReadingSettings(model)
+                SettingsGroup.PRONUNCIATION -> PronunciationSettings(model)
+                SettingsGroup.SOUND -> SoundSettings(model)
+                SettingsGroup.SPEED -> SpeedSettings(model)
+                SettingsGroup.SYSTEM -> SystemSettings(model)
+            }
+        }
+    }
+}
+
+@Composable
+private fun VoicesSettings(model: MainViewModel) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    val installed by model.installed.collectAsStateWithLifecycle()
+    LazyColumn(Modifier.fillMaxSize()) {
+        item {
+            SwitchRow(stringResource(R.string.auto_switch), stringResource(R.string.auto_switch_summary), s.autoSwitch) {
+                model.setAutoSwitch(it)
+            }
+        }
+        val scripts = listOf("Cyrillic", "Latin") + s.extraScripts
+        items(scripts, key = { "script-$it" }) { script ->
+            key(installed) { ScriptVoiceRow(model, s, script, removable = script in s.extraScripts) }
+        }
+        item { AddScriptRow(enabled = s.autoSwitch, available = TextPrep.SCRIPTS - scripts.toSet()) { model.addScript(it) } }
+    }
+}
+
+@Composable
+private fun ReadingSettings(model: MainViewModel) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    LazyColumn(Modifier.fillMaxSize()) {
+        item {
+            val level = SymbolLevel.of(s.symbolLevel)
+            ChoiceRow(stringResource(R.string.symbols), level, SymbolLevel.entries, { stringResource(it.label) },
+                summary = stringResource(level.label) + ": " + stringResource(when (level) {
+                    SymbolLevel.VOICE -> R.string.symbols_summary_voice; SymbolLevel.NONE -> R.string.symbols_summary_none
+                    SymbolLevel.SOME -> R.string.symbols_summary_some; SymbolLevel.ALL -> R.string.symbols_summary_all
+                })) { model.setSymbolLevel(it.id) }
+        }
+        item {
+            val mode = CapitalMode.of(s.capitals)
+            ChoiceRow(stringResource(R.string.capitals), mode, CapitalMode.entries, { stringResource(it.label) },
+                summary = stringResource(mode.label) + ". " + stringResource(R.string.capitals_summary)) { model.setCapitals(it.id) }
+        }
+        item {
+            // the slider moves while dragged; the setting is saved when it is let go
+            var value by remember(s.capitalPitch) { mutableStateOf(s.capitalPitch.toFloat()) }
+            val enabled = CapitalMode.of(s.capitals) == CapitalMode.PITCH
+            val valueText = stringResource(R.string.capital_pitch_value, value.toInt())
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.capital_pitch), style = MaterialTheme.typography.bodyLarge)
+                        Text(valueText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(enabled = enabled, onClick = {
+                        val ru = context.resources.configuration.locales[0].language == "ru"
+                        model.tryOut(if (ru) "Б" else "B")
+                    }) { Text(stringResource(R.string.try_capital)) }
+                }
+                androidx.compose.material3.Slider(
+                    value = value, onValueChange = { value = it }, onValueChangeFinished = { model.setCapitalPitch(value.toInt()) },
+                    valueRange = 0f..100f, steps = 19, enabled = enabled,
+                    modifier = Modifier.semantics { contentDescription = context.getString(R.string.capital_pitch); stateDescription = valueText },
+                )
+            }
+        }
+        item { HorizontalDivider() }
+        item {
+            SwitchRow(stringResource(R.string.read_emoji), stringResource(R.string.read_emoji_summary), s.readEmoji) { model.setReadEmoji(it) }
+        }
+        item {
+            ChoiceRow(stringResource(R.string.abbreviations), s.expandAbbreviations, listOf(false, true),
+                { stringResource(if (it) R.string.abbreviations_full else R.string.abbreviations_as_is) },
+                summary = stringResource(if (s.expandAbbreviations) R.string.abbreviations_full else R.string.abbreviations_as_is) + ": " +
+                    stringResource(if (s.expandAbbreviations) R.string.abbreviations_summary_full else R.string.abbreviations_summary_as_is),
+            ) { model.setExpandAbbreviations(it) }
+        }
+        item {
+            val count = s.dictionaryEntries.size
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.dictionary)) },
+                supportingContent = { Text(if (count > 0) stringResource(R.string.dictionary_count, count) else stringResource(R.string.dictionary_summary)) },
+                modifier = Modifier.clickable(role = Role.Button) { model.open(Screen.Dictionary) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun SpeedSettings(model: MainViewModel) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    var editSymbols by remember { mutableStateOf(false) }
+    LazyColumn(Modifier.fillMaxSize()) {
+        item { SpeedMethodRow(s.speedMethod) { model.setSpeedMethod(it) } }
+        item {
+            val processor = org.tinyvoca.fast.Processor.of(s.processor)
+            ChoiceRow(stringResource(R.string.processor), processor, org.tinyvoca.fast.Processor.entries, { stringResource(it.label) },
+                summary = stringResource(processor.label) + ": " + stringResource(processor.summary)) { model.setProcessor(it.id) }
+        }
+        item {
+            SwitchRow(stringResource(R.string.split_sentences), stringResource(R.string.split_sentences_summary), s.splitSentences) {
+                model.setSplitSentences(it)
+            }
+        }
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.split_symbols)) },
+                supportingContent = { Text(s.splitSymbols.toList().joinToString(" ")) },
+                modifier = Modifier.clickable(enabled = s.splitSentences, role = Role.Button) { editSymbols = true },
+            )
+        }
+    }
+    if (editSymbols) {
+        var text by remember { mutableStateOf(s.splitSymbols) }
+        AlertDialog(
+            onDismissRequest = { editSymbols = false },
+            title = { Text(stringResource(R.string.split_symbols)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.split_symbols_hint))
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(value = text, onValueChange = { text = it.replace(" ", "") }, singleLine = true,
+                        label = { Text(stringResource(R.string.split_symbols)) })
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { model.setSplitSymbols(text.ifEmpty { SettingsState.DEFAULT_SYMBOLS }); editSymbols = false }) {
+                    Text(stringResource(R.string.ok))
+                }
+            },
+            dismissButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { text = SettingsState.DEFAULT_SYMBOLS }) { Text(stringResource(R.string.reset)) }
+                    TextButton(onClick = { editSymbols = false }) { Text(stringResource(R.string.cancel)) }
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun SystemSettings(model: MainViewModel) {
+    val context = LocalContext.current
+    val storage by model.storageVersion.collectAsStateWithLifecycle()
+    val installed by model.installed.collectAsStateWithLifecycle()
+    var unrestricted by remember { mutableStateOf(model.batteryUnrestricted()) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        unrestricted = model.batteryUnrestricted()
+        onPauseOrDispose {}
+    }
+    var confirm by remember { mutableStateOf<String?>(null) }  // "cache" or "voices"
+    val cacheSize = remember(storage) { Formatter.formatShortFileSize(context, model.cacheSize()) }
+    val voicesSize = remember(storage, installed) { Formatter.formatShortFileSize(context, model.voicesSize()) }
+    LazyColumn(Modifier.fillMaxSize()) {
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.battery)) },
+                supportingContent = { Text(stringResource(if (unrestricted) R.string.battery_on else R.string.battery_off)) },
+                trailingContent = { Switch(checked = unrestricted, onCheckedChange = null) },
+                modifier = Modifier.toggleable(value = unrestricted, role = Role.Switch) {
+                    val intent = if (!unrestricted) {
+                        @android.annotation.SuppressLint("BatteryLife")
+                        val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
+                        i
+                    } else Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                    try { context.startActivity(intent) } catch (e: ActivityNotFoundException) {
+                        context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
+                    }
+                },
+            )
+        }
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.system_tts_settings)) },
+                modifier = Modifier.clickable(role = Role.Button) {
+                    try {
+                        context.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    } catch (e: ActivityNotFoundException) {
+                        context.startActivity(Intent(Settings.ACTION_SETTINGS))
+                    }
+                },
+            )
+        }
+        item { HorizontalDivider() }
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.clear_cache)) },
+                supportingContent = { Text(stringResource(R.string.clear_cache_summary, cacheSize)) },
+                modifier = Modifier.clickable(role = Role.Button) { confirm = "cache" },
+            )
+        }
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.remove_all_voices), color = MaterialTheme.colorScheme.error) },
+                supportingContent = { Text(stringResource(R.string.remove_all_voices_summary, voicesSize)) },
+                modifier = Modifier.clickable(enabled = installed.isNotEmpty(), role = Role.Button) { confirm = "voices" },
+            )
+        }
+    }
+    when (confirm) {
+        "cache" -> ConfirmDialog(stringResource(R.string.clear_cache_confirm), stringResource(R.string.clear_cache_text),
+            stringResource(R.string.clear), onDismiss = { confirm = null }) { model.clearCache() }
+        "voices" -> ConfirmDialog(stringResource(R.string.remove_all_confirm), stringResource(R.string.remove_all_text),
+            stringResource(R.string.remove_all), onDismiss = { confirm = null }) { model.removeAllVoices() }
+    }
+}
+
+@Composable
+private fun ConfirmDialog(title: String, text: String, action: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(text) },
+        confirmButton = {
+            TextButton(onClick = { onDismiss(); onConfirm() }) { Text(action, color = MaterialTheme.colorScheme.error) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/** A setting with a few values, chosen from a popup menu. */
+@Composable
+private fun <T> ChoiceRow(title: String, current: T, options: List<T>, label: @Composable (T) -> String, summary: String,
+                          enabled: Boolean = true, onChoose: (T) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        ListItem(
+            headlineContent = { Text(title) },
+            supportingContent = { Text(summary) },
+            modifier = Modifier.clickable(enabled = enabled, role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (o in options) {
+                val text = label(o)
+                DropdownMenuItem(
+                    text = { Text(text) },
+                    leadingIcon = if (o == current) { { Icon(Icons.Filled.Check, contentDescription = null) } } else null,
+                    onClick = { open = false; onChoose(o) },
+                    modifier = Modifier.semantics { if (o == current) stateDescription = "✓" },
+                )
+            }
+        }
+    }
+}
+
+// ---- sound: equalizer ----
+
+@Composable
+private fun SoundSettings(model: MainViewModel) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val preset = org.tinyvoca.fast.Equalizer.Preset.of(s.eqPreset)
+    val gains = org.tinyvoca.fast.Equalizer.gains(s)
+    LazyColumn(Modifier.fillMaxSize()) {
+        item {
+            SwitchRow(stringResource(R.string.equalizer), stringResource(if (s.eqEnabled) R.string.equalizer_on else R.string.equalizer_off),
+                s.eqEnabled) { model.setEqEnabled(it) }
+        }
+        item {
+            ChoiceRow(stringResource(R.string.eq_preset), preset, org.tinyvoca.fast.Equalizer.Preset.entries, { stringResource(it.label) },
+                summary = stringResource(preset.label), enabled = s.eqEnabled) { p ->
+                // choosing Custom starts from the gains heard so far
+                if (p == org.tinyvoca.fast.Equalizer.Preset.CUSTOM) model.setEqGains(gains) else model.setEqPreset(p.id)
+            }
+        }
+        items(org.tinyvoca.fast.Equalizer.BANDS.size, key = { "band-$it" }) { band ->
+            val hz = org.tinyvoca.fast.Equalizer.BANDS[band].toInt()
+            val name = if (hz >= 1000) stringResource(R.string.eq_band_khz, hz / 1000f) else stringResource(R.string.eq_band_hz, hz)
+            var value by remember(gains[band]) { mutableStateOf(gains[band].toFloat()) }
+            val valueText = stringResource(R.string.eq_gain, value.toInt())
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                Row {
+                    Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                    Text(valueText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                val max = org.tinyvoca.fast.Equalizer.MAX_DB.toFloat()
+                androidx.compose.material3.Slider(
+                    value = value, onValueChange = { value = Math.round(it).toFloat() },
+                    onValueChangeFinished = { model.setEqGains(gains.copyOf().also { it[band] = value.toInt() }) },
+                    valueRange = -max..max, steps = (2 * max).toInt() - 1, enabled = s.eqEnabled,
+                    modifier = Modifier.semantics { contentDescription = name; stateDescription = valueText },
+                )
+            }
+        }
+        item {
+            Row(Modifier.padding(horizontal = 8.dp)) {
+                TextButton(enabled = s.eqEnabled && preset == org.tinyvoca.fast.Equalizer.Preset.CUSTOM,
+                    onClick = { model.setEqGains(IntArray(org.tinyvoca.fast.Equalizer.BANDS.size)) }) { Text(stringResource(R.string.reset)) }
+                TextButton(onClick = {
+                    val ru = context.resources.configuration.locales[0].language == "ru"
+                    model.tryOut(context.getString(if (ru) R.string.eq_sample_ru else R.string.eq_sample_en))
+                }) { Text(stringResource(R.string.dictionary_test)) }
+            }
+        }
+    }
+}
+
+// ---- extra pronunciation dictionaries (English, Russian) ----
+
+@Composable
+private fun PronunciationSettings(model: MainViewModel) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    LazyColumn(Modifier.fillMaxSize()) {
+        item {
+            Text(stringResource(R.string.pronunciation_intro), Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        for (language in org.tinyvoca.fast.Dictionaries.LANGUAGES) {
+            val options = model.dictionaries(language)
+            if (options.isEmpty()) continue
+            val choice = s.dictionaryChoice(language)
+            val chosen = model.chosenDictionary(language, choice) ?: continue
+            val languageName = Catalog.displayName(language)
+            item(key = "head-$language") {
+                HorizontalDivider()
+                Text(languageName, Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp).semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            }
+            item(key = "on-$language") {
+                SwitchRow(stringResource(R.string.pronunciation_use, languageName),
+                    stringResource(if (choice.enabled) R.string.pronunciation_use_on else R.string.pronunciation_use_off),
+                    choice.enabled) { model.setDictionaryChoice(language, choice.copy(enabled = it, id = chosen.id)) }
+            }
+            item(key = "which-$language") {
+                ChoiceRow(stringResource(R.string.pronunciation_dictionary), chosen, options, { it.displayName(context) },
+                    summary = chosen.displayName(context) + " · " +
+                        pluralStringResource(R.plurals.pronunciation_entries, chosen.entries, java.text.NumberFormat.getIntegerInstance().format(chosen.entries)) + " · " +
+                        Formatter.formatShortFileSize(context, chosen.size),
+                    enabled = choice.enabled,
+                ) { model.setDictionaryChoice(language, choice.copy(id = it.id)) }
+            }
+            item(key = "prefer-$language") {
+                ChoiceRow(stringResource(R.string.pronunciation_priority), choice.prefer, listOf(false, true),
+                    { stringResource(if (it) R.string.pronunciation_prefer else R.string.pronunciation_fill) },
+                    summary = stringResource(if (choice.prefer) R.string.pronunciation_prefer_summary else R.string.pronunciation_fill_summary),
+                    enabled = choice.enabled,
+                ) { model.setDictionaryChoice(language, choice.copy(prefer = it, id = chosen.id)) }
+            }
+            item(key = "source-$language") {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    Text(stringResource(R.string.pronunciation_source, chosen.author, chosen.license),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (chosen.url.isNotEmpty()) {
+                        Text(
+                            buildAnnotatedString {
+                                withLink(LinkAnnotation.Url(chosen.url, TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary,
+                                    textDecoration = TextDecoration.Underline)))) { append(chosen.url) }
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                    TextButton(onClick = { model.tryOut(context.getString(if (language == "ru") R.string.pronunciation_sample_ru
+                        else R.string.pronunciation_sample_en), language) }) { Text(stringResource(R.string.dictionary_test)) }
+                }
+            }
+        }
+    }
+}
+
+// ---- pronunciation dictionary ----
+
+@Composable
+private fun DictionaryScreen(model: MainViewModel, snackbar: SnackbarHostState) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    val entries = s.dictionaryEntries
+    var editing by remember { mutableStateOf<Pair<Int, DictionaryEntry>?>(null) }  // index (-1: new), entry
+    var deleting by remember { mutableStateOf<Int?>(null) }
+    val context = LocalContext.current
+    Scaffold(
+        topBar = { TopAppBar(title = { Title(stringResource(R.string.dictionary)) }, navigationIcon = { BackButton(model) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+        floatingActionButton = {
+            androidx.compose.material3.ExtendedFloatingActionButton(
+                onClick = { editing = -1 to DictionaryEntry("", "") },
+                // the extended button's text is not exposed to accessibility services: label the button itself
+                modifier = Modifier.semantics { contentDescription = context.getString(R.string.dictionary_add) },
+                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                text = { Text(stringResource(R.string.dictionary_add)) },
+            )
+        },
+    ) { padding ->
+        if (entries.isEmpty()) {
+            Text(stringResource(R.string.dictionary_empty), Modifier.padding(padding).padding(24.dp),
+                style = MaterialTheme.typography.bodyLarge)
+        }
+        LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+            items(entries.size) { i ->
+                val e = entries[i]
+                ListItem(
+                    headlineContent = { Text("${e.from} → ${e.to}") },
+                    supportingContent = {
+                        val flags = listOfNotNull(
+                            stringResource(R.string.dictionary_match_case).takeIf { e.matchCase },
+                            stringResource(R.string.dictionary_whole_word).takeIf { e.wholeWord },
+                        )
+                        if (flags.isNotEmpty()) Text(flags.joinToString(" · "))
+                    },
+                    trailingContent = {
+                        IconButton(onClick = { deleting = i }) {
+                            Icon(Icons.Filled.Delete, contentDescription = context.getString(R.string.dictionary_delete, e.from))
+                        }
+                    },
+                    modifier = Modifier.clickable(role = Role.Button) { editing = i to e },
+                )
+                HorizontalDivider()
+            }
+        }
+    }
+    editing?.let { (index, entry) ->
+        var from by remember(index) { mutableStateOf(entry.from) }
+        var to by remember(index) { mutableStateOf(entry.to) }
+        var matchCase by remember(index) { mutableStateOf(entry.matchCase) }
+        var wholeWord by remember(index) { mutableStateOf(entry.wholeWord) }
+        AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text(stringResource(if (index < 0) R.string.dictionary_add else R.string.dictionary_edit)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(value = from, onValueChange = { from = it }, singleLine = true,
+                        label = { Text(stringResource(R.string.dictionary_from)) })
+                    OutlinedTextField(value = to, onValueChange = { to = it }, singleLine = true,
+                        label = { Text(stringResource(R.string.dictionary_to)) })
+                    CheckRow(stringResource(R.string.dictionary_match_case), matchCase) { matchCase = it }
+                    CheckRow(stringResource(R.string.dictionary_whole_word), wholeWord) { wholeWord = it }
+                    TextButton(enabled = to.isNotBlank(), onClick = { model.tryOut(to) }) { Text(stringResource(R.string.dictionary_test)) }
+                }
+            },
+            confirmButton = {
+                TextButton(enabled = from.isNotBlank(), onClick = {
+                    val e = DictionaryEntry(from.trim(), to.trim(), matchCase, wholeWord)
+                    model.setDictionary(if (index < 0) entries + e else entries.toMutableList().also { it[index] = e })
+                    editing = null
+                }) { Text(stringResource(R.string.save)) }
+            },
+            dismissButton = { TextButton(onClick = { editing = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+    deleting?.let { i ->
+        val e = entries.getOrNull(i)
+        if (e == null) deleting = null else ConfirmDialog(stringResource(R.string.dictionary_delete, e.from) + "?", "${e.from} → ${e.to}",
+            stringResource(R.string.delete), onDismiss = { deleting = null }) {
+            model.setDictionary(entries.filterIndexed { j, _ -> j != i })
+        }
+    }
+}
+
+@Composable
+private fun CheckRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange).padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.material3.Checkbox(checked = checked, onCheckedChange = null)
+        Spacer(Modifier.width(8.dp))
+        Text(title)
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, summary: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(summary) },
+        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
+        modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+    )
+}
+
+/** "Cyrillic voice: Automatic" — a popup menu of the installed voices for languages in that script. */
+@Composable
+private fun ScriptVoiceRow(model: MainViewModel, s: SettingsState, script: String, removable: Boolean) {
+    val context = LocalContext.current
+    var open by remember { mutableStateOf(false) }
+    val voices = model.voicesForScript(script)
+    val chosen = s.scriptVoices[script]
+    val current = model.speakerName(chosen)?.takeIf { voices.any { v -> v.id == chosen } }
+        ?: stringResource(R.string.automatic)
+    val title = stringResource(R.string.script_voice, scriptName(context, script))
+    Box {
+        ListItem(
+            headlineContent = { Text(title) },
+            supportingContent = { Text(if (voices.isEmpty()) stringResource(R.string.no_voice_for_script) else current) },
+            trailingContent = if (removable) {
+                {
+                    IconButton(onClick = { model.removeScript(script) }) {
+                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.remove_script, scriptName(context, script)))
+                    }
+                }
+            } else null,
+            modifier = Modifier.clickable(enabled = s.autoSwitch, role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(stringResource(R.string.automatic)) },
+                onClick = { open = false; model.setScriptVoice(script, null) })
+            for (v in voices) {
+                DropdownMenuItem(text = { Text(v.name) }, onClick = { open = false; model.setScriptVoice(script, v.id) })
+            }
+        }
+    }
+}
+
+/** How speech faster than normal is made, as in the Linda add-on. */
+@Composable
+private fun SpeedMethodRow(current: String, onChoose: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val method = org.tinyvoca.fast.Speedup.Method.of(current)
+    Box {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.speed_method)) },
+            supportingContent = { Text(stringResource(method.label)) },
+            modifier = Modifier.clickable(role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (m in org.tinyvoca.fast.Speedup.Method.entries) {
+                DropdownMenuItem(text = { Text(stringResource(m.label)) }, onClick = { open = false; onChoose(m.id) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddScriptRow(enabled: Boolean, available: List<String>, onAdd: (String) -> Unit) {
+    val context = LocalContext.current
+    var open by remember { mutableStateOf(false) }
+    Box {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.add_script)) },
+            supportingContent = { Text(stringResource(R.string.add_script_summary)) },
+            modifier = Modifier.clickable(enabled = enabled && available.isNotEmpty(), role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (script in available.sortedBy { scriptName(context, it) }) {
+                DropdownMenuItem(text = { Text(scriptName(context, script)) }, onClick = { open = false; onAdd(script) })
+            }
+        }
+    }
+}
+
+/** The script's name in the phone's language where Android knows it ("Cyrillic", "кириллица"). */
+private fun scriptName(context: android.content.Context, script: String): String {
+    val code = mapOf(
+        "Latin" to "Latn", "Cyrillic" to "Cyrl", "Greek" to "Grek", "Armenian" to "Armn", "Hebrew" to "Hebr",
+        "Arabic" to "Arab", "Syriac" to "Syrc", "Thaana" to "Thaa", "Devanagari" to "Deva", "Bengali" to "Beng",
+        "Gurmukhi" to "Guru", "Gujarati" to "Gujr", "Oriya" to "Orya", "Tamil" to "Taml", "Telugu" to "Telu",
+        "Kannada" to "Knda", "Malayalam" to "Mlym", "Sinhala" to "Sinh", "Thai" to "Thai", "Lao" to "Laoo",
+        "Tibetan" to "Tibt", "Myanmar" to "Mymr", "Georgian" to "Geor", "Hangul" to "Hang", "Ethiopic" to "Ethi",
+        "Khmer" to "Khmr", "Kana" to "Kana", "Han" to "Hani",
+    )[script] ?: return script
+    val ui = context.resources.configuration.locales[0]
+    val name = java.util.Locale.Builder().setScript(code).build().getDisplayScript(ui)
+    return name.ifEmpty { script }.replaceFirstChar { it.titlecase(ui) }
+}
+
+// ---- about ----
+
+@Composable
+private fun AboutScreen(model: MainViewModel) {
+    val context = LocalContext.current
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Title(stringResource(R.string.about)) },
+                navigationIcon = { BackButton(model) },
+                actions = {
+                    IconButton(onClick = {
+                        context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", context.packageName, null)))
+                    }) {
+                        Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.app_info))
+                    }
+                },
+            )
+        },
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.semantics { heading() })
+            Text(stringResource(R.string.version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge)
+            val url = "https://github.com/n4ze3m/tiny-voca"
+            Text(
+                buildAnnotatedString {
+                    withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary,
+                        textDecoration = TextDecoration.Underline)))) {
+                        append(stringResource(R.string.github_link))
+                    }
+                },
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}

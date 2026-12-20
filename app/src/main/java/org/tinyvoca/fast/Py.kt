@@ -1,0 +1,96 @@
+package org.tinyvoca.fast
+
+import android.content.Context
+import com.chaquo.python.PyObject
+import com.chaquo.python.Python
+import com.chaquo.python.android.AndroidPlatform
+import java.io.File
+
+/**
+ * The text front ends, in Python (python/tvf/api.py). Started on first use; calls are serialized,
+ * since the front ends (and eSpeak) are not made for two threads at once.
+ */
+object Py {
+    private const val ESPEAK_VERSION = "1.52.0-1"
+    @Volatile private var api: PyObject? = null
+
+    @Synchronized
+    fun api(context: Context): PyObject {
+        api?.let { return it }
+        val app = context.applicationContext
+        val data = espeakData(app)
+        if (!Python.isStarted()) Python.start(AndroidPlatform(app))
+        val py = Python.getInstance()
+        val environ = py.getModule("os").get("environ")!!
+        environ.callAttr("__setitem__", "TVF_ESPEAK_LIB", File(app.applicationInfo.nativeLibraryDir, "libespeak-ng.so").path)
+        environ.callAttr("__setitem__", "TVF_ESPEAK_DATA", data.path)
+        val tmp = File(app.cacheDir, "py-tmp").apply { mkdirs() }
+        environ.callAttr("__setitem__", "TMPDIR", tmp.path)
+        environ.callAttr("__setitem__", "TVF_WRITABLE", listOf(app.filesDir, app.cacheDir, app.noBackupFilesDir).joinToString(":") { it.path })
+        py.getModule("tvf.guard").callAttr("install")  // before any front end is imported: no network, programs or foreign libraries
+        val module = py.getModule("tvf.api")
+        module.callAttr("set_dictionary", File(File(app.filesDir, "voices"), "en-phonemizer/phonemizer").path)
+        api = module
+        return module
+    }
+
+    /** The eSpeak NG data, unpacked from the APK once per version. */
+    private fun espeakData(context: Context): File {
+        val base = File(context.filesDir, "espeak")
+        val dir = File(base, "espeak-ng-data")
+        val stamp = File(base, "version")
+        if (stamp.exists() && stamp.readText() == ESPEAK_VERSION && dir.isDirectory) return dir
+        base.deleteRecursively()
+        copyAssets(context, "espeak/espeak-ng-data", dir)
+        stamp.writeText(ESPEAK_VERSION)
+        return dir
+    }
+
+    private fun copyAssets(context: Context, path: String, to: File) {
+        val children = context.assets.list(path) ?: emptyArray()
+        if (children.isEmpty()) {
+            to.parentFile?.mkdirs()
+            context.assets.open(path).use { input -> to.outputStream().use { input.copyTo(it) } }
+            return
+        }
+        to.mkdirs()
+        for (child in children) copyAssets(context, "$path/$child", File(to, child))
+    }
+
+    /** Model inputs for `text`: pairs of token ids and stress marks, each short enough for the model. */
+    @Synchronized
+    fun encode(context: Context, kind: String, config: String?, text: String, language: String,
+               whole: Boolean, characterMode: Boolean): List<Pair<LongArray, LongArray>> {
+        val units = api(context).callAttr("encode", kind, config, text, language, whole, characterMode)
+        return units.asList().map { unit ->
+            val pair = unit.asList()
+            pair[0].toJava(LongArray::class.java) to pair[1].toJava(LongArray::class.java)
+        }
+    }
+
+    @Volatile private var abbreviations: Boolean? = null
+
+    /** Settings > Reading text > Abbreviations, for the front ends' own abbreviation lists. */
+    @Synchronized
+    fun setAbbreviations(context: Context, expand: Boolean) {
+        if (abbreviations == expand) return
+        api(context).callAttr("set_abbreviations", expand)
+        abbreviations = expand
+    }
+
+    /** The extra pronunciation dictionaries, as JSON ([Dictionaries.apply]). */
+    @Synchronized
+    fun setDictionaries(context: Context, config: String) {
+        api(context).callAttr("set_dictionaries", config)
+    }
+
+    @Synchronized
+    fun load(context: Context, kind: String, config: String?) {
+        api(context).callAttr("load", kind, config)
+    }
+
+    /** The front end a model's model.json was trained with ("en", "ru", "fork:fr"...), or null. */
+    @Synchronized
+    fun detect(context: Context, config: File): String? =
+        api(context).callAttr("detect", config.path)?.toString()?.takeIf { it != "None" }
+}

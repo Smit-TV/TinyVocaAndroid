@@ -1,0 +1,100 @@
+!	uitroepteken	all
+"	aanhalingsteken	all
+#	hekje	some
+$	dollar	some
+%	procent	some
+&	en-teken	some
+'	rechte apostrof	all
+(	haakje openen	all
+)	haakje sluiten	all
+*	asterisk	some
++	plusteken	some
+,	komma	all
+-	liggend streepje	all
+.	punt	all
+/	schuine streep	some
+:	dubbele punt	all
+;	puntkomma	all
+<	kleiner-danteken	some
+=	gelijkteken	some
+>	groter-danteken	some
+?	vraagteken	all
+@	apenstaartje	some
+[	rechte haak openen	all
+\	backslash	some
+]	rechte haak sluiten	all
+^	accent circonflexe	some
+_	underscore	some
+`	accent grave	some
+{	accolade openen	all
+|	verticale lijn	some
+}	accolade sluiten	all
+~	tilde	some
+¡	omgekeerd uitroepteken	some
+¢	cent	some
+£	Brits pond	some
+¥	yen	some
+§	paragraaf	some
+¨	trema	some
+©	copyright	some
+«	guillemet naar links	all
+¬	negatie	some
+®	gedeponeerd	some
+°	graden	some
+±	plusminus	some
+´	accent aigu	some
+¶	paragraafteken	some
+·	hoge punt	all
+»	guillemet naar rechts	all
+¿	omgekeerd vraagteken	some
+×	vermenigvuldigingsteken	some
+÷	deelteken	some
+،	Arabische komma	all
+؛	Arabische puntkomma	all
+؟	Arabisch vraagteken	all
+‐	koppelteken	all
+–	gedachtestreepje	all
+—	aandachtsstreepje	all
+―	horizontale balk	all
+‘	linker apostrof	all
+’	rechter apostrof	all
+‚	lage rechter apostrof	all
+“	linker dubbel aanhalingsteken	all
+”	rechter dubbel aanhalingsteken	all
+„	laag rechter dubbel aanhalingsteken	all
+†	obelisk	some
+‡	dubbele obelisk	some
+•	bullet	some
+…	beletselteken	all
+‧	koppeling	some
+‰	promille	some
+′	prime	some
+″	dubbele prime	some
+‴	drievoudige prime	some
+‸	inlasteken	some
+※	referentieteken	some
+‼	dubbel uitroepteken	some
+‽	interrobang	some
+‾	bovenlijn	some
+⁂	asterisme	some
+⁄	breukstreep	some
+⁉	uitroepteken en vraagteken	some
+⁻	superscript min	some
+₢	cruzeiro	some
+₣	Franse franc	some
+₤	lira	some
+₥	mill	some
+₨	roepie	some
+₩	won	some
+€	euro	some
+₰	Duitse pfennig	some
+₱	peso	some
+₳	austral	some
+₶	livre tournois	some
+₷	spesmilo	some
+₹	Indiase roepie	some
+₽	roebel	some
+₿	bitcoin	some
+№	nummer	some
+℗	copyright geluidsopname	some
+™	handelsmerksymbool	some

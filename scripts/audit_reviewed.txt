@@ -1,0 +1,373 @@
+attr/_funcs.py:450: [import inside] from inside a ``field_transformer`` since *cls* is not an *attrs*
+attr/_make.py:1632: [code] hash_def += ", _cache_wrapper=__import__('attr._make')._make._CacheHashWrapper):"
+attr/_make.py:226: [code] bytecode = compile(script, filename, "exec")
+attr/_make.py:227: [code] eval(bytecode, globs, locs)
+attr/_make.py:2446: [import a] from a base class.
+attr/_make.py:2630: [pickle] Play nice with pickle.
+attr/_make.py:2639: [pickle] Play nice with pickle.
+attr/_make.py:2905: [pickle] ``__setstate__`` methods for `pickle`.
+attr/_make.py:3056: [pickle] Play nice with pickle.
+attr/_make.py:3062: [pickle] Play nice with pickle.
+catt_tashkeel/models.py:74: [environment] so.intra_op_num_threads = int(os.environ.get("CATT_THREADS", "0")); so.inter_op_num_threads = 1
+cloudpickle/cloudpickle.py:1001: [pickle] raise pickle.PicklingError(
+cloudpickle/cloudpickle.py:1002: [pickle] "Cannot pickle file %s as it cannot be read" % name
+cloudpickle/cloudpickle.py:1061: [import importable] from importable modules.
+cloudpickle/cloudpickle.py:1148: [pickle] cannot rely on the native setstate routine of pickle.load_build, that calls
+cloudpickle/cloudpickle.py:1238: [pickle] class Pickler(pickle.Pickler):
+cloudpickle/cloudpickle.py:1283: [pickle] traditional pickle.Pickler routines to save obj. Otherwise, it reduces
+cloudpickle/cloudpickle.py:1329: [pickle] msg = "Could not pickle object as excessively deep recursion required."
+cloudpickle/cloudpickle.py:1330: [pickle] raise pickle.PicklingError(msg) from e
+cloudpickle/cloudpickle.py:1372: [pickle] For performance reasons, subclasses of the C `pickle.Pickler` class
+cloudpickle/cloudpickle.py:1420: [pickle] dispatch = pickle.Pickler.dispatch.copy()
+cloudpickle/cloudpickle.py:1446: [pickle] write(pickle.TUPLE2)
+cloudpickle/cloudpickle.py:1448: [pickle] write(pickle.REDUCE)
+cloudpickle/cloudpickle.py:1453: [pickle] write(pickle.POP)
+cloudpickle/cloudpickle.py:1508: [pickle] in pickle) to protect ourselves from reference cycles. A simple
+cloudpickle/cloudpickle.py:1531: [pickle] pickle.HIGHEST_PROTOCOL. This setting favors maximum communication
+cloudpickle/cloudpickle.py:1534: [pickle] Set protocol=pickle.DEFAULT_PROTOCOL instead if you need to ensure
+cloudpickle/cloudpickle.py:1547: [pickle] pickle.HIGHEST_PROTOCOL. This setting favors maximum communication
+cloudpickle/cloudpickle.py:1550: [pickle] Set protocol=pickle.DEFAULT_PROTOCOL instead if you need to ensure
+cloudpickle/cloudpickle.py:1563: [pickle] load, loads = pickle.load, pickle.loads
+cloudpickle/cloudpickle.py:171: [pickle] raise ValueError(f"{module} is not registered for pickle by value")
+cloudpickle/cloudpickle.py:1: [pickle] """Pickler class to extend the standard pickle.Pickler functionality
+cloudpickle/cloudpickle.py:208: [pickle] This function differs from ``pickle.whichmodule`` in two ways:
+cloudpickle/cloudpickle.py:247: [pickle] Pickling by reference is the only option to pickle functions and classes
+cloudpickle/cloudpickle.py:249: [pickle] pickle by value (for instance for interactively or locally defined
+cloudpickle/cloudpickle.py:352: [import cloudpickle] import cloudpickle
+cloudpickle/cloudpickle.py:476: [code] __import__(name)
+cloudpickle/cloudpickle.py:65: [pickle] import pickle
+cloudpickle/cloudpickle.py:66: [pickle] from pickle import _getattribute as _pickle_getattribute
+cloudpickle/cloudpickle.py:85: [pickle] DEFAULT_PROTOCOL = pickle.HIGHEST_PROTOCOL
+cloudpickle/cloudpickle.py:972: [pickle] raise pickle.PicklingError(
+cloudpickle/cloudpickle.py:973: [pickle] "Cannot pickle files that do not map to an actual file"
+cloudpickle/cloudpickle.py:980: [pickle] raise pickle.PicklingError("Cannot pickle standard input")
+cloudpickle/cloudpickle.py:982: [pickle] raise pickle.PicklingError("Cannot pickle closed files")
+cloudpickle/cloudpickle.py:984: [pickle] raise pickle.PicklingError("Cannot pickle files that map to tty objects")
+cloudpickle/cloudpickle.py:986: [pickle] raise pickle.PicklingError(
+cloudpickle/cloudpickle.py:987: [pickle] "Cannot pickle files that are not opened for reading: %s" % obj.mode
+dizione/engine.py:36: [environment] return Path(os.environ.get(ENVIRONMENT) or Path(__file__).parent / "built")
+dizione/engine.py:60: [environment] override_file = os.environ.get(OVERRIDES_ENVIRONMENT)
+espeakng_loader/__init__.py:13: [environment] return os.environ["TVF_ESPEAK_DATA"]
+espeakng_loader/__init__.py:17: [native] return ctypes.CDLL(get_library_path())
+espeakng_loader/__init__.py:4: [native] import ctypes
+espeakng_loader/__init__.py:9: [environment] return os.environ["TVF_ESPEAK_LIB"]
+joblib/compressor.py:11: [import dummy_threading] from dummy_threading import RLock
+joblib/compressor.py:19: [import lz4] import lz4
+joblib/compressor.py:20: [import lz4] from lz4.frame import LZ4FrameFile
+joblib/disk.py:106: [files] shutil.rmtree(folder_path, False, onerror)
+joblib/disk.py:115: [files] shutil.rmtree(folder_path, ignore_errors=False, onerror=None)
+joblib/disk.py:53: [files] def mkdirp(d):
+joblib/disk.py:54: [files] """Ensure directory d exists (like mkdir -p on Unix)
+joblib/disk.py:79: [files] path, exc_info) where func is os.listdir, os.remove, or os.rmdir;
+joblib/externals/loky/backend/context.py:12: [native] import ctypes
+joblib/externals/loky/backend/context.py:16: [programs] import subprocess
+joblib/externals/loky/backend/context.py:205: [import psutil] import psutil
+joblib/externals/loky/backend/context.py:214: [environment] and os.environ.get("LOKY_MAX_CPU_COUNT") is None
+joblib/externals/loky/backend/context.py:21: [native] from ctypes import wintypes
+joblib/externals/loky/backend/context.py:237: [environment] cpu_count_loky = int(os.environ.get("LOKY_MAX_CPU_COUNT", os_cpu_count))
+joblib/externals/loky/backend/context.py:248: [programs] The number of physical cores is cached to avoid repeating subprocess calls.
+joblib/externals/loky/backend/context.py:286: [programs] cpu_info = subprocess.run(
+joblib/externals/loky/backend/context.py:295: [programs] cpu_info = subprocess.run(
+joblib/externals/loky/backend/context.py:313: [programs] cpu_info = subprocess.run(
+joblib/externals/loky/backend/context.py:317: [programs] creationflags=subprocess.CREATE_NO_WINDOW,
+joblib/externals/loky/backend/context.py:328: [programs] cpu_info = subprocess.run(
+joblib/externals/loky/backend/context.py:332: [programs] creationflags=subprocess.CREATE_NO_WINDOW,
+joblib/externals/loky/backend/context.py:342: [native] kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+joblib/externals/loky/backend/context.py:348: [native] ctypes.c_void_p,
+joblib/externals/loky/backend/context.py:349: [native] ctypes.POINTER(wintypes.DWORD),
+joblib/externals/loky/backend/context.py:356: [native] class SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX(ctypes.Structure):
+joblib/externals/loky/backend/context.py:366: [native] returned_length_ref = ctypes.byref(returned_length)
+joblib/externals/loky/backend/context.py:372: [native] error = ctypes.get_last_error()
+joblib/externals/loky/backend/context.py:374: [native] raise ctypes.WinError(error)
+joblib/externals/loky/backend/context.py:376: [native] buf = ctypes.create_string_buffer(returned_length.value)
+joblib/externals/loky/backend/context.py:380: [native] raise ctypes.WinError(ctypes.get_last_error())
+joblib/externals/loky/backend/context.py:384: [native] header_size = ctypes.sizeof(SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX)
+joblib/externals/loky/backend/context.py:414: [programs] cpu_info = subprocess.run(
+joblib/externals/loky/backend/context.py:424: [programs] cpu_info = subprocess.run(
+joblib/externals/loky/backend/fork_exec.py:21: [environment] env = {**os.environ, **env}
+joblib/externals/loky/backend/fork_exec.py:39: [programs] allow_vfork = [subprocess._USE_VFORK]
+joblib/externals/loky/backend/fork_exec.py:9: [programs] import subprocess
+joblib/externals/loky/backend/popen_loky_posix.py:137: [files] with os.fdopen(parent_w, "wb") as f:
+joblib/externals/loky/backend/popen_loky_posix.py:174: [pickle] prep_data = pickle.load(from_parent)
+joblib/externals/loky/backend/popen_loky_posix.py:176: [pickle] process_obj = pickle.load(from_parent)
+joblib/externals/loky/backend/popen_loky_posix.py:9: [pickle] import pickle
+joblib/externals/loky/backend/popen_loky_win32.py:42: [programs] Start a subprocess to run the code of a process object.
+joblib/externals/loky/backend/popen_loky_win32.py:5: [pickle] from pickle import load
+joblib/externals/loky/backend/popen_loky_win32.py:73: [environment] child_env = {**os.environ, **process_obj.env}
+joblib/externals/loky/backend/popen_loky_win32.py:83: [files] with open(wfd, "wb") as to_child:
+joblib/externals/loky/backend/_posix_reduction.py:10: [network] import socket
+joblib/externals/loky/backend/_posix_reduction.py:18: [network] hasattr(socket, "CMSG_LEN")
+joblib/externals/loky/backend/_posix_reduction.py:19: [network] and hasattr(socket, "SCM_RIGHTS")
+joblib/externals/loky/backend/_posix_reduction.py:20: [network] and hasattr(socket.socket, "sendmsg")
+joblib/externals/loky/backend/_posix_reduction.py:40: [pickle] "Cannot pickle connection object. This object can only be "
+joblib/externals/loky/backend/_posix_reduction.py:52: [network] return socket.fromfd(fd, family, type, proto)
+joblib/externals/loky/backend/_posix_reduction.py:65: [network] register(socket.socket, _reduce_socket)
+joblib/externals/loky/backend/_posix_reduction.py:66: [network] register(_socket.socket, _reduce_socket)
+joblib/externals/loky/backend/reduction.py:110: [import cloudpickle] from cloudpickle import CloudPickler as loky_pickler_cls
+joblib/externals/loky/backend/reduction.py:19: [pickle] from pickle import loads, HIGHEST_PROTOCOL
+joblib/externals/loky/backend/reduction.py:205: [pickle] """Replacement for pickle.dump() using _LokyPickler."""
+joblib/externals/loky/backend/reduction.py:82: [import cloudpickle] import cloudpickle  # noqa: F401
+joblib/externals/loky/backend/reduction.py:87: [pickle] DEFAULT_ENV = "pickle"
+joblib/externals/loky/backend/reduction.py:89: [environment] ENV_LOKY_PICKLER = os.environ.get("LOKY_PICKLER", DEFAULT_ENV)
+joblib/externals/loky/backend/resource_tracker.py:101: [files] 'folder': shutil.rmtree,
+joblib/externals/loky/backend/resource_tracker.py:102: [files] 'file': os.unlink,
+joblib/externals/loky/backend/synchronize.py:17: [files] import tempfile
+joblib/externals/loky/backend/synchronize.py:63: [files] _rand = tempfile._RandomNameSequence()
+joblib/externals/loky/backend/utils.py:113: [programs] children_pids = subprocess.check_output(
+joblib/externals/loky/backend/utils.py:116: [programs] except subprocess.CalledProcessError as e:
+joblib/externals/loky/backend/utils.py:11: [import psutil] import psutil
+joblib/externals/loky/backend/utils.py:7: [programs] import subprocess
+joblib/externals/loky/backend/utils.py:81: [programs] subprocess.check_output(
+joblib/externals/loky/backend/utils.py:84: [programs] creationflags=subprocess.CREATE_NO_WINDOW,
+joblib/externals/loky/backend/utils.py:86: [programs] except subprocess.CalledProcessError as e:
+joblib/externals/loky/backend/_win_reduction.py:16: [network] register(socket.socket, _reduce_socket)
+joblib/externals/loky/backend/_win_reduction.py:9: [network] import socket
+joblib/externals/loky/cloudpickle_wrapper.py:3: [import cloudpickle] from cloudpickle import dumps, loads
+joblib/externals/loky/cloudpickle_wrapper.py:83: [pickle] is done with cloudpickle which is typically slower compared to pickle. The
+joblib/externals/loky/initializers.py:15: [import viztracer] import viztracer
+joblib/externals/loky/initializers.py:6: [import viztracer] from viztracer import VizTracer
+joblib/externals/loky/process_executor.py:104: [import psutil] from psutil import Process
+joblib/externals/loky/process_executor.py:328: [pickle] "Could not pickle the task to send it to the workers."
+joblib/externals/loky/process_executor.py:382: [environment] if "PYTHONFAULTHANDLER" in os.environ:
+joblib/externals/loky/process_executor.py:388: [environment] f"PYTHONFAULTHANDLER={os.environ['PYTHONFAULTHANDLER']}."
+joblib/externals/loky/process_executor.py:75: [pickle] from pickle import PicklingError
+joblib/externals/loky/process_executor.py:93: [environment] MAX_DEPTH = int(os.environ.get("LOKY_MAX_DEPTH", 10))
+joblib/func_inspect.py:134: [network] import urllib
+joblib/func_inspect.py:136: [network] if hasattr(urllib, "quote"):
+joblib/func_inspect.py:137: [network] quote = urllib.quote
+joblib/func_inspect.py:140: [network] import urllib.parse
+joblib/func_inspect.py:142: [network] quote = urllib.parse.quote
+joblib/func_inspect.py:159: [network] If true, substitute special characters using urllib.quote
+joblib/hashing.py:111: [pickle] except pickle.PicklingError:
+joblib/hashing.py:132: [pickle] dispatch[type(pickle.dump)] = save_global
+joblib/hashing.py:13: [pickle] import pickle
+joblib/hashing.py:18: [pickle] Pickler = pickle._Pickler
+joblib/hashing.py:242: [pickle] self._hash.update(pickle.dumps(obj))
+joblib/hashing.py:41: [pickle] """Class used to hash objects that won't normally pickle"""
+joblib/hashing.py:65: [pickle] except pickle.PicklingError as e:
+joblib/hashing.py:82: [pickle] if type(inst) is type(pickle):
+joblib/__init__.py:163: [environment] os.environ.setdefault("KMP_INIT_AT_FORK", "FALSE")
+joblib/__init__.py:84: [pickle] 3) **Fast compressed Persistence**: a replacement for pickle to work
+joblib/__init__.py:86: [pickle] *joblib.dump* & *joblib.load* ).
+joblib/__init__.py:89: [files] >>> import shutil ; shutil.rmtree(location)
+joblib/logger.py:158: [files] mkdirp(os.path.dirname(logfile))
+joblib/logger.py:163: [files] shutil.move(logfile + ".%i" % i, logfile + ".%i" % (i + 1))
+joblib/logger.py:169: [files] shutil.copy(logfile, logfile + ".1")
+joblib/logger.py:173: [files] with open(logfile, "w") as logfile:
+joblib/logger.py:198: [files] with open(self.logfile, "a") as f:
+joblib/logger.py:20: [files] from .disk import mkdirp
+joblib/_memmapping_reducer.py:12: [files] import tempfile
+joblib/_memmapping_reducer.py:19: [pickle] from pickle import HIGHEST_PROTOCOL, PicklingError, dumps, loads, whichmodule
+joblib/_memmapping_reducer.py:209: [environment] temp_folder = os.environ.get("JOBLIB_TEMP_FOLDER", None)
+joblib/_memmapping_reducer.py:230: [files] temp_folder = tempfile.gettempdir()
+joblib/_memmapping_reducer.py:583: [pickle] rely on to know where to pickle the temporary memmaps
+joblib/_memmapping_reducer.py:654: [code] delete_folder = __import__(
+joblib/_memmapping_reducer.py:81: [files] """Wrapper around os.unlink with a retry mechanism.
+joblib/_memmapping_reducer.py:94: [files] os.unlink(filename)
+joblib/memory.py:1192: [code] def eval(self, func, *args, **kwargs):
+joblib/memory.py:178: [code] (namely eval(repr(memorized_instance)) works).
+joblib/_multiprocessing_helpers.py:13: [environment] mp = int(os.environ.get("JOBLIB_MULTIPROCESSING", 1)) or None
+joblib/_multiprocessing_helpers.py:29: [files] import tempfile
+joblib/_multiprocessing_helpers.py:32: [files] _rand = tempfile._RandomNameSequence()
+joblib/numpy_pickle_compat.py:1: [pickle] """Numpy pickle compatibility functions."""
+joblib/numpy_pickle_compat.py:201: [pickle] dispatch[pickle.BUILD[0]] = load_build
+joblib/numpy_pickle_compat.py:242: [pickle] "python 3 a joblib pickle generated with python 2. "
+joblib/numpy_pickle_compat.py:5: [pickle] import pickle
+joblib/numpy_pickle.py:130: [pickle] pickle.dump(array, pickler.file_handle, protocol=5)
+joblib/numpy_pickle.py:256: [pickle] "To get rid of this warning, regenerate your pickle file "
+joblib/numpy_pickle.py:320: [pickle] Pickle protocol used. Default is pickle.DEFAULT_PROTOCOL.
+joblib/numpy_pickle.py:332: [pickle] protocol = pickle.DEFAULT_PROTOCOL
+joblib/numpy_pickle.py:370: [pickle] persistence function `save` instead of the default pickle
+joblib/numpy_pickle.py:372: [pickle] pickle persistence stack and the serialized array is written right
+joblib/numpy_pickle.py:374: [pickle] pickle format. As such it can not be read with `pickle.load`.
+joblib/numpy_pickle.py:473: [pickle] dispatch[pickle.BUILD[0]] = load_build
+joblib/numpy_pickle.py:505: [pickle] Pickle protocol, see pickle.dump documentation for more details.
+joblib/numpy_pickle.py:515: [pickle] joblib.load : corresponding loader
+joblib/numpy_pickle.py:605: [files] with open(filename, "wb") as f:
+joblib/numpy_pickle.py:637: [pickle] "Please regenerate this pickle file." % filename,
+joblib/numpy_pickle.py:645: [pickle] "python 3 a joblib pickle generated with python 2. "
+joblib/numpy_pickle.py:66: [pickle] This object is used to hack into the pickle machinery and read numpy
+joblib/numpy_pickle.py:685: [pickle] WARNING: joblib.load relies on the pickle module and can therefore
+joblib/numpy_pickle.py:9: [pickle] import pickle
+joblib/numpy_pickle_utils.py:147: [pickle] memory map mode that should be used to open the pickle file. This
+joblib/numpy_pickle_utils.py:167: [pickle] "Please regenerate this pickle file." % filename,
+joblib/numpy_pickle_utils.py:20: [pickle] Unpickler = pickle._Unpickler
+joblib/numpy_pickle_utils.py:21: [pickle] Pickler = pickle._Pickler
+joblib/numpy_pickle_utils.py:9: [pickle] import pickle
+joblib/_parallel_backends.py:132: [import the] from the future-like object.
+joblib/_parallel_backends.py:238: [environment] var_value = os.environ.get(var, default_n_threads)
+joblib/_parallel_backends.py:244: [environment] if self.TBB_ENABLE_IPC_VAR not in os.environ:
+joblib/_parallel_backends.py:745: [import distributed] from distributed import get_worker
+joblib/parallel.py:1018: [import the] from the Python Global Interpreter Lock if the called function
+joblib/parallel.py:581: [environment] method = os.environ.get("JOBLIB_START_METHOD", "").strip() or None
+joblib/pool.py:265: [pickle] Reducers used to pickle objects passed from main process to worker
+joblib/pool.py:268: [pickle] Reducers used to pickle return values from workers back to the
+joblib/pool.py:272: [programs] with the subprocess is handled (pickling or memmapping)
+joblib/pool.py:31: [pickle] from pickle import HIGHEST_PROTOCOL, Pickler
+joblib/pool.py:52: [pickle] to pickle ephemeral datastructures for interprocess communication
+joblib/_store_backends.py:16: [pickle] from pickle import PicklingError
+joblib/_store_backends.py:20: [files] from .disk import memstr_to_bytes, mkdirp, rm_subdirs
+joblib/_store_backends.py:218: [pickle] "Unable to cache to disk: failed to pickle "
+joblib/_store_backends.py:421: [files] shutil.rmtree(location, ignore_errors=True)
+joblib/_store_backends.py:425: [files] mkdirp(location)
+joblib/_store_backends.py:470: [files] mkdirp(self.location)
+joblib/_store_backends.py:486: [files] with open(gitignore, "w") as file:
+joblib/testing.py:12: [import _pytest] import _pytest
+joblib/testing.py:13: [import pytest] import pytest
+joblib/testing.py:38: [programs] """Runs a command in a subprocess with timeout in seconds.
+joblib/testing.py:46: [programs] proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+joblib/testing.py:7: [programs] import subprocess
+onnxruntime/__init__.py:4: [import java] from java import jarray, jbyte, jclass, jint, jlong
+phonemizer/backend/espeak/api.py:123: [files] shutil.rmtree(tempdir)
+phonemizer/backend/espeak/api.py:160: [native] f_info.restype = ctypes.c_char_p
+phonemizer/backend/espeak/api.py:161: [native] data_path = ctypes.c_char_p()
+phonemizer/backend/espeak/api.py:162: [native] version = f_info(ctypes.byref(data_path))
+phonemizer/backend/espeak/api.py:178: [native] f_list_voices.argtypes = [ctypes.POINTER(EspeakVoice.VoiceStruct)]
+phonemizer/backend/espeak/api.py:179: [native] f_list_voices.restype = ctypes.POINTER(
+phonemizer/backend/espeak/api.py:180: [native] ctypes.POINTER(EspeakVoice.VoiceStruct))
+phonemizer/backend/espeak/api.py:18: [native] import ctypes
+phonemizer/backend/espeak/api.py:196: [native] f_set_voice_by_name.argtypes = [ctypes.c_char_p]
+phonemizer/backend/espeak/api.py:208: [native] f_get_current_voice.restype = ctypes.POINTER(EspeakVoice.VoiceStruct)
+phonemizer/backend/espeak/api.py:227: [native] f_text_to_phonemes.restype = ctypes.c_char_p
+phonemizer/backend/espeak/api.py:229: [native] ctypes.POINTER(ctypes.c_char_p),
+phonemizer/backend/espeak/api.py:22: [files] import tempfile
+phonemizer/backend/espeak/api.py:230: [native] ctypes.c_int,
+phonemizer/backend/espeak/api.py:231: [native] ctypes.c_int]
+phonemizer/backend/espeak/api.py:248: [native] ctypes.c_int,
+phonemizer/backend/espeak/api.py:249: [native] ctypes.c_void_p]
+phonemizer/backend/espeak/api.py:24: [native] from ctypes import CDLL
+phonemizer/backend/espeak/api.py:271: [native] ctypes.c_void_p,
+phonemizer/backend/espeak/api.py:272: [native] ctypes.c_size_t,
+phonemizer/backend/espeak/api.py:273: [native] ctypes.c_uint,
+phonemizer/backend/espeak/api.py:274: [native] ctypes.c_int,  # position_type
+phonemizer/backend/espeak/api.py:275: [native] ctypes.c_uint,
+phonemizer/backend/espeak/api.py:276: [native] ctypes.POINTER(ctypes.c_uint),
+phonemizer/backend/espeak/api.py:277: [native] ctypes.c_void_p]
+phonemizer/backend/espeak/api.py:32: [import dlinfo] import dlinfo
+phonemizer/backend/espeak/api.py:61: [native] espeak: CDLL = ctypes.cdll.LoadLibrary(str(library))
+phonemizer/backend/espeak/api.py:69: [files] self._tempdir = tempfile.mkdtemp()
+phonemizer/backend/espeak/api.py:83: [files] shutil.copy(library_path, espeak_copy, follow_symlinks=False)
+phonemizer/backend/espeak/api.py:87: [native] self._library = ctypes.cdll.LoadLibrary(str(espeak_copy))
+phonemizer/backend/espeak/base.py:54: [import the] from the system installation.
+phonemizer/backend/espeak/voice.py:17: [native] import ctypes
+phonemizer/backend/espeak/voice.py:54: [native] class VoiceStruct(ctypes.Structure):  # pylint: disable=too-few-public-methods
+phonemizer/backend/espeak/voice.py:63: [native] ('name', ctypes.c_char_p),
+phonemizer/backend/espeak/voice.py:64: [native] ('languages', ctypes.c_char_p),
+phonemizer/backend/espeak/voice.py:65: [native] ('identifier', ctypes.c_char_p)]
+phonemizer/backend/espeak/voice.py:68: [native] """Converts the Voice instance to  an espeak ctypes structure"""
+phonemizer/backend/espeak/voice.py:76: [native] """Returns a Voice instance built from an espeak ctypes structure"""
+phonemizer/backend/espeak/wrapper.py:108: [import the] from the system installation.
+phonemizer/backend/espeak/wrapper.py:154: [environment] if 'PHONEMIZER_ESPEAK_LIBRARY' in os.environ:
+phonemizer/backend/espeak/wrapper.py:155: [environment] library = pathlib.Path(os.environ['PHONEMIZER_ESPEAK_LIBRARY'])
+phonemizer/backend/espeak/wrapper.py:163: [native] ctypes.util.find_library('espeak-ng') or
+phonemizer/backend/espeak/wrapper.py:164: [native] ctypes.util.find_library('espeak'))
+phonemizer/backend/espeak/wrapper.py:17: [native] import ctypes
+phonemizer/backend/espeak/wrapper.py:18: [native] import ctypes.util
+phonemizer/backend/espeak/wrapper.py:219: [environment] elif 'PHONEMIZER_ESPEAK_DATA_PATH' in os.environ:
+phonemizer/backend/espeak/wrapper.py:220: [environment] data_path = pathlib.Path(os.environ['PHONEMIZER_ESPEAK_DATA_PATH'])
+phonemizer/backend/espeak/wrapper.py:23: [files] import tempfile
+phonemizer/backend/espeak/wrapper.py:342: [native] text_ptr = ctypes.pointer(ctypes.c_char_p(text.encode('utf8')))
+phonemizer/backend/espeak/wrapper.py:388: [native] self._libc.fopen.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
+phonemizer/backend/espeak/wrapper.py:389: [native] self._libc.fopen.restype = ctypes.c_void_p
+phonemizer/backend/espeak/wrapper.py:390: [native] self._libc.fclose.argtypes = [ctypes.c_void_p]
+phonemizer/backend/espeak/wrapper.py:391: [native] self._libc.fclose.restype = ctypes.c_int
+phonemizer/backend/espeak/wrapper.py:398: [files] self._tempfile.truncate(0)
+phonemizer/backend/espeak/wrapper.py:400: [files] self._tempfile.name.encode(),
+phonemizer/backend/espeak/wrapper.py:401: [files] self._tempfile.mode.encode())
+phonemizer/backend/espeak/wrapper.py:405: [native] ctypes.c_char_p(text.encode('utf8')),
+phonemizer/backend/espeak/wrapper.py:406: [native] ctypes.c_size_t(len(text) + 1),
+phonemizer/backend/espeak/wrapper.py:407: [native] ctypes.c_uint(0x01))
+phonemizer/backend/espeak/wrapper.py:413: [files] self._tempfile.seek(0)
+phonemizer/backend/espeak/wrapper.py:414: [files] phonemized = self._tempfile.read().decode().strip()
+phonemizer/backend/espeak/wrapper.py:65: [files] self._tempfile_ = None
+phonemizer/backend/espeak/wrapper.py:71: [native] ctypes.windll.msvcrt if sys.platform == 'win32' else
+phonemizer/backend/espeak/wrapper.py:72: [native] ctypes.cdll.LoadLibrary(ctypes.util.find_library('c')))
+phonemizer/backend/espeak/wrapper.py:76: [files] def _tempfile(self):
+phonemizer/backend/espeak/wrapper.py:77: [files] if self._tempfile_ is None:
+phonemizer/backend/espeak/wrapper.py:80: [files] self._tempfile_ = tempfile.NamedTemporaryFile()
+phonemizer/backend/espeak/wrapper.py:81: [files] weakref.finalize(self._tempfile_, self._tempfile_.close)
+phonemizer/backend/espeak/wrapper.py:82: [files] return self._tempfile_
+phonemizer/backend/festival/festival.py:115: [environment] if 'PHONEMIZER_FESTIVAL_EXECUTABLE' in os.environ:
+phonemizer/backend/festival/festival.py:116: [environment] executable = pathlib.Path(os.environ[
+phonemizer/backend/festival/festival.py:157: [programs] long_version = subprocess.check_output(
+phonemizer/backend/festival/festival.py:22: [programs] import subprocess
+phonemizer/backend/festival/festival.py:246: [files] with tempfile.NamedTemporaryFile('w+', delete=False) as data:
+phonemizer/backend/festival/festival.py:24: [files] import tempfile
+phonemizer/backend/festival/festival.py:257: [files] with tempfile.NamedTemporaryFile('w+', delete=False) as scm:
+phonemizer/backend/festival/festival.py:271: [files] with tempfile.TemporaryFile('w+') as fstderr:
+phonemizer/backend/festival/festival.py:274: [files] os.remove(scm.name)
+phonemizer/backend/festival/festival.py:276: [files] os.remove(data.name)
+phonemizer/backend/festival/festival.py:287: [programs] output = subprocess.check_output(
+phonemizer/backend/festival/festival.py:293: [programs] except subprocess.CalledProcessError as err:  # pragma: nocover
+phonemizer/backend/festival/festival.py:69: [import the] from the system installation.
+tiny_vanya/bilingual.py:111: [environment] directory = os.environ.get("DIZIONE_DATA") or str(Path(__file__).with_name("dizione_data"))
+tiny_vanya/bilingual.py:117: [environment] if overrides := os.environ.get("DIZIONE_OVERRIDES"):
+tiny_vanya/bilingual.py:12: [files] import tempfile
+tiny_vanya/bilingual.py:39: [files] scratch = Path(tempfile.mkdtemp(prefix="tiny-vanya-g2p-"))
+tiny_vanya/bilingual.py:41: [files] shutil.copyfile(directory / "g2p.json", scratch / "g2p.json")
+tiny_vanya/bilingual.py:42: [files] (scratch / "g2p.npz").write_bytes(data)
+tiny_vanya/bilingual.py:45: [files] shutil.rmtree(scratch, ignore_errors=True)
+tiny_vanya/bilingual.py:98: [code] return importlib.import_module(_FIXED_PACKAGE + ".engine")
+tiny_vanya/dizione_fixes/engine.py:39: [environment] return Path(os.environ.get(ENVIRONMENT) or Path(__file__).parent / "built")
+tiny_vanya/dizione_fixes/engine.py:63: [environment] override_file = os.environ.get(OVERRIDES_ENVIRONMENT)
+tiny_voca_ru/config.py:90: [files] target.parent.mkdir(parents=True, exist_ok=True)
+tiny_voca_ru/config.py:91: [files] target.write_text(
+tiny_voca_ru/frontend/omograph.py:228: [network, import huggingface_hub] from huggingface_hub import hf_hub_download
+tiny_voca_ru/frontend/omograph.py:230: [network] downloaded = hf_hub_download(
+tiny_voca_ru/frontend/omograph.py:241: [files] dst.parent.mkdir(parents=True, exist_ok=True)
+tiny_voca_ru/frontend/stress.py:501: [network, import huggingface_hub] from huggingface_hub import hf_hub_download
+tiny_voca_ru/frontend/stress.py:508: [network] hf_hub_download(
+tvf/api.py:198: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
+tvf/frontends/ar/text.py:92: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
+tvf/frontends/es/languages/__init__.py:26: [environment] code = os.environ.get(VARIABLE, DEFAULT_LANGUAGE)
+tvf/frontends/es/languages/__init__.py:41: [environment] code = os.environ.get(ACCENT_VARIABLE, profile.DEFAULT_ACCENT)
+tvf/frontends/espeakcli.py:1: [programs] """Stand-ins for the `subprocess` and `shutil` modules of the tiny-voca text front ends.
+tvf/frontends/espeakcli.py:52: [programs] subprocess = SimpleNamespace(run=_run, PIPE=-1, CalledProcessError=RuntimeError, TimeoutExpired=RuntimeError)
+tvf/frontends/es/text.py:195: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/es/text.py:204: [programs] result = subprocess.run(
+tvf/frontends/es/text.py:36: [programs] import subprocess
+tvf/frontends/es/text.py:48: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/fr/text.py:236: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/fr/text.py:245: [programs] result = subprocess.run(
+tvf/frontends/fr/text.py:41: [programs] import subprocess
+tvf/frontends/fr/text.py:50: [environment] LANGUAGE = os.environ.get(LANGUAGE_VARIABLE, "en")
+tvf/frontends/fr/text.py:57: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/__init__.py:49: [environment] saved = {name: os.environ.get(name) for name in env}
+tvf/frontends/__init__.py:50: [environment] os.environ.update(env)
+tvf/frontends/__init__.py:52: [code] module = importlib.import_module(package + ".text")
+tvf/frontends/__init__.py:56: [environment] os.environ.pop(name, None)
+tvf/frontends/__init__.py:58: [environment] os.environ[name] = value
+tvf/frontends/__init__.py:59: [programs] module.subprocess = espeakcli.subprocess
+tvf/frontends/__init__.py:6: [programs] importing, and points the module's `subprocess` and `shutil` at espeakcli, which answers the same
+tvf/frontends/lg/text.py:199: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/lg/text.py:208: [programs] result = subprocess.run(
+tvf/frontends/lg/text.py:41: [programs] import subprocess
+tvf/frontends/lg/text.py:49: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/nl/text.py:204: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/nl/text.py:213: [programs] result = subprocess.run(
+tvf/frontends/nl/text.py:38: [programs] import subprocess
+tvf/frontends/nl/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/si/text.py:219: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/si/text.py:228: [programs] result = subprocess.run(
+tvf/frontends/si/text.py:38: [programs] import subprocess
+tvf/frontends/si/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/si/text.py:85: [environment] _language = os.environ.get(LANGUAGE_VARIABLE, "en")
+tvf/frontends/tr/text.py:122: [native] lib = ctypes.cdll.LoadLibrary(espeakng_loader.get_library_path())
+tvf/frontends/tr/text.py:123: [native] lib.espeak_Initialize.restype = ctypes.c_int
+tvf/frontends/tr/text.py:128: [native] lib.espeak_TextToPhonemes.restype = ctypes.c_char_p
+tvf/frontends/tr/text.py:129: [native] lib.espeak_TextToPhonemes.argtypes = [ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_int]
+tvf/frontends/tr/text.py:140: [native] buf = ctypes.c_char_p(phrase.encode()); ptr = ctypes.pointer(buf); out = []
+tvf/frontends/tr/text.py:20: [native] import ctypes
+tvf/guard.py:13: [network] _BLOCKED_PREFIXES = ("socket.", "http.", "urllib.", "ftplib.", "smtplib.", "poplib.", "imaplib.", "nntplib.",
+tvf/guard.py:14: [network, programs] "telnetlib.", "webbrowser.", "subprocess.", "os.exec", "os.spawn", "os.posix_spawn")
+tvf/guard.py:15: [programs] _BLOCKED = {"os.system", "os.fork", "os.forkpty", "os.startfile", "pty.spawn", "os.kill", "os.killpg"}
+tvf/guard.py:41: [native] elif event == "ctypes.dlopen":
+tvf/guard.py:49: [environment] if base.startswith("libespeak-ng.so") and (name == os.environ.get("TVF_ESPEAK_LIB") or _inside(name)):
+tvf/guard.py:6: [programs] * no programs started (subprocess, os.system, exec*, spawn*, fork);
+tvf/guard.py:70: [files] _PATH_EVENTS = {"os.remove": (0, 1), "os.rmdir": (0, 1), "os.mkdir": (0, 2), "os.rename": (1, 3), "os.chmod": (0, 2),
+tvf/guard.py:72: [files] "os.utime": (0, 3), "shutil.rmtree": (0, 2), "shutil.copyfile": (1, None), "shutil.move": (1, None)}
+tvf/guard.py:80: [files] import tempfile
+tvf/guard.py:81: [files, environment] folders = [p for p in os.environ.get("TVF_WRITABLE", "").split(os.pathsep) if p] + [tempfile.gettempdir()]
+typing_extensions.py:1591: [code] (unless you are familiar with how eval() and exec() work).  The
+typing_extensions.py:4172: [code] value if not isinstance(value, str) else eval(value, globals, locals)
+typing_extensions.py:4254: [code] value = eval(code, globals, locals)

@@ -1,0 +1,100 @@
+!	exclamation mark	all
+"	quote	all
+#	hash sign	some
+$	dollar	some
+%	percent	some
+&	ampersand	some
+'	typewriter apostrophe	all
+(	left paren	all
+)	close parenthesis	all
+*	asterisk	some
++	plus sign	some
+,	comma	all
+-	hyphen-minus	all
+.	period	all
+/	slash	some
+:	colon	all
+;	semicolon	all
+<	less-than	some
+=	equal	some
+>	greater-than	some
+?	question mark	all
+@	at-sign	some
+[	open square bracket	all
+\	backslash	some
+]	close square bracket	all
+^	circumflex accent	some
+_	low line	some
+`	grave accent	some
+{	open curly bracket	all
+|	vertical line	some
+}	close curly bracket	all
+~	tilde	some
+¡	inverted exclamation mark	some
+¢	cent	some
+£	pound	some
+¥	yen	some
+§	section	some
+¨	diaeresis	some
+©	copyright	some
+«	left guillemet	all
+¬	negation	some
+®	registered	some
+°	degree	some
+±	plus-minus	some
+´	acute accent	some
+¶	paragraph mark	some
+·	middle dot	all
+»	right guillemet	all
+¿	inverted question mark	some
+×	multiplication sign	some
+÷	division sign	some
+،	arabic comma	all
+؛	arabic semicolon	all
+؟	arabic question mark	all
+‐	hyphen	all
+–	en dash	all
+—	em dash	all
+―	horizontal bar	all
+‘	left apostrophe	all
+’	right apostrophe	all
+‚	low right apostrophe	all
+“	left quotation mark	all
+”	right quotation mark	all
+„	low right quotation mark	all
+†	dagger sign	some
+‡	double dagger sign	some
+•	bullet	some
+…	ellipsis	all
+‧	hyphenation point	some
+‰	per mille	some
+′	prime	some
+″	double prime	some
+‴	triple prime	some
+‸	caret	some
+※	reference mark	some
+‼	double exclamation mark	some
+‽	interrobang	some
+‾	overline	some
+⁂	asterism	some
+⁄	fraction slash	some
+⁉	exclamation question mark	some
+⁻	superscript minus	some
+₢	cruzeiro	some
+₣	french franc	some
+₤	lira	some
+₥	mill	some
+₨	rupee	some
+₩	won	some
+€	euro	some
+₰	german penny	some
+₱	peso	some
+₳	austral	some
+₶	livre tournois	some
+₷	spesmilo	some
+₹	indian rupee	some
+₽	ruble	some
+₿	bitcoin	some
+№	number sign	some
+℗	sound recording copyright	some
+™	trade mark	some

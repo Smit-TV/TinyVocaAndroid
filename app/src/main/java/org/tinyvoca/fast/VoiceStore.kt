@@ -1,0 +1,266 @@
+package org.tinyvoca.fast
+
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+import java.util.zip.ZipInputStream
+import kotlin.coroutines.cancellation.CancellationException
+
+/**
+ * Installed voice packages, in files/voices/<package>/, each with a marker (.installed.json) that
+ * names the revision and the files' hashes, as the Linda add-on keeps them. A downloaded file is
+ * kept only if its SHA-256 matches the catalog.
+ */
+class VoiceStore(private val context: Context, val catalog: Catalog) {
+    val root = File(context.filesDir, "voices")
+
+    private val _installed = MutableStateFlow(scan())
+    /** Ids of the installed packages; changes when one is installed or removed. */
+    val installed: StateFlow<Set<String>> = _installed
+
+    fun dir(id: String) = File(root, id)
+
+    fun isInstalled(id: String): Boolean = id in _installed.value
+
+    private fun scan(): Set<String> = catalog.packages.values.filter { markerMatches(it) }.map { it.id }.toSet()
+
+    fun refresh() {
+        _installed.value = scan()
+    }
+
+    private fun markerMatches(p: VoicePackage): Boolean {
+        val marker = File(dir(p.id), MARKER)
+        if (!marker.exists()) return false
+        return runCatching {
+            val m = JSONObject(marker.readText())
+            val files = m.getJSONArray("files")
+            m.getString("rev") == p.rev && files.length() == p.files.size &&
+                p.files.indices.all { files.getString(it) == p.files[it].sha256 }
+        }.getOrDefault(false)
+    }
+
+    /** The package and what it needs, dependencies first. */
+    fun required(id: String): List<String> {
+        val order = ArrayList<String>()
+        fun visit(p: String) {
+            catalog.packages[p]?.requires?.forEach { visit(it) }
+            if (p !in order) order += p
+        }
+        visit(id)
+        return order
+    }
+
+    /** Bytes still to download to use `id`. */
+    fun downloadSize(id: String): Long =
+        required(id).filterNot { isInstalled(it) }.sumOf { catalog.packages[it]?.size ?: 0L }
+
+    /** Download `id` and what it needs. progress(done, total) is called often. */
+    fun install(id: String, progress: (Long, Long) -> Unit, cancelled: () -> Boolean) {
+        val todo = required(id).filterNot { isInstalled(it) }.mapNotNull { catalog.packages[it] }
+        val total = todo.sumOf { it.size }
+        var done = 0L
+        progress(done, total)
+        for (p in todo) {
+            done = installOne(p, done, total, progress, cancelled)
+            refresh()
+        }
+    }
+
+    private fun installOne(p: VoicePackage, start: Long, total: Long, progress: (Long, Long) -> Unit,
+                           cancelled: () -> Boolean): Long {
+        val target = dir(p.id)
+        val staging = File(root, p.id + ".partial").apply { mkdirs() }
+        var done = start
+        for (f in p.files) {
+            val dest = File(staging, f.dest)
+            if (dest.isFile && dest.length() == f.size && sha256(dest) == f.sha256) {
+                done += f.size  // left from an interrupted download
+                progress(done, total)
+                continue
+            }
+            done = download("https://huggingface.co/${p.repo}/resolve/${p.rev}/${f.src}", dest, f, done, total, progress, cancelled)
+        }
+        writeMarker(staging, p.rev, p.files.map { it.sha256 })
+        target.deleteRecursively()
+        if (!staging.renameTo(target)) throw IOException("cannot move ${p.id} into place")
+        return done
+    }
+
+    private fun download(url: String, dest: File, f: PackageFile, start: Long, total: Long,
+                         progress: (Long, Long) -> Unit, cancelled: () -> Boolean): Long {
+        dest.parentFile?.mkdirs()
+        val part = File(dest.path + ".part")
+        var lastError: Exception? = null
+        repeat(3) { attempt ->
+            var done = start
+            try {
+                val digest = MessageDigest.getInstance("SHA-256")
+                val connection = (URL(url).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 30_000
+                    readTimeout = 60_000
+                    setRequestProperty("User-Agent", "TinyVocaFast-Android")
+                }
+                connection.inputStream.use { input ->
+                    part.outputStream().use { out ->
+                        val buffer = ByteArray(256 * 1024)
+                        while (true) {
+                            if (cancelled()) throw CancellationException()
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            out.write(buffer, 0, n)
+                            digest.update(buffer, 0, n)
+                            done += n
+                            progress(done, total)
+                        }
+                    }
+                }
+                val hash = digest.digest().joinToString("") { "%02x".format(it) }
+                if (hash != f.sha256 || part.length() != f.size) throw IOException("${f.dest}: the download does not match the catalog")
+                if (!part.renameTo(dest)) throw IOException("cannot save ${f.dest}")
+                return done
+            } catch (e: CancellationException) {
+                part.delete()
+                throw e
+            } catch (e: IOException) {
+                part.delete()
+                progress(start, total)
+                lastError = e
+                if (attempt < 2) Thread.sleep(1000L * (attempt + 1))
+            }
+        }
+        throw IOException(lastError?.message ?: "download failed", lastError)
+    }
+
+    /** Delete the package, and the hidden ones (the English dictionary) nothing installed needs any more. */
+    /** Remove every installed voice, the imported ones and the shared packages too. */
+    fun removeAll() {
+        for (p in catalog.packages.values.filter { it.imported }) catalog.forgetImported(p.id)
+        root.listFiles()?.forEach { it.deleteRecursively() }
+        refresh()
+    }
+
+    fun remove(id: String) {
+        dir(id).deleteRecursively()
+        File(root, "$id.partial").deleteRecursively()
+        if (catalog.packages[id]?.imported == true) catalog.forgetImported(id)
+        refresh()
+        val needed = _installed.value.filter { catalog.packages[it]?.hidden == false }.flatMap { required(it) }.toSet()
+        for (p in _installed.value) {
+            if (catalog.packages[p]?.hidden == true && p !in needed) dir(p).deleteRecursively()
+        }
+        refresh()
+    }
+
+    /**
+     * Install a voice from a zip (or anything holding model.onnx and model.json, as tvf_install_voice.py
+     * takes them). The model's language is found from its model.json by [detect]. Returns the package.
+     */
+    fun import(uri: Uri, detect: (File) -> String?): VoicePackage {
+        val displayName = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: "voice.zip"
+        val base = displayName.substringBeforeLast('.').ifBlank { "voice" }
+        val staging = File(context.cacheDir, "import").apply { deleteRecursively(); mkdirs() }
+        try {
+            val found = HashMap<String, File>()
+            context.contentResolver.openInputStream(uri).use { stream ->
+                ZipInputStream(stream ?: throw IOException("cannot open the file")).use { zip ->
+                    while (true) {
+                        val entry = zip.nextEntry ?: break
+                        val name = entry.name.substringAfterLast('/')
+                        if (entry.isDirectory || name !in setOf("model.onnx", "model.json") || name in found) continue
+                        val out = File(staging, name)
+                        out.outputStream().use { zip.copyTo(it) }
+                        found[name] = out
+                    }
+                }
+            }
+            val model = found["model.onnx"] ?: throw IOException(context.getString(R.string.import_no_model))
+            val config = found["model.json"] ?: throw IOException(context.getString(R.string.import_no_model))
+            val frontend = detect(config) ?: throw IOException(context.getString(R.string.import_unknown_language))
+            val language = when {
+                frontend == "en" -> "en"
+                frontend == "ru" -> "ru"
+                else -> frontend.removePrefix("fork:")
+            }
+            val meta = JSONObject(config.readText())
+            val names = meta.optJSONArray("voices") ?: meta.optJSONArray("speakers") ?: JSONArray().put(base)
+            var id = "imported-" + base.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+            if (catalog.packages[id]?.imported == false) id += "-2"
+            val files = listOf(model, config).map {
+                PackageFile(it.name, it.name, it.length(), sha256(it))
+            }
+            val voices = JSONArray()
+            for (i in 0 until names.length()) {
+                val n = names.getString(i)
+                voices.put(JSONArray().put("$id-$i").put(if (names.length() == 1) base else "$base $n").put(guessGender(n)).put(i))
+            }
+            val rev = "import-" + files[0].sha256.take(12)
+            val entry = JSONObject()
+                .put("repo", "local").put("rev", rev).put("language", language)
+                .put("locale", Catalog.defaultLocale(language)).put("name", base)
+                .put("license", context.getString(R.string.import_license))
+                .put("frontend", frontend).put("voices", voices)
+                .put("size", files.sumOf { it.size })
+                .put("files", JSONArray(files.map {
+                    JSONObject().put("src", it.src).put("dest", it.dest).put("size", it.size).put("sha256", it.sha256)
+                }))
+            if (language == "en") entry.put("requires", JSONArray().put("en-phonemizer"))
+            val target = dir(id)
+            target.deleteRecursively()
+            target.mkdirs()
+            for (f in found.values) {
+                f.copyTo(File(target, f.name), overwrite = true)
+            }
+            writeMarker(target, rev, files.map { it.sha256 })
+            catalog.saveImported(id, entry)
+            refresh()
+            return catalog.packages.getValue(id)
+        } finally {
+            staging.deleteRecursively()
+        }
+    }
+
+    /** "FR_F1", "F2", "female", "Женский" -> female; "M2", "male" -> male (by whole name parts). */
+    private fun guessGender(name: String): String {
+        val parts = name.lowercase().split(Regex("[^\\p{L}\\d]+")).filter { it.isNotEmpty() }
+        for (part in parts.reversed()) {
+            when {
+                part == "female" || part == "woman" || part.startsWith("жен") || Regex("f\\d*").matches(part) -> return "female"
+                part == "male" || part == "man" || part.startsWith("муж") || Regex("m\\d*").matches(part) -> return "male"
+            }
+        }
+        return "unknown"
+    }
+
+    private fun writeMarker(dir: File, rev: String, hashes: List<String>) {
+        File(dir, MARKER).writeText(
+            JSONObject().put("rev", rev).put("files", JSONArray(hashes)).put("time", System.currentTimeMillis() / 1000).toString()
+        )
+    }
+
+    companion object {
+        const val MARKER = ".installed.json"
+
+        fun sha256(file: File): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(1 shl 20)
+                while (true) {
+                    val n = input.read(buffer)
+                    if (n < 0) break
+                    digest.update(buffer, 0, n)
+                }
+            }
+            return digest.digest().joinToString("") { "%02x".format(it) }
+        }
+    }
+}
