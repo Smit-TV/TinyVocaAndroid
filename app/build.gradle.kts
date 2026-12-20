@@ -50,7 +50,8 @@ android {
 chaquopy {
     defaultConfig {
         version = "3.14"
-        buildPython("/usr/bin/python3.14")
+        // Python 3.14 on the PC builds the Python part: -PbuildPython=/path/to/python3.14 to choose another
+        buildPython((project.findProperty("buildPython") as String?) ?: "python3.14")
         pip {
             install("numpy==2.6.0rc1")
         }

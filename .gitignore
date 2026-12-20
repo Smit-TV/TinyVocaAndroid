@@ -19,3 +19,4 @@ native/espeak-ng-1.52.0/
 native/rubberband-4.0.0/
 native/sonic/
 *.o
+native/speed/build-*/
