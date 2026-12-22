@@ -1,0 +1,6 @@
+Kazakh voices F and M for Tiny Voca Fast for Android, fine-tuned from tiny-voca-ru.
+
+Base model: https://huggingface.co/egnch/tiny-voca-ru (Apache-2.0)
+Training recordings: KazakhTTS by ISSAI, Nazarbayev University, speakers F1 and M1 (CC BY 4.0),
+https://huggingface.co/datasets/issai/KazakhTTS
+License of these weights: CC BY 4.0
