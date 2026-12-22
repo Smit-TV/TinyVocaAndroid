@@ -4,20 +4,21 @@ The front ends are those of the Tiny Voca Fast add-on (engine.py), unchanged in 
 dizione for English, tiny-voca-ru for Russian, Tiny Vanya's own, and the model projects' own text.py
 for the other languages (tvf/frontends). The Kotlin side runs the ONNX model and shapes the audio.
 
-kind: "en", "ru", "vanya" or "fork:<folder>"; config: the package's model.json (or None)."""
+kind: "en", "ru", "kk", "vanya" or "fork:<folder>"; config: the package's model.json (or None)."""
 from __future__ import annotations
 
 import json
 import re
 import threading
+import unicodedata
 from pathlib import Path
 
 from . import lexicon
 
 MAX_TOKENS = 500  # the models take 512 tokens with the start and end tokens; keep a margin
-_SENTENCE = re.compile(r"(?<=[.!?…؟])\s+")
-_CLAUSE = re.compile(r"(?<=[,;:—])\s+")
-_TERMINAL = ".!?…,;:"
+_SENTENCE = re.compile(r"(?<=[.!?…؟।॥۔])\s+|(?<=[。！？])\s*(?=[^\s。！？”’」』）)])")
+_CLAUSE = re.compile(r"(?<=[,;:—،؛])\s+|(?<=[，；：、])\s*(?=\S)")
+_TERMINAL = ".!?…,;:؟،؛।॥۔。！？，；：、"
 _lock = threading.Lock()
 _frontends: dict[str, object] = {}
 _dictionary: Path | None = None
@@ -48,9 +49,18 @@ def _halves(text: str) -> list[str]:
         return parts
     words = text.split()
     if len(words) < 2:
-        return []
+        # written without spaces, or one very long "word": cut in the middle rather than left out
+        return [text[:len(text) // 2], text[len(text) // 2:]] if len(text) > 1 else []
     middle = (len(words) + 1) // 2
     return [" ".join(words[:middle]), " ".join(words[middle:])]
+
+
+# Letters of other Cyrillic alphabets, which the Russian front ends leave out of a word: the nearest Russian ones.
+_RUSSIAN_NEAREST = {"ә": "э", "ғ": "г", "қ": "к", "ң": "н", "ө": "о", "ұ": "у", "ү": "у", "һ": "х", "і": "и", "ї": "йи",
+                    "є": "е", "ґ": "г", "ў": "у", "љ": "ль", "њ": "нь", "ђ": "дж", "ћ": "ч", "џ": "дж", "ј": "й",
+                    "ѓ": "г", "ќ": "к", "ѕ": "дз", "ѣ": "е", "ѳ": "ф", "ѵ": "и"}
+_RUSSIAN_NEAREST.update({a.upper(): b.capitalize() for a, b in list(_RUSSIAN_NEAREST.items())})
+_RUSSIAN_NEAREST = str.maketrans(_RUSSIAN_NEAREST)
 
 
 def _finish(text: str) -> str:
@@ -63,6 +73,121 @@ def _finish_english(text: str) -> str:
     abbreviation ("Max." is "maximum"), and this stop was not written."""
     text = text.strip()
     return text if text[-1] in _TERMINAL else text + " ."
+
+
+_SCHEME = re.compile(r"(https?)://")
+
+
+def _say_scheme(normalizer) -> None:
+    """dizione leaves "https://" and "www." out of a web address; here they are read: "HTTPS colon slash slash"."""
+    if "_address" in vars(normalizer):  # done already: the Tiny Vanya voices share one normalizer
+        return
+    from dizione.normalize import _spelled
+    address = normalizer._address
+
+    def with_scheme(match):
+        scheme = _SCHEME.match(match.group(0))
+        start = f" {_spelled(scheme.group(1))} colon slash slash " if scheme else ""
+        if re.match(r"(?:https?://)?www\.\w", match.group(0)):
+            start += f" {_spelled('www')} dot "
+        return start + address(match)
+
+    normalizer._address = with_scheme
+
+
+#: words that say the number after them is a reference, besides those dizione knows
+_REFERENCES = frozenset("isbn issn ean upc gtin imei imsi iccid vin sku iban ssn ein tin pmid".split())
+
+
+def _say_numbers(normalizer) -> None:
+    """dizione reads a bare number of 7 digits or more digit by digit, as a reference; here it is an amount:
+    1234567890 is "one billion two hundred ...". Still digit by digit: after words such as "call", "PIN",
+    "account" or "ISBN", after a plus sign, with a zero in front, and from 16 digits on (card numbers)."""
+    if "_number" in vars(normalizer):
+        return
+    from dizione.normalize import _before, _identifier, cardinal
+    number = normalizer._number
+
+    def amount(match, text):
+        value = match.group(0)
+        plain = value.replace(",", "")
+        if "." not in plain and not plain.startswith("0"):
+            if "," in value:
+                big = 18 < len(plain) <= 21  # dizione stops at 18, though it has the names up to here
+            else:
+                big = 7 <= len(plain) <= 15 and _identifier(text, match.start()) is None \
+                    and not _REFERENCES.intersection(_before(text, match.start(), 2)) \
+                    and not re.search(r"(?:\+|\bplus)\s*$", text[:match.start()])
+            if big:
+                return f" {cardinal(int(plain))} "
+        return number(match, text)
+
+    normalizer._number = amount
+
+
+#: a sound held on, in either alphabet: "brrrr", "тссс"
+_DRAWN_OUT = re.compile(r"([fhlmnrszвжзлмнрсфхшщ])\1\1")
+#: words without a vowel that are sounds, not letters
+_SOUNDS = frozenset("""бр брр гм гр грр дзз кс кш кхм мм пс псс псст пст пф пфф пфт тпр трр тс тсс тц тш тшш фр фрр хм хмм хр хрр чш шш
+    br brr grr hm hmm mm pff pfft pst psst sh shh tsk""".split())
+_NO_VOWELS = re.compile(r"(?<![\w'’+-])[бвгджзйклмнпрстфхцчшщъь]{2,}(?![\w'’+-])", re.IGNORECASE)
+_NO_VOWELS_LATIN = re.compile(r"(?<![\w'’-])(?<!\d\s)[b-df-hj-np-tv-xz]{2,}(?![\w'’-])", re.IGNORECASE)
+
+
+def _is_sound(word: str) -> bool:
+    word = word.lower()
+    return word in _SOUNDS or (word != "ссср" and bool(_DRAWN_OUT.search(word)))
+
+
+def _russian_letters(match) -> str:
+    """A normalized Russian word without a vowel ("гкчп", "спб") as the names of its letters."""
+    word = match.group()
+    return word if _is_sound(word) else " ".join(RUSSIAN_LETTER_NAMES[c] for c in word.lower())
+
+
+#: the English normalizers in use, each with its own list of chat spellings ("np": no problem)
+_chats: list = []
+#: of that list, what is read the same with abbreviations "as written": words, not shortened ones
+_CHAT_WORDS = frozenset("ok haha hahaha hahahaha hehe pic pics".split())
+#: shortened, but pronounced as written: left to the dictionary and the guess
+_CHAT_SPELLINGS = frozenset("tho thru cuz coz".split())
+
+
+def _chat_as_set() -> None:
+    """Chat spellings follow Settings > Reading text > Abbreviations: with "as written", "np" and "btw" are letters."""
+    for normalizer, full in _chats:
+        if _expand_abbreviations:
+            chat = full
+        else:  # those with a digit or a slash (b4, w/o) are read as any such text
+            chat = {key: said if key in _CHAT_WORDS else "*" + key.upper() for key, said in full.items()
+                    if key.isalpha() and key not in _CHAT_SPELLINGS}
+        normalizer.chat = dict(chat)
+
+
+def _name_letters(phonemizer) -> None:
+    """dizione guesses the sounds of a word it does not know, and names its letters only when it guessed no vowel:
+    "xt" was "x t", but "bcdfg" could get a vowel nobody wrote. Here an unknown word written without a vowel is always spelled.
+    Drawn-out sounds ("brrrr", "hmmmm") are left to dizione."""
+    if "guess" in vars(phonemizer):
+        return
+    guess = phonemizer.guess
+
+    def spelled_or_guessed(word):
+        letters = unicodedata.normalize("NFKD", word.lower())
+        if re.fullmatch(r"[b-df-hj-np-tv-xz]{2,}", letters) and not _DRAWN_OUT.search(letters):
+            return phonemizer.spell(letters)
+        return guess(word)
+
+    phonemizer.guess = spelled_or_guessed
+
+    phonemizer.normalizer.chat["kk"] = "*KK"  # the letters (Kazakh is "kk" too), not "okay"
+    _chats.append((phonemizer.normalizer, dict(phonemizer.normalizer.chat)))
+    _chat_as_set()
+
+    # dizione takes a letter typed three times for one drawn out, "www" for "w"
+    unstretched = phonemizer.normalizer._unstretched
+    phonemizer.normalizer._unstretched = lambda word: (
+        [] if re.fullmatch(r"([b-df-hj-np-tv-xz])\1+", word) and not _DRAWN_OUT.search(word) else unstretched(word))
 
 
 # Settings > Reading text > Abbreviations: False reads them as written.
@@ -98,6 +223,9 @@ class _English:
             return dotted(match, text)
 
         normalizer._abbreviation, normalizer._dotted = abbreviation, letters
+        _say_scheme(normalizer)
+        _say_numbers(normalizer)
+        _name_letters(self._phonemizer)
 
     def use_dictionary(self, dictionary, prefer):
         lexicon.use_english(self._phonemizer, dictionary, prefer)
@@ -111,6 +239,8 @@ class _English:
 
     def encode(self, sentence):
         try:
+            if not _expand_abbreviations:  # dizione always reads it "not applicable"
+                sentence = re.sub(r"\b[Nn]/[Aa]\b", "N A", sentence)
             phones = self._tokenize(self._phonemizer.pieces(_finish_english(sentence)))
         except ValueError as error:
             raise NothingToSay() from error
@@ -130,6 +260,14 @@ class _Russian:
         self._stress = lexicon.russian_stress()
         self.use_dictionary(*_extra("ru"))
 
+    def _latin_letters(self, match):
+        """A Latin word without a vowel in capitals, which the Russian front end spells: "xt" is "икс ти", not "кст".
+        Words it knows ("km", "www") stay."""
+        word = match.group()
+        if _is_sound(word) or re.search("[аеёиоуыэюя]", self._normalize(word)):
+            return word
+        return " ".join(word[i:i + 5].upper() for i in range(0, len(word), 5))  # it spells no more than six at once
+
     def use_dictionary(self, dictionary, prefer):
         lexicon.use_russian(self._stress, dictionary, prefer)
 
@@ -137,10 +275,10 @@ class _Russian:
         out = []
         for raw in self._split(self._finish(text)):
             try:
-                normalized = self._normalize(raw)
+                normalized = self._normalize(_NO_VOWELS_LATIN.sub(self._latin_letters, raw))
             except Exception:
                 normalized = raw
-            out.extend(self._split(normalized))
+            out.extend(self._split(_NO_VOWELS.sub(_russian_letters, normalized)))
         return [s for s in out if s.strip()]
 
     def encode(self, sentence):
@@ -151,39 +289,68 @@ class _Russian:
         return list(phones.ids), list(phones.stress)
 
 
+class _Kazakh:
+    """Kazakh voices use the 61 symbols of tiny-voca-ru with phones of their own (kazakh.py)."""
+    def __init__(self):
+        from . import kazakh
+        self._kazakh = kazakh
+
+    def sentences(self, text):
+        return split_sentences(text)
+
+    def spell_letter(self, letter):
+        return self.encode(self._kazakh.LETTER_NAMES[letter])
+
+    def encode(self, sentence):
+        try:
+            phones = self._kazakh.phonemize(self._kazakh.finish(sentence))
+        except ValueError as error:  # tiny_voca_ru's NothingToPronounce
+            raise NothingToSay() from error
+        return list(phones.ids), list(phones.stress)
+
+
 class _Vanya:
     def __init__(self, config: Path):
         from tiny_vanya.segments import shorter, utterances
-        from tiny_vanya.text import NothingToPronounce, frontend_fingerprint, phonemize
+        from tiny_vanya.text import BILINGUAL_FRONTEND, NothingToPronounce, frontend_fingerprint, phonemize
         data = json.loads(config.read_text(encoding="utf-8"))
         self._pronunciations = data.get("pronunciations")
         self._name = data["frontend"]
         if data["frontend_fingerprint"] != frontend_fingerprint(self._pronunciations, self._name):
             raise RuntimeError("Tiny Vanya: the text front end does not match the model")
+        if self._name == BILINGUAL_FRONTEND:  # its English is read by a dizione of its own
+            from tiny_vanya.bilingual import _english_backend
+            _say_scheme(_english_backend()[0].normalizer)
+            _say_numbers(_english_backend()[0].normalizer)
+            _name_letters(_english_backend()[0])
         self._nothing, self._phonemize, self._utterances, self.shorter = (
             NothingToPronounce, phonemize, utterances, shorter)
 
     def sentences(self, text):
-        return self._utterances(text)
+        # "+" before a letter marks its stress here; before a number it is a word
+        return self._utterances(re.sub(r"\+(?=\d)", "плюс ", text))
 
     def encode(self, sentence):
         try:
             phones = self._phonemize(sentence, pronunciations=self._pronunciations, frontend_name=self._name)
         except (self._nothing, ValueError) as error:
             raise NothingToSay() from error
-        if phones.unknown:
-            raise NothingToSay()
+        # phones.unknown: sounds the model has no symbol for; only they are left out, not the sentence
         return list(phones.ids), list(phones.stress)
 
 
 class _Fork:
-    def __init__(self, folder: str, config: Path):
+    def __init__(self, folder: str, config: Path | None):
         from . import frontends
         text = frontends.load(folder)
         fingerprint, module = _fork_inventory(folder, text)
-        data = json.loads(config.read_text(encoding="utf-8"))
-        if data.get("frontend_fingerprint") != fingerprint or list(module.SYMBOLS) != list(data["symbols"]):
+        data = json.loads(config.read_text(encoding="utf-8")) if config and config.exists() else {}
+        if not _fits(folder, text, fingerprint, module, data):
             raise RuntimeError(f"the {folder} text front end does not match its model")
+        if hasattr(text, "prepare"):  # its reading model, from the package that comes with the voice
+            text.prepare(_voices)
+        self.letters = getattr(text, "LETTERS", {})
+        self._spell = getattr(text, "spell", None)
         self._phonemize = module.phonemize
         self._nothing = text.NothingToPronounce
         self._finish = _finish
@@ -201,6 +368,14 @@ class _Fork:
     def sentences(self, text):
         return split_sentences(text)
 
+    def spell_character(self, character):
+        """[ids, stress] of the character's name where the front end knows it, else None (read as text)."""
+        if self._spell is not None:
+            phones = self._spell(character)
+            return phones and [list(phones.ids), list(phones.stress)]
+        name = self.letters.get(character.lower())
+        return name and list(self.encode(name))
+
     def encode(self, sentence):
         try:
             phones = self._phonemize(self._finish(sentence))
@@ -213,6 +388,18 @@ def _fork_inventory(folder, text):
     if folder == "nl":  # the Dutch front end keeps its inventory in a module of its own
         return text.frontend_fingerprint("nl-NL"), text.inventory("nl-NL")
     return text.frontend_fingerprint(), text
+
+
+def _fits(folder, text, fingerprint, module, data) -> bool:
+    """Is `data` (a model.json) of a model for this front end? Where the project publishes no fingerprint
+    (Swahili, Vietnamese, Korean, Japanese) the symbols decide; the catalog pins those files by SHA-256 anyway."""
+    known = data.get("frontend_fingerprint")
+    if known and known != fingerprint and known not in getattr(text, "ACCEPTED", ()):
+        return False
+    if not known and folder not in ("sw", "vi", "ko", "ja"):
+        return False
+    symbols = data.get("symbols") or (data.get("frontend") or {}).get("symbols") if data else None
+    return symbols is None or list(module.SYMBOLS) == list(symbols)
 
 
 def set_dictionary(directory: str) -> None:
@@ -246,6 +433,7 @@ def set_abbreviations(expand: bool) -> None:
         russian = sys.modules.get("tiny_voca_ru.frontend.normalize")
         if russian is not None:
             _russian_abbreviations(russian)
+        _chat_as_set()
         for key in ("en",):
             frontend = _frontends.get(key)
             if frontend is not None:
@@ -278,17 +466,19 @@ def set_dictionaries(choices: str) -> None:
 
 
 def _frontend(kind: str, config: str | None):
-    key = kind if kind in ("en", "ru") else f"{kind}|{config}"
+    key = kind if kind in ("en", "ru", "kk") else f"{kind}|{config}"
     frontend = _frontends.get(key)
     if frontend is None:
         if kind == "en":
             frontend = _English(_dictionary)
         elif kind == "ru":
             frontend = _Russian()
+        elif kind == "kk":
+            frontend = _Kazakh()
         elif kind == "vanya":
             frontend = _Vanya(Path(config))
         elif kind.startswith("fork:"):
-            frontend = _Fork(kind[5:], Path(config))
+            frontend = _Fork(kind[5:], Path(config) if config else None)
         else:
             raise ValueError(f"unknown front end {kind}")
         _frontends[key] = frontend
@@ -306,6 +496,24 @@ def sentences(kind: str, config: str | None, text: str) -> list[str]:
         return _frontend(kind, config).sentences(text)
 
 
+#: the digits a language's front end knows besides 0-9; those of other scripts are left out by most front ends
+_OWN_DIGITS = {"ar": "٠۰", "fa": "٠۰", "ur": "٠۰", "hi": "०", "gu": "૦", "te": "౦"}
+#: the longest number a front end has words for; a longer one gives no sound at all
+_LONGEST_NUMBER = {"tr": 15, "ur": 13}
+
+
+def _plain_digits(text: str, language: str) -> str:
+    """Digits of other scripts as 0-9, and numbers too long for the front end digit by digit."""
+    if not text.isascii():
+        own = [ord(zero) for zero in _OWN_DIGITS.get(language, "")]
+        text = re.sub(r"[^\W\D]", lambda m: m.group() if m.group().isascii() or any(0 <= ord(m.group()) - z < 10 for z in own)
+                      else str(int(m.group())), text)
+    longest = _LONGEST_NUMBER.get(language)
+    if longest:
+        text = re.sub(r"\d{%d,}" % (longest + 1), lambda m: " ".join(m.group()), text)
+    return text
+
+
 def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
            character_mode: bool = False) -> list:
     """`text` as model inputs: a list of [ids, stress] pairs, each short enough for the model.
@@ -313,9 +521,21 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
     read in as few pieces as the model allows."""
     with _lock:
         frontend = _frontend(kind, config)
+        text = _plain_digits(text, language)
         stripped = text.strip()
-        if language == "ru" and len(stripped) == 1:
-            text = RUSSIAN_LETTER_NAMES.get(stripped.lower(), text)
+        if kind != "en":  # user_name: read as two words; most front ends leave the whole word out
+            text = re.sub(r"_+", " ", text)
+        # "С." and "б)" too, as pieces of their own: the bare consonant is a click that nobody hears
+        alone = stripped.rstrip(".)").lower()
+        if language == "ru":
+            text = text.translate(_RUSSIAN_NEAREST)
+            text = RUSSIAN_LETTER_NAMES.get(alone, text)
+        if kind == "kk" and alone in frontend._kazakh.LETTER_NAMES:
+            return [list(frontend.spell_letter(alone))]
+        if len(stripped) == 1 and isinstance(frontend, _Fork):
+            named = frontend.spell_character(stripped)
+            if named:
+                return [named]
         letter = stripped.rstrip(".")
         if (kind == "en" and len(letter) == 1 and letter.isascii() and letter.isalpha()
                 and (character_mode or letter.lower() not in ("a", "i"))):
@@ -323,31 +543,97 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
         parts = frontend.sentences(text)
         if whole and len(parts) > 1:
             parts = [" ".join(parts)]
+        if language == "ar":
+            parts = [short for part in parts for short in _short(part)]
         units = []
         for part in parts:
             units.extend(_fitting(frontend, part))
         return units
 
 
+def _short(text: str, most: int = 400) -> list[str]:
+    """`text` in parts of at most `most` letters. More never fits the model, and the program that adds the
+    Arabic vowels takes many times longer over it, only for the result to be thrown away."""
+    if len(text) <= most:
+        return [text]
+    return [short for part in _halves(text) for short in _short(part, most)]
+
+
 def _fitting(frontend, text: str) -> list:
+    """Model inputs for all of `text`. Where the front end cannot read it, it is read in smaller parts, so
+    that at most a word it has no sounds for is left out, never the sentence around it."""
     try:
         ids, stress = frontend.encode(text)
     except NothingToSay:
-        return []
+        return _parts(frontend, text) if _sayable(text) else []
+    except Exception:  # a front end that stumbles over one word
+        units = _parts(frontend, text)
+        if not units:
+            raise
+        return units
     if len(ids) <= MAX_TOKENS:
         return [[ids, stress]]
     out = []
-    for part in getattr(frontend, "shorter", _halves)(text):
+    for part in getattr(frontend, "shorter", _halves)(text) or _halves(text):
         out.extend(_fitting(frontend, part))
     return out
 
 
+def _sayable(text: str) -> bool:
+    return any(c.isalnum() for c in text)
+
+
+def _parts(frontend, text: str) -> list:
+    """`text` again, word by word where needed; a word that gives no sound ("xD") letter by letter."""
+    words = text.split()
+    if len(words) > 1:
+        middle = len(words) // 2
+        out, failure = [], None
+        for part in (" ".join(words[:middle]), " ".join(words[middle:])):
+            try:
+                out.extend(_fitting(frontend, part))
+            except Exception as error:
+                failure = error
+        if failure is not None and not out:
+            raise failure
+        return out
+    letters = [c for c in text if c.isalnum()]
+    if 1 < len(letters) <= 12:
+        try:
+            ids, stress = frontend.encode(" ".join(letters))
+            return [[ids, stress]] if len(ids) <= MAX_TOKENS else []
+        except Exception:
+            pass
+    return []
+
+
+def unread(kind: str, config: str | None, words: list, language: str) -> list:
+    """Those of `words` (of another alphabet than the voice's) that the front end has no sounds for."""
+    with _lock:
+        frontend = _frontend(kind, config)
+        out = []
+        for word in words:
+            word = str(word)
+            try:
+                ids, _ = frontend.encode(word.translate(_RUSSIAN_NEAREST) if language == "ru" else word)
+                silent = not any(ids[1:-1])
+            except Exception:
+                silent = True
+            if silent:
+                out.append(word)
+        return out
+
+
 def detect(config: str) -> str | None:
     """The front end a model (its model.json) was trained with, or None if the app has none for it:
-    "en" (dizione), "ru" (tiny-voca-ru: 61 symbols, no front end named), or "fork:<folder>"."""
+    "en" (dizione), "kk" (named in model.json: its symbols are the Russian ones), "ru" (tiny-voca-ru: 61 symbols,
+    no front end named), or "fork:<folder>"."""
     data = json.loads(Path(config).read_text(encoding="utf-8"))
     if data.get("frontend") == "dizione":
         return "en"
+    if data.get("frontend") == "kk":
+        from .kazakh import SYMBOLS
+        return "kk" if list(data.get("symbols", [])) == list(SYMBOLS) else None
     fingerprint = data.get("frontend_fingerprint")
     if fingerprint:
         from . import frontends
@@ -356,7 +642,8 @@ def detect(config: str) -> str | None:
                 with _lock:
                     text = frontends.load(folder)
                     known, module = _fork_inventory(folder, text)
-                if known == fingerprint and list(module.SYMBOLS) == list(data.get("symbols", [])):
+                if ((known == fingerprint or fingerprint in getattr(text, "ACCEPTED", ()))
+                        and list(module.SYMBOLS) == list(data.get("symbols", []))):
                     return "fork:" + folder
             except Exception:
                 continue
@@ -365,4 +652,6 @@ def detect(config: str) -> str | None:
     return None
 
 
-FORK_LANGUAGES = {"fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar"}
+FORK_LANGUAGES = {"fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
+                  "pt_br": "pt", "pt_pt": "pt", **{x: x for x in ("de", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz",
+                                                                  "ur", "el", "hi", "te", "pl")}}

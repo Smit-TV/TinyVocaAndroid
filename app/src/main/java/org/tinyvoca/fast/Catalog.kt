@@ -6,7 +6,7 @@ import org.json.JSONObject
 import java.io.File
 import java.util.Locale
 
-/** One file of a voice package: where it is in the Hugging Face repository and in the package folder. */
+/** One file of a voice package: where it is in the Hugging Face repository (or its whole address) and in the package folder. */
 data class PackageFile(val src: String, val dest: String, val size: Long, val sha256: String)
 
 /** A speaker of a model: `index` is the model's voice input. */
@@ -33,6 +33,8 @@ data class VoicePackage(
     val imported: Boolean,
     /** reads Latin words itself (Tiny Vanya), so its text is not split by alphabet */
     val bilingual: Boolean = false,
+    /** makes up for a model that speaks much more quietly than the others */
+    val gain: Float = 1f,
 ) {
     val genders: List<String> get() = speakers.map { it.gender }.distinct()
 }
@@ -107,6 +109,7 @@ class Catalog(private val context: Context) {
                 },
                 imported = imported,
                 bilingual = p.optBoolean("bilingual"),
+                gain = p.optDouble("gain", 1.0).toFloat(),
             )
         }
     }
@@ -114,7 +117,11 @@ class Catalog(private val context: Context) {
     companion object {
         private val LOCALES = mapOf(
             "en" to "en-US", "ru" to "ru-RU", "fr" to "fr-FR", "es" to "es-ES", "nl" to "nl-NL",
-            "tr" to "tr-TR", "si" to "si-LK", "lg" to "lg-UG",
+            "tr" to "tr-TR", "si" to "si-LK", "lg" to "lg-UG", "kk" to "kk-KZ", "ar" to "ar-001",
+            "pt" to "pt-BR", "pt_br" to "pt-BR", "pt_pt" to "pt-PT", "de" to "de-DE", "it" to "it-IT", "gu" to "gu-IN",
+            "mg" to "mg-MG", "he" to "he-IL", "zh" to "zh-CN", "sw" to "sw-KE", "fa" to "fa-IR", "vi" to "vi-VN",
+            "uz" to "uz-UZ", "ur" to "ur-PK", "el" to "el-GR", "hi" to "hi-IN", "te" to "te-IN", "pl" to "pl-PL",
+            "ko" to "ko-KR", "ja" to "ja-JP",
         )
 
         fun defaultLocale(language: String) = LOCALES[language] ?: language

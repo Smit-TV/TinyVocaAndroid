@@ -12,6 +12,9 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.locks.ReentrantLock
 import java.util.zip.ZipInputStream
 import kotlin.coroutines.cancellation.CancellationException
 
@@ -63,15 +66,27 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
     fun downloadSize(id: String): Long =
         required(id).filterNot { isInstalled(it) }.sumOf { catalog.packages[it]?.size ?: 0L }
 
+    private val locks = ConcurrentHashMap<String, ReentrantLock>()
+
     /** Download `id` and what it needs. progress(done, total) is called often. */
     fun install(id: String, progress: (Long, Long) -> Unit, cancelled: () -> Boolean) {
+        if (catalog.packages[id]?.language in JsFrontEnd.LANGUAGES && !JsFrontEnd.supported())
+            throw IOException(context.getString(R.string.needs_webview))
         val todo = required(id).filterNot { isInstalled(it) }.mapNotNull { catalog.packages[it] }
         val total = todo.sumOf { it.size }
         var done = 0L
         progress(done, total)
         for (p in todo) {
-            done = installOne(p, done, total, progress, cancelled)
-            refresh()
+            // Two English voices downloaded at once both need the dictionary: the second waits for it.
+            val lock = locks.getOrPut(p.id) { ReentrantLock() }
+            while (!lock.tryLock(200, TimeUnit.MILLISECONDS)) if (cancelled()) throw CancellationException()
+            try {
+                if (isInstalled(p.id)) { done += p.size; progress(done, total) }
+                else done = installOne(p, done, total, progress, cancelled)
+                refresh()
+            } finally {
+                lock.unlock()
+            }
         }
     }
 
@@ -87,7 +102,9 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
                 progress(done, total)
                 continue
             }
-            done = download("https://huggingface.co/${p.repo}/resolve/${p.rev}/${f.src}", dest, f, done, total, progress, cancelled)
+            // a whole address for the few projects that publish on GitHub, else a path in the Hugging Face repository
+            val url = if (f.src.startsWith("https://")) f.src else "https://huggingface.co/${p.repo}/resolve/${p.rev}/${f.src}"
+            done = download(url, dest, f, done, total, progress, cancelled)
         }
         writeMarker(staging, p.rev, p.files.map { it.sha256 })
         target.deleteRecursively()
@@ -140,7 +157,6 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         throw IOException(lastError?.message ?: "download failed", lastError)
     }
 
-    /** Delete the package, and the hidden ones (the English dictionary) nothing installed needs any more. */
     /** Remove every installed voice, the imported ones and the shared packages too. */
     fun removeAll() {
         for (p in catalog.packages.values.filter { it.imported }) catalog.forgetImported(p.id)
@@ -148,6 +164,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         refresh()
     }
 
+    /** Delete the package, and the hidden ones (the English dictionary) nothing installed needs any more. */
     fun remove(id: String) {
         dir(id).deleteRecursively()
         File(root, "$id.partial").deleteRecursively()
@@ -186,14 +203,11 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
             val model = found["model.onnx"] ?: throw IOException(context.getString(R.string.import_no_model))
             val config = found["model.json"] ?: throw IOException(context.getString(R.string.import_no_model))
             val frontend = detect(config) ?: throw IOException(context.getString(R.string.import_unknown_language))
-            val language = when {
-                frontend == "en" -> "en"
-                frontend == "ru" -> "ru"
-                else -> frontend.removePrefix("fork:")
-            }
+            val folder = frontend.removePrefix("fork:")  // "pt_br" is Portuguese as spoken in Brazil
+            val language = folder.substringBefore('_')
             val meta = JSONObject(config.readText())
             val names = meta.optJSONArray("voices") ?: meta.optJSONArray("speakers") ?: JSONArray().put(base)
-            var id = "imported-" + base.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+            var id = importedId(base)
             if (catalog.packages[id]?.imported == false) id += "-2"
             val files = listOf(model, config).map {
                 PackageFile(it.name, it.name, it.length(), sha256(it))
@@ -206,14 +220,14 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
             val rev = "import-" + files[0].sha256.take(12)
             val entry = JSONObject()
                 .put("repo", "local").put("rev", rev).put("language", language)
-                .put("locale", Catalog.defaultLocale(language)).put("name", base)
+                .put("locale", Catalog.defaultLocale(folder)).put("name", base)
                 .put("license", context.getString(R.string.import_license))
                 .put("frontend", frontend).put("voices", voices)
                 .put("size", files.sumOf { it.size })
                 .put("files", JSONArray(files.map {
                     JSONObject().put("src", it.src).put("dest", it.dest).put("size", it.size).put("sha256", it.sha256)
                 }))
-            if (language == "en") entry.put("requires", JSONArray().put("en-phonemizer"))
+            HELPERS[language]?.let { entry.put("requires", JSONArray().put(it)) }
             val target = dir(id)
             target.deleteRecursively()
             target.mkdirs()
@@ -249,6 +263,17 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
 
     companion object {
         const val MARKER = ".installed.json"
+
+        /** The package that voices of a language read their text with. */
+        private val HELPERS = mapOf("en" to "en-phonemizer", "ar" to "ar-diacritizer", "he" to "he-g2p", "fa" to "fa-g2p")
+
+        /** The package id of an imported file. Names in other alphabets keep apart by a hash: all of "Дауыс" would be left out. */
+        fun importedId(name: String): String {
+            val latin = name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+            if (name.all { it.code < 128 || !it.isLetterOrDigit() } && latin.isNotEmpty()) return "imported-$latin"
+            val hash = MessageDigest.getInstance("SHA-256").digest(name.toByteArray()).take(4).joinToString("") { "%02x".format(it) }
+            return listOf("imported", latin, hash).filter { it.isNotEmpty() }.joinToString("-")
+        }
 
         fun sha256(file: File): String {
             val digest = MessageDigest.getInstance("SHA-256")

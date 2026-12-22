@@ -1,11 +1,11 @@
 # Security review of the voices and text front ends
 
-Tiny Voca Fast runs third-party code: Python text front ends and ONNX models from Hugging Face.
+Tiny Voca Fast runs third-party code: Python text front ends (two of them JavaScript) and ONNX models from Hugging Face and GitHub.
 Every language is checked before it goes into the catalog. The checks are repeated on every build.
 
 ## 1. What can be downloaded
-* `assets/catalog.json` lists every package: Hugging Face repo, **pinned revision** (a commit, not
-  `main`), and each file's size and SHA-256. The Kotlin downloader rejects a file whose hash differs,
+* `assets/catalog.json` lists every package: Hugging Face or GitHub repo, **pinned revision** (a commit
+  or a release, not `main`), and each file's size and SHA-256. The Kotlin downloader rejects a file whose hash differs,
   so a repo owner cannot swap a model after review. Only data files are downloaded (`.onnx`, `.json`,
   dictionaries); **no code is ever downloaded**. All Python code is inside the APK.
 * Imported zips: only `model.onnx` and `model.json` are taken from the zip; nothing is run.
@@ -18,7 +18,7 @@ CATT: its encoder/decoder tensors). An ONNX graph cannot run code or open the ne
 
 ## 3. Python code in the APK
 * Libraries (attrs, cloudpickle, joblib, num2words, phonemizer-fork, dizione, tiny-voca-ru,
-  tiny-vanya, typing-extensions): every file checked against the SHA-256 in its pip `RECORD`:
+  tiny-vanya, typing-extensions, pypinyin): every file checked against the SHA-256 in its pip `RECORD`:
   **byte-identical to the published packages**. The only changed file is our `espeakng_loader` stand-in.
 * Training/export/test code (tiny_vanya train/export/teacher…, tiny_voca_ru export/infer, joblib
   tests) is **left out** of the APK.
@@ -41,6 +41,21 @@ CATT: its encoder/decoder tensors). An ONNX graph cannot run code or open the ne
   * CATT diacritizer (abjadai/catt, from Messam174's repo): its **model downloader was removed**
     (`_download_models` now raises). The models come as the pinned `ar-diacritizer` package.
     The tqdm progress bar was removed as well.
+  * The languages added on 2026-12-22 (pt, de, it, gu, he, zh, mg, sw, fa, vi, uz, ur, el, hi, te, pl): text
+    rules and tables only. de, el, gu, pt_br, pt_pt call espeak-ng the same way as fr, through `espeakcli`.
+    The Hebrew downloads and second reading method were removed. pt_pt's `__import__("os")` only finds its own
+    folder. zh opens its own word list for reading. pypinyin's `tools` and PyInstaller hook are never run.
+
+### JavaScript (Korean, Japanese)
+`assets/js/{ko,ja}` are the published files, unchanged; read for eval, dynamic code, network, storage and
+module loading (none), and first run only in a sandbox without network. In the app they run in Android's
+JavaScriptSandbox: a separate isolated process of the system WebView, with no network, no files and no access to
+the app. Text goes in and a list of numbers comes back, which is all the app reads.
+
+### Imported and converted voices
+Voices published only as PyTorch weights (uz, el, pl, ur, hi, te) were loaded on the PC with
+`weights_only=True` in a sandbox without network and converted to plain ONNX. The app downloads those copies from this
+project's `voices` branch, pinned to one commit. The samples are there too, checked against `assets/samples.json`.
 
 ## 4. Runtime guard (`tvf/guard.py`)
 Installed with `sys.addaudithook` before any front end is imported. Audit hooks cannot be removed.
@@ -73,4 +88,4 @@ model's phone inventory is skipped, so a dictionary can never make the model see
 
 ## Not added
 Repos without an ONNX model with the standard inputs, or whose front end needs packages that cannot
-be reviewed or run on Android (torch, transformers, pyopenjtalk, jieba…): see the catalog notes.
+be reviewed or run on Android (torch, transformers, pyopenjtalk…): see `tvf/frontends/SOURCES.md`.

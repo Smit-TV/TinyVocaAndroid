@@ -3,17 +3,22 @@
 An offline neural text-to-speech engine for Android, built on the small
 [tiny-voca](https://github.com/n4ze3m/tiny-voca) voice models and their community forks. It works as
 a system TTS engine, so screen readers such as TalkBack and any app that speaks can use it. It runs
-entirely on the phone: text never leaves the device, and the network is used only to download voices.
+entirely on the phone: text never leaves the device, and the network is used only to download voices and their
+samples.
 
 ## Features
 
 **Voices and languages**
-* 19 voice packages in English, Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda and Arabic
-  (Modern Standard and Saudi), downloaded from Hugging Face from inside the app. Every voice has a
-  sample you can listen to before you download it.
-* Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Sinhala) is read by its
+* 39 voice packages in 28 languages, downloaded from Hugging Face and GitHub from inside the app: English,
+  Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard and Saudi), Portuguese
+  (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
+  Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu and Kazakh. Every voice has a sample you can listen to
+  before you download it. Korean and Japanese need an up-to-date Android System WebView.
+* Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Chinese and so on) is read by its
   own voice, and you can choose which voice reads each one.
 * Import your own tiny-voca voice as a zip (`model.onnx` + `model.json`).
+* An imported Kazakh voice needs `"frontend": "kk"` in its `model.json`. With a Russian voice installed too,
+  Kazakh and Russian sentences are told apart and each is read by its own voice.
 
 **Reading text**
 * Symbols: none, some, or all said by name, or left to the voice.
@@ -37,7 +42,7 @@ entirely on the phone: text never leaves the device, and the network is used onl
 * A 5-band equalizer with presets (clarity, warm, bass, treble, small speaker, headphones) and a custom
   setting. It is off by default.
 
-**Interface:** Jetpack Compose, in English and Russian, designed to be used with a screen reader.
+**Interface:** Jetpack Compose, translated into every language it speaks (28 translations besides English), designed to be used with a screen reader.
 
 ## How it works
 
@@ -45,10 +50,11 @@ entirely on the phone: text never leaves the device, and the network is used onl
 |---|---|
 | App and TTS service (Kotlin, Jetpack Compose) | `app/src/main/java/org/tinyvoca/fast` |
 | Text front ends: text to phoneme ids and stress (Python 3.14 through [Chaquopy](https://chaquo.com/chaquopy/)) | `app/src/main/python` |
+| Korean and Japanese front ends (JavaScript, run in Android's JavaScript sandbox) | `app/src/main/assets/js` |
 | Voice models | ONNX Runtime for Android 1.32.0 |
 | Phonemes for most languages | eSpeak NG 1.52.0, built for Android (`app/src/main/jniLibs`) |
 | Speed-up | Rubber Band 4.0.0 and Sonic, in `libtvfspeed.so` (source: `native/speed/speed.cpp`) |
-| Voice list, pinned to a Hugging Face revision with a SHA-256 for every file | `app/src/main/assets/catalog.json` |
+| Voice list, pinned to a revision with a SHA-256 for every file | `app/src/main/assets/catalog.json` |
 | Pronunciation dictionaries (data only) | `app/src/main/assets/dictionaries` |
 | Language front ends published with community models | `app/src/main/python/tvf/frontends` (sources in `SOURCES.md` there) |
 
@@ -128,12 +134,34 @@ Optional steps:
 |---|---|
 | `DICTIONARIES=1` | rebuilds the pronunciation dictionaries from their pinned sources with `scripts/make_dictionaries.py` (downloads about 1 GB once, into `build/`) |
 | Desktop add-on installed (`ADDON`, default `~/.config/linda/addons/tinyVocaFast`) | refreshes the Python libraries, language front ends, eSpeak data and the base catalog from it |
-| `VENV_PYTHON=/path/to/python` | regenerates the voice samples; needs the add-on, a Python with onnxruntime, and ffmpeg |
+| `VENV_PYTHON=/path/to/python` | regenerates the voice samples in `build/samples`; needs the add-on, a Python with onnxruntime, and ffmpeg |
 
 Adding a voice:
 * Define it in `scripts/extra_packages.py`.
 * Run `scripts/hf_packages.py` to pin its revision and file hashes into `extra_catalog.json`.
 * Run `scripts/build.sh`.
+
+### Tests
+
+No part of a text may be skipped. Three sets of tests see to it:
+
+* `./gradlew testDebugUnitTest`: cutting a text into alphabets and sentences keeps all of it, quiet speech is raised, and with
+  "all symbols" every sign is said, in every language and wherever it stands.
+* `python3 tests/test_frontends.py VOICES [package ...]`: in every language, every word of the app's own texts and of
+  some hard cases gives sounds, and a word that cannot be read does not take its sentence along. `VOICES` is a folder of
+  unpacked voice packages; the start of the file says what else is needed.
+* On a phone or emulator with voices installed (at least four packages for all of the tests):
+
+  ```
+  ./gradlew assembleDebug assembleDebugAndroidTest
+  adb install -r -t app/build/outputs/apk/debug/app-debug.apk
+  adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+  adb shell am instrument -w org.tinyvoca.fast.test/androidx.test.runner.AndroidJUnitRunner
+  ```
+
+  Through Android's text-to-speech, a phrase that interrupts another is read; loading voices does not disturb one that is
+  speaking; every installed voice says short phrases loud enough to hear, and has sounds for words of other alphabets.
+  (`connectedAndroidTest` would remove the app and its voices afterwards.)
 
 ## Licenses
 
@@ -161,16 +189,20 @@ end), so the app as distributed (the APK) is covered by the **GNU GPL, version 3
 | attrs | MIT |
 | cloudpickle, joblib | BSD-3-Clause |
 | typing-extensions | PSF-2.0 |
+| pypinyin | MIT |
 | CATT Arabic diacritizer (abjadai/catt) | Apache-2.0 |
 
-**Language front ends** (`app/src/main/python/tvf/frontends`): Apache-2.0, except Sinhala (GPL-3.0).
-See `SOURCES.md` in that folder.
+**Language front ends** (`app/src/main/python/tvf/frontends`, `app/src/main/assets/js`): Apache-2.0, except
+Sinhala (GPL-3.0), the Chinese word splitter (jieba, MIT), and two data tables: Portuguese spelling (MPL-1.1) and
+Italian pronunciations from Wiktionary (CC BY-SA 4.0). See `SOURCES.md` and `licenses/` in that folder.
 
 **Voices** are downloaded, not bundled. Each keeps its own license, shown in the app and listed in
 `catalog.json`:
 * Most are Apache-2.0.
-* Luganda weights are CC BY-SA 4.0.
+* Luganda, Gujarati and Swahili weights are CC BY-SA 4.0; Persian is CC BY 4.0.
 * Sinhala is GPL-3.0.
+* Greek, Hindi and Kazakh are CC BY 4.0 (Kazakh: trained on KazakhTTS by ISSAI), Polish is OpenMDW-1.1. The Uzbek, Greek, Polish, Urdu, Hindi and Telugu authors
+  publish PyTorch weights; the ONNX copies are on this project's `voices` branch, with the samples of all voices.
 * Tiny Vanya (Russian) is Dialogs OpenRAIL, which has use restrictions.
 
 **Pronunciation dictionaries** (`app/src/main/assets/dictionaries`, attribution in `NOTICE.txt`)

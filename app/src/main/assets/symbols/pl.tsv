@@ -1,0 +1,100 @@
+!	wykrzyknik	all
+"	cudzysłów	all
+#	kratka	some
+$	dolar	some
+%	procent	some
+&	et	some
+'	apostrof prosty	all
+(	nawias otwierający	all
+)	nawias zamykający	all
+*	gwiazdka	some
++	plus	some
+,	przecinek	all
+-	łącznik-minus	all
+.	kropka	all
+/	ukośnik	some
+:	dwukropek	all
+;	średnik	all
+<	mniejsze niż	some
+=	równość	some
+>	większe niż	some
+?	znak zapytania	all
+@	znak małpy	some
+[	otwierający nawias kwadratowy	all
+\	ukośnik wsteczny	some
+]	zamykający nawias kwadratowy	all
+^	akcent przeciągły	some
+_	znak podkreślenia	some
+`	grawis	some
+{	otwierający nawias klamrowy	all
+|	kreska pionowa	some
+}	zamykający nawias klamrowy	all
+~	tylda	some
+¡	odwrócony wykrzyknik	some
+¢	cent	some
+£	funt	some
+¥	jen	some
+§	paragraf	some
+¨	diereza	some
+©	znak praw autorskich	some
+«	lewy cudzysłów ostrokątny	all
+¬	negacja	some
+®	zarejestrowany znak towarowy	some
+°	stopień	some
+±	plus-minus	some
+´	akcent ostry	some
+¶	znak akapitu	some
+·	kropka środkowa	all
+»	prawy cudzysłów ostrokątny	all
+¿	odwrócony znak zapytania	some
+×	znak iloczynu	some
+÷	znak ilorazu	some
+،	przecinek arabski	all
+؛	średnik arabski	all
+؟	arabski znak zapytania	all
+‐	dywiz	all
+–	znak półpauzy	all
+—	znak pauzy	all
+―	pozioma kreska	all
+‘	apostrof odwrócony	all
+’	apostrof	all
+‚	apostrof dolny	all
+“	górny cudzysłów otwierający	all
+”	górny cudzysłów zamykający	all
+„	dolny cudzysłów otwierający	all
+†	znak sztyletu	some
+‡	znak podwójnego sztyletu	some
+•	punktor	some
+…	wielokropek	all
+‧	punkt podziału	some
+‰	promil	some
+′	prim	some
+″	bis	some
+‴	ter	some
+‸	kareta	some
+※	znak odniesienia	some
+‼	podwójny wykrzyknik	some
+‽	interrobang	some
+‾	nadkreślenie	some
+⁂	asteryzm	some
+⁄	ukośnik ułamkowy	some
+⁉	wykrzyknik ze znakiem zapytania	some
+⁻	minus w indeksie górnym	some
+₢	cruzeiro	some
+₣	frank francuski	some
+₤	lira	some
+₥	mill	some
+₨	rupia	some
+₩	won	some
+€	euro	some
+₰	niemiecki fenig	some
+₱	peso	some
+₳	austral	some
+₶	funt turoński	some
+₷	spesmilo	some
+₹	rupia indyjska	some
+₽	rubel	some
+₿	bitcoin	some
+№	numer	some
+℗	znak praw autorskich do nagrań muzycznych	some
+™	znak towarowy	some

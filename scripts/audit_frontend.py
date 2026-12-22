@@ -17,7 +17,8 @@ RULES = [
 ]
 STD = set(sys.stdlib_module_names) if hasattr(sys, "stdlib_module_names") else set()
 OWN = {"tvf", "dizione", "tiny_voca_ru", "tiny_vanya", "phonemizer", "num2words", "numpy", "segments", "attr", "attrs",
-       "joblib", "espeakng_loader", "catt_tashkeel", "onnxruntime", "typing_extensions"}
+       "joblib", "espeakng_loader", "catt_tashkeel", "onnxruntime", "typing_extensions",
+       "pypinyin", "java"}
 
 found = 0
 for root in sys.argv[1:]:

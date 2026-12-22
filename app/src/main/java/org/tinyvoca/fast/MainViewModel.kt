@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -45,7 +46,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** package id -> download progress, 0..1 */
     private val _downloads = MutableStateFlow<Map<String, Float>>(emptyMap())
     val downloads: StateFlow<Map<String, Float>> = _downloads
-    private val jobs = HashMap<String, Job>()
+    private val jobs: java.util.concurrent.ConcurrentMap<String, Job> = java.util.concurrent.ConcurrentHashMap()
 
     /** The package whose sample is playing. */
     private val _playing = MutableStateFlow<String?>(null)
@@ -80,12 +81,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun downloadSize(p: VoicePackage): Long = app.store.downloadSize(p.id).takeIf { it > 0 } ?: p.size
 
     fun install(p: VoicePackage) {
-        if (p.id in jobs) return
-        _downloads.value += p.id to 0f
-        jobs[p.id] = viewModelScope.launch(Dispatchers.IO) {
+        if (jobs.containsKey(p.id)) return
+        _downloads.update { it + (p.id to 0f) }
+        // several downloads run at once, and one may be started again before the cancelled one has ended
+        val job = viewModelScope.launch(Dispatchers.IO, kotlinx.coroutines.CoroutineStart.LAZY) {
             try {
                 app.store.install(p.id, { done, total ->
-                    _downloads.value += p.id to if (total > 0) done.toFloat() / total else 0f
+                    if (isActive) _downloads.update { it + (p.id to if (total > 0) done.toFloat() / total else 0f) }
                 }, { !isActive })
                 _messages.tryEmit(string(R.string.installed_message, p.name))
             } catch (e: CancellationException) {
@@ -93,15 +95,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } catch (e: Exception) {
                 _messages.tryEmit(string(R.string.install_failed, p.name, e.message ?: e.javaClass.simpleName))
             } finally {
-                _downloads.value -= p.id
-                jobs.remove(p.id)
+                jobs.remove(p.id, coroutineContext[Job])
+                if (!jobs.containsKey(p.id)) _downloads.update { it - p.id }
             }
         }
+        jobs[p.id] = job
+        job.start()
     }
+
+    private val samples = Samples(app)
 
     fun cancel(p: VoicePackage) {
         jobs.remove(p.id)?.cancel()
-        _downloads.value -= p.id
+        _downloads.update { it - p.id }
     }
 
     fun uninstall(p: VoicePackage) {
@@ -114,7 +120,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    /** Play each speaker's sample in turn: the recording in the APK, or for imported voices, spoken now. */
+    /** Play each speaker's sample in turn: the published recording, or for imported voices and without network, spoken now. */
     fun playSample(p: VoicePackage) {
         if (_playing.value == p.id) { stopSample(); return }
         stopSample()
@@ -122,9 +128,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         playJob = viewModelScope.launch {
             try {
                 for (speaker in p.speakers) {
-                    val asset = "samples/${speaker.id}.ogg"
-                    val bundled = runCatching { app.assets.openFd(asset).close(); true }.getOrDefault(false)
-                    if (bundled) playAsset(asset) else speakSample(speaker, p.language)
+                    val file = try {
+                        withContext(Dispatchers.IO) { samples.file(speaker.id) }
+                    } catch (e: java.io.IOException) {
+                        if (!app.store.isInstalled(p.id)) throw e
+                        null
+                    }
+                    if (file != null) playFile(file) else speakSample(speaker, p.language)
                     if (!isActive) break
                 }
             } catch (e: CancellationException) {
@@ -145,11 +155,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _playing.value = null
     }
 
-    private suspend fun playAsset(asset: String) {
+    private suspend fun playFile(file: java.io.File) {
         val done = kotlinx.coroutines.CompletableDeferred<Unit>()
         val mp = MediaPlayer()
         player = mp
-        app.assets.openFd(asset).use { fd -> mp.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length) }
+        mp.setDataSource(file.path)
         mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
         mp.setOnCompletionListener { done.complete(Unit) }
@@ -189,6 +199,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             if (plain) app.engine.speak(text, speaker, Engine.Options(), { !isActive }, write)
             else app.speech.speak(text, speaker, 1f, 1f, 1f, { !isActive }, write)
+            // Android starts to play when the buffer is full: a letter or a short word alone would never be heard
+            val short = track.bufferSizeInFrames - written
+            if (isActive && short > 0) write(ByteArray(2 * short))
             // let the end play out
             while (isActive && track.playbackHeadPosition < written) kotlinx.coroutines.delay(50)
         } finally {
@@ -201,6 +214,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val p = app.store.import(uri) { config -> Py.detect(app, config) }
+                app.engine.close(p.id)  // a voice of this name may be loaded already: the new one is to be heard
                 _catalogVersion.value++
                 if (p.requires.any { !app.store.isInstalled(it) }) {
                     app.store.install(p.id, { _, _ -> }, { false })  // the English dictionary
@@ -225,6 +239,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setAutoSwitch(on: Boolean) = viewModelScope.launch { app.settings.setAutoSwitch(on) }
     fun setReadEmoji(on: Boolean) = viewModelScope.launch { app.settings.setReadEmoji(on) }
+    fun setLongNumbers(on: Boolean) = viewModelScope.launch { app.settings.setLongNumbers(on) }
     fun setSplitSentences(on: Boolean) = viewModelScope.launch { app.settings.setSplitSentences(on) }
     fun setSplitSymbols(s: String) = viewModelScope.launch { app.settings.setSplitSymbols(s) }
     fun setSpeedMethod(id: String) = viewModelScope.launch { app.settings.setSpeedMethod(id) }

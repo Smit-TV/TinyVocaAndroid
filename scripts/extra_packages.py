@@ -8,6 +8,17 @@ STYLES = lambda prefix, lang_name: [  # noqa: E731  (the 8 styles of oddadmix's 
     [f"{prefix}-sf1", f"{lang_name} Story (female)", "female", 4], [f"{prefix}-sm3", f"{lang_name} Story (male)", "male", 5],
     [f"{prefix}-pf4", f"{lang_name} Promo (female)", "female", 6], [f"{prefix}-pm2", f"{lang_name} Promo (male)", "male", 7]]
 
+GH, RAW = "https://github.com/", "https://raw.githubusercontent.com/"  # files outside Hugging Face, by their whole address
+# This project's "voices" branch: converted models and samples. A voice keeps the commit it was published with (a new
+# rev makes the app download it again); SAMPLES_COMMIT is the newest one, with the samples of all voices.
+CONVERTED, KAZAKH = "376ecb1f2274d9667c1acbd3b433e8fc8ed610ab", "b3dd6dd2f34221943cfa57710aa3ae01aa867a72"
+SAMPLES_COMMIT = KAZAKH
+
+
+def own(commit, voice):
+    base = RAW + f"Smit-TV/TinyVocaAndroid/{commit}/voices/{voice}/"
+    return {base + "model.onnx": "model.onnx", base + "model.json": "model.json"}
+
 PACKAGES = {
     # Arabic: the CATT diacritizer (shared by every Arabic model), then the models.
     "ar-diacritizer": dict(repo="Messam174/tiny-voca-arabic-TTS-saudi", hidden=True, language="ar", locale="ar-001",
@@ -38,4 +49,99 @@ PACKAGES = {
         name="Русский: tiny-voca-ru, vlapky (F, M)", license="Apache-2.0 (ruaccent stress data: MIT)", frontend="ru",
         files={"onnx/model.onnx": "model.onnx", "onnx/model.json": "model.json"},
         voices=[["ru-vlapkyF", "Русский, vlapky, женский (F)", "female", 0], ["ru-vlapkyM", "Русский, vlapky, мужской (M)", "male", 1]]),
+    # Portuguese
+    "pt-br": dict(repo="Haple/tiny-voca-ptbr-kokoro", rev="596401fc87f1635f73326872001e370d3aedab9b", language="pt", locale="pt-BR",
+        name="Português (Brasil): tiny-voca-ptbr-kokoro", license="Apache-2.0", frontend="fork:pt_br",
+        files={"model/tiny-voca-ptbr.onnx": "model.onnx", "model/tiny-voca-ptbr.json": "model.json"},
+        voices=[["pt-br-F", "Português do Brasil, feminina (F)", "female", 0], ["pt-br-M", "Português do Brasil, masculina (M)", "male", 1]]),
+    "pt-pt": dict(repo="joserui/tiny-voca-pt-pt", rev="faba20309ed835125782d9fd72f70de0c0da9a63", language="pt", locale="pt-PT",
+        name="Português (Portugal): tiny-voca-pt-pt 2.1", license="Apache-2.0 (pronunciation tables: MPL-1.1)", frontend="fork:pt_pt",
+        files={"onnx/tiny-voca-pt-pt-2.1.onnx": "model.onnx", "onnx/tiny-voca-pt-pt-2.1.json": "model.json"},
+        voices=[["pt-pt-F07", "Português europeu, feminina (F07)", "female", 0], ["pt-pt-M02", "Português europeu, masculina (M02)", "male", 1]]),
+    # German, Italian, Gujarati, Hebrew, Chinese: published on GitHub
+    "de-tinyvoca": dict(repo="github.com/marselnenaj/tiny-voca-de", rev="v0.2.0", language="de", locale="de-DE",
+        name="Deutsch: tiny-voca-de", license="Apache-2.0", frontend="fork:de",
+        files={GH + "marselnenaj/tiny-voca-de/releases/download/v0.2.0/tiny-voca-de.onnx": "model.onnx",
+               GH + "marselnenaj/tiny-voca-de/releases/download/v0.2.0/tiny-voca-de.json": "model.json"},
+        voices=[["de-F", "Deutsch, weiblich (DE-F)", "female", 0], ["de-M", "Deutsch, männlich (DE-M)", "male", 1]]),
+    "it-vocina": dict(repo="github.com/OfficinePixel/vocina", rev="v1.0", language="it", locale="it-IT",
+        name="Italiano: vocina", license="Apache-2.0", frontend="fork:it",
+        files={GH + "OfficinePixel/vocina/releases/download/v1.0/vocina.onnx": "model.onnx",
+               GH + "OfficinePixel/vocina/releases/download/v1.0/vocina.json": "model.json"},
+        voices=[["it-I1", "Italiano, I1", "female", 0], ["it-I2", "Italiano, I2", "male", 1]]),
+    "gu-voca": dict(repo="github.com/YashDayani/gujarati-tts", rev="9d191b27f5eaf5725567ababcee67a32e55ed882", language="gu", locale="gu-IN",
+        name="ગુજરાતી: gujarati-voca, 3 styles", license="CC-BY-SA-4.0", frontend="fork:gu",
+        files={RAW + "YashDayani/gujarati-tts/9d191b27f5eaf5725567ababcee67a32e55ed882/models/gujarati-voca.onnx": "model.onnx",
+               RAW + "YashDayani/gujarati-tts/9d191b27f5eaf5725567ababcee67a32e55ed882/models/gujarati-voca.json": "model.json"},
+        voices=[["gu-neutral", "ગુજરાતી, neutral", "unknown", 0], ["gu-happy", "ગુજરાતી, happy", "unknown", 1], ["gu-serious", "ગુજરાતી, serious", "unknown", 2]]),
+    "he-g2p": dict(repo="renikud/renikud", rev="a59c632c8cbac0f8c63f298cad77ef3a3a2547c9", hidden=True, language="he", locale="he-IL",
+        name="Hebrew reading model (renikud)", license="CC-BY-4.0 (renikud)", files={"model.onnx": "model.onnx"}),
+    "he-tinyvoca": dict(repo="github.com/buzagloidan/tiny-voca-he", rev="fdc9b3080984c94768239989391fbaddcf9b5519", requires=["he-g2p"],
+        language="he", locale="he-IL", name="עברית: tiny-voca-he", license="Apache-2.0 (reading model: CC-BY-4.0, renikud)", frontend="fork:he",
+        files={RAW + "buzagloidan/tiny-voca-he/fdc9b3080984c94768239989391fbaddcf9b5519/models/he-v3/tiny-voca-he.onnx": "model.onnx",
+               RAW + "buzagloidan/tiny-voca-he/fdc9b3080984c94768239989391fbaddcf9b5519/models/he-v3/tiny-voca-he.json": "model.json"},
+        voices=[["he-AH", "עברית (AH)", "male", 0]]),
+    "zh-qora": dict(repo="github.com/ValueMoonLab/qora-voca-zh", rev="3e17dceb552f00c7cd7c5bcd4b9ff748466ceafa", language="zh", locale="zh-CN",
+        name="中文: qora-voca-zh", license="Apache-2.0", frontend="fork:zh",
+        files={RAW + "ValueMoonLab/qora-voca-zh/3e17dceb552f00c7cd7c5bcd4b9ff748466ceafa/release/onnx/model.onnx": "model.onnx",
+               RAW + "ValueMoonLab/qora-voca-zh/3e17dceb552f00c7cd7c5bcd4b9ff748466ceafa/release/onnx/model.json": "model.json"},
+        voices=[["zh-F2", "中文，女声 (F2)", "female", 0], ["zh-M2", "中文，男声 (M2)", "male", 1], ["zh-M3", "中文，男声 (M3)", "male", 2]]),
+    "mg-voca": dict(repo="darioooooo0o/malagasy-tts-mgvoca", rev="9474e447c0a9b63b44fea19e833f2999038738bf", language="mg", locale="mg-MG",
+        name="Malagasy: mgvoca", license="Apache-2.0", frontend="fork:mg",
+        files={"onnx/mgvoca.onnx": "model.onnx", "onnx/mgvoca.json": "model.json"},
+        voices=[["mg-F", "Malagasy, vehivavy (F)", "female", 0], ["mg-M", "Malagasy, lehilahy (M)", "male", 1]]),
+    "sw-tinyvoca": dict(repo="adoamesh/tiny-voca-swahili", rev="e1b97760bc6897b2dd6aae4cacd350197bc0ee85", language="sw", locale="sw-KE",
+        name="Kiswahili: tiny-voca-swahili, 7 voices", license="CC-BY-SA-4.0", frontend="fork:sw",
+        files={"swahili.onnx": "model.onnx", "metadata.json": "model.json"},
+        voices=[[f"sw-{n}", f"Kiswahili, {n}", "male" if i == 3 else "female", i] for i, n in enumerate((1, 2, 3, 4, 5, 6, 8))]),
+    # Persian: the reading model (Tiny Ava's own, from its Android app), then the voices
+    "fa-g2p": dict(repo="github.com/mallahyari/tiny-ava", rev="188fd27c7df8a3672f06ccc172885916256b87e6", hidden=True, language="fa", locale="fa-IR",
+        name="Persian reading model (Tiny Ava)", license="MIT",
+        files={RAW + "mallahyari/tiny-ava/188fd27c7df8a3672f06ccc172885916256b87e6/android-app/app/src/main/assets/models/g2p_encoder.onnx": "g2p_encoder.onnx",
+               RAW + "mallahyari/tiny-ava/188fd27c7df8a3672f06ccc172885916256b87e6/android-app/app/src/main/assets/models/g2p_decoder.onnx": "g2p_decoder.onnx"}),
+    "fa-ava": dict(repo="mehdi-hf/tiny-ava", rev="3640815e1b1b428421b48f4a4b760e678f27dd39", requires=["fa-g2p"], language="fa", locale="fa-IR",
+        name="فارسی: Tiny Ava v2", license="CC-BY-4.0. Powered by tiny-ava (Mehdi Allahyari / OncillaAI)", frontend="fork:fa",
+        files={"onnx/tiny-ava-v2.onnx": "model.onnx", "onnx/tiny-ava-v2.json": "model.json"},
+        voices=[["fa-parisa", "فارسی، پریسا", "female", 0], ["fa-mana", "فارسی، مانا", "female", 2]]),
+    # Vietnamese, Korean, Japanese: one project, with inputs of its own (Engine.runTonal)
+    "vi-pocket": dict(repo="datmt24/pocket-voices", rev="b42bb3d1bd2a88185d1d06e3476966f345a56619", language="vi", locale="vi-VN",
+        name="Tiếng Việt: tiny-voca-vi 0.2.4", license="Apache-2.0", frontend="fork:vi",
+        files={"onnx/vi/tiny-voca-vi-v0.2.4-hnvocos-fp16.onnx": "model.onnx"},
+        voices=[["vi-male", "Tiếng Việt, nam", "male", 0], ["vi-female", "Tiếng Việt, nữ", "female", 1]]),
+    "ko-pocket": dict(repo="datmt24/pocket-voices", rev="b42bb3d1bd2a88185d1d06e3476966f345a56619", language="ko", locale="ko-KR",
+        name="한국어: pocket-voices", license="Apache-2.0", frontend="fork:ko", files={"onnx/ko/model_fp16.onnx": "model.onnx"},
+        voices=[["ko-female", "한국어, 여성 (female-2)", "female", 1], ["ko-male", "한국어, 남성 (male-3)", "male", 0]]),
+    "ja-pocket": dict(repo="datmt24/pocket-voices", rev="b42bb3d1bd2a88185d1d06e3476966f345a56619", language="ja", locale="ja-JP",
+        name="日本語: pocket-voices", license="Apache-2.0", frontend="fork:ja", gain=2.0, files={"onnx/ja/model_fp16.onnx": "model.onnx"},
+        voices=[["ja-female", "日本語、女性 (female-3)", "female", 1], ["ja-male", "日本語、男性 (male-6)", "male", 0]]),
+    # Published by their authors as PyTorch weights only: converted to ONNX, unchanged otherwise, on the "voices" branch
+    "uz-tinyvoca": dict(repo="Inomjonov/tiny-voca-uzbek-navoiy", rev=CONVERTED, language="uz", locale="uz-UZ",
+        name="Oʻzbekcha: tiny-voca-uzbek-navoiy", license="Apache-2.0", frontend="fork:uz",
+        files=own(CONVERTED, "uz-tinyvoca"),
+        voices=[["uz-M2", "Oʻzbekcha, erkak", "male", 0]]),
+    "el-tinyvoca": dict(repo="ComputationalLinguisticsPlatform/tiny-voca-gr", rev=CONVERTED, language="el", locale="el-GR",
+        name="Ελληνικά: tiny-voca-gr", license="CC-BY-4.0", frontend="fork:el",
+        files=own(CONVERTED, "el-tinyvoca"),
+        voices=[["el-F", "Ελληνικά, γυναίκα", "female", 1], ["el-M", "Ελληνικά, άνδρας", "male", 0]]),
+    "pl-mikolai": dict(repo="cpral/MikolAI-Tyci-Tyci-4.53M-0.3-Polish-PL-TTS", rev=CONVERTED, language="pl", locale="pl-PL",
+        name="Polski: MikołAI Tyci Tyci 0.3", license="OpenMDW-1.1", frontend="fork:pl",
+        files=own(CONVERTED, "pl-mikolai"),
+        voices=[["pl-poziomka", "Polski, poziomka", "male", 0]]),
+    "ur-tinyvoca": dict(repo="oddadmix/tiny-voca-urdu", rev=CONVERTED, language="ur", locale="ur-PK",
+        name="اردو: tiny-voca-urdu", license="Apache-2.0", frontend="fork:ur",
+        files=own(CONVERTED, "ur-tinyvoca"),
+        voices=[["ur-F", "اردو، خاتون", "female", 1], ["ur-M", "اردو، مرد", "male", 0]]),
+    "hi-tinyvoca": dict(repo="RL10x/tiny-voca-hindi-5m", rev=CONVERTED, language="hi", locale="hi-IN",
+        name="हिन्दी: tiny-voca-hindi-5m, 8 styles", license="CC-BY-4.0", frontend="fork:hi",
+        files=own(CONVERTED, "hi-tinyvoca"),
+        voices=[["hi-neutral", "हिन्दी, neutral", "female", 0], ["hi-conv", "हिन्दी, conv", "female", 1], ["hi-happy", "हिन्दी, happy", "female", 2], ["hi-sad", "हिन्दी, sad", "female", 3], ["hi-anger", "हिन्दी, anger", "female", 4], ["hi-fear", "हिन्दी, fear", "female", 5], ["hi-surprise", "हिन्दी, surprise", "female", 6], ["hi-disgust", "हिन्दी, disgust", "female", 7]]),
+    "te-tinyvoca": dict(repo="JaiJaya/telugu-tiny-voca", rev=CONVERTED, language="te", locale="te-IN",
+        name="తెలుగు: telugu-tiny-voca", license="Apache-2.0", frontend="fork:te",
+        files=own(CONVERTED, "te-tinyvoca"),
+        voices=[["te-F", "తెలుగు, స్త్రీ", "female", 0], ["te-M", "తెలుగు, పురుషుడు", "male", 1]]),
+    # Kazakh: fine-tuned from tiny-voca-ru on ISSAI's KazakhTTS
+    "kk-tinyvoca": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=KAZAKH, language="kk", locale="kk-KZ",
+        name="Қазақша: tiny-voca-kk (F, M)", license="CC-BY-4.0 (recordings: ISSAI KazakhTTS)", frontend="kk", files=own(KAZAKH, "kk-tinyvoca"),
+        gain=4.5,  # its speech is that much quieter than the other voices'
+        voices=[["kk-F", "Қазақша, әйел", "female", 0], ["kk-M", "Қазақша, ер", "male", 1]]),
 }

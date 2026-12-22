@@ -51,15 +51,21 @@ for d in dizione tiny_voca_ru tiny_vanya phonemizer attr attrs segments joblib c
 	rm -rf $PY/$d; cp -r $LIB/$d $PY/
 done
 cp $LIB/typing_extensions.py $PY/
-rm -rf $PY/*.dist-info; cp -r $LIB/{attrs,cloudpickle,dizione,espeakng_loader,joblib,num2words,phonemizer_fork,tiny_vanya,tiny_voca_ru,typing_extensions}-*.dist-info $PY/
-rm -rf $PY/tvf/frontends; cp -r $ADDON/synthDrivers/_tinyVocaFast/frontends $PY/tvf/
+for d in attrs cloudpickle dizione espeakng_loader joblib num2words phonemizer_fork tiny_vanya tiny_voca_ru typing_extensions; do
+	rm -rf $PY/$d-*.dist-info; cp -r $LIB/$d-*.dist-info $PY/
+done
+# only the add-on's own language folders: the repository has more, and its own list of them (__init__.py, SOURCES.md)
+for d in $ADDON/synthDrivers/_tinyVocaFast/frontends/*/; do
+	d=$(basename "$d"); [ "$d" = __pycache__ ] && continue
+	rm -rf $PY/tvf/frontends/$d; cp -r $ADDON/synthDrivers/_tinyVocaFast/frontends/$d $PY/tvf/frontends/
+done
 find $PY -name __pycache__ -prune -exec rm -rf {} +
 # training, export and test code is never run by the app: leave it out (less code to trust)
 (cd $PY/tiny_vanya && rm -f align.py annotate.py asr.py assets.py corpus.py data.py dump_mels.py evaluate.py export.py \
 	export_coreml.py infer.py onnx_infer.py parallel.py prepare.py refine.py teacher.py train.py train_vocoder.py losses.py \
-	model.py vocoder.py journal.py)
+	model.py vocoder.py)  # journal.py stays: bilingual.py imports it
 (cd $PY/tiny_voca_ru && rm -f checkpoint.py export.py infer.py model.py)
-rm -rf $PY/joblib/test $PY/joblib/_dask.py $PY/dizione/__main__.py $PY/phonemizer/main.py
+rm -rf $PY/joblib/test $PY/joblib/_dask.py $PY/phonemizer/main.py
 rm -rf $MAIN/assets/espeak; mkdir -p $MAIN/assets/espeak; cp -r $LIB/espeakng_loader/espeak-ng-data $MAIN/assets/espeak/
 # Catalog: the add-on's public packages (its local test voices are left out) and extra_catalog.json
 python3 scripts/make_catalog.py $ADDON/synthDrivers/_tinyVocaFast/catalog.json $MAIN/assets/catalog.json
@@ -93,15 +99,16 @@ fi
 if [ "${DICTIONARIES:-}" = 1 ]; then python3 scripts/make_dictionaries.py; fi
 
 # Samples: one sentence per speaker, spoken by the add-on's engine (needs the add-on and a Python with
-# onnxruntime: VENV_PYTHON). Without them the samples in the repository are kept.
+# onnxruntime: VENV_PYTHON). The app plays the published ones: commit build/samples to
+# the "voices" branch, then set SAMPLES_COMMIT in extra_packages.py and run scripts/pin_samples.py.
 if [ -n "${VENV_PYTHON:-}" ]; then
 	[ -d "$ADDON" ] || { echo "VENV_PYTHON: making samples needs the add-on at $ADDON"; exit 1; }
 	TINY_VOCA_FAST_DATA=$PWD/build/voices "$VENV_PYTHON" scripts/make_samples.py $MAIN/assets/catalog.json build/samples-wav scripts/sentences.json
-	mkdir -p $MAIN/assets/samples
-	for f in build/samples-wav/*.wav; do ffmpeg -loglevel error -y -i "$f" -c:a libopus -b:a 32k $MAIN/assets/samples/$(basename "${f%.wav}").ogg; done
+	mkdir -p build/samples
+	for f in build/samples-wav/*.wav; do ffmpeg -loglevel error -y -i "$f" -map_metadata -1 -c:a libopus -b:a 32k build/samples/$(basename "${f%.wav}").ogg; done
 fi
 
-./gradlew --no-daemon -q assembleRelease -Pabi=$ABI
+./gradlew --no-daemon -q testDebugUnitTest assembleRelease -Pabi=$ABI
 VERSION=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
 mkdir -p dist
 OUT=dist/TinyVocaFast-$VERSION-${ABI%%-*}.apk

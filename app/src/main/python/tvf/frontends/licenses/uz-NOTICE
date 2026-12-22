@@ -1,0 +1,7 @@
+Uzbek tiny-voca, Navoiy-synthetic-data experiment, 2026, Inomjonov.
+Based on tiny-voca by Muhammed Nazeem, Apache-2.0.
+https://github.com/n4ze3m/tiny-voca
+Modified for a single Uzbek speaker, Uzbek phonemes and alignment, and a smaller training batch.
+Uzbek number/text normalization is from Aisha AI Navoiy TTS, Apache-2.0.
+Teacher-generated training audio: aisha-org/navoiy-tts, based on FunAudioLLM/CosyVoice2-0.5B.
+See licenses/ for the teacher notices and training-text attribution.

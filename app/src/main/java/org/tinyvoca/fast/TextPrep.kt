@@ -23,9 +23,13 @@ object TextPrep {
         Triple(0x3400, 0x4DBF, "Han"), Triple(0x4E00, 0x9FFF, "Han"), Triple(0xF900, 0xFAFF, "Han"), Triple(0x20000, 0x2FA1F, "Han"),
     ).sortedBy { it.first }
 
+    /** Not a script: Kazakh text, which is written in Cyrillic but read by a voice of its own ([kazakhWords]). */
+    const val KAZAKH = "Kazakh"
+
     /** Languages written in each script, most likely first. */
     val SCRIPT_LANGUAGES: Map<String, List<String>> = linkedMapOf(
-        "Latin" to listOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "vi", "pl", "cs", "da", "sv", "fi", "id", "sw", "lg", "uz"),
+        "Latin" to listOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "vi", "pl", "cs", "da", "sv", "fi", "id", "sw", "lg", "uz", "mg"),
+        KAZAKH to listOf("kk"),
         "Cyrillic" to listOf("ru", "uk", "be", "bg", "sr", "mk", "kk", "ky", "mn"), "Greek" to listOf("el"), "Armenian" to listOf("hy"),
         "Hebrew" to listOf("he"), "Arabic" to listOf("ar", "fa", "ur"), "Syriac" to listOf("syr"), "Thaana" to listOf("dv"),
         "Devanagari" to listOf("hi", "mr", "ne", "sa"), "Bengali" to listOf("bn"), "Gurmukhi" to listOf("pa"), "Gujarati" to listOf("gu"),
@@ -87,22 +91,64 @@ object TextPrep {
         return parts.map { it.first to it.second.toString() }
     }
 
+    private const val KAZAKH_LETTERS = "әғқңөұүһіӘҒҚҢӨҰҮҺІ"
+    /** Russian words that are not Kazakh ones too (as "он", "не", "да" and "от" are). */
+    private val RUSSIAN_WORDS = ("и в на что это с я как по к из за для но вы мы они она его её был была было были есть так или " +
+        "уже если только привет спасибо мне меня вас нас вам нам можно нет где когда при до под над чтобы").split(' ').toSet()
+    private val RUSSIAN_ENDING = Regex(".{2,}(ться|ть|ого|его|ый|ая|ые|ешь|ишь|ает|ют)")
+
+    /**
+     * For each word, whether it is Kazakh. A sentence is Kazakh when more than a third of its Cyrillic words
+     * have a letter Russian lacks; one that says neither (no such letters, nothing clearly Russian) goes with
+     * `byDefault` or the sentence before it. In other sentences only the words with those letters are.
+     */
+    fun kazakhWords(text: String, words: List<MatchResult>, byDefault: Boolean): BooleanArray {
+        val out = BooleanArray(words.size)
+        var previous = byDefault
+        var start = 0
+        for (i in words.indices) {
+            val last = i == words.lastIndex
+            val ends = last || words[i].value.trimEnd('"', '\'', '»', '”', ')').lastOrNull().let { it != null && it in ".!?…" } ||
+                '\n' in text.substring(words[i].range.last + 1, words[i + 1].range.first)
+            if (!ends) continue
+            val cyrillic = (start..i).filter { wordScript(words[it].value) == "Cyrillic" }
+            val marked = cyrillic.count { n -> words[n].value.any { it in KAZAKH_LETTERS } }
+            val russian = cyrillic.any { n ->
+                val w = words[n].value.lowercase().trim { !it.isLetter() }
+                w in RUSSIAN_WORDS || RUSSIAN_ENDING.matches(w)
+            }
+            val whole = when {
+                cyrillic.isEmpty() -> previous
+                marked * 3 > cyrillic.size && !(russian && marked * 2 < cyrillic.size) -> true
+                russian -> false
+                else -> byDefault || previous
+            }
+            for (n in cyrillic) out[n] = whole || words[n].value.any { it in KAZAKH_LETTERS }
+            previous = whole
+            start = i + 1
+        }
+        return out
+    }
+
     /**
      * Mixed text as runs of one script each, as (script or null, text). Words without letters
      * (numbers, symbols) join the next word, so "2 раза" goes with the Russian and "page 2" with the
-     * English; at the end of the text they join the run before them.
+     * English; at the end of the text they join the run before them. `kazakh`: null leaves Kazakh in
+     * "Cyrillic"; otherwise it is told apart as [KAZAKH], and is what unclear text is taken for or not.
      */
-    fun splitByScript(text: String, sameVoice: (String?, String?) -> Boolean): List<Pair<String?, String>> {
+    fun splitByScript(text: String, kazakh: Boolean? = null, sameVoice: (String?, String?) -> Boolean): List<Pair<String?, String>> {
         val runs = ArrayList<Pair<String?, StringBuilder>>()
         val pending = StringBuilder()
         var position = 0
-        for (m in WORD.findAll(text)) {
+        val words = WORD.findAll(text).toList()
+        val kazakhWords = if (kazakh != null) kazakhWords(text, words, kazakh) else null
+        for ((n, m) in words.withIndex()) {
             val before = text.substring(position, m.range.first)  // the spaces before the word
             position = m.range.last + 1
             // A word that mixes alphabets ("aа", "Wi-Фи") is split where the alphabet changes.
             for ((i, part) in scriptParts(m.value).withIndex()) {
                 val piece = if (i == 0) before + part.second else part.second
-                val script = part.first
+                val script = if (part.first == "Cyrillic" && kazakhWords?.get(n) == true) KAZAKH else part.first
                 if (script == null) {
                     pending.append(piece)
                     continue
@@ -120,7 +166,6 @@ object TextPrep {
         return runs.map { it.first to it.second.toString().trim() }.filter { it.second.isNotEmpty() }
     }
 
-    /** Text split after any of `symbols` (and at line breaks), so each piece is spoken as soon as it is ready. */
     /**
      * The first piece cut at its first clause mark (, ; : —) when it is long: the model takes time in
      * proportion to the length of a piece, and the first piece is what is waited for. The mark stays with
@@ -143,6 +188,19 @@ object TextPrep {
         return pieces
     }
 
+    private val SHORT_FORMS = ("mr mrs ms dr prof st no vs ул им стр рис тел кв тыс руб коп др пр см напр проф").split(' ').toSet()
+
+    /** Is the stop at the end of `text` that of an initial or a short form ("А. С. Пушкин", "ул. Абая", "Dr. Smith")? */
+    private fun endsShortForm(text: CharSequence): Boolean {
+        if (!text.endsWith('.')) return false
+        val word = text.dropLast(1).takeLastWhile { it.isLetter() }.toString()
+        return word.length == 1 || word.lowercase() in SHORT_FORMS
+    }
+
+    /**
+     * Text split after any of `symbols` (and at line breaks), so each piece is spoken as soon as it is ready.
+     * A short form stays with the word it belongs to: alone, "г." is no word and "С." is hardly heard.
+     */
     fun splitSentences(text: String, symbols: String): List<String> {
         val out = ArrayList<String>()
         val current = StringBuilder()
@@ -151,7 +209,7 @@ object TextPrep {
             val c = text[i]
             current.append(c)
             val atBreak = c == '\n' || (c in symbols && (i + 1 == text.length || text[i + 1].isWhitespace()))
-            if (atBreak) {
+            if (atBreak && !(c == '.' && i + 1 < text.length && text[i + 1] != '\n' && endsShortForm(current))) {
                 // keep runs of closing marks ("?!", "...") with their sentence
                 while (i + 1 < text.length && text[i + 1] in symbols) { i++; current.append(text[i]) }
                 if (current.isNotBlank()) out += current.toString().trim()
@@ -163,13 +221,59 @@ object TextPrep {
         return out
     }
 
+    // ---- letters voices do not know ----
+
+    private const val SMALL_CAPITALS = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ"
+    private const val THEIR_LETTERS = "abcdefghijklmnopqrstuvwyz"
+
+    /**
+     * Decorated letters and digits (𝓱𝓮𝓵𝓵𝓸, ｆｕｌｌ, ʜᴇʟʟᴏ, 🅗, ①, ligatures) as the plain ones they stand for: front ends
+     * leave them out. Invisible marks inside words (soft hyphens, zero-width spaces) are taken out.
+     */
+    fun plainLetters(text: String): String {
+        if (text.none { it.code == 0xAD || it.code > 0x1CFF || it in SMALL_CAPITALS }) return text
+        val out = StringBuilder(text.length)
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            i += Character.charCount(cp)
+            val small = if (cp < 0x10000) SMALL_CAPITALS.indexOf(cp.toChar()) else -1
+            when {
+                cp == 0xAD || cp == 0x200B || cp == 0x2060 || cp == 0xFEFF -> {}
+                small >= 0 && cp > 0x024F -> out.append(THEIR_LETTERS[small])
+                cp in 0x2460..0x2473 -> out.append(' ').append(cp - 0x245F).append(' ')
+                cp in 0x1D400..0x1D7FF || cp in 0xFF01..0xFF5E || cp in 0xFF66..0xFF9F || cp in 0xFB00..0xFB06 || cp in 0x24B6..0x24E9 ||
+                    cp in 0x2100..0x214F && Character.isLetter(cp) ->
+                    out.append(java.text.Normalizer.normalize(String(Character.toChars(cp)), java.text.Normalizer.Form.NFKC))
+                cp in 0x1F130..0x1F149 -> out.append('A' + (cp - 0x1F130))
+                cp in 0x1F150..0x1F169 -> out.append('A' + (cp - 0x1F150))
+                else -> out.appendCodePoint(cp)
+            }
+        }
+        return out.toString()
+    }
+
+    /** The words of `text` with letters of another alphabet than `script` (a voice's own). */
+    fun foreignWords(text: String, script: String?): List<String> {
+        val own = if (script == KAZAKH) "Cyrillic" else script
+        val also = if (own == "Kana") "Han" else null  // Japanese is written in both
+        return WORD.findAll(text).map { it.value.trim { c -> !c.isLetterOrDigit() } }
+            .filter { w -> wordScript(w).let { it != null && it != own && it != also } }.distinct().toList()
+    }
+
+    /** `words` in `text` as `to` gives them. */
+    fun replaceWords(text: String, words: Set<String>, to: (String) -> String): String =
+        if (words.isEmpty()) text else WORD.replace(text) { m ->
+            val word = m.value.trim { c -> !c.isLetterOrDigit() }
+            if (word in words) m.value.replace(word, to(word)) else m.value
+        }
+
     // ---- emoji ----
 
     private val names = ConcurrentHashMap<String, Map<String, String>>()
-    private var longest = 1
 
     /** CLDR names of emoji in `language` (English if the app has none for it). */
-    private fun emojiNames(context: Context, language: String): Map<String, String> = names.getOrPut(language) {
+    fun emojiNames(context: Context, language: String): Map<String, String> = names.getOrPut(language) {
         val file = if (context.assets.list("emoji")?.contains("$language.tsv") == true) "emoji/$language.tsv" else "emoji/en.tsv"
         val map = HashMap<String, String>()
         context.assets.open(file).bufferedReader().useLines { lines ->
@@ -178,7 +282,6 @@ object TextPrep {
                 if (tab > 0) {
                     val key = line.substring(0, tab)
                     map[key] = line.substring(tab + 1)
-                    longest = maxOf(longest, key.length)
                 }
             }
         }
@@ -191,16 +294,23 @@ object TextPrep {
     private fun looksLikeEmoji(cp: Int): Boolean =
         cp in 0x1F000..0x1FAFF || cp in 0x2600..0x27BF || cp in 0x2B00..0x2BFF || cp in 0x1F1E6..0x1F1FF
 
-    /** Emoji replaced by their names (read = true) or taken out (read = false). */
-    fun emoji(context: Context, text: String, language: String, read: Boolean): String {
-        if (text.none { it.isSurrogate() || it.code in 0x2600..0x2BFF || it.code == 0xFE0F }) return text
-        val table = emojiNames(context, language)
+    /**
+     * Emoji replaced by their names (read = true) or taken out (read = false). Signs that are not emoji (— → ≠) stay as
+     * they are; those that look like emoji but have no name (✓) are taken out, or kept too if `keepSigns`.
+     */
+    fun emoji(context: Context, text: String, language: String, read: Boolean, keepSigns: Boolean = false): String {
+        if (text.none { it.isSurrogate() || it.code in 0x2300..0x23FF || it.code in 0x2600..0x2BFF || it.code == 0xFE0F || it.code == 0x20E3 }) return text
+        return emoji(text, emojiNames(context, language), read, keepSigns)
+    }
+
+    fun emoji(text: String, table: Map<String, String>, read: Boolean, keepSigns: Boolean): String {
+        val longest = table.keys.maxOfOrNull { it.length } ?: 1
         val out = StringBuilder()
         var i = 0
         while (i < text.length) {
             val first = text.codePointAt(i)
             val next = if (i + Character.charCount(first) < text.length) text[i + Character.charCount(first)].code else 0
-            val candidateStart = looksLikeEmoji(first) || first in 0x2000..0x33FF ||
+            val candidateStart = looksLikeEmoji(first) || first in 0x2300..0x23FF || first in 0x2000..0x33FF && next == 0xFE0F ||
                 ((first.toChar().isDigit() || first == '#'.code || first == '*'.code) && (next == 0xFE0F || next == 0x20E3))
             if (!candidateStart) {
                 out.appendCodePoint(first)
@@ -229,7 +339,7 @@ object TextPrep {
                 continue
             }
             val cp = text.codePointAt(i)
-            if (!isEmojiPart(cp) && !looksLikeEmoji(cp)) out.appendCodePoint(cp)
+            if (!isEmojiPart(cp) && (!looksLikeEmoji(cp) || keepSigns && cp < 0x10000)) out.appendCodePoint(cp)
             i += Character.charCount(cp)
         }
         return out.toString()

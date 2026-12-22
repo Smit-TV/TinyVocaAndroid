@@ -1,0 +1,100 @@
+!	ponto de exclamação	all
+"	aspas	all
+#	cerquilha	some
+$	dólar	some
+%	porcentagem	some
+&	ampersand	some
+'	apóstrofo da máquina de escrever	all
+(	parêntese de abertura	all
+)	parêntese de fechamento	all
+*	asterisco	some
++	sinal de mais	some
+,	vírgula	all
+-	hífen	all
+.	ponto final	all
+/	barra	some
+:	dois pontos	all
+;	ponto e vírgula	all
+<	menor que	some
+=	igual	some
+>	maior que	some
+?	ponto de interrogação	all
+@	arroba	some
+[	colchete quadrado de abertura	all
+\	barra inversa	some
+]	colchete quadrado de fechamento	all
+^	acento circunflexo	some
+_	traço baixo	some
+`	acento grave	some
+{	chave de abertura	all
+|	linha vertical	some
+}	chave de fechamento	all
+~	til	some
+¡	ponto de exclamação invertido	some
+¢	centavo	some
+£	libra	some
+¥	iene	some
+§	seção	some
+¨	trema	some
+©	símbolo de copyright	some
+«	aspas em linha para a esquerda	all
+¬	negação	some
+®	símbolo de registrado	some
+°	grau	some
+±	mais ou menos	some
+´	acento agudo	some
+¶	pé de mosca	some
+·	ponto mediano	all
+»	aspas em linha para a direita	all
+¿	ponto de interrogação invertido	some
+×	símbolo de multiplicação	some
+÷	sinal de divisão	some
+،	vírgula árabe	all
+؛	ponto e vírgula árabe	all
+؟	ponto de interrogação árabe	all
+‐	traço de união	all
+–	meia-risca	all
+—	travessão	all
+―	barra horizontal	all
+‘	apóstrofo esquerdo	all
+’	apóstrofo direito	all
+‚	apóstrofo inferior direito	all
+“	aspas esquerdas	all
+”	aspas direitas	all
+„	aspas inferiores direitas	all
+†	obelisco	some
+‡	obelisco duplo	some
+•	ponto lista	some
+…	reticências	all
+‧	ponto de hifenização	some
+‰	por mil	some
+′	plica	some
+″	plica dupla	some
+‴	plica tripla	some
+‸	circunflexo	some
+※	marca de referência	some
+‼	dupla exclamação	some
+‽	interrobangue	some
+‾	linha superior	some
+⁂	asterismo	some
+⁄	barra de fração	some
+⁉	exclamação com interrogação	some
+⁻	menos sobrescrito	some
+₢	cruzeiros	some
+₣	franco francês	some
+₤	lira	some
+₥	mill	some
+₨	rupia	some
+₩	won	some
+€	euro	some
+₰	centavo alemão	some
+₱	peso	some
+₳	austral	some
+₶	livre tournois	some
+₷	spesmilo	some
+₹	rupia indiana	some
+₽	rublo	some
+₿	bitcoin	some
+№	número	some
+℗	símbolo de direitos autorais de fonograma	some
+™	símbolo de marca registrada	some

@@ -1,0 +1,14 @@
+tiny-voca Kiswahili (55k)
+
+The model weights, the PyTorch checkpoint and the demo script in this
+repository are licensed under Creative Commons Attribution-ShareAlike 4.0
+International (CC-BY-SA-4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The weights are trained on google/WaxalNLP (swa_tts), which is itself
+CC-BY-SA-4.0, hence the share-alike terms:
+https://huggingface.co/datasets/google/WaxalNLP
+
+Attribution: "tiny-voca Kiswahili", built on the tiny-voca architecture and
+training recipe by Nazeem (n4ze3m), Apache-2.0:
+https://github.com/n4ze3m/tiny-voca

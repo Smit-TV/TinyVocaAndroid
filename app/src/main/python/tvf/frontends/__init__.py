@@ -31,7 +31,30 @@ FORKS = {
 	"tr": {},
 	"si": {"TINY_VOCA_LANGUAGE": "si", "TINY_VOCA_FRONTEND": "espeak"},
 	"lg": {"TINY_VOCA_FRONTEND": "lug"},
+	# Tiny Voca Fast for Android: more languages (SOURCES.md). A folder with adapter.py is used through it.
+	"pt_br": {},
+	"pt_pt": {"TINY_VOCA_FRONTEND": "pt"},
+	"de": {"TINY_VOCA_FRONTEND": "de", "TINY_VOCA_DE_REVISION": "3"},
+	"it": {},
+	"gu": {"TINY_VOCA_FRONTEND": "gujarati"},
+	"mg": {},
+	"he": {"TINY_VOCA_FRONTEND": "renikud"},
+	"zh": {},
+	"sw": {},
+	"fa": {},
+	"vi": {},
+	"ko": {},
+	"ja": {},
+	"uz": {},
+	"ur": {},
+	"el": {"TINY_VOCA_FRONTEND": "espeak"},
+	"hi": {},
+	"te": {},
+	"pl": {"TINY_VOCA_FRONTEND": "wymowa"},
 }
+
+#: the folders whose adapter.py is what api.py uses
+ADAPTED = {"pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl"}
 
 
 def load(folder: str):
@@ -49,14 +72,16 @@ def load(folder: str):
 		saved = {name: os.environ.get(name) for name in env}
 		os.environ.update(env)
 		try:
-			module = importlib.import_module(package + ".text")
+			module = importlib.import_module(package + (".adapter" if folder in ADAPTED else ".text"))
 		finally:
 			for name, value in saved.items():
 				if value is None:
 					os.environ.pop(name, None)
 				else:
 					os.environ[name] = value
-		module.subprocess = espeakcli.subprocess
-		module.shutil = espeakcli.shutil
+		text = sys.modules.get(package + ".text")
+		if hasattr(text, "subprocess"):
+			text.subprocess = espeakcli.subprocess
+			text.shutil = espeakcli.shutil
 		_loaded[folder] = module
 		return module

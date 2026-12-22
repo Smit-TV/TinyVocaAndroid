@@ -1,0 +1,100 @@
+!	dấu chấm than	all
+"	dấu ngoặc kép	all
+#	dấu thăng	some
+$	đô la	some
+%	phần trăm	some
+&	dấu và	some
+'	dấu móc lửng máy chữ	all
+(	dấu ngoặc đơn mở	all
+)	dấu ngoặc đơn đóng	all
+*	dấu hoa thị	some
++	dấu cộng	some
+,	dấu phẩy	all
+-	dấu gạch nối-dấu trừ	all
+.	dấu chấm	all
+/	dấu sổ chéo	some
+:	dấu hai chấm	all
+;	dấu chấm phẩy	all
+<	dấu nhỏ hơn	some
+=	dấu bằng	some
+>	dấu lớn hơn	some
+?	dấu hỏi	all
+@	a còng	some
+[	dấu ngoặc vuông mở	all
+\	dấu sổ ngược	some
+]	dấu ngoặc vuông đóng	all
+^	dấu mũ	some
+_	dấu gạch dưới	some
+`	dấu huyền	some
+{	dấu ngoặc nhọn mở	all
+|	dấu sổ thẳng	some
+}	dấu ngoặc nhọn đóng	all
+~	dấu ngã	some
+¡	dấu chấm than ngược	some
+¢	xu	some
+£	bảng Anh	some
+¥	Yên Nhật	some
+§	mục	some
+¨	dấu tách đôi	some
+©	bản quyền	some
+«	dấu ngoặc kép trái	all
+¬	dấu phủ định	some
+®	đã đăng ký	some
+°	độ	some
+±	dấu cộng trừ	some
+´	dấu sắc	some
+¶	dấu ngắt đoạn	some
+·	dấu chấm giữa dòng	all
+»	dấu ngoặc kép phải	all
+¿	dấu hỏi ngược	some
+×	biểu tượng dấu nhân	some
+÷	biểu tượng dấu chia	some
+،	dấu phẩy ả rập	all
+؛	dấu chấm phẩy ả rập	all
+؟	dấu hỏi ả rập	all
+‐	dấu gạch nối	all
+–	dấu gạch ngắn	all
+—	dấu gạch dài	all
+―	dấu gạch ngang dài	all
+‘	dấu móc lửng trái	all
+’	dấu móc lửng phải	all
+‚	dấu móc dưới phải	all
+“	dấu nháy kép trái	all
+”	dấu nháy kép phải	all
+„	dấu nháy kép dưới phải	all
+†	biểu tượng kiếm ngược	some
+‡	biểu tượng song kiếm	some
+•	dấu đầu câu	some
+…	dấu ba chấm	all
+‧	dấu chấm nối	some
+‰	phần nghìn	some
+′	dấu nháy	some
+″	dấu nháy kép	some
+‴	dấu nháy ba	some
+‸	dấu sót	some
+※	dấu tham chiếu	some
+‼	hai dấu chấm than	some
+‽	dấu hỏi than	some
+‾	đường trên đầu	some
+⁂	dấu chia văn bản	some
+⁄	dấu gạch chéo phân số	some
+⁉	dấu chấm than và dấu chấm hỏi	some
+⁻	dấu trừ trên	some
+₢	cruzeiro	some
+₣	đồng franc Pháp	some
+₤	lira	some
+₥	mill	some
+₨	rupee	some
+₩	won	some
+€	euro	some
+₰	xu Đức	some
+₱	peso	some
+₳	austral	some
+₶	đồng livre	some
+₷	đồng spesmilo	some
+₹	rupee Ấn Độ	some
+₽	rúp	some
+₿	bitcoin	some
+№	số	some
+℗	bản quyền ghi âm	some
+™	nhãn hiệu	some

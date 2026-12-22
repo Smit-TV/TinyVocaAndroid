@@ -8,6 +8,7 @@ import android.speech.tts.TextToSpeechService
 import android.speech.tts.Voice
 import android.util.Log
 import java.util.Locale
+import org.tinyvoca.fast.TextPrep.KAZAKH
 
 /**
  * The system text-to-speech engine. Its voices are the installed speakers (one Android voice each,
@@ -16,7 +17,7 @@ import java.util.Locale
  */
 class TtsService : TextToSpeechService() {
     private val app get() = App.of(this)
-    @Volatile private var stopped = false
+    private val stops = Stops()
     @Volatile private var current: Triple<String, String, String> = Triple("eng", "USA", "")
 
     override fun onCreate() {
@@ -28,7 +29,7 @@ class TtsService : TextToSpeechService() {
                 // With automatic language switching, the voices of the other alphabets are needed soon too
                 // (the engine keeps three models loaded).
                 if (app.settings.current.autoSwitch) {
-                    val others = (listOf("Latin", "Cyrillic") + app.settings.current.extraScripts)
+                    val others = (listOf("Latin", "Cyrillic", KAZAKH) + app.settings.current.extraScripts)
                         .mapNotNull { app.speech.voiceForScript(it) }.filter { it.packageId != voice?.packageId }
                         .distinctBy { it.packageId }.take(2)
                     others.forEach { app.engine.preload(it) }
@@ -62,7 +63,7 @@ class TtsService : TextToSpeechService() {
     override fun onLoadLanguage(lang: String?, country: String?, variant: String?): Int {
         val result = onIsLanguageAvailable(lang, country, variant)
         if (result >= TextToSpeech.LANG_AVAILABLE) {
-            val voice = app.speech.defaultVoice(matches(lang).first().let { app.speech.language(it) })
+            val voice = app.speech.defaultVoice(app.speech.language(matches(lang).first()), country = country)
             if (voice != null) {
                 val l = locale(voice)
                 current = Triple(runCatching { l.isO3Language }.getOrDefault(l.language),
@@ -89,19 +90,18 @@ class TtsService : TextToSpeechService() {
     override fun onGetDefaultVoiceNameFor(lang: String?, country: String?, variant: String?): String? {
         val voices = matches(lang)
         if (voices.isEmpty()) return null
-        return app.speech.defaultVoice(app.speech.language(voices.first()))?.id
+        return app.speech.defaultVoice(app.speech.language(voices.first()), country = country)?.id
     }
 
     override fun onStop() {
-        stopped = true
+        stops.ask()
     }
 
     override fun onSynthesizeText(request: SynthesisRequest, callback: SynthesisCallback) {
-        stopped = false
         val speech = app.speech
         val installed = speech.installedSpeakers()
         val voice = installed.firstOrNull { it.id == request.voiceName }
-            ?: matches(request.language).firstOrNull()?.let { speech.defaultVoice(speech.language(it), installed) }
+            ?: matches(request.language).firstOrNull()?.let { speech.defaultVoice(speech.language(it), installed, request.country) }
             ?: speech.defaultVoice(Locale.getDefault().language, installed)
             ?: installed.firstOrNull()
         if (voice == null) {
@@ -111,25 +111,51 @@ class TtsService : TextToSpeechService() {
         val text = request.charSequenceText?.toString() ?: ""
         val rate = request.speechRate / 100f
         val pitch = request.pitch / 100f
-        val volume = request.params?.getFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f) ?: 1f
         if (callback.start(Engine.SAMPLE_RATE, AudioFormat.ENCODING_PCM_16BIT, 1) != TextToSpeech.SUCCESS) return
         val max = callback.maxBufferSize
+        val phrase = stops.phrase { callback.audioAvailable(ByteArray(2), 0, 2) == TextToSpeech.SUCCESS }
         try {
-            val finished = speech.speak(text, voice, rate, pitch, volume, { stopped }) { pcm ->
+            // Android itself applies the volume an app asks for (KEY_PARAM_VOLUME), when it plays the sound
+            speech.speak(text, voice, rate, pitch, 1f, phrase::isStopped) { pcm ->
                 var off = 0
-                var ok = true
-                while (off < pcm.size && ok) {
-                    if (stopped) { ok = false; break }
+                while (off < pcm.size && !phrase.isStopped()) {
                     val n = minOf(max, pcm.size - off)
-                    ok = callback.audioAvailable(pcm, off, n) == TextToSpeech.SUCCESS
+                    if (callback.audioAvailable(pcm, off, n) != TextToSpeech.SUCCESS) phrase.stop()
                     off += n
                 }
-                ok
+                !phrase.isStopped()
             }
-            if (finished || stopped) callback.done()
+            callback.done()
         } catch (e: Exception) {
             Log.e("TinyVocaFast", "synthesis failed", e)
             callback.error(TextToSpeech.ERROR_SYNTHESIS)
+        }
+    }
+}
+
+/**
+ * Which phrase a stop is for. Android stops the phrase's callback first and calls onStop after it, from another
+ * thread: by then the next phrase may have begun, and it must not be dropped for the one before. The callback of a
+ * phrase knows if that phrase is stopped: it no longer takes sound.
+ */
+class Stops {
+    @Volatile private var asked = false
+
+    fun ask() { asked = true }
+
+    fun phrase(takesSound: () -> Boolean) = Phrase(takesSound)
+
+    inner class Phrase(private val takesSound: () -> Boolean) {
+        private var stopped = false
+
+        fun stop() { stopped = true }
+
+        fun isStopped(): Boolean {
+            if (!stopped && asked) {
+                asked = false
+                stopped = !takesSound()
+            }
+            return stopped
         }
     }
 }

@@ -14,6 +14,7 @@ android {
         targetSdk = 36
         versionCode = 11
         versionName = "1.4.4"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // -Pabi=arm64-v8a (phones) or -Pabi=x86_64 (the emulator); both by default
         ndk { abiFilters += (project.findProperty("abi") as String?)?.split(",") ?: listOf("arm64-v8a", "x86_64") }
     }
@@ -44,6 +45,8 @@ android {
     androidResources {
         // Samples are Opus and dictionaries zlib blocks already; the eSpeak data is unpacked once on first use.
         noCompress += listOf("ogg", "tvd")
+        // Android 13+: the app's own language can be chosen in the system settings, from the values-xx folders
+        generateLocaleConfig = true
     }
 }
 
@@ -56,7 +59,7 @@ chaquopy {
             install("numpy==2.6.0rc1")
         }
         // These read data files next to their modules, so they are unpacked rather than imported from the APK.
-        extractPackages("dizione", "tiny_voca_ru", "tiny_vanya", "tvf", "num2words", "segments", "phonemizer")
+        extractPackages("dizione", "tiny_voca_ru", "tiny_vanya", "tvf", "num2words", "segments", "phonemizer", "pypinyin")
     }
 }
 
@@ -72,5 +75,12 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
     implementation("androidx.datastore:datastore-preferences:1.3.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    // Runs the Korean and Japanese text front ends, which are JavaScript, away from the app and without network
+    implementation("androidx.javascriptengine:javascriptengine:1.1.1")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
+
+    // Tests only: none of this is in the app
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
 }

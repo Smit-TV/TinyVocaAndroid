@@ -1,0 +1,60 @@
+"""Emoji and symbol names from Unicode CLDR: assets/emoji/<lang>.tsv (the emoji of ru.tsv, in its order) and
+assets/symbols/<lang>.tsv (the symbols of en.tsv with their levels, then marks of the language's own).
+Usage: make_names.py lang [lang ...]. A name CLDR lacks in the language is left out."""
+import json, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ASSETS = Path(__file__).parents[1] / "app/src/main/assets"
+CLDR = "https://raw.githubusercontent.com/unicode-org/cldr-json/48.0.0/cldr-json/"
+OWN = {  # marks CLDR does not name
+    "zh": "。 句号|， 逗号|、 顿号|！ 感叹号|？ 问号|； 分号|： 冒号|「 左引号|」 右引号|《 左书名号|》 右书名号|（ 左括号|） 右括号",
+    "ja": "。 くてん|、 とうてん|！ びっくりマーク|？ はてなマーク|「 かぎかっこ|」 かぎかっことじる|『 にじゅうかぎかっこ|』 にじゅうかぎかっことじる|・ なかぐろ|（ かっこ|） かっことじる|： コロン",
+    "hi": "। पूर्ण विराम|॥ दोहरा दंड", "ur": "۔ ختمہ",
+}
+
+# also without a name in CLDR: the quote, the opening bracket and the number sign
+BASIC = {
+    "de": ("Anführungszeichen", "öffnende runde Klammer", "Nummer"),
+    "el": ("εισαγωγικά", "αριστερή παρένθεση", "αριθμός"),
+    "fa": ("علامت نقل قول", "پرانتز باز", "شماره"),
+    "gu": ("અવતરણ ચિહ્ન", "શરૂ થતો કૌંસ", "નંબર"),
+    "he": ("מירכאות", "סימן סוגריים פותח", "מספר"),
+    "hi": ("उद्धरण चिह्न", "खुला कोष्ठक", "संख्या"),
+    "it": ("virgolette", "parentesi di apertura", "numero"),
+    "ja": ("引用符", "開き括弧", "ナンバー"),
+    "ko": ("따옴표", "여는 괄호", "번호"),
+    "pl": ("cudzysłów", "nawias otwierający", "numer"),
+    "pt": ("aspas", "parêntese de abertura", "número"),
+    "sw": ("alama ya kunukuu", "fungua mabano", "nambari"),
+    "te": ("కొటేషన్ గుర్తు", "తెరిచిన కుండలీకరణము", "సంఖ్య"),
+    "ur": ("علامت اقتباس", "کھلا قوسین", "نمبر"),
+    "uz": ("qoʻshtirnoq", "ochiluvchi qavs", "raqam"),
+    "vi": ("dấu ngoặc kép", "dấu ngoặc đơn mở", "số"),
+    "zh": ("引号", "左括号", "编号"),
+}
+
+def fetch(path):
+    with urllib.request.urlopen(CLDR + path, timeout=60) as r:
+        return json.load(r)
+
+def names(lang):
+    whole = fetch(f"cldr-annotations-full/annotations/{lang}/annotations.json")["annotations"]["annotations"]
+    derived = fetch(f"cldr-annotations-derived-full/annotationsDerived/{lang}/annotations.json")["annotationsDerived"]["annotations"]
+    return {k.replace("\ufe0f", ""): v["tts"][0] for table in (derived, whole) for k, v in table.items() if v.get("tts")}
+
+def rows(file):
+    return [line.split("\t") for line in (ASSETS / file).read_text(encoding="utf-8").splitlines()]
+
+def write(lang, table):
+    table = {**dict(zip('"(№', BASIC.get(lang, ()))), **table}
+    emoji = [f"{r[0]}\t{table[r[0]]}" for r in rows("emoji/ru.tsv") if r[0] in table]
+    symbols = [f"{r[0]}\t{table[r[0]]}\t{r[2]}" for r in rows("symbols/en.tsv") if r[0] in table]
+    symbols += [f"{m.split(' ', 1)[0]}\t{m.split(' ', 1)[1]}\tall" for m in OWN.get(lang, "").split("|") if m]
+    (ASSETS / f"emoji/{lang}.tsv").write_text("\n".join(emoji) + "\n", encoding="utf-8")
+    (ASSETS / f"symbols/{lang}.tsv").write_text("\n".join(symbols) + "\n", encoding="utf-8")
+    print(lang, len(emoji), "emoji,", len(symbols), "symbols")
+
+with ThreadPoolExecutor(6) as pool:
+    for lang, table in zip(sys.argv[1:], pool.map(names, sys.argv[1:])):
+        write(lang, table)

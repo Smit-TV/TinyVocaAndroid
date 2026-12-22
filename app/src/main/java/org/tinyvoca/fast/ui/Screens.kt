@@ -232,7 +232,7 @@ private fun VoicesScreen(model: MainViewModel, snackbar: SnackbarHostState, loca
                     Text(p.license, style = MaterialTheme.typography.bodyLarge)
                     if (p.repo.isNotEmpty() && p.repo != "local") {
                         Spacer(Modifier.height(8.dp))
-                        Text(stringResource(R.string.license_source, p.repo), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.license_source, if (p.repo.startsWith("github.com/")) p.repo else "huggingface.co/${p.repo}"), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             },
@@ -410,6 +410,9 @@ private fun ReadingSettings(model: MainViewModel) {
         item { HorizontalDivider() }
         item {
             SwitchRow(stringResource(R.string.read_emoji), stringResource(R.string.read_emoji_summary), s.readEmoji) { model.setReadEmoji(it) }
+        }
+        item {
+            SwitchRow(stringResource(R.string.long_numbers), stringResource(R.string.long_numbers_summary), s.longNumbers) { model.setLongNumbers(it) }
         }
         item {
             ChoiceRow(stringResource(R.string.abbreviations), s.expandAbbreviations, listOf(false, true),
@@ -630,8 +633,12 @@ private fun SoundSettings(model: MainViewModel) {
                 TextButton(enabled = s.eqEnabled && preset == org.tinyvoca.fast.Equalizer.Preset.CUSTOM,
                     onClick = { model.setEqGains(IntArray(org.tinyvoca.fast.Equalizer.BANDS.size)) }) { Text(stringResource(R.string.reset)) }
                 TextButton(onClick = {
-                    val ru = context.resources.configuration.locales[0].language == "ru"
-                    model.tryOut(context.getString(if (ru) R.string.eq_sample_ru else R.string.eq_sample_en))
+                    val sample = when (val language = context.resources.configuration.locales[0].language) {
+                        "ru" -> context.getString(R.string.eq_sample_ru)
+                        "en" -> context.getString(R.string.eq_sample_en)
+                        else -> org.tinyvoca.fast.GetSampleText.SAMPLES[if (language == "iw") "he" else language] ?: context.getString(R.string.eq_sample_en)
+                    }
+                    model.tryOut(sample)
                 }) { Text(stringResource(R.string.dictionary_test)) }
             }
         }
@@ -880,6 +887,10 @@ private fun AddScriptRow(enabled: Boolean, available: List<String>, onAdd: (Stri
 
 /** The script's name in the phone's language where Android knows it ("Cyrillic", "кириллица"). */
 private fun scriptName(context: android.content.Context, script: String): String {
+    if (script == TextPrep.KAZAKH) {
+        val ui = context.resources.configuration.locales[0]
+        return java.util.Locale.forLanguageTag("kk").getDisplayLanguage(ui).replaceFirstChar { it.titlecase(ui) }
+    }
     val code = mapOf(
         "Latin" to "Latn", "Cyrillic" to "Cyrl", "Greek" to "Grek", "Armenian" to "Armn", "Hebrew" to "Hebr",
         "Arabic" to "Arab", "Syriac" to "Syrc", "Thaana" to "Thaa", "Devanagari" to "Deva", "Bengali" to "Beng",

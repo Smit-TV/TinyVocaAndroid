@@ -217,7 +217,6 @@ joblib/testing.py:13: [import pytest] import pytest
 joblib/testing.py:38: [programs] """Runs a command in a subprocess with timeout in seconds.
 joblib/testing.py:46: [programs] proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 joblib/testing.py:7: [programs] import subprocess
-onnxruntime/__init__.py:4: [import java] from java import jarray, jbyte, jclass, jint, jlong
 phonemizer/backend/espeak/api.py:123: [files] shutil.rmtree(tempdir)
 phonemizer/backend/espeak/api.py:160: [native] f_info.restype = ctypes.c_char_p
 phonemizer/backend/espeak/api.py:161: [native] data_path = ctypes.c_char_p()
@@ -300,6 +299,9 @@ phonemizer/backend/festival/festival.py:276: [files] os.remove(data.name)
 phonemizer/backend/festival/festival.py:287: [programs] output = subprocess.check_output(
 phonemizer/backend/festival/festival.py:293: [programs] except subprocess.CalledProcessError as err:  # pragma: nocover
 phonemizer/backend/festival/festival.py:69: [import the] from the system installation.
+pypinyin/constants.py:15: [environment] if os.environ.get('PYPINYIN_NO_PHRASES'):
+pypinyin/constants.py:25: [environment] if not os.environ.get('PYPINYIN_NO_DICT_COPY'):
+pypinyin/__pyinstaller/hook-pypinyin.py:3: [import PyInstaller] from PyInstaller.utils.hooks import collect_data_files  # type: ignore
 tiny_vanya/bilingual.py:111: [environment] directory = os.environ.get("DIZIONE_DATA") or str(Path(__file__).with_name("dizione_data"))
 tiny_vanya/bilingual.py:117: [environment] if overrides := os.environ.get("DIZIONE_OVERRIDES"):
 tiny_vanya/bilingual.py:12: [files] import tempfile
@@ -310,6 +312,7 @@ tiny_vanya/bilingual.py:45: [files] shutil.rmtree(scratch, ignore_errors=True)
 tiny_vanya/bilingual.py:98: [code] return importlib.import_module(_FIXED_PACKAGE + ".engine")
 tiny_vanya/dizione_fixes/engine.py:39: [environment] return Path(os.environ.get(ENVIRONMENT) or Path(__file__).parent / "built")
 tiny_vanya/dizione_fixes/engine.py:63: [environment] override_file = os.environ.get(OVERRIDES_ENVIRONMENT)
+tiny_vanya/journal.py:71: [files] with temporary.open("w", encoding="utf-8") as stream:
 tiny_voca_ru/config.py:90: [files] target.parent.mkdir(parents=True, exist_ok=True)
 tiny_voca_ru/config.py:91: [files] target.write_text(
 tiny_voca_ru/frontend/omograph.py:228: [network, import huggingface_hub] from huggingface_hub import hf_hub_download
@@ -317,8 +320,17 @@ tiny_voca_ru/frontend/omograph.py:230: [network] downloaded = hf_hub_download(
 tiny_voca_ru/frontend/omograph.py:241: [files] dst.parent.mkdir(parents=True, exist_ok=True)
 tiny_voca_ru/frontend/stress.py:501: [network, import huggingface_hub] from huggingface_hub import hf_hub_download
 tiny_voca_ru/frontend/stress.py:508: [network] hf_hub_download(
-tvf/api.py:198: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
+tvf/api.py:365: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
 tvf/frontends/ar/text.py:92: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
+tvf/frontends/de/text.py:267: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/de/text.py:278: [programs] result = subprocess.run(
+tvf/frontends/de/text.py:40: [programs] import subprocess
+tvf/frontends/de/text.py:48: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "de")   # tiny-voca-de: German by default
+tvf/frontends/de/text.py:56: [environment] _de_revision = int(os.environ.get(DE_REVISION_VARIABLE, "1"))
+tvf/frontends/el/text.py:189: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/el/text.py:198: [programs] result = subprocess.run(
+tvf/frontends/el/text.py:38: [programs] import subprocess
+tvf/frontends/el/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/es/languages/__init__.py:26: [environment] code = os.environ.get(VARIABLE, DEFAULT_LANGUAGE)
 tvf/frontends/es/languages/__init__.py:41: [environment] code = os.environ.get(ACCENT_VARIABLE, profile.DEFAULT_ACCENT)
 tvf/frontends/espeakcli.py:1: [programs] """Stand-ins for the `subprocess` and `shutil` modules of the tiny-voca text front ends.
@@ -332,13 +344,21 @@ tvf/frontends/fr/text.py:245: [programs] result = subprocess.run(
 tvf/frontends/fr/text.py:41: [programs] import subprocess
 tvf/frontends/fr/text.py:50: [environment] LANGUAGE = os.environ.get(LANGUAGE_VARIABLE, "en")
 tvf/frontends/fr/text.py:57: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
-tvf/frontends/__init__.py:49: [environment] saved = {name: os.environ.get(name) for name in env}
-tvf/frontends/__init__.py:50: [environment] os.environ.update(env)
-tvf/frontends/__init__.py:52: [code] module = importlib.import_module(package + ".text")
-tvf/frontends/__init__.py:56: [environment] os.environ.pop(name, None)
-tvf/frontends/__init__.py:58: [environment] os.environ[name] = value
-tvf/frontends/__init__.py:59: [programs] module.subprocess = espeakcli.subprocess
+tvf/frontends/gu/text.py:215: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/gu/text.py:224: [programs] result = subprocess.run(
+tvf/frontends/gu/text.py:38: [programs] import subprocess
+tvf/frontends/gu/text.py:45: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/he/text.py:40: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "renikud")
+tvf/frontends/hi/hindi_text/normalize_hi.py:16: [import small_tts] from small_tts.normalize_hi import normalize_hi
+tvf/frontends/hi/hindi_text/text_norm.py:7: [import composition] from composition, so NFC always produces base letter + U+093C nukta. Typed
 tvf/frontends/__init__.py:6: [programs] importing, and points the module's `subprocess` and `shutil` at espeakcli, which answers the same
+tvf/frontends/__init__.py:72: [environment] saved = {name: os.environ.get(name) for name in env}
+tvf/frontends/__init__.py:73: [environment] os.environ.update(env)
+tvf/frontends/__init__.py:75: [code] module = importlib.import_module(package + (".adapter" if folder in ADAPTED else ".text"))
+tvf/frontends/__init__.py:79: [environment] os.environ.pop(name, None)
+tvf/frontends/__init__.py:81: [environment] os.environ[name] = value
+tvf/frontends/__init__.py:83: [programs] if hasattr(text, "subprocess"):
+tvf/frontends/__init__.py:84: [programs] text.subprocess = espeakcli.subprocess
 tvf/frontends/lg/text.py:199: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/lg/text.py:208: [programs] result = subprocess.run(
 tvf/frontends/lg/text.py:41: [programs] import subprocess
@@ -347,6 +367,17 @@ tvf/frontends/nl/text.py:204: [programs] return subprocess.run([espeak_executabl
 tvf/frontends/nl/text.py:213: [programs] result = subprocess.run(
 tvf/frontends/nl/text.py:38: [programs] import subprocess
 tvf/frontends/nl/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/pl/text.py:31: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, FRONTENDS[0])
+tvf/frontends/pt_br/text.py:156: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/pt_br/text.py:165: [programs] result = subprocess.run(
+tvf/frontends/pt_br/text.py:35: [programs] import subprocess
+tvf/frontends/pt_pt/pronuncia_pt/__init__.py:119: [code] _PASTA = __import__("os").path.dirname(__file__)
+tvf/frontends/pt_pt/pronuncia_pt/__init__.py:123: [code] return [l.rstrip("\n") for l in open(__import__("os").path.join(_PASTA, nome), encoding="utf-8")
+tvf/frontends/pt_pt/pronuncia_pt/__init__.py:220: [code] ABERTAS = {l.strip() for l in open(__import__("os").path.join(__import__("os").path.dirname(__file__), "abertas.txt"), encoding="utf-8") if 
+tvf/frontends/pt_pt/text.py:206: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/pt_pt/text.py:215: [programs] result = subprocess.run(
+tvf/frontends/pt_pt/text.py:38: [programs] import subprocess
+tvf/frontends/pt_pt/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/si/text.py:219: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/si/text.py:228: [programs] result = subprocess.run(
 tvf/frontends/si/text.py:38: [programs] import subprocess
@@ -358,6 +389,8 @@ tvf/frontends/tr/text.py:128: [native] lib.espeak_TextToPhonemes.restype = ctype
 tvf/frontends/tr/text.py:129: [native] lib.espeak_TextToPhonemes.argtypes = [ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_int]
 tvf/frontends/tr/text.py:140: [native] buf = ctypes.c_char_p(phrase.encode()); ptr = ctypes.pointer(buf); out = []
 tvf/frontends/tr/text.py:20: [native] import ctypes
+tvf/frontends/zh/adapter.py:4: [environment] os.environ.setdefault("PYPINYIN_NO_DICT_COPY", "1")  # half the memory
+tvf/frontends/zh/words.py:31: [files] with open(_HERE / "words.txt", "rb") as f:
 tvf/guard.py:13: [network] _BLOCKED_PREFIXES = ("socket.", "http.", "urllib.", "ftplib.", "smtplib.", "poplib.", "imaplib.", "nntplib.",
 tvf/guard.py:14: [network, programs] "telnetlib.", "webbrowser.", "subprocess.", "os.exec", "os.spawn", "os.posix_spawn")
 tvf/guard.py:15: [programs] _BLOCKED = {"os.system", "os.fork", "os.forkpty", "os.startfile", "pty.spawn", "os.kill", "os.killpg"}

@@ -1,0 +1,100 @@
+!	느낌표	all
+"	따옴표	all
+#	해시 기호	some
+$	달러화	some
+%	백분율	some
+&	앰퍼샌드	some
+'	타자기 아포스트로피	all
+(	여는 괄호	all
+)	닫는 괄호	all
+*	별표	some
++	더하기 표시	some
+,	쉼표	all
+-	하이픈 마이너스	all
+.	마침표	all
+/	슬래시	some
+:	콜론	all
+;	세미콜론	all
+<	미만	some
+=	같음	some
+>	초과	some
+?	물음표	all
+@	앳 기호	some
+[	여는 대괄호	all
+\	역슬래시	some
+]	닫는 대괄호	all
+^	곡절 부호	some
+_	밑줄	some
+`	억음 부호	some
+{	여는 중괄호	all
+|	수직선	some
+}	닫는 중괄호	all
+~	물결표	some
+¡	거꾸로 된 느낌표	some
+¢	센트	some
+£	파운드화	some
+¥	엔화	some
+§	단락	some
+¨	분음 부호	some
+©	저작권	some
+«	왼쪽 이중 꺽쇠괄호	all
+¬	부정	some
+®	등록상표	some
+°	도	some
+±	플러스마이너스	some
+´	양음 부호	some
+¶	단락 기호	some
+·	가운뎃점	all
+»	오른쪽 이중 꺽쇠괄호	all
+¿	거꾸로 된 물음표	some
+×	곱셈 기호	some
+÷	나눗셈 기호	some
+،	아랍어 쉼표	all
+؛	아랍어 세미콜론	all
+؟	아랍어 물음표	all
+‐	하이픈	all
+–	붙임표	all
+—	긴줄표	all
+―	수평 막대	all
+‘	왼쪽 아포스트로피	all
+’	오른쪽 아포스트로피	all
+‚	오른쪽 아래 아포스트로피	all
+“	왼쪽 큰따옴표	all
+”	오른쪽 큰따옴표	all
+„	오른쪽 아래 큰따옴표	all
+†	외칼표	some
+‡	쌍칼표	some
+•	글머리 기호	some
+…	말줄임표	all
+‧	하이픈 지점	some
+‰	천분율	some
+′	프라임	some
+″	더블 프라임	some
+‴	트리플 프라임	some
+‸	탈자 기호	some
+※	참고표	some
+‼	두 개의 느낌표	some
+‽	감탄 의문 부호	some
+‾	윗줄	some
+⁂	세 별표	some
+⁄	분수 슬래시	some
+⁉	느낌표와 물음표	some
+⁻	마이너스 승	some
+₢	크루제이루	some
+₣	프랑스 프랑	some
+₤	리라	some
+₥	밀	some
+₨	루피	some
+₩	원	some
+€	유로화	some
+₰	독일 페니	some
+₱	페소	some
+₳	오스트랄	some
+₶	리브르 투아누아	some
+₷	스페스밀로	some
+₹	인도 루피	some
+₽	러시아 루블	some
+₿	비트코인	some
+№	번호	some
+℗	음원 복제권	some
+™	상표	some

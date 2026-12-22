@@ -1,7 +1,8 @@
-"""Pin extra voice packages (beyond the Linda add-on's catalog) to a Hugging Face revision and write
+"""Pin extra voice packages (beyond the Linda add-on's catalog) to a revision on Hugging Face or GitHub and write
 their catalog entries, every file with its size and SHA-256: from the LFS pointer, or by downloading
 small files. Input: scripts/extra_packages.py (PACKAGES); output: scripts/extra_catalog.json."""
 import hashlib, json, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -13,6 +14,9 @@ def api(url):
         return json.load(r)
 
 def info(repo, rev, path):
+    if path.startswith("https://"):  # GitHub: a release file, or a file of one commit
+        data = urllib.request.urlopen(path, timeout=60).read()
+        return len(data), hashlib.sha256(data).hexdigest()
     parent = path.rsplit("/", 1)[0] if "/" in path else ""
     for x in api(f"https://huggingface.co/api/models/{repo}/tree/{rev}/{parent}"):
         if x["path"] == path:
@@ -24,16 +28,20 @@ def info(repo, rev, path):
 
 out = {}
 old = json.loads((HERE / "extra_catalog.json").read_text()) if (HERE / "extra_catalog.json").exists() else {}
+new = {pid: p for pid, p in PACKAGES.items() if p.get("rev") and not (pid in old and old[pid]["rev"] == p["rev"] and len(old[pid]["files"]) == len(p["files"]))}
+with ThreadPoolExecutor(8) as pool:
+    jobs = {pid: [pool.submit(info, p["repo"], p["rev"], src) for src in p["files"]] for pid, p in new.items()}
+    found = {pid: [j.result() for j in js] for pid, js in jobs.items()}
 for pid, p in PACKAGES.items():
     p = dict(p)
     if not p.get("rev"):
         p["rev"] = api(f"https://huggingface.co/api/models/{p['repo']}")["sha"]
+        found[pid] = [info(p["repo"], p["rev"], src) for src in p["files"]]
     if pid in old and old[pid]["rev"] == p["rev"] and len(old[pid]["files"]) == len(p["files"]):
-        out[pid] = old[pid]; continue
-    files = []
-    for src, dest in p.pop("files").items():
-        size, sha = info(p["repo"], p["rev"], src)
-        files.append({"src": src, "dest": dest, "size": size, "sha256": sha})
+        out[pid] = {**p, "files": old[pid]["files"], "size": old[pid]["size"]}; continue
+    wanted = p.pop("files")
+    files = [{"src": src, "dest": dest, "size": size, "sha256": sha}
+             for (src, dest), (size, sha) in zip(wanted.items(), found[pid])]
     p["files"] = files
     p["size"] = sum(f["size"] for f in files)
     out[pid] = p

@@ -9,7 +9,7 @@
     <string name="app_info">App info</string>
     <string name="version">Version: %1$s</string>
     <string name="github_link">tiny-voca on GitHub</string>
-    <string name="about_text">Neural voices of the tiny-voca family, spoken on the phone itself. Voices are downloaded from Hugging Face; each keeps its own license.</string>
+    <string name="about_text">Neural voices of the tiny-voca family, spoken on the phone itself. Voices are downloaded from Hugging Face and GitHub; each keeps its own license.</string>
     <plurals name="installed_count">
         <item quantity="one">%d voice installed</item>
         <item quantity="other">%d voices installed</item>
@@ -34,7 +34,7 @@
     <string name="play_sample">Play a sample of %1$s</string>
     <string name="stop_sample">Stop the sample of %1$s</string>
     <string name="license_title">License: %1$s</string>
-    <string name="license_source">Source: huggingface.co/%1$s</string>
+    <string name="license_source">Source: %1$s</string>
     <string name="accept_install">Accept and install</string>
     <string name="installed_message">%1$s is installed</string>
     <string name="install_failed">Could not install %1$s: %2$s</string>
@@ -44,6 +44,7 @@
     <string name="importing_text">Reading the zip file…</string>
     <string name="imported_message">%1$s is installed (%2$s)</string>
     <string name="import_failed">Could not import the voice: %1$s</string>
+    <string name="needs_webview">Korean and Japanese need a newer Android System WebView; update it in Google Play</string>
     <string name="import_no_model">the zip file has no model.onnx and model.json</string>
     <string name="import_unknown_language">the app has no text front end for this model\'s language</string>
     <string name="import_license">Imported by you from a zip file</string>
@@ -57,6 +58,8 @@
     <string name="remove_script">Remove %1$s</string>
     <string name="read_emoji">Emoji reading</string>
     <string name="read_emoji_summary">Read emoji by name; when off they are skipped</string>
+    <string name="long_numbers">Long numbers as one number</string>
+    <string name="long_numbers_summary">Read 1234567890 as one number; when off, numbers of 7 digits or more are read digit by digit</string>
     <string name="split_sentences">Separate sentences to reduce latency</string>
     <string name="split_sentences_summary">Long text starts speaking after its first sentence</string>
     <string name="split_symbols">Symbols for splitting sentences</string>
@@ -125,7 +128,7 @@
     <string name="remove_all_voices">Remove all voices</string>
     <string name="remove_all_voices_summary">Installed voices take %1$s</string>
     <string name="remove_all_confirm">Remove all voices?</string>
-    <string name="remove_all_text">Every installed and imported voice is deleted from the phone. Settings stay. Voices from Hugging Face can be downloaded again; imported ones must be imported again.</string>
+    <string name="remove_all_text">Every installed and imported voice is deleted from the phone. Settings stay. Downloaded voices can be downloaded again; imported ones must be imported again.</string>
     <string name="remove_all">Remove all</string>
     <string name="all_voices_removed">All voices are removed</string>
     <string name="no_voices_installed">No voice is installed</string>

@@ -1,0 +1,100 @@
+!	Ausrufezeichen	all
+"	Anführungszeichen	all
+#	Doppelkreuz	some
+$	Dollar	some
+%	Prozent	some
+&	Et-Zeichen	some
+'	gerader Apostroph	all
+(	öffnende runde Klammer	all
+)	schließende runde Klammer	all
+*	Sternchen	some
++	Pluszeichen	some
+,	Komma	all
+-	Bindestrich-Minus	all
+.	Punkt	all
+/	Schrägstrich	some
+:	Doppelpunkt	all
+;	Semikolon	all
+<	kleiner als	some
+=	Gleichheitszeichen	some
+>	größer als	some
+?	Fragezeichen	all
+@	At-Zeichen	some
+[	öffnende eckige Klammer	all
+\	umgekehrter Schrägstrich	some
+]	schließende eckige Klammer	all
+^	Zirkumflex	some
+_	Unterstrich	some
+`	Gravis	some
+{	öffnende geschweifte Klammer	all
+|	senkrechter Strich	some
+}	schließende geschweifte Klammer	all
+~	Tilde	some
+¡	umgekehrtes Ausrufezeichen	some
+¢	Cent	some
+£	Pfund Sterling	some
+¥	Yen	some
+§	Paragraf	some
+¨	Trema	some
+©	Copyright	some
+«	nach links weisendes Guillemet	all
+¬	Negationszeichen	some
+®	Registered-Trademark	some
+°	Grad Alkohol	some
+±	Plusminuszeichen	some
+´	Akut	some
+¶	Absatzzeichen	some
+·	Mittelpunkt	all
+»	nach rechts weisendes Guillemet	all
+¿	umgekehrtes Fragezeichen	some
+×	Multiplikation	some
+÷	Division	some
+،	arabisches Komma	all
+؛	arabisches Semikolon	all
+؟	arabisches Fragezeichen	all
+‐	Bindestrich	all
+–	Halbgeviertstrich	all
+—	Geviertstrich	all
+―	waagerechter Strich	all
+‘	Apostroph links	all
+’	Apostroph rechts	all
+‚	Apostroph rechts unten	all
+“	öffnendes doppeltes Anführungszeichen oben	all
+”	schließendes doppeltes Anführungszeichen oben	all
+„	öffnendes doppeltes Anführungszeichen unten	all
+†	Langkreuz	some
+‡	Zweibalkenkreuz	some
+•	Aufzählungspunkt	some
+…	Ellipse	all
+‧	Silbentrennungspunkt	some
+‰	Promille	some
+′	Prime	some
+″	Doppelprime	some
+‴	Dreistrich	some
+‸	Caret	some
+※	Komejirushi	some
+‼	doppeltes Ausrufezeichen	some
+‽	Interrobang	some
+‾	Überstrich	some
+⁂	Asterism	some
+⁄	Bruchstrich	some
+⁉	Ausrufe- und Fragezeichen	some
+⁻	hochgestelltes Minuszeichen	some
+₢	Cruzeiro	some
+₣	französischer Franc	some
+₤	Lira	some
+₥	Millzeichen	some
+₨	Rupie	some
+₩	Won	some
+€	Euro	some
+₰	Pfennig	some
+₱	Peso	some
+₳	Austral	some
+₶	Livre tournoise	some
+₷	Spesmilo	some
+₹	Indische Rupie	some
+₽	Rubel	some
+₿	Bitcoin-Zeichen	some
+№	Nummer	some
+℗	Copyrightzeichen für Audioaufnahme	some
+™	Markenzeichen	some

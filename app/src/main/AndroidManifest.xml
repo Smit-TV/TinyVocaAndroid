@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Only for downloading voices from Hugging Face. -->
+    <!-- Only for downloading voices and their samples from Hugging Face and GitHub. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Asks Android once (the user decides) to let the speech engine run unrestricted in the background. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />

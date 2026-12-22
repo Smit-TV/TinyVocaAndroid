@@ -25,6 +25,7 @@ data class SettingsState(
     /** scripts added to the settings beyond Latin and Cyrillic, in the order they were added */
     val extraScripts: List<String> = emptyList(),
     val readEmoji: Boolean = true,
+    val longNumbers: Boolean = true,  // 1234567890 as one number, not digit by digit
     val splitSentences: Boolean = true,
     val splitSymbols: String = DEFAULT_SYMBOLS,
     /** how speech faster than normal is made: [Speedup.Method] id */
@@ -63,6 +64,7 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         val scriptVoices = stringSetPreferencesKey("script_voices")   // "Script=speakerId"
         val extraScripts = stringPreferencesKey("extra_scripts")      // "Han,Arabic"
         val readEmoji = booleanPreferencesKey("read_emoji")
+        val longNumbers = booleanPreferencesKey("long_numbers")
         val splitSentences = booleanPreferencesKey("split_sentences")
         val splitSymbols = stringPreferencesKey("split_symbols")
         val speedMethod = stringPreferencesKey("speed_method")
@@ -87,6 +89,7 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         }.toMap(),
         extraScripts = (p[Keys.extraScripts] ?: "").split(',').filter { it.isNotBlank() },
         readEmoji = p[Keys.readEmoji] ?: true,
+        longNumbers = p[Keys.longNumbers] ?: true,
         splitSentences = p[Keys.splitSentences] ?: true,
         splitSymbols = p[Keys.splitSymbols] ?: SettingsState.DEFAULT_SYMBOLS,
         speedMethod = p[Keys.speedMethod] ?: Speedup.Method.DEFAULT.id,
@@ -111,6 +114,7 @@ class Settings(private val context: Context, scope: CoroutineScope) {
 
     suspend fun setAutoSwitch(on: Boolean) = context.dataStore.edit { it[Keys.autoSwitch] = on }
     suspend fun setReadEmoji(on: Boolean) = context.dataStore.edit { it[Keys.readEmoji] = on }
+    suspend fun setLongNumbers(on: Boolean) = context.dataStore.edit { it[Keys.longNumbers] = on }
     suspend fun setSplitSentences(on: Boolean) = context.dataStore.edit { it[Keys.splitSentences] = on }
     suspend fun setSplitSymbols(symbols: String) = context.dataStore.edit { it[Keys.splitSymbols] = symbols }
     suspend fun setSpeedMethod(id: String) = context.dataStore.edit { it[Keys.speedMethod] = id }

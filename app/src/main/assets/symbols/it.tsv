@@ -1,0 +1,100 @@
+!	punto esclamativo	all
+"	virgolette	all
+#	segno del cancelletto	some
+$	simbolo del dollaro	some
+%	simbolo di percentuale	some
+&	e commerciale	some
+'	virgoletta dritta	all
+(	parentesi di apertura	all
+)	parentesi di chiusura	all
+*	simbolo dell’asterisco	some
++	segno più	some
+,	virgola	all
+-	trattino-segno meno	all
+.	punto	all
+/	barra obliqua	some
+:	due punti	all
+;	punto e virgola	all
+<	minore	some
+=	uguale	some
+>	maggiore	some
+?	punto interrogativo	all
+@	simbolo della chiocciola	some
+[	parentesi quadra aperta	all
+\	barra rovesciata	some
+]	parentesi quadra chiusa	all
+^	accento circonflesso	some
+_	trattino basso	some
+`	accento grave	some
+{	parentesi graffa aperta	all
+|	linea verticale	some
+}	parentesi graffa chiusa	all
+~	tilde	some
+¡	punto esclamativo al contrario	some
+¢	centesimo	some
+£	simbolo della sterlina	some
+¥	simbolo dello yen	some
+§	simbolo di sezione	some
+¨	dieresi	some
+©	copyright	some
+«	virgolette basse doppie aperte	all
+¬	negazione	some
+®	marchio registrato	some
+°	simbolo di grado	some
+±	più o meno	some
+´	accento acuto	some
+¶	simbolo di paragrafo	some
+·	punto mediano	all
+»	virgolette basse doppie chiuse	all
+¿	punto interrogativo al contrario	some
+×	segno di moltiplicazione	some
+÷	segno di divisione	some
+،	virgola araba	all
+؛	punto e virgola arabo	all
+؟	punto interrogativo arabo	all
+‐	trattino	all
+–	trattino corto	all
+—	trattino lungo	all
+―	barra orizzontale	all
+‘	virgoletta a sinistra	all
+’	virgoletta a destra	all
+‚	virgoletta bassa a destra	all
+“	virgolette a sinistra	all
+”	virgolette a destra	all
+„	virgolette basse a destra	all
+†	simbolo dell’obelisco	some
+‡	simbolo del doppio obelisco	some
+•	punto elenco	some
+…	puntini di sospensione	all
+‧	punto di sillabazione	some
+‰	per mille	some
+′	virgoletta singola	some
+″	virgoletta doppia	some
+‴	virgoletta tripla	some
+‸	cursore	some
+※	segno di riferimento	some
+‼	doppio punto esclamativo	some
+‽	punto esclarrogativo	some
+‾	linea in alto	some
+⁂	asterismo	some
+⁄	barra di frazione	some
+⁉	punto esclamativo e interrogativo	some
+⁻	segno meno in apice	some
+₢	cruzeiro	some
+₣	franco francese	some
+₤	lira	some
+₥	mill	some
+₨	rupia	some
+₩	won	some
+€	simbolo dell’euro	some
+₰	pfennig tedesco	some
+₱	peso	some
+₳	austral	some
+₶	livre tournois	some
+₷	spesmilo	some
+₹	simbolo della rupia indiana	some
+₽	simbolo del rublo	some
+₿	bitcoin	some
+№	numero	some
+℗	simbolo di copyright della registrazione sonora	some
+™	marchio	some

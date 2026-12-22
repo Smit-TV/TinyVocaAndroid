@@ -19,6 +19,7 @@ object Py {
         api?.let { return it }
         val app = context.applicationContext
         val data = espeakData(app)
+        JsFrontEnd.context = app
         if (!Python.isStarted()) Python.start(AndroidPlatform(app))
         val py = Python.getInstance()
         val environ = py.getModule("os").get("environ")!!
@@ -67,6 +68,11 @@ object Py {
             pair[0].toJava(LongArray::class.java) to pair[1].toJava(LongArray::class.java)
         }
     }
+
+    /** Those of `words` that the front end has no sounds for. */
+    @Synchronized
+    fun unread(context: Context, kind: String, config: String?, words: List<String>, language: String): Set<String> =
+        api(context).callAttr("unread", kind, config, words.toTypedArray(), language).asList().map { it.toString() }.toSet()
 
     @Volatile private var abbreviations: Boolean? = null
 

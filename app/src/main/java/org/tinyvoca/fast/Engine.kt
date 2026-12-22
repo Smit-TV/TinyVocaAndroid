@@ -19,8 +19,12 @@ import kotlin.math.min
  */
 class Engine(private val context: Context, private val store: VoiceStore) {
     private val env = Ort.env
-    private val sessions = LinkedHashMap<String, OrtSession>(4, 0.75f, true)
-    private val inputs = HashMap<String, Set<String>>()
+    /** A loaded model. One that is speaking in another thread is closed only when it has finished. */
+    private class Loaded(val session: OrtSession) {
+        var users = 0
+        var retired = false
+    }
+    private val sessions = LinkedHashMap<String, Loaded>(4, 0.75f, true)
 
     class Options(
         val rate: Float = 1f,       // 1 = normal
@@ -37,18 +41,30 @@ class Engine(private val context: Context, private val store: VoiceStore) {
 
     private fun processor(): Processor = Processor.of(App.of(context).settings.current.processor)
 
+    private fun retire(loaded: Loaded?) {
+        loaded ?: return
+        loaded.retired = true
+        if (loaded.users == 0) loaded.session.close()
+    }
+
+    /** Run `block` with the session of package `p`, which stays open until it is done. */
+    private fun <T> withSession(p: VoicePackage, processor: Processor, block: (OrtSession) -> T): T {
+        val loaded = synchronized(this) { session(p, processor).also { it.users++ } }
+        try {
+            return block(loaded.session)
+        } finally {
+            synchronized(this) { if (--loaded.users == 0 && loaded.retired) loaded.session.close() }
+        }
+    }
+
     /** The session of package `p` on the chosen [Processor] (sessions are kept per package and processor). */
     @Synchronized
-    private fun session(p: VoicePackage, processor: Processor = processor()): OrtSession {
+    private fun session(p: VoicePackage, processor: Processor = processor()): Loaded {
         val use = if ("${p.id}|${processor.id}" in failed) Processor.CPU else processor
         val key = "${p.id}|${use.id}"
         sessions[key]?.let { return it }
         // Models are 20-50 MB each; keep the last three used.
-        while (sessions.size >= 3) {
-            val oldest = sessions.keys.first()
-            sessions.remove(oldest)?.close()
-            inputs.remove(oldest)
-        }
+        while (sessions.size >= 3) retire(sessions.remove(sessions.keys.first()))
         val path = File(store.dir(p.id), "model.onnx").path
         val s = try {
             env.createSession(path, options(use))
@@ -58,48 +74,59 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             failed += "${p.id}|${use.id}"
             return session(p, Processor.CPU)
         }
-        sessions[key] = s
-        inputs[key] = s.inputNames
-        return s
+        return Loaded(s).also { sessions[key] = it }
     }
 
     private fun options(processor: Processor) = OrtSession.SessionOptions().apply {
-        val threads = min(4, Runtime.getRuntime().availableProcessors()).coerceAtLeast(1)
+        // One thread, for the battery: ONNX Runtime's pool threads busy-wait between the small steps of these models
+        // and after them. On one recent phone four threads took 2.5 times the processor time of one (262 against
+        // 105 ms for 3.6 s of speech) and were only 30-40 ms sooner.
+        setIntraOpNumThreads(1)
         setInterOpNumThreads(1)
         setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
         when (processor) {
-            Processor.CPU -> setIntraOpNumThreads(threads)
-            // XNNPACK runs its own thread pool; ORT's then only runs what XNNPACK does not take.
-            Processor.XNNPACK -> { setIntraOpNumThreads(1); addXnnpack(mapOf("intra_op_num_threads" to threads.toString())) }
+            Processor.CPU -> {}
+            Processor.XNNPACK -> addXnnpack(mapOf("intra_op_num_threads" to "1"))  // its own thread pool
             // NNAPI hands the parts of the graph the phone's NPU/DSP/GPU driver supports to it; the rest stays on the
             // CPU (CPU_DISABLED: not on NNAPI's own slow reference CPU). It is tried once per package.
-            Processor.NPU -> {
-                setIntraOpNumThreads(threads)
-                addNnapi(java.util.EnumSet.of(ai.onnxruntime.providers.NNAPIFlags.USE_FP16,
-                    ai.onnxruntime.providers.NNAPIFlags.CPU_DISABLED))
-            }
+            Processor.NPU -> addNnapi(java.util.EnumSet.of(ai.onnxruntime.providers.NNAPIFlags.USE_FP16,
+                ai.onnxruntime.providers.NNAPIFlags.CPU_DISABLED))
         }
     }
 
     @Synchronized
     fun close(packageId: String) {
-        for (key in sessions.keys.filter { it.substringBefore('|') == packageId }) {
-            sessions.remove(key)?.close()
-            inputs.remove(key)
-        }
+        for (key in sessions.keys.filter { it.substringBefore('|') == packageId }) retire(sessions.remove(key))
     }
 
     @Synchronized
     fun closeAll() {
-        sessions.values.forEach { it.close() }
+        sessions.values.forEach { retire(it) }
         sessions.clear()
-        inputs.clear()
     }
 
     private fun configOf(p: VoicePackage): String? =
         File(store.dir(p.id), "model.json").takeIf { it.exists() }?.path
 
     private fun kindOf(p: VoicePackage): String = p.frontend ?: "en"
+
+    /** Those of `words` that the voice's front end has no sounds for. */
+    fun unread(words: List<String>, speaker: Speaker): Set<String> {
+        val p = store.catalog.packages[speaker.packageId] ?: return emptySet()
+        return Py.unread(context, kindOf(p), configOf(p), words, p.language)
+    }
+
+    private val signs = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+
+    /** Does the voice's front end say more for `with` ("5%") than for `without` ("5")? */
+    fun reads(with: String, without: String, speaker: Speaker): Boolean {
+        val p = store.catalog.packages[speaker.packageId] ?: return false
+        return signs.getOrPut("${p.id}|$with") {
+            fun sounds(text: String) = Py.encode(context, kindOf(p), configOf(p), text, p.language, true, false).sumOf { it.first.size - 2 }
+            // a pause alone is one or two tokens
+            runCatching { sounds(with) >= sounds(without) + 3 }.getOrDefault(false)
+        }
+    }
 
     /** Load the model and its front end ahead of the first phrase. */
     fun preload(speaker: Speaker) {
@@ -161,8 +188,16 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         for ((ids, stress) in units) {
             if (cancelled()) return false
             val t1 = System.nanoTime()
-            var wave = run(p, ids, stress, speaker.index, modelSpeed, pitch)
+            var wave = try {
+                run(p, ids, stress, speaker.index, modelSpeed, pitch)
+            } catch (e: Exception) {
+                // once more with the model loaded afresh, before this part of the text is given up
+                android.util.Log.w("TinyVocaFast", "${p.id} failed; loading it again", e)
+                close(p.id)
+                run(p, ids, stress, speaker.index, modelSpeed, pitch)
+            }
             val t2 = System.nanoTime()
+            level(wave, p.gain)  // before the trimming, which goes by loudness
             wave = trim(wave, keepLead = if (first) 0f else 0.03f)
             if (stretch > 1.01f) wave = Speedup.apply(o.speedMethod, wave, stretch)
             if (eq != null) Equalizer.apply(wave, eq, SAMPLE_RATE)
@@ -189,8 +224,76 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     }
 
     private fun runOn(p: VoicePackage, processor: Processor, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
-                      pitch: Float): FloatArray {
-        val s = session(p, processor)
+                      pitch: Float): FloatArray = withSession(p, processor) { s -> runWith(p, s, ids, stress, voice, speed, pitch) }
+
+    private fun runWith(p: VoicePackage, s: OrtSession, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
+                        pitch: Float): FloatArray {
+        val names = s.inputNames
+        if ("phoneme_ids" in names) return runTonal(s, ids, stress, voice, speed, pitch)
+        if ("voice_boost" in names) {
+            // European Portuguese takes its noise from outside: enough for the longest speech expected, else for the longest possible.
+            val usual = min(MAX_FRAMES, (16 * ids.size / speed).toInt() + 64)
+            return try {
+                runStandard(p, s, ids, stress, voice, speed, pitch, noise(usual))
+            } catch (e: ai.onnxruntime.OrtException) {
+                if (usual == MAX_FRAMES) throw e
+                runStandard(p, s, ids, stress, voice, speed, pitch, noise(MAX_FRAMES))
+            }
+        }
+        return runStandard(p, s, ids, stress, voice, speed, pitch, null)
+    }
+
+    private fun noise(frames: Int): FloatArray {
+        val random = java.util.Random()
+        return FloatArray(frames * HOP) { random.nextGaussian().toFloat() }
+    }
+
+    private fun longs(v: LongArray, vararg shape: Long) = OnnxTensor.createTensor(env, LongBuffer.wrap(v), shape)
+    private fun floats(v: FloatArray, vararg shape: Long) = OnnxTensor.createTensor(env, FloatBuffer.wrap(v), shape)
+
+    /**
+     * datmt24's models (Vietnamese, Korean, Japanese): `packed` holds tone + 16 * place in the syllable + 256 * stress
+     * mark for each token (tvf/frontends/vi/adapter.py). The stress marks of English words change their length, pitch
+     * and loudness as in the project's own g2p.js (stressFeatures).
+     */
+    private fun runTonal(s: OrtSession, ids: LongArray, packed: LongArray, voice: Int, speed: Float, pitch: Float): FloatArray {
+        val n = ids.size.toLong()
+        val features = FloatArray(ids.size * 3)
+        for (i in ids.indices) {
+            val place = (packed[i].toInt() shr 4) and 15
+            val level = packed[i].toInt() shr 8
+            val row = STRESS[level]
+            features[3 * i] = when {
+                row != null -> max(0.3f, if (place < 3) row[place] else 1f)
+                level == 4 -> 0f
+                else -> 1f
+            }
+            features[3 * i + 1] = row?.get(3) ?: 0f
+            features[3 * i + 2] = row?.get(4) ?: 0f
+        }
+        val feed = LinkedHashMap<String, OnnxTensor>()
+        try {
+            feed["phoneme_ids"] = longs(ids, 1, n)
+            feed["tone_ids"] = longs(LongArray(ids.size) { packed[it] and 15 }, 1, n)
+            feed["syl_pos"] = longs(LongArray(ids.size) { (packed[it] shr 4) and 15 }, 1, n)
+            feed["voice_id"] = longs(longArrayOf(voice.toLong()), 1)
+            feed["stress"] = floats(features, 1, n, 3)
+            feed["speed"] = floats(floatArrayOf(speed), 1)
+            feed["pitch_shift"] = floats(floatArrayOf(pitch), 1)
+            feed["pause"] = floats(floatArrayOf(1f), 1)
+            s.run(feed.filterKeys { it in s.inputNames }).use { return audioOf(it) }
+        } finally {
+            feed.values.forEach { it.close() }
+        }
+    }
+
+    private fun audioOf(result: OrtSession.Result): FloatArray {
+        val buffer = (result.get(0) as OnnxTensor).floatBuffer
+        return FloatArray(buffer.remaining()).also { buffer.get(it) }
+    }
+
+    private fun runStandard(p: VoicePackage, s: OrtSession, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
+                            pitch: Float, noise: FloatArray?): FloatArray {
         val names = s.inputNames
         val n = ids.size.toLong()
         val feed = LinkedHashMap<String, OnnxTensor>()
@@ -199,18 +302,27 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             feed["stress"] = OnnxTensor.createTensor(env, LongBuffer.wrap(stress), longArrayOf(1, n))
             feed["voice"] = OnnxTensor.createTensor(env, LongBuffer.wrap(longArrayOf(voice.toLong())), longArrayOf(1))
             feed["speed"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(speed)), longArrayOf(1))
-            if ("pitch_offset" in names) {
+            if ("pitch_offset" in names && noise == null) {
                 // Tiny Vanya draws the spectrogram before pitch_shift reaches its vocoder: a per-token offset moves the whole voice.
                 feed["pitch_offset"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(FloatArray(ids.size) { pitch }), longArrayOf(1, n))
                 feed["pitch_shift"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(0f)), longArrayOf(1))
             } else {
                 feed["pitch_shift"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(pitch)), longArrayOf(1))
             }
+            if (noise != null) {
+                feed["noise"] = floats(noise, 1, noise.size.toLong())
+                feed["pitch_offset"] = floats(floatArrayOf(0f), 1, 1)
+                feed["voice_boost"] = floats(floatArrayOf(0f), 1, 1)
+            }
+            feed["style"] = longs(longArrayOf(0), 1)  // German: neutral
             feed["pitch_range"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(1f)), longArrayOf(1))
             s.run(feed.filterKeys { it in names }).use { result ->
-                val audio = result.get(0) as OnnxTensor
-                val buffer = audio.floatBuffer
-                return FloatArray(buffer.remaining()).also { buffer.get(it) }
+                val audio = audioOf(result)
+                if (p.frontend != "fork:sw") return audio
+                // The Swahili model makes a click of noise in its first and last token, which are silent marks.
+                val frames = (result.get(1) as OnnxTensor).longBuffer.let { b -> LongArray(b.remaining()).also { b.get(it) } }
+                val from = (frames.first() * HOP).toInt().coerceIn(0, audio.size)
+                return audio.copyOfRange(from, (audio.size - frames.last() * HOP).toInt().coerceIn(from, audio.size))
             }
         } finally {
             feed.values.forEach { it.close() }
@@ -219,7 +331,32 @@ class Engine(private val context: Context, private val store: VoiceStore) {
 
     companion object {
         const val SAMPLE_RATE = 24000
+        private const val HOP = 256          // samples in a frame of every model
+        private const val MAX_FRAMES = 3000  // the longest speech a model makes at once: 32 s
+        /** Stress mark: length of the first consonant, the vowel and the last consonant, then pitch and loudness. */
+        private val STRESS = mapOf(1 to floatArrayOf(1.15f, 1f, 1f, 1.5f, 0.3f), 2 to floatArrayOf(0.75f, 0.45f, 0.5f, -0.8f, -0.3f),
+            3 to floatArrayOf(0.65f, 0.35f, 0.35f, -0.8f, -0.6f), 5 to floatArrayOf(0.8f, 1f, 1f, -0.8f, -0.3f))
         private const val SEMITONE = 0.05776f
+
+        private const val QUIET = 0.1f      // speech whose loud parts are below this is hard to hear beside the other voices
+        private const val MAX_BOOST = 5f
+
+        /**
+         * `wave` times the package's gain; what is still too quiet to hear is raised further. Some models say a short
+         * phrase many times quieter than a sentence, so that among other phrases it seems to be skipped.
+         */
+        fun level(wave: FloatArray, gain: Float) {
+            val frame = SAMPLE_RATE / 100
+            val levels = FloatArray(wave.size / frame) { f ->
+                var sum = 0f
+                for (i in f * frame until (f + 1) * frame) sum += wave[i] * wave[i]
+                kotlin.math.sqrt(sum / frame)
+            }
+            levels.sort()
+            val loud = gain * (levels.getOrNull(levels.size * 9 / 10) ?: 0f)
+            val total = gain * if (loud > 0.0005f && loud < QUIET) min(MAX_BOOST, QUIET / loud) else 1f
+            if (total != 1f) for (i in wave.indices) wave[i] *= total
+        }
 
         fun trim(wave: FloatArray, keepLead: Float, keepTail: Float = 0.08f, threshold: Float = 0.004f): FloatArray {
             var first = -1

@@ -8,7 +8,7 @@
     <string name="app_info">О приложении в настройках системы</string>
     <string name="version">Версия: %1$s</string>
     <string name="github_link">tiny-voca на GitHub</string>
-    <string name="about_text">Нейронные голоса семейства tiny-voca, синтез прямо на телефоне. Голоса скачиваются с Hugging Face, у каждого своя лицензия.</string>
+    <string name="about_text">Нейронные голоса семейства tiny-voca, синтез прямо на телефоне. Голоса скачиваются с Hugging Face и GitHub, у каждого своя лицензия.</string>
     <plurals name="installed_count">
         <item quantity="one">Установлен %d голос</item>
         <item quantity="few">Установлено %d голоса</item>
@@ -37,7 +37,7 @@
     <string name="play_sample">Прослушать %1$s</string>
     <string name="stop_sample">Остановить %1$s</string>
     <string name="license_title">Лицензия: %1$s</string>
-    <string name="license_source">Источник: huggingface.co/%1$s</string>
+    <string name="license_source">Источник: %1$s</string>
     <string name="accept_install">Принять и установить</string>
     <string name="installed_message">%1$s установлен</string>
     <string name="install_failed">Не удалось установить %1$s: %2$s</string>
@@ -47,6 +47,7 @@
     <string name="importing_text">Читаю zip-файл…</string>
     <string name="imported_message">%1$s установлен (%2$s)</string>
     <string name="import_failed">Не удалось импортировать голос: %1$s</string>
+    <string name="needs_webview">Для корейского и японского нужна более новая версия Android System WebView, обновите её в Google Play</string>
     <string name="import_no_model">в zip-файле нет model.onnx и model.json</string>
     <string name="import_unknown_language">для языка этой модели в приложении нет обработки текста</string>
     <string name="import_license">Импортирован вами из zip-файла</string>
@@ -60,6 +61,8 @@
     <string name="remove_script">Убрать: %1$s</string>
     <string name="read_emoji">Чтение эмодзи</string>
     <string name="read_emoji_summary">Называть эмодзи; если выключено, они пропускаются</string>
+    <string name="long_numbers">Длинные числа одним числом</string>
+    <string name="long_numbers_summary">Читать 1234567890 как одно число; если выключено, числа от 7 цифр читаются по одной цифре</string>
     <string name="split_sentences">Делить на предложения для меньшей задержки</string>
     <string name="split_sentences_summary">Длинный текст начинает звучать после первого предложения</string>
     <string name="split_symbols">Символы конца предложения</string>
@@ -128,7 +131,7 @@
     <string name="remove_all_voices">Удалить все голоса</string>
     <string name="remove_all_voices_summary">Установленные голоса занимают %1$s</string>
     <string name="remove_all_confirm">Удалить все голоса?</string>
-    <string name="remove_all_text">Все установленные и импортированные голоса будут удалены с телефона. Настройки останутся. Голоса с Hugging Face можно скачать снова, импортированные придётся импортировать заново.</string>
+    <string name="remove_all_text">Все установленные и импортированные голоса будут удалены с телефона. Настройки останутся. Скачанные голоса можно скачать снова, импортированные придётся импортировать заново.</string>
     <string name="remove_all">Удалить все</string>
     <string name="all_voices_removed">Все голоса удалены</string>
     <string name="no_voices_installed">Не установлен ни один голос</string>

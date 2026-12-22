@@ -33,6 +33,7 @@ class DebugSpeak : BroadcastReceiver() {
                     intent.getStringExtra("capitals")?.let { app.settings.setCapitals(it) }
                     intent.getStringExtra("capPitch")?.let { app.settings.setCapitalPitch(it.toInt()) }
                     intent.getStringExtra("abbr")?.let { app.settings.setExpandAbbreviations(it == "1") }
+                    intent.getStringExtra("long")?.let { app.settings.setLongNumbers(it == "1") }
                     intent.getStringExtra("dict")?.let { app.settings.setDictionary(DictionaryEntry.listFromJson(it)) }
                     intent.getStringExtra("eq")?.let { if (it == "-") app.settings.setEqEnabled(false) else { app.settings.setEqEnabled(true); app.settings.setEqPreset(it) } }
                     intent.getStringExtra("processor")?.let { app.settings.setProcessor(it) }  // cpu, xnnpack, npu
