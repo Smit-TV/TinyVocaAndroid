@@ -14,12 +14,23 @@ GH, RAW = "https://github.com/", "https://raw.githubusercontent.com/"  # files o
 CONVERTED, KAZAKH = "376ecb1f2274d9667c1acbd3b433e8fc8ed610ab", "b3dd6dd2f34221943cfa57710aa3ae01aa867a72"
 HD = "3177c15bbe50e329a3520f9e40bb7c0299edc080"
 SAMPLES_COMMIT = HD
+# Emma and Phoebe are in a repository of their own, with their samples (at EXTRA_SAMPLES).
+EXTRA_SAMPLES = "3325eee4972b9fb94380a9f0b1db48c420885501"
+EXTRA_REPO, EXTRA = "Smit-TV/tinyvoca-extra-voices", "342b62469d5146540d574fd5a761fbec2b0dd999"
 
 
-def own(commit, voice, parts=False):
-    base = RAW + f"Smit-TV/TinyVocaAndroid/{commit}/voices/{voice}/"
+def own(commit, voice, parts=False, repo="Smit-TV/TinyVocaAndroid"):
+    base = RAW + f"{repo}/{commit}/voices/{voice}/"
     names = ["model.onnx", "decoder.onnx", "model.json"] if parts else ["model.onnx", "model.json"]  # parts: the HD voices
     return {base + n: n for n in names}
+
+def extra(voice, language, name, speaker, trained_on, parts=False):
+    locale, base, more = ("en-US", "tiny-voca", {"requires": ["en-phonemizer"]}) if language == "en" else ("ru-RU", "tiny-voca-ru", {})
+    return dict(repo="github.com/" + EXTRA_REPO, rev=EXTRA, language=language, locale=locale, name=name, **more,
+        license="No license granted. For personal use only, please don't redistribute. "
+                f"Fine-tuned from {base} on synthetic speech from Microsoft's {trained_on} voice. Not affiliated with Microsoft.",
+        frontend=language, files=own(EXTRA, voice, parts, EXTRA_REPO), voices=[[voice, speaker, "female", 0]])
+
 
 PACKAGES = {
     # Arabic: the CATT diacritizer (shared by every Arabic model), then the models.
@@ -153,4 +164,13 @@ PACKAGES = {
     "en-kokoro-hd": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=HD, language="en", locale="en-US", requires=["en-phonemizer"],
         name="English HD: Jessica, Adam", license="Apache-2.0", frontend="en", files=own(HD, "en-kokoro-hd", parts=True),
         voices=[["en-jessicaHD", "English Jessica HD (female)", "female", 0], ["en-adamHD", "English Adam HD (male)", "male", 1]]),
+    "en-emma": extra("en-emma", "en", "English: Emma", "English Emma (female)", "Emma"),
+    "ru-emma": extra("ru-emma", "ru", "Русский: Emma", "Русский, Emma (женский)", "Emma"),
+    "en-phoebe-hd6": extra("en-phoebe-hd6", "en", "English HD: Phoebe 6 (newest, fastest)", "English Phoebe HD 6 (female)", "Phoebe", parts=True),
+    "en-phoebe-hd5": extra("en-phoebe-hd5", "en", "English HD: Phoebe 5", "English Phoebe HD 5 (female)", "Phoebe", parts=True),
+    "en-phoebe-hd4": extra("en-phoebe-hd4", "en", "English HD: Phoebe 4", "English Phoebe HD 4 (female)", "Phoebe", parts=True),
+    "en-phoebe-hd3": extra("en-phoebe-hd3", "en", "English HD: Phoebe 3", "English Phoebe HD 3 (female)", "Phoebe"),
+    "en-phoebe-hd2": extra("en-phoebe-hd2", "en", "English HD: Phoebe 2", "English Phoebe HD 2 (female)", "Phoebe"),
+    "en-phoebe-hd1": extra("en-phoebe-hd1", "en", "English HD: Phoebe 1 (first, largest)", "English Phoebe HD 1 (female)", "Phoebe"),
+    "en-phoebe": extra("en-phoebe", "en", "English: Phoebe", "English Phoebe (female)", "Phoebe"),
 }

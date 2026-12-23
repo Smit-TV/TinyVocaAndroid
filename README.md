@@ -210,6 +210,9 @@ Italian pronunciations from Wiktionary (CC BY-SA 4.0). See `SOURCES.md` and `lic
 * Greek, Hindi and Kazakh are CC BY 4.0 (Kazakh: trained on KazakhTTS by ISSAI), Polish is OpenMDW-1.1. The Uzbek, Greek, Polish, Urdu, Hindi and Telugu authors
   publish PyTorch weights; the ONNX copies are on this project's `voices` branch, with the samples of all voices.
 * Tiny Vanya (Russian) is Dialogs OpenRAIL, which has use restrictions.
+* The HD voices Jessica and Adam are Apache-2.0 (trained on speech made with Kokoro-82M), Raya and Iseke CC BY 4.0 (KazakhTTS by ISSAI).
+* Emma and Phoebe have no license granted and are for personal use only: they were fine-tuned on synthetic speech from
+  Microsoft's voices (not affiliated with Microsoft). They are in [tinyvoca-extra-voices](https://github.com/Smit-TV/tinyvoca-extra-voices).
 
 **Pronunciation dictionaries** (`app/src/main/assets/dictionaries`, attribution in `NOTICE.txt`)
 

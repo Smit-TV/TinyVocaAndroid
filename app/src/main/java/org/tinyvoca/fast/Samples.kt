@@ -10,7 +10,8 @@ import java.security.MessageDigest
 
 /**
  * The voices' samples: recordings on the project's GitHub (assets/samples.json has the address, pinned to one
- * commit, and each file's SHA-256), downloaded when first played and kept in the cache.
+ * commit, each file's SHA-256, and under "elsewhere" the address for voices of another repository), downloaded
+ * when first played and kept in the cache.
  */
 class Samples(private val context: Context) {
     private val index by lazy { context.assets.open("samples.json").use { JSONObject(it.reader().readText()) } }
@@ -21,7 +22,8 @@ class Samples(private val context: Context) {
         val folder = File(context.cacheDir, "samples").apply { mkdirs() }
         val file = File(folder, "$hash.ogg")
         if (file.isFile) return file
-        val connection = (URL(index.getString("base") + speaker + ".ogg").openConnection() as HttpURLConnection).apply {
+        val base = index.optJSONObject("elsewhere")?.optString(speaker).orEmpty().ifEmpty { index.getString("base") }
+        val connection = (URL(base + speaker + ".ogg").openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 20_000
             setRequestProperty("User-Agent", "TinyVocaFast-Android")

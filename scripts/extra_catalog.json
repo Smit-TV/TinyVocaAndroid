@@ -1269,5 +1269,335 @@
    }
   ],
   "size": 37810609
+ },
+ "en-emma": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: Emma",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Emma voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-emma",
+    "English Emma (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-emma/model.onnx",
+    "dest": "model.onnx",
+    "size": 21360635,
+    "sha256": "3dadb24f0f90367b96bb1bc203e3504b4cb9c875c1b096a25a8fec3357726a60"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-emma/model.json",
+    "dest": "model.json",
+    "size": 1044,
+    "sha256": "84919e4766f4db64e2df0b10fea1fcf7787cae78aa41a9b9a7107cb2f80bdc38"
+   }
+  ],
+  "size": 21361679
+ },
+ "ru-emma": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "ru",
+  "locale": "ru-RU",
+  "name": "Русский: Emma",
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca-ru on synthetic speech from Microsoft's Emma voice. Not affiliated with Microsoft.",
+  "frontend": "ru",
+  "voices": [
+   [
+    "ru-emma",
+    "Русский, Emma (женский)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/ru-emma/model.onnx",
+    "dest": "model.onnx",
+    "size": 21397399,
+    "sha256": "e46b31861f6fd45a74d63f3c546cd2a00a16bfa961895ff61046466ec81194ef"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/ru-emma/model.json",
+    "dest": "model.json",
+    "size": 923,
+    "sha256": "b25cb391a3b5e30d9da7821627fb18e41bd30498612740ca2802a06b38f1b499"
+   }
+  ],
+  "size": 21398322
+ },
+ "en-phoebe-hd6": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English HD: Phoebe 6 (newest, fastest)",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-phoebe-hd6",
+    "English Phoebe HD 6 (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd6/model.onnx",
+    "dest": "model.onnx",
+    "size": 12520152,
+    "sha256": "fbfdc87573d3c740d428de7d5fb1c1c97ce3a99faea8d715d12e934339a2c109"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd6/decoder.onnx",
+    "dest": "decoder.onnx",
+    "size": 20583320,
+    "sha256": "aa418fdfedb943b88904f210536b0c22715860ecdd998116af0460e531285e45"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd6/model.json",
+    "dest": "model.json",
+    "size": 1036,
+    "sha256": "74d8a8bd33894f999c15646b21a714c9dfcdaf377d1074af82e12a12de9a42af"
+   }
+  ],
+  "size": 33104508
+ },
+ "en-phoebe-hd5": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English HD: Phoebe 5",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-phoebe-hd5",
+    "English Phoebe HD 5 (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd5/model.onnx",
+    "dest": "model.onnx",
+    "size": 12681547,
+    "sha256": "83d50fe437d03a210711ddc6fd15824b7ff8126a5eb7e3f90608c8388f4ce3cd"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd5/decoder.onnx",
+    "dest": "decoder.onnx",
+    "size": 20583320,
+    "sha256": "aa418fdfedb943b88904f210536b0c22715860ecdd998116af0460e531285e45"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd5/model.json",
+    "dest": "model.json",
+    "size": 1036,
+    "sha256": "74d8a8bd33894f999c15646b21a714c9dfcdaf377d1074af82e12a12de9a42af"
+   }
+  ],
+  "size": 33265903
+ },
+ "en-phoebe-hd4": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English HD: Phoebe 4",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-phoebe-hd4",
+    "English Phoebe HD 4 (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd4/model.onnx",
+    "dest": "model.onnx",
+    "size": 18362125,
+    "sha256": "fbf1c282fc1979739928205411b5965360fc03fa354d6cbb785baca1f3acca79"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd4/decoder.onnx",
+    "dest": "decoder.onnx",
+    "size": 20583320,
+    "sha256": "aa418fdfedb943b88904f210536b0c22715860ecdd998116af0460e531285e45"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd4/model.json",
+    "dest": "model.json",
+    "size": 1036,
+    "sha256": "74d8a8bd33894f999c15646b21a714c9dfcdaf377d1074af82e12a12de9a42af"
+   }
+  ],
+  "size": 38946481
+ },
+ "en-phoebe-hd3": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English HD: Phoebe 3",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-phoebe-hd3",
+    "English Phoebe HD 3 (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd3/model.onnx",
+    "dest": "model.onnx",
+    "size": 38416070,
+    "sha256": "e7c88193f87cf3936762e1b46685653beef09900f0659565bcb8aeb808f46360"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd3/model.json",
+    "dest": "model.json",
+    "size": 1035,
+    "sha256": "ba133ece7f473713800ddd4a9901e15510f7f7a9290a07488eeda54f30aafa9a"
+   }
+  ],
+  "size": 38417105
+ },
+ "en-phoebe-hd2": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English HD: Phoebe 2",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-phoebe-hd2",
+    "English Phoebe HD 2 (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd2/model.onnx",
+    "dest": "model.onnx",
+    "size": 47828234,
+    "sha256": "84a0021c9294e592aa61e2cb3f569dfc8ee7ae68d6d0dc84af79698854767f6b"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd2/model.json",
+    "dest": "model.json",
+    "size": 1035,
+    "sha256": "ba133ece7f473713800ddd4a9901e15510f7f7a9290a07488eeda54f30aafa9a"
+   }
+  ],
+  "size": 47829269
+ },
+ "en-phoebe-hd1": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English HD: Phoebe 1 (first, largest)",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-phoebe-hd1",
+    "English Phoebe HD 1 (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd1/model.onnx",
+    "dest": "model.onnx",
+    "size": 84134709,
+    "sha256": "f9618f767d246d171453f5e3c35630a57da532e4ca6486be975f698adf9819ca"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd1/model.json",
+    "dest": "model.json",
+    "size": 1035,
+    "sha256": "ba133ece7f473713800ddd4a9901e15510f7f7a9290a07488eeda54f30aafa9a"
+   }
+  ],
+  "size": 84135744
+ },
+ "en-phoebe": {
+  "repo": "github.com/Smit-TV/tinyvoca-extra-voices",
+  "rev": "342b62469d5146540d574fd5a761fbec2b0dd999",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: Phoebe",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-phoebe",
+    "English Phoebe (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe/model.onnx",
+    "dest": "model.onnx",
+    "size": 21360635,
+    "sha256": "8a02b89a6c5d57c8ebf227d3843ba08c449e450aa19687b221351573506fbf0c"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe/model.json",
+    "dest": "model.json",
+    "size": 1044,
+    "sha256": "677873a269797e6a75f0e6855048639eb6efa93a2c0ad8ce3afe899f0bf6d7e4"
+   }
+  ],
+  "size": 21361679
  }
 }

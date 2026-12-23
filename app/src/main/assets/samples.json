@@ -1,5 +1,16 @@
 {
  "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/samples/",
+ "elsewhere": {
+  "en-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "ru-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "en-phoebe-hd6": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "en-phoebe-hd5": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "en-phoebe-hd4": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "en-phoebe-hd3": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "en-phoebe-hd2": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "en-phoebe-hd1": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
+  "en-phoebe": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/"
+ },
  "sha256": {
   "en-F2": "120ac829a2e3e3841935511461216d0d6f63f165be405fe38820529f67c31fa6",
   "en-M2": "710e27564ffb35230e6b1ca5e5ec029023f5f1440e028c5c96ded7262d32c003",
@@ -110,6 +121,15 @@
   "kk-rayaHD": "e92fd1ad70039baaa34f3e3982ff873c2c5231670a82c06295b73d5e16d509f4",
   "kk-isekeHD": "e6dc6c00d649ce671bf7f6430383506ebae0a4e0d8d95f686e26e8086289801d",
   "en-jessicaHD": "ac7a3fc6473db78ef1750e2fdf0f7c74be9935103f749d09fbac98c05a772e4d",
-  "en-adamHD": "96d5e2b32fff28e783efd95df7f7db0ee297ec7afc27fe02bef08ddaa83d9c16"
+  "en-adamHD": "96d5e2b32fff28e783efd95df7f7db0ee297ec7afc27fe02bef08ddaa83d9c16",
+  "en-emma": "0ed1a16582efaf14e879ebec9d49a7bbeed388dbfdf5513cf5d914104c7eba01",
+  "ru-emma": "b82b59819ec4701532bbcd1e955ac7eaaeac92326858817b0abe60877a701312",
+  "en-phoebe-hd6": "708a70db15f7361f15c01e0aa51f4a03fb5e84cd14931d2f346c538e780f1855",
+  "en-phoebe-hd5": "c6f4be1c7d2ffb5f2ca4aa8b43d6e011be231cc3a39a2c36f3ab87e464442b07",
+  "en-phoebe-hd4": "265f45e6b8e8095511bd44c8bb03fb19a81cf64f3a35685b1e82798fc4582544",
+  "en-phoebe-hd3": "e8c20507b3e3c11250f577f2091d0cbc557ce7905256cea43c3f7ab09008da47",
+  "en-phoebe-hd2": "8fa153254725541c9c7d656bb9db191a55f0f1b4a262991592b29184e635b34e",
+  "en-phoebe-hd1": "71800421e58c67dbe030c48eebea648eed72239ee407a9af85385114c922e518",
+  "en-phoebe": "24b592ec0fd60f9cb4954150ac173bfc362e6a269f2ddf13c3469bc769ea54a4"
  }
 }
