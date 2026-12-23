@@ -84,7 +84,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             val path = File(store.dir(p.id), file).path
             val start = android.os.SystemClock.elapsedRealtime()
             val s = try {
-                env.createSession(path, options(on))
+                if (on == Processor.CPU) open(p.id, File(path)) else env.createSession(path, options(on))
             } catch (e: Exception) {
                 if (on == Processor.CPU) throw e
                 Logs.problem("${p.id} cannot run on ${on.id}; using the CPU", e, message = true)
@@ -94,6 +94,40 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             Logs.info("Loaded ${p.id}${part(file)} on ${on.id} in ${android.os.SystemClock.elapsedRealtime() - start} ms")
             return synchronized(this) { Loaded(s).also { if (use) it.users++; sessions["${p.id}|${on.id}" + part(file)] = it } }
         }
+    }
+
+    /**
+     * Where the ready copies of a package's models are kept. Android empties this place when the app or the system is
+     * updated: a copy is only for the ONNX Runtime and the processor that made it.
+     */
+    private fun copies(packageId: String) = File(context.codeCacheDir, "models/$packageId")
+
+    /**
+     * The model for the CPU. ONNX Runtime works out each time how to run a model fast, which is most of the time it takes
+     * to load; the first time, what it worked out is kept beside the model, and the next load starts from that.
+     */
+    private fun open(id: String, model: File): OrtSession {
+        val copy = File(copies(id), "${model.name}-${model.length()}-${model.lastModified()}")
+        if (copy.isFile) runCatching {
+            return options(Processor.CPU).use { it.addConfigEntry("session.load_model_format", "ORT"); env.createSession(copy.path, it) }
+        }.onFailure { Logs.problem("The ready copy of $id is of no use; making it again", it, message = true) }
+        val part = File(copy.path + ".part")
+        try {
+            copy.parentFile!!.mkdirs()
+            copy.parentFile!!.listFiles { f -> f.name.startsWith(model.name) }?.forEach { it.delete() }
+            if (copy.parentFile!!.usableSpace > SPARE + 2 * model.length()) return options(Processor.CPU).use {
+                it.addConfigEntry("session.save_model_format", "ORT")
+                it.setOptimizedModelFilePath(part.path)
+                env.createSession(model.path, it).also {
+                    java.io.RandomAccessFile(part, "rw").use { f -> f.fd.sync() }  // whole, or not there at all
+                    part.renameTo(copy)
+                }
+            }
+        } catch (e: Exception) {
+            part.delete()
+            Logs.problem("No ready copy of $id could be made", e, message = true)
+        }
+        return options(Processor.CPU).use { env.createSession(model.path, it) }
     }
 
     private fun part(file: String) = if (file == MODEL) "" else "|$file"
@@ -139,6 +173,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         synchronized(this) {
             for (key in sessions.keys.filter { it.substringBefore('|') == packageId }) retire(sessions.remove(key))
         }
+        copies(packageId).deleteRecursively()
     }
 
     fun closeAll() = synchronized(loading) {
@@ -147,6 +182,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             sessions.values.forEach { retire(it) }
             sessions.clear()
         }
+        copies("").deleteRecursively()
     }
 
     private fun configOf(p: VoicePackage): String? =
@@ -260,10 +296,10 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         for ((ids, stress) in units) {
             if (cancelled()) return false
             val t1 = System.nanoTime()
-            // Everything the sound depends on. These voices take no chance: the same again is the same sound.
-            val key = if (!streams(p)) null else "${p.id}|${processor().id}|${speaker.index}|$modelSpeed|$stretch|${o.speedMethod.id}|$pitch|" +
+            // Everything the sound depends on, but for the breath noise that most models draw anew each time: any of it will do.
+            val key = "${p.id}|${processor().id}|${speaker.index}|$modelSpeed|$stretch|${o.speedMethod.id}|$pitch|" +
                 "${o.volume}|$first|${eq?.joinToString()}|${ids.joinToString()}|${stress.joinToString()}"
-            key?.let { said[it] }?.let { pcm ->
+            said[key]?.let { pcm ->
                 lastWork = "rules $rules, text $front ms, said before"
                 if (BuildConfig.DEBUG) android.util.Log.d("TinyVocaTime", lastWork)
                 first = false
@@ -295,7 +331,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
                         }
                     }
                     if (!went) return false
-                    if (key != null) said[key] = all.toByteArray()
+                    said[key] = all.toByteArray()
                     if (heard) first = false
                     continue
                 }
@@ -313,7 +349,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             first = false
             lastWork = "rules $rules, text $front, model ${(t2 - t1) / 1_000_000}, sound ${(System.nanoTime() - t2) / 1_000_000} ms, ${ids.size} tokens"
             val pcm = toPcm(wave, o.volume)
-            if (key != null) said[key] = pcm
+            said[key] = pcm
             if (wave.isNotEmpty() && !onAudio(pcm)) return false
         }
         return true
@@ -540,6 +576,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         private const val MODEL = "model.onnx"
         private const val ROW = 194          // numbers for a frame, from a voice that is made in parts
         private const val HOP = 256          // samples in a frame of every model
+        private const val SPARE = 200_000_000L  // bytes the phone keeps free: no ready copy is made with less
         private const val BIG = 120          // tokens: about 130 characters
         private const val MAX_FRAMES = 3000  // the longest speech a model makes at once: 32 s
         /** Stress mark: length of the first consonant, the vowel and the last consonant, then pitch and loudness. */

@@ -58,14 +58,29 @@ object Py {
         for (child in children) copyAssets(context, "$path/$child", File(to, child))
     }
 
+    /**
+     * Short texts read lately, as [encode] gave them. A phrase said before does not wait for the lock then, which is held
+     * for seconds while the front end of another voice is loaded.
+     */
+    private val read = object : LinkedHashMap<List<Any?>, List<Pair<LongArray, LongArray>>>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: Map.Entry<List<Any?>, List<Pair<LongArray, LongArray>>>) = size > 300
+    }
+
+    /** A setting of the front ends has changed: the same text may be read in another way. */
+    private fun forgetRead() = synchronized(read) { read.clear() }
+
     /** Model inputs for `text`: pairs of token ids and stress marks, each short enough for the model. */
-    @Synchronized
     fun encode(context: Context, kind: String, config: String?, text: String, language: String,
                whole: Boolean, characterMode: Boolean): List<Pair<LongArray, LongArray>> {
-        val units = api(context).callAttr("encode", kind, config, text, language, whole, characterMode)
-        return units.asList().map { unit ->
-            val pair = unit.asList()
-            pair[0].toJava(LongArray::class.java) to pair[1].toJava(LongArray::class.java)
+        val key = listOf(kind, config, text, language, whole, characterMode)
+        synchronized(read) { read[key] }?.let { return it }
+        return synchronized(this) {
+            val units = api(context).callAttr("encode", kind, config, text, language, whole, characterMode).asList().map { unit ->
+                val pair = unit.asList()
+                pair[0].toJava(LongArray::class.java) to pair[1].toJava(LongArray::class.java)
+            }
+            if (text.length <= 120) synchronized(read) { read[key] = units }
+            units
         }
     }
 
@@ -77,21 +92,25 @@ object Py {
     @Volatile private var abbreviations: Boolean? = null
 
     /** Settings > Reading text > Abbreviations, for the front ends' own abbreviation lists. */
-    @Synchronized
     fun setAbbreviations(context: Context, expand: Boolean) {
-        if (abbreviations == expand) return
-        api(context).callAttr("set_abbreviations", expand)
-        abbreviations = expand
+        if (abbreviations == expand) return  // asked before every phrase: without waiting for the lock
+        synchronized(this) {
+            api(context).callAttr("set_abbreviations", expand)
+            forgetRead()
+            abbreviations = expand
+        }
     }
 
     @Volatile private var formulas: Boolean? = null
 
     /** Settings > Reading text > Improved math reading. */
-    @Synchronized
     fun setFormulas(context: Context, on: Boolean) {
         if (formulas == on) return
-        api(context).callAttr("set_formulas", on)
-        formulas = on
+        synchronized(this) {
+            api(context).callAttr("set_formulas", on)
+            forgetRead()
+            formulas = on
+        }
     }
 
     /** English `text` with its formulas in words. */
@@ -102,6 +121,7 @@ object Py {
     @Synchronized
     fun setDictionaries(context: Context, config: String) {
         api(context).callAttr("set_dictionaries", config)
+        forgetRead()
     }
 
     @Synchronized
