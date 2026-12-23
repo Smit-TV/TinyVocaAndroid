@@ -71,7 +71,7 @@ object TextRules {
     /** The symbols one can choose, and whether each is read with [SymbolLevel.SOME], which is what the choice begins with. */
     fun choices(context: Context): List<Pair<Char, Boolean>> = synchronized(tables) {
         listing ?: context.assets.open("symbols/en.tsv").bufferedReader().readLines().map { it.split('\t') }
-            .filter { it.size >= 3 && it[0].length == 1 }.map { it[0][0] to (it[2] != "all") }.also { listing = it }
+            .filter { it.size >= 3 && it[0].length == 1 && it[0][0] !in INSIDE }.map { it[0][0] to (it[2] != "all") }.also { listing = it }
     }
 
     /** What `s` says is read; null when it is not up to the user's choice. */
@@ -94,6 +94,74 @@ object TextRules {
     fun nameOf(context: Context, c: Char, language: String): String = find(c, table(context, language), any = true)?.name ?: c.toString()
 
     private const val PAUSES = ".,!?;:…،؛؟۔।。！？、，；："
+
+    private const val MINUS = '\u2212'   // the name of "-" before a number
+    private const val DOT = '\u2024'     // and that of "." inside a word, a number or an address
+    /** Entries of the tables that name another sign where it stands inside something: not signs to choose. */
+    const val INSIDE = "$MINUS$DOT"
+
+    /** The sign whose name is said for the one at `i`: "-5" is "minus 5" and "example.com" "example dot com". */
+    private fun namedAs(text: String, i: Int): Char {
+        val before = text.getOrNull(i - 1)
+        val after = text.getOrNull(i + 1)
+        return when {
+            text[i] == '-' && after?.isDigit() == true && (before == null || before.isWhitespace() || before in "([{=<>*/×÷,;:") -> MINUS
+            text[i] == '.' && after?.isLetterOrDigit() == true && before != '.' -> DOT
+            else -> text[i]
+        }
+    }
+
+    private val PLUS_PLUS = Regex("(?<=\\p{L})\\+\\+(?!\\+)")
+    private val SHARP_NAME = Regex("(?<![\\p{L}\\p{N}])([A-GJ])#(?![\\p{L}\\p{N}#])")
+    private val SHARP = mapOf(
+        "ru" to "шарп", "kk" to "шарп", "ja" to "シャープ", "ko" to "샤프", "zh" to "井", "el" to "σαρπ", "he" to "שארפ", "ar" to "شارب",
+        "fa" to "شارپ", "ur" to "شارپ", "hi" to "शार्प", "gu" to "શાર્પ", "te" to "షార్ప్", "si" to "ෂාප්",
+    )
+
+    /** "C++" and "C#" as they are said, "C plus plus" and "C sharp": many front ends read both as "C". */
+    fun signedNames(text: String, language: String, plus: String?, says: (Char) -> Boolean = { true }): String {
+        var out = text
+        if (plus != null && "++" in out && says('+')) out = PLUS_PLUS.replace(out, Regex.escapeReplacement(" $plus $plus "))
+        if ('#' in out && says('#')) out = SHARP_NAME.replace(out) { "${it.groupValues[1]} ${SHARP[language] ?: "sharp"}" }
+        return if (out == text) text else out.replace(Regex(" {2,}"), " ").replace(Regex(" (?=[.,!?;:)])"), "").trim()
+    }
+
+    private val HOST = Regex("(?<![\\p{L}\\p{M}\\p{N}_.-])[\\p{L}\\p{M}\\p{N}_-]++(?:\\.[\\p{L}\\p{M}\\p{N}_-]++)+")
+
+    /** What a site's or a file's name ends in, besides the codes of the countries. */
+    private val ENDINGS = java.util.Locale.getISOCountries().map { it.lowercase() }.toSet() + (
+        "su eu uk ac rf com org net edu gov mil int info biz name pro mobi asia app dev xyz site online shop store tech club live world " +
+        "space cloud email news blog wiki media top icu bank travel website digital studio moscow tatar рф рус қаз укр бел срб мкд мон дети онлайн орг ком " +
+        "txt pdf doc docx xls xlsx ppt pptx odt rtf csv zip rar apk exe iso mp3 mp4 wav ogg avi mkv jpg jpeg png gif svg htm html css js json xml yml php log epub fb2").split(' ')
+
+    private fun isAddress(text: String, at: Int, name: String): Boolean {
+        val parts = name.split('.')
+        val last = parts.last()
+        if (parts[0].equals("www", true) || text.getOrNull(at - 1) == '@' || text.startsWith("://", at - 3)) return name.any { it.isLetter() }
+        // "e.g.in" is not one; nor is "home.It", where a space was forgotten
+        return parts.subList(1, parts.size).none { it.length == 1 } && last.lowercase() in ENDINGS && (last != "kg" || parts[0].any { it.isLetter() }) &&
+            (last == last.lowercase() || name == name.uppercase())
+    }
+
+    /**
+     * The points of "mysite.kz" and "notes.txt", and the @ before such a name, as words: front ends say them at ".com" at the
+     * most, and read the rest as "mysite kz". `at` is null when @ is not to be said here. `reads`: does the front end itself
+     * say the points of this one? It is then left as it is, with the "https://" before it and what follows.
+     */
+    fun addresses(text: String, dot: String?, at: String?, reads: (String, String) -> Boolean = { _, _ -> false }): String {
+        if (dot == null || '.' !in text) return text
+        return HOST.replace(text) { m ->
+            val start = m.range.first
+            val scheme = if (text.startsWith("://", start - 3)) text.substring(0, start - 3).takeLastWhile { it.isLetter() } + "://" else ""
+            val site = m.value.removePrefix("www.")
+            // "mysite.kz/news" is read with its points and "/" where "mysite.kz" alone is not
+            val path = if (text.getOrNull(m.range.last + 1) == '/') text.substring(m.range.last + 1).takeWhile { !it.isWhitespace() } else ""
+            if (!isAddress(text, start, m.value) || '.' in site && reads(scheme + site + path, scheme + site.replace('.', ' ') + path)) m.value
+            else m.value.replace(".", " $dot ")
+        }.let { if (at == null) it else MAIL.replace(it, Regex.escapeReplacement(" $at ")) }
+    }
+
+    private val MAIL = Regex("(?<=[\\p{L}\\p{N}_-])@(?=[\\p{L}\\p{N}])")
 
     /** Signs without a name of their own, and the sign whose name says the same. */
     private val LIKE = "✓✔ ✗✖ ✕✖ ✘✖ ❯> ❮< ›» ‹« ¦| ¯‾ ‑‐ ‒– −- ❗! ❓? ✱* ✲* ٪% ٫, ٬, ⋅· ・·".split(' ').associate { it[0] to it[1] }
@@ -130,8 +198,18 @@ object TextRules {
      * the first text (such as "5%"), so that it says more than the second one ("5")?
      */
     fun symbols(context: Context, text: String, language: String, level: SymbolLevel, chosen: ChosenSymbols? = null,
-                reads: (String, String) -> Boolean): String =
-        if (level == SymbolLevel.VOICE) smallNumbers(text, reads) else symbols(text, level, table(context, language), chosen, reads)
+                reads: (String, String) -> Boolean): String {
+        val named = if (level == SymbolLevel.NONE || "++" !in text && '#' !in text) text
+            else signedNames(text, language, table(context, language)['+']?.name) { level != SymbolLevel.CHOSEN || chosen?.has(it, false) == true }
+        val names = if ('.' in named) table(context, language) else null
+        val mail = names?.get('@')?.name?.takeIf { level == SymbolLevel.VOICE && '@' in named && !reads("a@b", "a b") }
+        val clear = if (names == null) named else addresses(named, (names[DOT] ?: names['.'])?.name, mail) { with, without ->
+            // at the other levels "://" and "/" are made into words after this
+            fun host(s: String) = s.substringAfter("://").substringBefore('/')
+            if (level == SymbolLevel.VOICE) reads(with, without) else reads(host(with), host(without))
+        }
+        return if (level == SymbolLevel.VOICE) smallNumbers(clear, reads) else symbols(clear, level, table(context, language), chosen, reads)
+    }
 
     private fun isSmallNumber(c: Char) = Character.getType(c) == Character.OTHER_NUMBER.toInt()
 
@@ -201,6 +279,7 @@ object TextRules {
                 out.append(c); continue
             }
             val symbol = find(c, table, any = all)
+            val name = (table[namedAs(text, i)] ?: symbol)?.name
             if (level == SymbolLevel.CHOSEN && !all) { out.append(unchosen(text, i, symbol?.punctuation == true)); continue }
             // "$5", "50%", "2+2": front ends say many signs at a number, and in the right form; the others are named here
             if ((digitBefore || digitAfter) && (c in SIGNS || Character.getType(c).toByte().let {
@@ -212,11 +291,11 @@ object TextRules {
             when (level) {
                 SymbolLevel.NONE -> out.append(if (c in PAUSES) c else ' ')
                 SymbolLevel.SOME -> when {
-                    symbol != null && !symbol.punctuation -> out.append(' ').append(symbol.name).append(' ')
+                    symbol != null && !symbol.punctuation -> out.append(' ').append(name).append(' ')
                     else -> out.append(c)
                 }
                 SymbolLevel.ALL, SymbolLevel.CHOSEN -> when {
-                    symbol != null -> out.append(' ').append(symbol.name)
+                    symbol != null -> out.append(' ').append(name)
                         .append(if (c in PAUSES && after?.isLetterOrDigit() != true) c.toString() else " ")
                     else -> out.append(c)
                 }

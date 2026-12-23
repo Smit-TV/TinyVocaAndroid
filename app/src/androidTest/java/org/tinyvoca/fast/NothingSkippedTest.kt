@@ -186,6 +186,28 @@ class NothingSkippedTest {
         }
     }
 
+    /** "C++" is "C plus plus" and "C#" "C sharp", with every symbols setting but "none", whatever the front end does with the signs. */
+    @Test
+    fun plusPlusIsReadInEveryVoice() {
+        val app = App.of(context)
+        for (v in app.speech.installedSpeakers().distinctBy { it.packageId }) {
+            val lang = app.speech.language(v)
+            for (level in listOf(SymbolLevel.VOICE, SymbolLevel.SOME, SymbolLevel.ALL)) {
+                fun read(text: String) = TextRules.symbols(context, app.engine.formulas(text, v), lang, level) { a, b -> app.engine.reads(a, b, v) }
+                val plus = TextRules.nameOf(context, '+', lang)
+                assertEquals("${v.id} $level", "C $plus $plus", read("C++"))
+                val dot = TextRules.symbols(context, "a.b", lang, SymbolLevel.ALL) { _, _ -> false }.removePrefix("a ").removeSuffix(" b")
+                for ((name, end) in listOf("mysite" to "kz", "place" to "rf", "town" to "su", "example" to "com")) {
+                    val said = read("$name.$end")  // by name, or by the front end itself
+                    assertTrue("${v.id} $level: $said", said == "$name $dot $end" || said == "$name.$end" && app.engine.reads(said, "$name $end", v))
+                }
+                assertTrue("${v.id} $level", read("C#").matches(Regex("C [\\p{L}\\p{M}]+")))
+                android.util.Log.i("SymbolNames", "$lang $level: " + listOf("C++", "C#", "-5", "a + b = c", "user@example.com", "my_file.txt", "2 + 2 = 4", "15:04", "node.js", "mysite.kz", "place.rf", "town.su", "user@example.kz", "https://mysite.kz/news", "www.mysite.kz", "mysite.kz/news", "mail.mysite.kz", "https://example.com/a-b", "#5", "x - y").joinToString(" | ") { read(it) })
+            }
+            assertTrue(v.id, app.engine.unread(listOf(TextRules.nameOf(context, '+', lang)), v).isEmpty())
+        }
+    }
+
     /** Random mixtures of words, numbers and signs, with every symbols setting: nothing fails, and what has words is heard. */
     @Test
     fun oddTextsAreRead() {

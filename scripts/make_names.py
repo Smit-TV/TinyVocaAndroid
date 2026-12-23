@@ -5,6 +5,8 @@ import json, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import spoken_symbols
+
 ASSETS = Path(__file__).parents[1] / "app/src/main/assets"
 CLDR = "https://raw.githubusercontent.com/unicode-org/cldr-json/48.0.0/cldr-json/"
 OWN = {  # marks CLDR does not name
@@ -49,10 +51,11 @@ def rows(file):
 def write(lang, table):
     table = {**dict(zip('"(№', BASIC.get(lang, ()))), **table}
     emoji = [f"{r[0]}\t{table[r[0]]}" for r in rows("emoji/ru.tsv") if r[0] in table]
-    symbols = [f"{r[0]}\t{table[r[0]]}\t{r[2]}" for r in rows("symbols/en.tsv") if r[0] in table]
+    symbols = [f"{r[0]}\t{table[r[0]]}\t{r[2]}" for r in rows("symbols/en.tsv") if r[0] in table and r[0] not in "−․"]
     symbols += [f"{m.split(' ', 1)[0]}\t{m.split(' ', 1)[1]}\tall" for m in OWN.get(lang, "").split("|") if m]
     (ASSETS / f"emoji/{lang}.tsv").write_text("\n".join(emoji) + "\n", encoding="utf-8")
     (ASSETS / f"symbols/{lang}.tsv").write_text("\n".join(symbols) + "\n", encoding="utf-8")
+    spoken_symbols.apply(lang)
     print(lang, len(emoji), "emoji,", len(symbols), "symbols")
 
 with ThreadPoolExecutor(6) as pool:

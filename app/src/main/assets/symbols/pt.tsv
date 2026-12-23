@@ -2,16 +2,16 @@
 "	aspas	all
 #	cerquilha	some
 $	dólar	some
-%	porcentagem	some
-&	ampersand	some
-'	apóstrofo da máquina de escrever	all
+%	por cento	some
+&	e	some
+'	apóstrofo	all
 (	parêntese de abertura	all
 )	parêntese de fechamento	all
 *	asterisco	some
-+	sinal de mais	some
++	mais	some
 ,	vírgula	all
 -	hífen	all
-.	ponto final	all
+.	ponto	all
 /	barra	some
 :	dois pontos	all
 ;	ponto e vírgula	all
@@ -23,7 +23,7 @@ $	dólar	some
 [	colchete quadrado de abertura	all
 \	barra inversa	some
 ]	colchete quadrado de fechamento	all
-^	acento circunflexo	some
+^	circunflexo	some
 _	traço baixo	some
 `	acento grave	some
 {	chave de abertura	all
@@ -36,10 +36,10 @@ _	traço baixo	some
 ¥	iene	some
 §	seção	some
 ¨	trema	some
-©	símbolo de copyright	some
+©	copyright	some
 «	aspas em linha para a esquerda	all
 ¬	negação	some
-®	símbolo de registrado	some
+®	registrado	some
 °	grau	some
 ±	mais ou menos	some
 ´	acento agudo	some
@@ -47,8 +47,8 @@ _	traço baixo	some
 ·	ponto mediano	all
 »	aspas em linha para a direita	all
 ¿	ponto de interrogação invertido	some
-×	símbolo de multiplicação	some
-÷	sinal de divisão	some
+×	vezes	some
+÷	dividido por	some
 ،	vírgula árabe	all
 ؛	ponto e vírgula árabe	all
 ؟	ponto de interrogação árabe	all
@@ -79,7 +79,7 @@ _	traço baixo	some
 ⁂	asterismo	some
 ⁄	barra de fração	some
 ⁉	exclamação com interrogação	some
-⁻	menos sobrescrito	some
+⁻	menos	some
 ₢	cruzeiros	some
 ₣	franco francês	some
 ₤	lira	some
@@ -97,4 +97,5 @@ _	traço baixo	some
 ₿	bitcoin	some
 №	número	some
 ℗	símbolo de direitos autorais de fonograma	some
-™	símbolo de marca registrada	some
+™	marca registrada	some
+−	menos	some

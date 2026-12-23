@@ -4,27 +4,27 @@
 $	dolar	some
 %	procent	some
 &	et	some
-'	apostrof prosty	all
+'	apostrof	all
 (	nawias otwierający	all
 )	nawias zamykający	all
 *	gwiazdka	some
 +	plus	some
 ,	przecinek	all
--	łącznik-minus	all
+-	łącznik	all
 .	kropka	all
 /	ukośnik	some
 :	dwukropek	all
 ;	średnik	all
 <	mniejsze niż	some
-=	równość	some
+=	równa się	some
 >	większe niż	some
 ?	znak zapytania	all
-@	znak małpy	some
+@	małpa	some
 [	otwierający nawias kwadratowy	all
 \	ukośnik wsteczny	some
 ]	zamykający nawias kwadratowy	all
 ^	akcent przeciągły	some
-_	znak podkreślenia	some
+_	podkreślenie	some
 `	grawis	some
 {	otwierający nawias klamrowy	all
 |	kreska pionowa	some
@@ -47,8 +47,8 @@ _	znak podkreślenia	some
 ·	kropka środkowa	all
 »	prawy cudzysłów ostrokątny	all
 ¿	odwrócony znak zapytania	some
-×	znak iloczynu	some
-÷	znak ilorazu	some
+×	razy	some
+÷	podzielić przez	some
 ،	przecinek arabski	all
 ؛	średnik arabski	all
 ؟	arabski znak zapytania	all
@@ -79,7 +79,7 @@ _	znak podkreślenia	some
 ⁂	asteryzm	some
 ⁄	ukośnik ułamkowy	some
 ⁉	wykrzyknik ze znakiem zapytania	some
-⁻	minus w indeksie górnym	some
+⁻	minus	some
 ₢	cruzeiro	some
 ₣	frank francuski	some
 ₤	lira	some
@@ -98,3 +98,4 @@ _	znak podkreślenia	some
 №	numer	some
 ℗	znak praw autorskich do nagrań muzycznych	some
 ™	znak towarowy	some
+−	minus	some

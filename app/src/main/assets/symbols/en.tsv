@@ -1,34 +1,34 @@
 !	exclamation mark	all
 "	quote	all
-#	hash sign	some
+#	hash	some
 $	dollar	some
 %	percent	some
-&	ampersand	some
-'	typewriter apostrophe	all
+&	and	some
+'	apostrophe	all
 (	left paren	all
-)	close parenthesis	all
+)	right paren	all
 *	asterisk	some
-+	plus sign	some
++	plus	some
 ,	comma	all
--	hyphen-minus	all
+-	dash	all
 .	period	all
 /	slash	some
 :	colon	all
 ;	semicolon	all
-<	less-than	some
-=	equal	some
->	greater-than	some
+<	less than	some
+=	equals	some
+>	greater than	some
 ?	question mark	all
-@	at-sign	some
-[	open square bracket	all
+@	at	some
+[	left bracket	all
 \	backslash	some
-]	close square bracket	all
-^	circumflex accent	some
-_	low line	some
-`	grave accent	some
-{	open curly bracket	all
-|	vertical line	some
-}	close curly bracket	all
+]	right bracket	all
+^	caret	some
+_	underscore	some
+`	backtick	some
+{	left brace	all
+|	vertical bar	some
+}	right brace	all
 ~	tilde	some
 ¡	inverted exclamation mark	some
 ¢	cent	some
@@ -37,18 +37,18 @@ _	low line	some
 §	section	some
 ¨	diaeresis	some
 ©	copyright	some
-«	left guillemet	all
-¬	negation	some
+«	left angle quote	all
+¬	not	some
 ®	registered	some
 °	degree	some
-±	plus-minus	some
+±	plus minus	some
 ´	acute accent	some
 ¶	paragraph mark	some
 ·	middle dot	all
-»	right guillemet	all
+»	right angle quote	all
 ¿	inverted question mark	some
-×	multiplication sign	some
-÷	division sign	some
+×	times	some
+÷	divided by	some
 ،	arabic comma	all
 ؛	arabic semicolon	all
 ؟	arabic question mark	all
@@ -62,8 +62,8 @@ _	low line	some
 “	left quotation mark	all
 ”	right quotation mark	all
 „	low right quotation mark	all
-†	dagger sign	some
-‡	double dagger sign	some
+†	dagger	some
+‡	double dagger	some
 •	bullet	some
 …	ellipsis	all
 ‧	hyphenation point	some
@@ -79,7 +79,7 @@ _	low line	some
 ⁂	asterism	some
 ⁄	fraction slash	some
 ⁉	exclamation question mark	some
-⁻	superscript minus	some
+⁻	minus	some
 ₢	cruzeiro	some
 ₣	french franc	some
 ₤	lira	some
@@ -95,6 +95,8 @@ _	low line	some
 ₹	indian rupee	some
 ₽	ruble	some
 ₿	bitcoin	some
-№	number sign	some
+№	number	some
 ℗	sound recording copyright	some
-™	trade mark	some
+™	trademark	some
+−	minus	some
+․	dot	all

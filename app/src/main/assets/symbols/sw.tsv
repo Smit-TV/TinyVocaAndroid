@@ -1,25 +1,25 @@
 !	alama ya mshangao	all
 "	alama ya kunukuu	all
-#	alama ya reli	some
+#	reli	some
 $	dola	some
 %	asilimia	some
-&	alama ya na	some
-'	apostrofi ya taipureta	all
+&	na	some
+'	apostrofi	all
 (	fungua mabano	all
 )	funga mabano	all
 *	kinyota	some
-+	alama ya kujumlisha	some
++	jumlisha	some
 ,	koma	all
--	kistariungio-alama ya kutoa	all
-.	kikomo	all
+-	kistari	all
+.	nukta	all
 /	mkwaju	some
 :	nuktapacha	all
 ;	nuktamkato	all
 <	chini ya	some
-=	lingana	some
+=	sawa na	some
 >	zaidi ya	some
 ?	alama ya kuuliza	all
-@	alama ya ‘kwa’	some
+@	kwa	some
 [	fungua mabano ya mraba	all
 \	mkwaju nyuma	some
 ]	funga mabano mraba	all
@@ -47,8 +47,8 @@ _	mstari wa chini	some
 ·	kitone cha kati	all
 »	vishale viwili vinavyoelekea kulia	all
 ¿	alama ya kuuliza iliyopinduliwa	some
-×	alama ya kuzidisha	some
-÷	alama ya kugawanya	some
+×	mara	some
+÷	gawanya kwa	some
 ،	koma ya kiarabu	all
 ؛	nuktamkato ya kiarabu	all
 ؟	alama ya kuuliza ya kiarabu	all
@@ -79,7 +79,7 @@ _	mstari wa chini	some
 ⁂	vinyota	some
 ⁄	mkato wa sehemu	some
 ⁉	alama ya mshangao na kuuliza	some
-⁻	alama ya kutoa ya juu	some
+⁻	kutoa	some
 ₢	kruzeiro	some
 ₣	faranga ya ufaransa	some
 ₤	lira	some
@@ -98,3 +98,4 @@ _	mstari wa chini	some
 №	nambari	some
 ℗	hakimiliki ya rekodi ya sauti	some
 ™	chapa ya biashara	some
+−	kutoa	some

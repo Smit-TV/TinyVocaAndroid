@@ -1,35 +1,35 @@
-!	dấu chấm than	all
-"	dấu ngoặc kép	all
-#	dấu thăng	some
+!	chấm than	all
+"	ngoặc kép	all
+#	thăng	some
 $	đô la	some
 %	phần trăm	some
-&	dấu và	some
-'	dấu móc lửng máy chữ	all
-(	dấu ngoặc đơn mở	all
-)	dấu ngoặc đơn đóng	all
-*	dấu hoa thị	some
-+	dấu cộng	some
-,	dấu phẩy	all
--	dấu gạch nối-dấu trừ	all
-.	dấu chấm	all
-/	dấu sổ chéo	some
-:	dấu hai chấm	all
-;	dấu chấm phẩy	all
-<	dấu nhỏ hơn	some
-=	dấu bằng	some
->	dấu lớn hơn	some
-?	dấu hỏi	all
+&	và	some
+'	nháy đơn	all
+(	mở ngoặc	all
+)	đóng ngoặc	all
+*	sao	some
++	cộng	some
+,	phẩy	all
+-	gạch ngang	all
+.	chấm	all
+/	gạch chéo	some
+:	hai chấm	all
+;	chấm phẩy	all
+<	nhỏ hơn	some
+=	bằng	some
+>	lớn hơn	some
+?	chấm hỏi	all
 @	a còng	some
-[	dấu ngoặc vuông mở	all
-\	dấu sổ ngược	some
-]	dấu ngoặc vuông đóng	all
-^	dấu mũ	some
-_	dấu gạch dưới	some
+[	mở ngoặc vuông	all
+\	gạch chéo ngược	some
+]	đóng ngoặc vuông	all
+^	mũ	some
+_	gạch dưới	some
 `	dấu huyền	some
-{	dấu ngoặc nhọn mở	all
+{	mở ngoặc nhọn	all
 |	dấu sổ thẳng	some
-}	dấu ngoặc nhọn đóng	all
-~	dấu ngã	some
+}	đóng ngoặc nhọn	all
+~	ngã	some
 ¡	dấu chấm than ngược	some
 ¢	xu	some
 £	bảng Anh	some
@@ -41,14 +41,14 @@ _	dấu gạch dưới	some
 ¬	dấu phủ định	some
 ®	đã đăng ký	some
 °	độ	some
-±	dấu cộng trừ	some
+±	cộng trừ	some
 ´	dấu sắc	some
 ¶	dấu ngắt đoạn	some
 ·	dấu chấm giữa dòng	all
 »	dấu ngoặc kép phải	all
 ¿	dấu hỏi ngược	some
-×	biểu tượng dấu nhân	some
-÷	biểu tượng dấu chia	some
+×	nhân	some
+÷	chia	some
 ،	dấu phẩy ả rập	all
 ؛	dấu chấm phẩy ả rập	all
 ؟	dấu hỏi ả rập	all
@@ -65,7 +65,7 @@ _	dấu gạch dưới	some
 †	biểu tượng kiếm ngược	some
 ‡	biểu tượng song kiếm	some
 •	dấu đầu câu	some
-…	dấu ba chấm	all
+…	ba chấm	all
 ‧	dấu chấm nối	some
 ‰	phần nghìn	some
 ′	dấu nháy	some
@@ -79,7 +79,7 @@ _	dấu gạch dưới	some
 ⁂	dấu chia văn bản	some
 ⁄	dấu gạch chéo phân số	some
 ⁉	dấu chấm than và dấu chấm hỏi	some
-⁻	dấu trừ trên	some
+⁻	trừ	some
 ₢	cruzeiro	some
 ₣	đồng franc Pháp	some
 ₤	lira	some
@@ -98,3 +98,4 @@ _	dấu gạch dưới	some
 №	số	some
 ℗	bản quyền ghi âm	some
 ™	nhãn hiệu	some
+−	trừ	some

@@ -3,21 +3,21 @@
 #	hekje	some
 $	dollar	some
 %	procent	some
-&	en-teken	some
-'	rechte apostrof	all
+&	en	some
+'	apostrof	all
 (	haakje openen	all
 )	haakje sluiten	all
 *	asterisk	some
-+	plusteken	some
++	plus	some
 ,	komma	all
--	liggend streepje	all
+-	streepje	all
 .	punt	all
-/	schuine streep	some
+/	slash	some
 :	dubbele punt	all
 ;	puntkomma	all
-<	kleiner-danteken	some
-=	gelijkteken	some
->	groter-danteken	some
+<	kleiner dan	some
+=	is gelijk aan	some
+>	groter dan	some
 ?	vraagteken	all
 @	apenstaartje	some
 [	rechte haak openen	all
@@ -47,8 +47,8 @@ _	underscore	some
 ·	hoge punt	all
 »	guillemet naar rechts	all
 ¿	omgekeerd vraagteken	some
-×	vermenigvuldigingsteken	some
-÷	deelteken	some
+×	keer	some
+÷	gedeeld door	some
 ،	Arabische komma	all
 ؛	Arabische puntkomma	all
 ؟	Arabisch vraagteken	all
@@ -79,7 +79,7 @@ _	underscore	some
 ⁂	asterisme	some
 ⁄	breukstreep	some
 ⁉	uitroepteken en vraagteken	some
-⁻	superscript min	some
+⁻	min	some
 ₢	cruzeiro	some
 ₣	Franse franc	some
 ₤	lira	some
@@ -97,4 +97,5 @@ _	underscore	some
 ₿	bitcoin	some
 №	nummer	some
 ℗	copyright geluidsopname	some
-™	handelsmerksymbool	some
+™	handelsmerk	some
+−	min	some

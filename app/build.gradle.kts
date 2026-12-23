@@ -12,8 +12,8 @@ android {
         applicationId = "org.tinyvoca.fast"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.5.0"
+        versionCode = 13
+        versionName = "1.5.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // -Pabi=arm64-v8a (phones) or -Pabi=x86_64 (the emulator); both by default
         ndk { abiFilters += (project.findProperty("abi") as String?)?.split(",") ?: listOf("arm64-v8a", "x86_64") }

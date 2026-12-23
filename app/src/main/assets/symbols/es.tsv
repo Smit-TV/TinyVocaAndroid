@@ -2,15 +2,15 @@
 "	comillas	all
 #	almohadilla	some
 $	dólar	some
-%	porcentaje	some
-&	ampersand	some
-'	comillas rectas	all
+%	por ciento	some
+&	y	some
+'	apóstrofo	all
 (	paréntesis de apertura	all
 )	paréntesis de cierre	all
 *	asterisco	some
-+	signo más	some
++	más	some
 ,	coma	all
--	guion menos	all
+-	guion	all
 .	punto	all
 /	barra	some
 :	dos puntos	all
@@ -23,7 +23,7 @@ $	dólar	some
 [	corchete de apertura	all
 \	barra invertida	some
 ]	corchete de cierre	all
-^	acento circunflejo	some
+^	circunflejo	some
 _	guion bajo	some
 `	acento grave	some
 {	llave de apertura	all
@@ -34,21 +34,21 @@ _	guion bajo	some
 ¢	céntimo	some
 £	libra esterlina	some
 ¥	yen	some
-§	signo de sección	some
+§	sección	some
 ¨	diéresis	some
 ©	copyright	some
 «	comillas latinas de apertura	all
 ¬	negación	some
 ®	marca registrada	some
 °	grado	some
-±	signo más/menos	some
+±	más menos	some
 ´	acento agudo	some
 ¶	calderón	some
 ·	punto medio	all
 »	comillas latinas de cierre	all
 ¿	interrogación de apertura	some
-×	signo de multiplicación	some
-÷	signo de división	some
+×	por	some
+÷	dividido por	some
 ،	coma árabe	all
 ؛	punto y coma árabe	all
 ؟	interrogación árabe	all
@@ -79,7 +79,7 @@ _	guion bajo	some
 ⁂	asterismo	some
 ⁄	barra de fracción	some
 ⁉	exclamación e interrogación	some
-⁻	menos en superíndice	some
+⁻	menos	some
 ₢	cruceiro	some
 ₣	franco francés	some
 ₤	lira	some
@@ -97,4 +97,5 @@ _	guion bajo	some
 ₿	bitcóin	some
 №	número	some
 ℗	copyright de grabación de sonido	some
-™	símbolo de marca comercial	some
+™	marca comercial	some
+−	menos	some

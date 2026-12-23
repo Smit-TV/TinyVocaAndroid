@@ -1,30 +1,30 @@
 !	point d’exclamation	all
 "	guillemet	all
-#	symbole dièse	some
+#	dièse	some
 $	dollar	some
 %	pourcent	some
-&	esperluette	some
-'	apostrophe dactylographique	all
+&	et	some
+'	apostrophe	all
 (	parenthèse ouvrante	all
 )	parenthèse fermante	all
 *	astérisque	some
-+	signe plus	some
++	plus	some
 ,	virgule	all
--	trait d’union-moins	all
+-	tiret	all
 .	point	all
 /	slash	some
 :	deux-points	all
 ;	point-virgule	all
 <	inférieur à	some
-=	égal	some
+=	égale	some
 >	supérieur à	some
 ?	point d’interrogation	all
 @	arobase	some
 [	crochet ouvrant	all
 \	antislash	some
 ]	crochet fermant	all
-^	accent circonflexe	some
-_	trait de soulignement	some
+^	circonflexe	some
+_	tiret bas	some
 `	accent grave	some
 {	accolade ouvrante	all
 |	ligne verticale	some
@@ -36,7 +36,7 @@ _	trait de soulignement	some
 ¥	yen	some
 §	section	some
 ¨	diérèse	some
-©	symbole copyright	some
+©	copyright	some
 «	guillemet gauche	all
 ¬	négation	some
 ®	marque déposée	some
@@ -47,8 +47,8 @@ _	trait de soulignement	some
 ·	point médian	all
 »	guillemet droit	all
 ¿	point d’interrogation inversé	some
-×	signe de multiplication	some
-÷	signe de division	some
+×	fois	some
+÷	divisé par	some
 ،	virgule arabe	all
 ؛	point-virgule arabe	all
 ؟	point d’interrogation arabe	all
@@ -79,7 +79,7 @@ _	trait de soulignement	some
 ⁂	astérisme	some
 ⁄	barre oblique de fraction	some
 ⁉	points d’exclamation et d’interrogation	some
-⁻	exposant moins	some
+⁻	moins	some
 ₢	cruzeiro	some
 ₣	franc français	some
 ₤	lire	some
@@ -98,3 +98,4 @@ _	trait de soulignement	some
 №	numéro	some
 ℗	copyright phonographique	some
 ™	marque commerciale déposée	some
+−	moins	some

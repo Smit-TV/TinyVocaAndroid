@@ -1,16 +1,16 @@
 !	Undov belgisi	all
 "	qoʻshtirnoq	all
-#	panjara belgisi	some
+#	panjara	some
 $	dollar	some
 %	foiz	some
-&	ampersand	some
-'	yozuv mashinkasi apostrofi	all
+&	va	some
+'	apostrof	all
 (	ochiluvchi qavs	all
 )	yopiluvchi qavs	all
 *	yulduzcha	some
-+	plus belgisi	some
++	plyus	some
 ,	vergul	all
--	minus-chiziqcha	all
+-	chiziqcha	all
 .	nuqta	all
 /	qiya chiziq	some
 :	ikki nuqta	all
@@ -19,11 +19,11 @@ $	dollar	some
 =	teng	some
 >	katta	some
 ?	soʻroq belgisi	all
-@	at belgisi	some
+@	at	some
 [	ochiluvchi kvadrat qavs	all
 \	teskari qiya chiziq	some
 ]	yopiluvchi kvadrat qavs	all
-^	simkumfleks	some
+^	sirkumfleks	some
 _	pastki chiziqcha	some
 `	gravis	some
 {	ochiluvchi figurali qavs	all
@@ -47,8 +47,8 @@ _	pastki chiziqcha	some
 ·	o‘rtadagi nuqta	all
 »	o‘ng bosma qo‘shtirnoq	all
 ¿	teskari soʻroq belgisi	some
-×	ko‘paytirish belgisi	some
-÷	bo‘lish belgisi	some
+×	karra	some
+÷	bo‘linadi	some
 ،	arabcha vergul	all
 ؛	arabcha nuqtali vergul	all
 ؟	arabcha soʻroq belgisi	all
@@ -79,14 +79,14 @@ _	pastki chiziqcha	some
 ⁂	uch yulduz	some
 ⁄	kasr qiyshiq chiziq	some
 ⁉	undov soʻroq belgisi	some
-⁻	satr ustidagi ayirish belgisi	some
+⁻	minus	some
 ₢	kruzeyro	some
 ₣	fransuz franki	some
 ₤	lira	some
 ₥	mill	some
 ₨	rupiya	some
 ₩	von	some
-€	yevro belgisi	some
+€	yevro	some
 ₰	nemis pennisi	some
 ₱	peso	some
 ₳	avstral	some
@@ -98,3 +98,4 @@ _	pastki chiziqcha	some
 №	raqam	some
 ℗	ovozli yozuv mualliflik huquqi belgisi	some
 ™	savdo belgisi	some
+−	minus	some

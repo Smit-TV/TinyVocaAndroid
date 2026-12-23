@@ -1,25 +1,25 @@
 !	느낌표	all
 "	따옴표	all
-#	해시 기호	some
-$	달러화	some
-%	백분율	some
-&	앰퍼샌드	some
-'	타자기 아포스트로피	all
+#	샵	some
+$	달러	some
+%	퍼센트	some
+&	앤드	some
+'	아포스트로피	all
 (	여는 괄호	all
 )	닫는 괄호	all
 *	별표	some
-+	더하기 표시	some
++	플러스	some
 ,	쉼표	all
--	하이픈 마이너스	all
+-	하이픈	all
 .	마침표	all
 /	슬래시	some
 :	콜론	all
 ;	세미콜론	all
 <	미만	some
-=	같음	some
+=	이퀄	some
 >	초과	some
 ?	물음표	all
-@	앳 기호	some
+@	앳	some
 [	여는 대괄호	all
 \	역슬래시	some
 ]	닫는 대괄호	all
@@ -32,7 +32,7 @@ _	밑줄	some
 ~	물결표	some
 ¡	거꾸로 된 느낌표	some
 ¢	센트	some
-£	파운드화	some
+£	파운드	some
 ¥	엔화	some
 §	단락	some
 ¨	분음 부호	some
@@ -47,8 +47,8 @@ _	밑줄	some
 ·	가운뎃점	all
 »	오른쪽 이중 꺽쇠괄호	all
 ¿	거꾸로 된 물음표	some
-×	곱셈 기호	some
-÷	나눗셈 기호	some
+×	곱하기	some
+÷	나누기	some
 ،	아랍어 쉼표	all
 ؛	아랍어 세미콜론	all
 ؟	아랍어 물음표	all
@@ -79,7 +79,7 @@ _	밑줄	some
 ⁂	세 별표	some
 ⁄	분수 슬래시	some
 ⁉	느낌표와 물음표	some
-⁻	마이너스 승	some
+⁻	마이너스	some
 ₢	크루제이루	some
 ₣	프랑스 프랑	some
 ₤	리라	some
@@ -98,3 +98,5 @@ _	밑줄	some
 №	번호	some
 ℗	음원 복제권	some
 ™	상표	some
+−	마이너스	some
+․	점	all

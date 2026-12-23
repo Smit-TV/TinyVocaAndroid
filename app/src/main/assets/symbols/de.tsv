@@ -1,25 +1,25 @@
 !	Ausrufezeichen	all
 "	Anführungszeichen	all
-#	Doppelkreuz	some
+#	Raute	some
 $	Dollar	some
 %	Prozent	some
-&	Et-Zeichen	some
-'	gerader Apostroph	all
+&	und	some
+'	Apostroph	all
 (	öffnende runde Klammer	all
 )	schließende runde Klammer	all
 *	Sternchen	some
-+	Pluszeichen	some
++	Plus	some
 ,	Komma	all
--	Bindestrich-Minus	all
+-	Bindestrich	all
 .	Punkt	all
 /	Schrägstrich	some
 :	Doppelpunkt	all
 ;	Semikolon	all
 <	kleiner als	some
-=	Gleichheitszeichen	some
+=	gleich	some
 >	größer als	some
 ?	Fragezeichen	all
-@	At-Zeichen	some
+@	at	some
 [	öffnende eckige Klammer	all
 \	umgekehrter Schrägstrich	some
 ]	schließende eckige Klammer	all
@@ -40,15 +40,15 @@ _	Unterstrich	some
 «	nach links weisendes Guillemet	all
 ¬	Negationszeichen	some
 ®	Registered-Trademark	some
-°	Grad Alkohol	some
-±	Plusminuszeichen	some
+°	Grad	some
+±	plus minus	some
 ´	Akut	some
 ¶	Absatzzeichen	some
 ·	Mittelpunkt	all
 »	nach rechts weisendes Guillemet	all
 ¿	umgekehrtes Fragezeichen	some
-×	Multiplikation	some
-÷	Division	some
+×	mal	some
+÷	geteilt durch	some
 ،	arabisches Komma	all
 ؛	arabisches Semikolon	all
 ؟	arabisches Fragezeichen	all
@@ -79,7 +79,7 @@ _	Unterstrich	some
 ⁂	Asterism	some
 ⁄	Bruchstrich	some
 ⁉	Ausrufe- und Fragezeichen	some
-⁻	hochgestelltes Minuszeichen	some
+⁻	minus	some
 ₢	Cruzeiro	some
 ₣	französischer Franc	some
 ₤	Lira	some
@@ -98,3 +98,4 @@ _	Unterstrich	some
 №	Nummer	some
 ℗	Copyrightzeichen für Audioaufnahme	some
 ™	Markenzeichen	some
+−	Minus	some

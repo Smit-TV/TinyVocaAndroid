@@ -1,16 +1,16 @@
 !	punto esclamativo	all
 "	virgolette	all
-#	segno del cancelletto	some
-$	simbolo del dollaro	some
-%	simbolo di percentuale	some
+#	cancelletto	some
+$	dollaro	some
+%	per cento	some
 &	e commerciale	some
-'	virgoletta dritta	all
+'	apostrofo	all
 (	parentesi di apertura	all
 )	parentesi di chiusura	all
-*	simbolo dell’asterisco	some
-+	segno più	some
+*	asterisco	some
++	più	some
 ,	virgola	all
--	trattino-segno meno	all
+-	trattino	all
 .	punto	all
 /	barra obliqua	some
 :	due punti	all
@@ -19,11 +19,11 @@ $	simbolo del dollaro	some
 =	uguale	some
 >	maggiore	some
 ?	punto interrogativo	all
-@	simbolo della chiocciola	some
+@	chiocciola	some
 [	parentesi quadra aperta	all
 \	barra rovesciata	some
 ]	parentesi quadra chiusa	all
-^	accento circonflesso	some
+^	circonflesso	some
 _	trattino basso	some
 `	accento grave	some
 {	parentesi graffa aperta	all
@@ -32,23 +32,23 @@ _	trattino basso	some
 ~	tilde	some
 ¡	punto esclamativo al contrario	some
 ¢	centesimo	some
-£	simbolo della sterlina	some
-¥	simbolo dello yen	some
-§	simbolo di sezione	some
+£	sterlina	some
+¥	yen	some
+§	sezione	some
 ¨	dieresi	some
 ©	copyright	some
 «	virgolette basse doppie aperte	all
 ¬	negazione	some
 ®	marchio registrato	some
-°	simbolo di grado	some
+°	gradi	some
 ±	più o meno	some
 ´	accento acuto	some
 ¶	simbolo di paragrafo	some
 ·	punto mediano	all
 »	virgolette basse doppie chiuse	all
 ¿	punto interrogativo al contrario	some
-×	segno di moltiplicazione	some
-÷	segno di divisione	some
+×	per	some
+÷	diviso	some
 ،	virgola araba	all
 ؛	punto e virgola arabo	all
 ؟	punto interrogativo arabo	all
@@ -79,14 +79,14 @@ _	trattino basso	some
 ⁂	asterismo	some
 ⁄	barra di frazione	some
 ⁉	punto esclamativo e interrogativo	some
-⁻	segno meno in apice	some
+⁻	meno	some
 ₢	cruzeiro	some
 ₣	franco francese	some
 ₤	lira	some
 ₥	mill	some
 ₨	rupia	some
 ₩	won	some
-€	simbolo dell’euro	some
+€	euro	some
 ₰	pfennig tedesco	some
 ₱	peso	some
 ₳	austral	some
@@ -98,3 +98,4 @@ _	trattino basso	some
 №	numero	some
 ℗	simbolo di copyright della registrazione sonora	some
 ™	marchio	some
+−	meno	some

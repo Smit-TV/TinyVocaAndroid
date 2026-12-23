@@ -1,16 +1,16 @@
 !	ünlem işareti	all
 "	tırnak işareti	all
-#	sayı işareti	some
+#	kare	some
 $	dolar	some
 %	yüzde	some
-&	ampersan	some
-'	daktilo kesme işareti	all
+&	ve	some
+'	kesme işareti	all
 (	sol parantez	all
 )	kapalı parantez	all
 *	asterisk	some
-+	artı işareti	some
++	artı	some
 ,	virgül	all
--	tire-eksi	all
+-	tire	all
 .	nokta	all
 /	eğik çizgi	some
 :	iki nokta	all
@@ -23,13 +23,13 @@ $	dolar	some
 [	açık kare parantez	all
 \	ters eğik çizgi	some
 ]	kapalı kare parantez	all
-^	inceltme işareti	some
+^	şapka	some
 _	alt çizgi	some
 `	aksan işareti	some
 {	açık süslü ayraç	all
 |	dikey çizgi	some
 }	kapalı süslü ayraç	all
-~	yaklaşık	some
+~	tilde	some
 ¡	ters ünlem işareti	some
 ¢	sent	some
 £	sterlin	some
@@ -47,8 +47,8 @@ _	alt çizgi	some
 ·	orta nokta	all
 »	sağa bakan köşeli tırnak işareti	all
 ¿	ters soru işareti	some
-×	çarpma işareti	some
-÷	bölme işareti	some
+×	çarpı	some
+÷	bölü	some
 ،	arapça virgül	all
 ؛	arapça noktalı virgül	all
 ؟	arapça soru işareti	all
@@ -79,7 +79,7 @@ _	alt çizgi	some
 ⁂	üç yıldız işareti	some
 ⁄	kesir bölme işareti	some
 ⁉	ünlemli soru işareti	some
-⁻	üs eksi	some
+⁻	eksi	some
 ₢	cruzeiro	some
 ₣	fransız frangı	some
 ₤	lira	some
@@ -98,3 +98,4 @@ _	alt çizgi	some
 №	numara	some
 ℗	ses kaydı telif hakkı	some
 ™	ticari marka işareti	some
+−	eksi	some

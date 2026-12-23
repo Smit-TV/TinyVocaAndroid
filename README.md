@@ -21,7 +21,7 @@ samples.
   Kazakh and Russian sentences are told apart and each is read by its own voice.
 
 **Reading text**
-* Symbols: none, some, all or only the ones you choose said by name, or left to the voice.
+* Symbols: none, some, all or only the ones you choose said by name, or left to the voice. C++ is "C plus plus", and addresses are read with their dots.
 * Capital letters when moving by character: raise the pitch, say "capital", or nothing.
 * Emoji read by their names (CLDR) or skipped.
 * English formulas read as they are said (7x, x^2, 3x - 5 = 10); can be turned off.
