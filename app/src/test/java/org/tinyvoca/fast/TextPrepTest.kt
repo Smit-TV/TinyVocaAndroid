@@ -72,4 +72,65 @@ class TextPrepTest {
         assertTrue(TextPrep.foreignWords("日本語のテキスト", "Kana").isEmpty())
         assertEquals("Включите «ВИФИ», потом", TextPrep.replaceWords("Включите «Wi-Fi», потом", setOf("Wi-Fi")) { "ВИФИ" })
     }
+
+    @Test
+    fun aLongStartIsCutBetweenWords() {
+        val long = "some plain words without any marks that go on and on ".repeat(6).trim()
+        val cut = TextPrep.splitLongStart(listOf(long, "Next."))
+        assertEquals(3, cut.size)
+        assertEquals(long, cut[0] + " " + cut[1])
+        assertTrue(cut[0].length in 90..160)
+        assertEquals("Next.", cut[2])
+        val short = listOf("some plain words without any marks")
+        assertEquals(short, TextPrep.splitLongStart(short))
+    }
+
+    @Test
+    fun theFirstLineOfAListIsNotWaitedForWithTheOthers() {
+        val lines = "some-app-20250310.apk\n31.207 MB 2025-03-10 09:40\n64 downloads"
+        assertEquals(lines, TextPrep.breakList(lines))
+        assertEquals(lines, TextPrep.breakList(lines.replace('\n', ' ')))
+        assertEquals(listOf("some-app-20250310.apk", lines.substringAfter('\n')), TextPrep.splitLines(lines))
+        for (same in listOf("a.txt 5 KB", "Open the file notes.txt and read the first of the many pages in it, then the 2nd, then all the others too.",
+            "The train leaves at 9:40 PM and gets there at 23:10, or on 2025-03-10 09:40:33 if it is late, which is not good.",
+            "one two three four five 555 01 02 03 555 01 02 03 555 01 02 03")) assertEquals(same, TextPrep.breakList(same))
+        val sentence = "This is a sentence that somebody wrote in two lines, breaking it at the end of the first\nline, as in old mail."
+        assertEquals(listOf(sentence), TextPrep.splitLines(sentence))
+    }
+
+    @Test
+    fun otherAlphabetsAreLeftOut() {
+        assertEquals("64", TextPrep.ownText("64 下载", "Latin"))
+        assertEquals("app 5 MB", TextPrep.ownText("下载app 5 MB", "Latin"))
+        assertEquals("A B", TextPrep.ownText("A中文B", "Latin"))
+        for (none in listOf("《中文》，中文。", "こんにちは", "안녕", "हिन्दी", "ελληνικά", "Привет!")) assertEquals("", TextPrep.ownText(none, "Latin"))
+        for (same in listOf("Hello, world!", "πr² = 5 μm", "...", "👍", "naïve café")) assertEquals(same, TextPrep.ownText(same, "Latin"))
+        assertEquals("Привет, Google", TextPrep.ownText("Привет, Google", "Cyrillic"))
+        assertEquals("Қазақ", TextPrep.ownText("Қазақ", TextPrep.KAZAKH))
+        assertEquals("हिन्दी", TextPrep.ownText("हिन्दी", "Devanagari"))
+        assertEquals("日本語のテキスト", TextPrep.ownText("日本語のテキスト", "Kana"))
+        assertEquals("", TextPrep.ownText("日本語", "Hangul"))
+    }
+
+    @Test
+    fun equationsAreReadOneByOne() {
+        assertEquals(listOf("x=2", "y=-5"), TextPrep.splitEquations("x=2\ny=-5"))
+        assertEquals(listOf("one line\ny=-5"), TextPrep.splitEquations("one line\ny=-5"))
+        assertEquals(listOf("x=2"), TextPrep.splitEquations("x=2"))
+        assertEquals(listOf("two\nlines", "x=2", "y=-5", "the end"), TextPrep.splitEquations("two\nlines\nx=2\ny=-5\nthe end"))
+    }
+
+    @Test
+    fun aLongStartIsNotCutAtNumbers() {
+        val numbers = "12 345 678 90 ".repeat(20).trim()
+        assertEquals(listOf(numbers), TextPrep.splitLongStart(listOf(numbers)))
+        val answers = (1..30).joinToString(" ") { "2.$it C" }
+        val (start, rest) = TextPrep.splitLongStart(listOf(answers))
+        assertTrue(start, start.endsWith(" C") && rest.startsWith("2.") && start.length < 80)
+        val mixed = "word ".repeat(17) + "call 555 01 02 03 now " + "word ".repeat(30).trim()
+        val cut = TextPrep.splitLongStart(listOf(mixed))
+        assertEquals(2, cut.size)
+        assertTrue(cut[0], "555 01 02 03" in cut[0] || "555 01 02 03" in cut[1])
+        assertTrue(!cut[0].last().isDigit() && !cut[1].first().isDigit())
+    }
 }

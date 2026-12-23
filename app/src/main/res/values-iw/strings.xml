@@ -61,6 +61,8 @@
     <string name="read_emoji_summary">הקראת אמוג\'י לפי שמם; כשהאפשרות כבויה מדלגים עליהם</string>
     <string name="long_numbers">מספרים ארוכים כמספר אחד</string>
     <string name="long_numbers_summary">הקראת 1234567890 כמספר אחד; כשהאפשרות כבויה, מספרים בני 7 ספרות ומעלה מוקראים ספרה אחר ספרה</string>
+    <string name="math_reading">הקראה משופרת של מתמטיקה</string>
+    <string name="math_reading_summary">קולות באנגלית מקריאים נוסחאות כפי שאומרים אותן: 7x בתור “seven x”‏, x^2 בתור “x squared”</string>
     <string name="split_sentences">הפרדת משפטים כדי לקצר את ההמתנה</string>
     <string name="split_sentences_summary">טקסט ארוך מתחיל להישמע אחרי המשפט הראשון</string>
     <string name="split_symbols">סימנים שמפרידים משפטים</string>
@@ -89,6 +91,12 @@
     <string name="symbols_summary_none">סמלים אינם נאמרים; סימני פיסוק יוצרים רק הפסקות</string>
     <string name="symbols_summary_some">סמלים כמו @ # % &amp; נאמרים בשמם; סימני פיסוק יוצרים הפסקות</string>
     <string name="symbols_summary_all">גם סימני פיסוק נאמרים בשמם</string>
+    <string name="symbols_chosen">אלה שאבחר</string>
+    <string name="symbols_summary_chosen">רק הסמלים שתבחרו נאמרים בשמם; סימני פיסוק עדיין יוצרים הפסקות</string>
+    <string name="symbols_choose">סמלים להקראה</string>
+    <string name="symbols_choose_count">נבחרו: %1$d מתוך %2$d</string>
+    <string name="symbols_other">סמלים אחרים</string>
+    <string name="symbols_other_summary">חצים, כוכבים וסמלים אחרים שאינם ברשימה הזו</string>
     <string name="capitals">אותיות גדולות</string>
     <string name="capitals_none">כלום</string>
     <string name="capitals_pitch">הגבהת הצליל</string>
@@ -175,4 +183,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">יומן</string>
+    <string name="logs_summary">מה עשה מנוע הדיבור ומה השתבש. הטקסט המוקרא לעולם אינו נרשם.</string>
+    <string name="logs_share">שיתוף היומן</string>
+    <string name="logs_clear">ניקוי היומן</string>
+    <string name="logs_clear_confirm">לנקות את היומן?</string>
+    <string name="logs_clear_text">כל מה שנרשם עד כה יימחק מהטלפון.</string>
+    <string name="logs_cleared">היומן נוקה</string>
+    <string name="logs_empty">עדיין לא נרשם דבר</string>
 </resources>

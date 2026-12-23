@@ -67,6 +67,8 @@
     <string name="read_emoji_summary">قراءة الرموز التعبيرية بأسمائها؛ وعند الإيقاف يتم تخطيها</string>
     <string name="long_numbers">قراءة الأرقام الطويلة كعدد واحد</string>
     <string name="long_numbers_summary">قراءة 1234567890 كعدد واحد؛ وعند الإيقاف تُقرأ الأعداد المكوّنة من 7 أرقام أو أكثر رقمًا رقمًا</string>
+    <string name="math_reading">قراءة محسّنة للرياضيات</string>
+    <string name="math_reading_summary">تقرأ الأصوات الإنجليزية الصيغ كما تُنطق: 7x تُقرأ “seven x”، و x^2 تُقرأ “x squared”</string>
     <string name="split_sentences">فصل الجمل لتقليل التأخير</string>
     <string name="split_sentences_summary">يبدأ نطق النص الطويل بعد جملته الأولى</string>
     <string name="split_symbols">رموز فصل الجمل</string>
@@ -95,6 +97,12 @@
     <string name="symbols_summary_none">لا تُنطق الرموز؛ وعلامات الترقيم وقفات فقط</string>
     <string name="symbols_summary_some">تُنطق أسماء رموز مثل @ # % &amp;؛ وعلامات الترقيم وقفات</string>
     <string name="symbols_summary_all">تُنطق أسماء علامات الترقيم أيضًا</string>
+    <string name="symbols_chosen">ما أختاره</string>
+    <string name="symbols_summary_chosen">تُنطق أسماء الرموز التي تختارها فقط؛ وتبقى علامات الترقيم وقفات</string>
+    <string name="symbols_choose">الرموز المقروءة</string>
+    <string name="symbols_choose_count">المختار: %1$d من %2$d</string>
+    <string name="symbols_other">رموز أخرى</string>
+    <string name="symbols_other_summary">الأسهم والنجوم والرموز الأخرى غير الموجودة في هذه القائمة</string>
     <string name="capitals">الحروف الكبيرة</string>
     <string name="capitals_none">لا شيء</string>
     <string name="capitals_pitch">رفع طبقة الصوت</string>
@@ -184,4 +192,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">السجلات</string>
+    <string name="logs_summary">ما فعله محرك النطق وما حدث من أخطاء. لا يُسجَّل النص المقروء أبدًا.</string>
+    <string name="logs_share">مشاركة السجلات</string>
+    <string name="logs_clear">مسح السجلات</string>
+    <string name="logs_clear_confirm">هل تريد مسح السجلات؟</string>
+    <string name="logs_clear_text">سيُحذف من الهاتف كل ما سُجّل حتى الآن.</string>
+    <string name="logs_cleared">تم مسح السجلات</string>
+    <string name="logs_empty">لم يُسجَّل شيء بعد</string>
 </resources>

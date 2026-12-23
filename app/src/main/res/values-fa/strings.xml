@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">خواندن نام شکلک‌ها؛ اگر خاموش باشد از آن‌ها رد می‌شود</string>
     <string name="long_numbers">خواندن عددهای بلند به‌صورت یک عدد</string>
     <string name="long_numbers_summary">خواندن 1234567890 به‌صورت یک عدد؛ اگر خاموش باشد عددهای ۷ رقمی و بلندتر رقم‌به‌رقم خوانده می‌شوند</string>
+    <string name="math_reading">خواندن بهتر ریاضی</string>
+    <string name="math_reading_summary">صداهای انگلیسی فرمول‌ها را همان‌طور که گفته می‌شوند می‌خوانند: 7x به‌صورت “seven x” و x^2 به‌صورت “x squared”</string>
     <string name="split_sentences">جدا کردن جمله‌ها برای کاهش تأخیر</string>
     <string name="split_sentences_summary">متن بلند پس از آماده شدن نخستین جمله خوانده می‌شود</string>
     <string name="split_symbols">نشانه‌های جدا کردن جمله</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">نمادها گفته نمی‌شوند؛ نشانه‌گذاری فقط مکث می‌سازد</string>
     <string name="symbols_summary_some">نام نمادهایی مانند @ # % &amp; گفته می‌شود؛ نشانه‌گذاری مکث می‌سازد</string>
     <string name="symbols_summary_all">نام نشانه‌های نگارشی هم گفته می‌شود</string>
+    <string name="symbols_chosen">آنهایی که انتخاب می‌کنم</string>
+    <string name="symbols_summary_chosen">فقط نام نمادهایی که انتخاب می‌کنید گفته می‌شود؛ نشانه‌های نگارشی همچنان مکث ایجاد می‌کنند</string>
+    <string name="symbols_choose">نمادهایی که خوانده می‌شوند</string>
+    <string name="symbols_choose_count">انتخاب‌شده: %1$d از %2$d</string>
+    <string name="symbols_other">نمادهای دیگر</string>
+    <string name="symbols_other_summary">پیکان‌ها، ستاره‌ها و نمادهای دیگری که در این فهرست نیستند</string>
     <string name="capitals">حروف بزرگ</string>
     <string name="capitals_none">هیچ</string>
     <string name="capitals_pitch">زیرتر کردن صدا</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">گزارش‌ها</string>
+    <string name="logs_summary">موتور گفتار چه کرد و چه خطاهایی رخ داد. متنی که خوانده می‌شود هرگز ثبت نمی‌شود.</string>
+    <string name="logs_share">هم‌رسانی گزارش‌ها</string>
+    <string name="logs_clear">پاک کردن گزارش‌ها</string>
+    <string name="logs_clear_confirm">گزارش‌ها پاک شوند؟</string>
+    <string name="logs_clear_text">هرچه تاکنون ثبت شده از تلفن حذف می‌شود.</string>
+    <string name="logs_cleared">گزارش‌ها پاک شدند</string>
+    <string name="logs_empty">هنوز چیزی ثبت نشده است</string>
 </resources>

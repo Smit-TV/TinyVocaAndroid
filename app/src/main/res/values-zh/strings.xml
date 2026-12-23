@@ -57,6 +57,8 @@
     <string name="read_emoji_summary">读出表情符号的名称；关闭时会跳过</string>
     <string name="long_numbers">将长数字读作一个数</string>
     <string name="long_numbers_summary">将 1234567890 读作一个数；关闭时，7 位及以上的数字会逐位朗读</string>
+    <string name="math_reading">改进数学朗读</string>
+    <string name="math_reading_summary">英语语音按实际说法朗读公式：7x 读作 “seven x”，x^2 读作 “x squared”</string>
     <string name="split_sentences">拆分句子以减少延迟</string>
     <string name="split_sentences_summary">长文本在第一句合成后即开始朗读</string>
     <string name="split_symbols">拆分句子的符号</string>
@@ -85,6 +87,12 @@
     <string name="symbols_summary_none">不读符号；标点只产生停顿</string>
     <string name="symbols_summary_some">读出 @ # % &amp; 等符号的名称；标点产生停顿</string>
     <string name="symbols_summary_all">标点也读出名称</string>
+    <string name="symbols_chosen">由我选择</string>
+    <string name="symbols_summary_chosen">只读出您选择的符号的名称；标点仍会产生停顿</string>
+    <string name="symbols_choose">要朗读的符号</string>
+    <string name="symbols_choose_count">已选：%1$d / %2$d</string>
+    <string name="symbols_other">其他符号</string>
+    <string name="symbols_other_summary">箭头、星号图形以及不在此列表中的其他符号</string>
     <string name="capitals">大写字母</string>
     <string name="capitals_none">无</string>
     <string name="capitals_pitch">提高音调</string>
@@ -169,4 +177,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">日志</string>
+    <string name="logs_summary">语音引擎做了什么以及出了什么问题。朗读的文字绝不会被记录。</string>
+    <string name="logs_share">分享日志</string>
+    <string name="logs_clear">清除日志</string>
+    <string name="logs_clear_confirm">清除日志？</string>
+    <string name="logs_clear_text">到目前为止记录的所有内容都将从手机中删除。</string>
+    <string name="logs_cleared">日志已清除</string>
+    <string name="logs_empty">尚无记录</string>
 </resources>

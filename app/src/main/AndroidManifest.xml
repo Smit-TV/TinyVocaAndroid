@@ -68,6 +68,16 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <!-- Hands the logs to the app the user shares them with; nothing else of the app is reachable. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.logs"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/log_files" />
+        </provider>
         <!-- ONNX Runtime 1.32 starts Microsoft 1DS telemetry (device id, locale, system info) from this
              provider at app start. Tiny Voca Fast sends nothing anywhere: removed. -->
         <provider

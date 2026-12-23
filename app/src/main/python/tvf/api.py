@@ -13,7 +13,7 @@ import threading
 import unicodedata
 from pathlib import Path
 
-from . import lexicon
+from . import formulas, lexicon
 
 MAX_TOKENS = 500  # the models take 512 tokens with the start and end tokens; keep a margin
 _SENTENCE = re.compile(r"(?<=[.!?…؟।॥۔])\s+|(?<=[。！？])\s*(?=[^\s。！？”’」』）)])")
@@ -71,8 +71,19 @@ def _finish(text: str) -> str:
 def _finish_english(text: str) -> str:
     """As _finish, but the stop is set apart: dizione reads a word written with a stop as an
     abbreviation ("Max." is "maximum"), and this stop was not written."""
-    text = text.strip()
+    text = _DAY_COMMA.sub(r"\1 ", _DATE_COMMA.sub(r"\1 , ", text.strip()))
     return text if text[-1] in _TERMINAL else text + " ."
+
+
+_MONTH = (r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|January|February|March|April|June|July|August"
+          r"|September|October|November|December)\b\.?")
+# "Jan 5, 2027": dizione leaves the comma out before the year, and "fifth twenty twenty seven" is then said in one
+# breath on one note, like a robot. A comma that is set apart it reads as the pause that was written.
+_DATE_COMMA = re.compile(r"\b(" + _MONTH + r"\s+\d{1,2}(?:st|nd|rd|th)?),\s+(?=(?:1[1-9]|2\d)\d\d(?![\d:]))")
+# "Tuesday, Jan 5": before a comma some voices drop the end of a short word by an octave and hold it on one low note.
+# People say the day and the date together.
+_DAY_COMMA = re.compile(r"\b((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day),\s+(?=(?:the\s+)?(?:" + _MONTH
+                        + r"\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,2}(?:st|nd|rd|th)?\s+" + _MONTH + r")(?!\w))")
 
 
 _SCHEME = re.compile(r"(https?)://")
@@ -123,6 +134,12 @@ def _say_numbers(normalizer) -> None:
         return number(match, text)
 
     normalizer._number = amount
+
+
+def _say_formulas(normalizer) -> None:
+    """dizione reads "7x" as "seven times" and leaves most signs of a formula out (tvf/formulas.py)."""
+    from dizione.normalize import _END, _SPELL
+    formulas.install(normalizer, lambda letter: f"{_SPELL}{letter.upper()}{_END}")
 
 
 #: a sound held on, in either alphabet: "brrrr", "тссс"
@@ -225,6 +242,7 @@ class _English:
         normalizer._abbreviation, normalizer._dotted = abbreviation, letters
         _say_scheme(normalizer)
         _say_numbers(normalizer)
+        _say_formulas(normalizer)
         _name_letters(self._phonemizer)
 
     def use_dictionary(self, dictionary, prefer):
@@ -322,6 +340,7 @@ class _Vanya:
             from tiny_vanya.bilingual import _english_backend
             _say_scheme(_english_backend()[0].normalizer)
             _say_numbers(_english_backend()[0].normalizer)
+            _say_formulas(_english_backend()[0].normalizer)
             _name_letters(_english_backend()[0])
         self._nothing, self._phonemize, self._utterances, self.shorter = (
             NothingToPronounce, phonemize, utterances, shorter)
@@ -445,6 +464,16 @@ def _russian_abbreviations(module) -> None:
     if not hasattr(module, "_tvf_abbreviations"):
         module._tvf_abbreviations = module.abbreviations
     module.abbreviations = module._tvf_abbreviations if _expand_abbreviations else (lambda text: text)
+
+
+def set_formulas(on: bool) -> None:
+    """Settings > Reading text > Improved math reading: formulas as they are said, or as dizione reads them."""
+    with _lock:
+        formulas.on = bool(on)
+
+
+def say_formulas(text: str) -> str:
+    return formulas.said(text)
 
 
 def set_dictionaries(choices: str) -> None:

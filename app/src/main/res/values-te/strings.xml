@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">ఎమోజీలను వాటి పేరుతో చదువుతుంది; ఆఫ్ చేస్తే వాటిని వదిలేస్తుంది</string>
     <string name="long_numbers">పొడవైన సంఖ్యలను ఒకే సంఖ్యగా చదవడం</string>
     <string name="long_numbers_summary">1234567890 ను ఒకే సంఖ్యగా చదువుతుంది; ఆఫ్ చేస్తే 7 లేదా అంతకంటే ఎక్కువ అంకెల సంఖ్యలను ఒక్కో అంకెగా చదువుతుంది</string>
+    <string name="math_reading">మెరుగైన గణిత పఠనం</string>
+    <string name="math_reading_summary">ఆంగ్ల స్వరాలు సూత్రాలను పలికే విధంగా చదువుతాయి: 7x ను “seven x” గా, x^2 ను “x squared” గా</string>
     <string name="split_sentences">ఆలస్యం తగ్గించడానికి వాక్యాలను విడదీయండి</string>
     <string name="split_sentences_summary">పొడవైన వచనం మొదటి వాక్యం తర్వాతే వినిపించడం మొదలవుతుంది</string>
     <string name="split_symbols">వాక్యాలను విడదీసే గుర్తులు</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">గుర్తులను పలకదు; విరామ చిహ్నాలు విరామాలను మాత్రమే ఇస్తాయి</string>
     <string name="symbols_summary_some">\@ # % &amp; వంటి గుర్తులను పేరుతో పలుకుతుంది; విరామ చిహ్నాలు విరామాలను ఇస్తాయి</string>
     <string name="symbols_summary_all">విరామ చిహ్నాలను కూడా పేరుతో పలుకుతుంది</string>
+    <string name="symbols_chosen">నేను ఎంచుకున్నవి</string>
+    <string name="symbols_summary_chosen">మీరు ఎంచుకున్న చిహ్నాలు మాత్రమే పేరుతో చదవబడతాయి; విరామ చిహ్నాలు ఇప్పటికీ విరామం ఇస్తాయి</string>
+    <string name="symbols_choose">చదవాల్సిన చిహ్నాలు</string>
+    <string name="symbols_choose_count">ఎంచుకున్నవి: %2$dలో %1$d</string>
+    <string name="symbols_other">ఇతర చిహ్నాలు</string>
+    <string name="symbols_other_summary">బాణాలు, నక్షత్రాలు మరియు ఈ జాబితాలో లేని ఇతర చిహ్నాలు</string>
     <string name="capitals">పెద్ద అక్షరాలు</string>
     <string name="capitals_none">ఏమీ వద్దు</string>
     <string name="capitals_pitch">స్వర స్థాయిని పెంచండి</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">లాగ్‌లు</string>
+    <string name="logs_summary">స్పీచ్ ఇంజిన్ ఏమి చేసింది, ఏ లోపాలు వచ్చాయి. చదివే వచనం ఎప్పుడూ నమోదు కాదు.</string>
+    <string name="logs_share">లాగ్‌లను షేర్ చేయండి</string>
+    <string name="logs_clear">లాగ్‌లను క్లియర్ చేయండి</string>
+    <string name="logs_clear_confirm">లాగ్‌లను క్లియర్ చేయాలా?</string>
+    <string name="logs_clear_text">ఇప్పటివరకు నమోదైనదంతా ఫోన్ నుండి తొలగించబడుతుంది.</string>
+    <string name="logs_cleared">లాగ్‌లు క్లియర్ అయ్యాయి</string>
+    <string name="logs_empty">ఇంకా ఏదీ నమోదు కాలేదు</string>
 </resources>

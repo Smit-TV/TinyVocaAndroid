@@ -14,7 +14,7 @@ object Speedup {
         MODEL("model", null, R.string.speed_model);
 
         companion object {
-            val DEFAULT = RUBBERBAND
+            val DEFAULT = SONIC
             fun of(id: String?) = entries.firstOrNull { it.id == id } ?: DEFAULT
         }
     }
@@ -22,6 +22,9 @@ object Speedup {
     private val native: Boolean = runCatching { System.loadLibrary("tvfspeed"); true }.getOrDefault(false)
 
     @JvmStatic private external fun sonic(wave: FloatArray, speed: Float): FloatArray
+    @JvmStatic private external fun sonicOpen(speed: Float): Long
+    @JvmStatic private external fun sonicPush(stream: Long, wave: FloatArray, last: Boolean): FloatArray
+    @JvmStatic private external fun sonicClose(stream: Long)
     @JvmStatic private external fun rubberband(wave: FloatArray, speed: Float, finer: Boolean): FloatArray
 
     /** (model speed, audio speed-up) for `speed` overall. Slower than normal is always the model's. */
@@ -29,6 +32,21 @@ object Speedup {
         val share = method.share
         if (share == null || speed <= share || (method != Method.WSOLA && !native)) return speed to 1f
         return share to speed / share
+    }
+
+    /** Can sound be sped up while it is still being made? Rubber Band and WSOLA are given the whole of it. */
+    fun streams(method: Method, speed: Float) = speed <= 1.01f || method == Method.SONIC && native
+
+    /** Sonic for one sound that comes in parts. To be closed. */
+    class Stream(private val speed: Float) : java.io.Closeable {
+        private var handle = if (speed > 1.01f) sonicOpen(speed) else 0L
+
+        fun push(wave: FloatArray, last: Boolean): FloatArray = if (handle == 0L) wave else sonicPush(handle, wave, last)
+
+        override fun close() {
+            if (handle != 0L) sonicClose(handle)
+            handle = 0L
+        }
     }
 
     fun apply(method: Method, wave: FloatArray, speed: Float): FloatArray {

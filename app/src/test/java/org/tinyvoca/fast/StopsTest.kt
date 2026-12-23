@@ -35,4 +35,22 @@ class StopsTest {
         phrase.stop()
         assertTrue(phrase.isStopped())
     }
+
+    @Test
+    fun aStopEndsTheWorkUnderWayAndNoOther() {
+        val stops = Stops()
+        stops.ask()                        // nothing is under way
+        var ended = 0
+        val first = stops.interrupt.begin { ended++ }
+        assertFalse(first.interrupted)
+        stops.ask()
+        assertTrue(first.interrupted)
+        stops.interrupt.end(first)
+        stops.ask()
+        assertTrue(ended == 1)
+        val second = stops.interrupt.begin { ended++ }
+        stops.interrupt.end(first)         // late: the second is still under way
+        stops.ask()
+        assertTrue(second.interrupted && ended == 2)
+    }
 }

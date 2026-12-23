@@ -63,6 +63,8 @@
     <string name="read_emoji_summary">Czytaj nazwy emoji; gdy wyłączone, są pomijane</string>
     <string name="long_numbers">Długie liczby jako jedna liczba</string>
     <string name="long_numbers_summary">Czytaj 1234567890 jako jedną liczbę; gdy wyłączone, liczby mające 7 lub więcej cyfr są czytane cyfra po cyfrze</string>
+    <string name="math_reading">Ulepszone czytanie matematyki</string>
+    <string name="math_reading_summary">Angielskie głosy czytają wzory tak, jak się je wymawia: 7x jako “seven x”, x^2 jako “x squared”</string>
     <string name="split_sentences">Rozdzielaj zdania, aby skrócić opóźnienie</string>
     <string name="split_sentences_summary">Długi tekst zaczyna być czytany po pierwszym zdaniu</string>
     <string name="split_symbols">Znaki rozdzielające zdania</string>
@@ -91,6 +93,12 @@
     <string name="symbols_summary_none">Symbole nie są czytane; interpunkcja tworzy tylko pauzy</string>
     <string name="symbols_summary_some">Symbole takie jak @ # % &amp; są czytane z nazwy; interpunkcja tworzy pauzy</string>
     <string name="symbols_summary_all">Nazwy znaków interpunkcyjnych też są czytane</string>
+    <string name="symbols_chosen">Te, które wybiorę</string>
+    <string name="symbols_summary_chosen">Tylko wybrane symbole są odczytywane z nazwy; interpunkcja nadal tworzy pauzy</string>
+    <string name="symbols_choose">Odczytywane symbole</string>
+    <string name="symbols_choose_count">Wybrane: %1$d z %2$d</string>
+    <string name="symbols_other">Inne symbole</string>
+    <string name="symbols_other_summary">Strzałki, gwiazdki i inne symbole, których nie ma na tej liście</string>
     <string name="capitals">Wielkie litery</string>
     <string name="capitals_none">Nic</string>
     <string name="capitals_pitch">Podnieś ton</string>
@@ -178,4 +186,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Dziennik</string>
+    <string name="logs_summary">Co robił syntezator mowy i co się nie udało. Czytany tekst nigdy nie jest zapisywany.</string>
+    <string name="logs_share">Udostępnij dziennik</string>
+    <string name="logs_clear">Wyczyść dziennik</string>
+    <string name="logs_clear_confirm">Wyczyścić dziennik?</string>
+    <string name="logs_clear_text">Wszystkie dotychczasowe zapisy zostaną usunięte z telefonu.</string>
+    <string name="logs_cleared">Dziennik wyczyszczony</string>
+    <string name="logs_empty">Nic jeszcze nie zapisano</string>
 </resources>

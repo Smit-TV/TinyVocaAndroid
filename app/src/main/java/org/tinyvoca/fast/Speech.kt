@@ -44,19 +44,25 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
     }
 
     /**
+     * The voice that reads for `voice`: a voice chosen in the settings for a script wins over the one the app asked for.
+     * Android always passes a fixed voice (the one picked when the app connected), even for that script.
+     */
+    fun reader(voice: Speaker, installed: List<Speaker> = installedSpeakers()): Speaker =
+        settings.current.scriptVoices[TextPrep.scriptOfLanguage(language(voice))]
+            ?.let { id -> installed.firstOrNull { it.id == id } } ?: voice
+
+    /**
      * Speak the text with `voice` (or the language's default); audio goes to `onAudio` piece by piece.
      * Returns false if stopped.
      */
     fun speak(original: String, voice: Speaker, rate: Float, pitch: Float, volume: Float, cancelled: () -> Boolean,
-              onAudio: (ByteArray) -> Boolean): Boolean {
+              interrupt: Interrupt? = null, onAudio: (ByteArray) -> Boolean): Boolean {
         val text = TextPrep.plainLetters(original)
         val s = settings.current
         val installed = installedSpeakers()
-        // A voice chosen in the settings for a script wins over the one the app asked for: Android
-        // always passes a fixed voice (the one picked when the app connected), even for that script.
         fun chosen(script: String?): Speaker? =
             script?.let { s.scriptVoices[it] }?.let { id -> installed.firstOrNull { it.id == id } }
-        val main = chosen(TextPrep.scriptOfLanguage(language(voice))) ?: voice
+        val main = reader(voice, installed)
         val mainScript = TextPrep.scriptOfLanguage(language(main))
         val bilingual = store.catalog.packages[main.packageId]?.bilingual == true
         val runs: List<Pair<Speaker, String>> = if (s.autoSwitch) {
@@ -77,12 +83,18 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
         val single = text.trim().length == 1
         val level = SymbolLevel.of(s.symbolLevel)
         val capitals = CapitalMode.of(s.capitals)
-        for ((speaker, chunk) in runs) {
+        for ((speaker, written) in runs) {
+            // The user's dictionary may have words for it; what is still in another alphabet is left out.
+            val known = TextRules.words(written, s.dictionary, false)
+            val own = TextPrep.ownText(known, TextPrep.scriptOfLanguage(language(speaker)))
+            val chunk = if (own == known) written else own
+            val dictionary = if (own == known) s.dictionary else "[]"  // its words are in already
+            if (chunk.isBlank()) continue
             if (BuildConfig.DEBUG) android.util.Log.d("TinyVoca", "run ${speaker.id}: ${chunk.take(40)}")
             val lang = language(speaker)
             // (piece, read as a single character)
             // a single character the user's dictionary replaces is read as the replacement
-            val replaced = if (single) TextRules.words(chunk, s.dictionary, false).takeIf { it != chunk } else null
+            val replaced = if (single) TextRules.words(chunk, dictionary, false).takeIf { it != chunk } else null
             val pieces: List<Pair<String, Boolean>> = if (single && replaced == null) {
                 val name = TextRules.symbolName(context, chunk, lang)
                 when {
@@ -92,12 +104,12 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                     else -> listOf(TextPrep.emoji(context, chunk, lang, s.readEmoji).trim() to true)
                 }
             } else {
-                var clean = replaced ?: TextRules.words(chunk, s.dictionary, s.expandAbbreviations)
-                clean = TextPrep.emoji(context, clean, lang, s.readEmoji, keepSigns = level == SymbolLevel.SOME || level == SymbolLevel.ALL)
-                clean = TextRules.symbols(context, clean, lang, level) { with, without -> engine.reads(with, without, speaker) }.trim()
+                var clean = replaced ?: engine.formulas(TextPrep.breakList(TextRules.words(chunk, dictionary, s.expandAbbreviations)), speaker)
+                clean = TextPrep.emoji(context, clean, lang, s.readEmoji, keepSigns = level != SymbolLevel.VOICE && level != SymbolLevel.NONE)
+                clean = TextRules.symbols(context, clean, lang, level, TextRules.chosen(context, s)) { with, without -> engine.reads(with, without, speaker) }.trim()
                 if (!s.longNumbers) clean = TextRules.digitByDigit(clean)
-                (if (s.splitSentences) TextPrep.splitSentences(clean, s.splitSymbols).let { if (first) TextPrep.splitFirstClause(it) else it }
-                    else listOf(clean)).map { it to false }
+                (if (s.splitSentences) TextPrep.splitSentences(clean, s.splitSymbols).let { if (first) TextPrep.splitLongStart(TextPrep.splitFirstClause(it)) else it }
+                    else TextPrep.splitLines(clean)).map { it to false }
             }.filter { it.first.isNotBlank() }
             val capitalPitch = if (single && capitals == CapitalMode.PITCH && TextRules.isCapitalLetter(chunk))
                 1f + s.capitalPitch / 100f else 1f
@@ -108,7 +120,7 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                     firstPiece = first, characterMode = character, speedMethod = Speedup.Method.of(s.speedMethod))
                 var heard = false
                 fun say(what: String, who: Speaker): Boolean = try {
-                    engine.speak(readable(what, who), who, options, cancelled) { pcm ->
+                    engine.speak(readable(what, who), who, options, cancelled, interrupt, onMore = onAudio) { pcm ->
                         heard = true
                         // a short pause between pieces, as between sentences
                         if (!first && !onAudio(Engine.silence((120 / rate.coerceAtLeast(1f)).toInt()))) false
@@ -116,7 +128,7 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                     }
                 } catch (e: Exception) {
                     // One piece the front end cannot read must not silence the rest of the text.
-                    android.util.Log.w("TinyVocaFast", "could not read \"$what\" with ${who.id}", e)
+                    Logs.problem("${who.packageId} could not read a piece of ${what.length} characters", e)
                     true
                 }
                 var ok = say(piece, speaker)
@@ -126,7 +138,7 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                         ?: main.takeIf { it.packageId != speaker.packageId }
                         ?: installed.firstOrNull { it.packageId != speaker.packageId }
                     if (other != null) ok = say(piece, other)
-                    if (ok && !heard) android.util.Log.w("TinyVocaFast", "no voice could read \"$piece\"")
+                    if (ok && !heard) Logs.problem("No voice could read a piece of ${piece.length} characters")
                 }
                 if (!ok) return false
             }
@@ -135,8 +147,25 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
     }
 
     /**
-     * `text` as `speaker` can read it. Words of an alphabet that has no voice of its own go to a voice of another
-     * one, and some front ends leave such words out; those are written in the voice's own alphabet, by sound.
+     * Do once what the first text of its kind would wait for: the tables of the symbols and emoji, and Android's for
+     * writing words in another alphabet.
+     */
+    fun warmUp(voice: Speaker) {
+        runCatching {
+            val lang = language(voice)
+            val script = TextPrep.scriptOfLanguage(lang)
+            TextPrep.splitByScript("Aa Яя 1") { _, _ -> true }
+            TextPrep.emojiNames(context, lang)
+            val level = SymbolLevel.of(settings.current.symbolLevel)
+            TextRules.symbols(context, engine.formulas("2 + 2 = 4 (5%)", voice), lang, level, TextRules.chosen(context, settings.current)) { with, without -> engine.reads(with, without, voice) }
+            if (script != "Latin") Transliteration.into("A", script)
+        }
+    }
+
+    /**
+     * `text` as `speaker` can read it. Words in Latin letters (the other alphabets were left out, [TextPrep.ownText]) go to
+     * a voice of another alphabet when there is none for them, and some front ends leave such words out; those are written
+     * in the voice's own alphabet, by sound.
      */
     private fun readable(text: String, speaker: Speaker): String {
         val script = TextPrep.scriptOfLanguage(language(speaker))

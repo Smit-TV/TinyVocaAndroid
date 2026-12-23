@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Dire le nom des émojis ; si désactivé, ils sont ignorés</string>
     <string name="long_numbers">Grands nombres en un seul nombre</string>
     <string name="long_numbers_summary">Lire 1234567890 comme un seul nombre ; si désactivé, les nombres de 7 chiffres ou plus sont lus chiffre par chiffre</string>
+    <string name="math_reading">Lecture améliorée des mathématiques</string>
+    <string name="math_reading_summary">Les voix anglaises lisent les formules comme on les dit : 7x se lit “seven x”, x^2 se lit “x squared”</string>
     <string name="split_sentences">Séparer les phrases pour réduire l\'attente</string>
     <string name="split_sentences_summary">Un long texte commence à être lu dès sa première phrase</string>
     <string name="split_symbols">Symboles de séparation des phrases</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Les symboles ne sont pas dits ; la ponctuation fait seulement des pauses</string>
     <string name="symbols_summary_some">Les symboles comme @ # % &amp; sont nommés ; la ponctuation fait des pauses</string>
     <string name="symbols_summary_all">La ponctuation est nommée aussi</string>
+    <string name="symbols_chosen">Ceux que je choisis</string>
+    <string name="symbols_summary_chosen">Seuls les symboles que vous choisissez sont nommés ; la ponctuation marque toujours des pauses</string>
+    <string name="symbols_choose">Symboles à lire</string>
+    <string name="symbols_choose_count">Choisis : %1$d sur %2$d</string>
+    <string name="symbols_other">Autres symboles</string>
+    <string name="symbols_other_summary">Flèches, étoiles et autres symboles absents de cette liste</string>
     <string name="capitals">Majuscules</string>
     <string name="capitals_none">Rien</string>
     <string name="capitals_pitch">Élever la hauteur</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Journaux</string>
+    <string name="logs_summary">Ce que le moteur vocal a fait et ce qui a échoué. Le texte lu n\'est jamais enregistré.</string>
+    <string name="logs_share">Partager les journaux</string>
+    <string name="logs_clear">Effacer les journaux</string>
+    <string name="logs_clear_confirm">Effacer les journaux ?</string>
+    <string name="logs_clear_text">Tout ce qui a été enregistré jusqu\'ici sera supprimé du téléphone.</string>
+    <string name="logs_cleared">Journaux effacés</string>
+    <string name="logs_empty">Rien n\'a encore été enregistré</string>
 </resources>

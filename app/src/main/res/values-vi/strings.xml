@@ -57,6 +57,8 @@
     <string name="read_emoji_summary">Đọc tên biểu tượng cảm xúc; khi tắt, chúng bị bỏ qua</string>
     <string name="long_numbers">Đọc số dài như một số</string>
     <string name="long_numbers_summary">Đọc 1234567890 như một số; khi tắt, các số từ 7 chữ số trở lên được đọc từng chữ số</string>
+    <string name="math_reading">Đọc toán tốt hơn</string>
+    <string name="math_reading_summary">Giọng tiếng Anh đọc công thức đúng như cách nói: 7x là “seven x”, x^2 là “x squared”</string>
     <string name="split_sentences">Tách câu để giảm độ trễ</string>
     <string name="split_sentences_summary">Văn bản dài bắt đầu được đọc sau câu đầu tiên</string>
     <string name="split_symbols">Ký hiệu tách câu</string>
@@ -85,6 +87,12 @@
     <string name="symbols_summary_none">Không đọc ký hiệu; dấu câu chỉ tạo khoảng nghỉ</string>
     <string name="symbols_summary_some">Đọc tên các ký hiệu như @ # % &amp;; dấu câu tạo khoảng nghỉ</string>
     <string name="symbols_summary_all">Đọc cả tên dấu câu</string>
+    <string name="symbols_chosen">Do tôi chọn</string>
+    <string name="symbols_summary_chosen">Chỉ những ký hiệu bạn chọn mới được đọc tên; dấu câu vẫn tạo khoảng nghỉ</string>
+    <string name="symbols_choose">Ký hiệu cần đọc</string>
+    <string name="symbols_choose_count">Đã chọn: %1$d trên %2$d</string>
+    <string name="symbols_other">Ký hiệu khác</string>
+    <string name="symbols_other_summary">Mũi tên, ngôi sao và các ký hiệu khác không có trong danh sách này</string>
     <string name="capitals">Chữ hoa</string>
     <string name="capitals_none">Không làm gì</string>
     <string name="capitals_pitch">Nâng cao độ</string>
@@ -169,4 +177,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Nhật ký</string>
+    <string name="logs_summary">Bộ máy giọng nói đã làm gì và lỗi nào đã xảy ra. Văn bản được đọc không bao giờ được ghi lại.</string>
+    <string name="logs_share">Chia sẻ nhật ký</string>
+    <string name="logs_clear">Xóa nhật ký</string>
+    <string name="logs_clear_confirm">Xóa nhật ký?</string>
+    <string name="logs_clear_text">Mọi thứ đã ghi cho đến nay sẽ bị xóa khỏi điện thoại.</string>
+    <string name="logs_cleared">Đã xóa nhật ký</string>
+    <string name="logs_empty">Chưa ghi lại gì</string>
 </resources>

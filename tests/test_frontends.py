@@ -171,6 +171,59 @@ class FrontEnds(unittest.TestCase):
         finally:
             self.api.set_abbreviations(True)
 
+    def test_formulas(self):
+        """Mathematics as it is said, and text that only looks like it as it was."""
+        if self.only and "en-tinyvoca" not in self.only:
+            return
+        from tvf import formulas
+        def said(text):
+            return self.api.encode("en", None, text, "en", False)
+        for text, words in {
+            "7x": "seven x", "7x + 3 = 24": "seven x plus three equals twenty four", "3x - 5 = 10": "three x minus five equals ten",
+            "3x-5=10": "three x minus five equals ten", "x^3": "x cubed", "2x^2": "two x squared", "x⁴": "x to the power of four",
+            "7*8=56": "seven times eight equals fifty six", "x/2": "x over two", "12 / 4 = 3": "twelve divided by four equals three",
+            "x = -b": "x equals minus b", "3x4": "three by four", "10⁻³": "ten to the power of minus three", "2πr²": "two pi r squared",
+            "E=mc^2": "E equals mc squared", "5 cm^2": "five square centimeters", "3x²y": "three x squared y", "3x^2y": "three x squared y",
+            "x²7": "x squared seven", "(b+c)/2": "(b plus c) over two", "4n-1": "four n minus one", "3!=6": "three factorial equals six",
+            "π/3": "pi over three",
+            "3x3x3": "three by three by three", "|x| = 5": "absolute value of x equals five", "5-6x a day": "five to six times a day",
+            "formulas as they are said: 7x as \u201cseven x\u201d": "formulas as they are said: seven x as \u201cseven x\u201d",
+            "read 7x as a word": "read seven x as a word", "7x a and b": "seven x a and b", "divide it by 7x.": "divide it by seven x.",
+            "5x as many": "five times as many", "2x as fast": "two times as fast", "3x a day": "three times a day", "up by 3x.": "up by three times.",
+            "It is 10x faster": "It is ten times faster", "2x speed": "two times speed", "sped up 1.5x": "sped up one point five times",
+        }.items():
+            self.assertEqual(said(words), said(text), text)
+        for text in ("Monday - Friday", "9 - 5", "pages 10-15", "2024-11-15", "1/2 cup", "1 / 5", "A/B testing", "y/n", "f*ck", "*bold* text",
+                     "x-ray", "x86-64", "Plan B - the best", "the sin of pride", "Wow, only 5!", "ls -a", "(-x) option", "log_files",
+                     "2009 - 2013", "a cat over a dog", "0x10", "GHSA-722c-22fv", "Bound to M-x", "Homes over a year old, 5 km/h", "C++"):
+            self.assertEqual(text, formulas.said(text))
+        for text in ("7x + 3 = 24", "a^2 - b^2 = (a - b)(a + b)"):  # the app calls it before naming symbols
+            self.assertEqual(said(text), said(self.api.say_formulas(text)), text)
+        self.assertEqual("x minus minus 4 equals 9", " ".join(self.api.say_formulas("x--4=9").split()))
+        for together, apart in (("y-x=-4 x-y=4 3x=9-3 x=2", 4), ("x = 3 y = 4", 2), ("x = 3 - 2x = 5", 1), ("a=b", 1), ("2x + 3 = 7", 1),
+                                ("if x=3 and y=4", 1), ("CC=gcc CFLAGS=-O2", 1), ("y = 2 x + 1", 1)):
+            self.assertEqual(apart, len(self.api.say_formulas(together).splitlines()), together)
+        self.assertEqual(said("five factorial equals one hundred twenty"), said(self.api.say_formulas("5! = 120")))
+        self.assertEqual("n factorial over (n minus 1) factorial equals n", " ".join(self.api.say_formulas("n!/(n-1)! = n").split()))
+        try:
+            self.api.set_formulas(False)
+            self.assertEqual(said("seven times"), said("7x"))
+        finally:
+            self.api.set_formulas(True)
+
+    def test_comma_of_a_date_is_a_pause(self):
+        if self.only and "en-tinyvoca" not in self.only:
+            return
+        def said(text):
+            return self.api.encode("en", None, text, "en", False)
+        for text, words in (("Tuesday, Jan 5, 2027, 3.", "Tuesday January fifth, twenty twenty seven, three."),
+                            ("Friday, March 3rd", "Friday March third"), ("on Friday, 8 January, we", "on Friday the eighth of January, we"),
+                            ("Tuesday, January is cold", "Tuesday , January is cold"),
+                            ("on March 3rd, 1905", "on March third, nineteen oh five"),
+                            ("Jan 5 2027", "January fifth twenty twenty seven"),
+                            ("Jan 5, 12:30", "January fifth, twelve thirty")):
+            self.assertEqual(said(words), said(text), text)
+
     def test_www(self):
         if self.only and "en-tinyvoca" not in self.only:
             return

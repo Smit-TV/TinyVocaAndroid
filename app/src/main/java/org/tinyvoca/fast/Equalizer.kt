@@ -40,11 +40,17 @@ object Equalizer {
 
     /** Filter `wave` (mono, [sampleRate]) in place with the band gains in dB; flat bands cost nothing. */
     fun apply(wave: FloatArray, gainsDb: IntArray, sampleRate: Int) {
-        for ((i, gain) in gainsDb.withIndex()) {
-            if (gain == 0) continue
+        Chain(gainsDb, sampleRate).process(wave)
+    }
+
+    /** The filters of one sound that comes in parts: each part goes on where the one before ended. */
+    class Chain(gainsDb: IntArray, sampleRate: Int) {
+        private val filters = gainsDb.withIndex().filter { it.value != 0 }.map { (i, gain) ->
             val kind = when (i) { 0 -> Kind.LOW_SHELF; BANDS.size - 1 -> Kind.HIGH_SHELF; else -> Kind.PEAK }
-            Biquad(kind, BANDS[i], gain.toFloat(), sampleRate).process(wave)
+            Biquad(kind, BANDS[i], gain.toFloat(), sampleRate)
         }
+
+        fun process(wave: FloatArray) = filters.forEach { it.process(wave) }
     }
 
     private enum class Kind { LOW_SHELF, PEAK, HIGH_SHELF }
@@ -76,8 +82,9 @@ object Equalizer {
             b0 = r[0] / a0; b1 = r[1] / a0; b2 = r[2] / a0; a1 = r[4] / a0; a2 = r[5] / a0
         }
 
+        private var x1 = 0.0; private var x2 = 0.0; private var y1 = 0.0; private var y2 = 0.0
+
         fun process(x: FloatArray) {
-            var x1 = 0.0; var x2 = 0.0; var y1 = 0.0; var y2 = 0.0
             for (i in x.indices) {
                 val v = x[i].toDouble()
                 val y = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2

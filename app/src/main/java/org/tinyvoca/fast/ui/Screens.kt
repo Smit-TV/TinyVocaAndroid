@@ -60,6 +60,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +68,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -81,6 +83,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import org.tinyvoca.fast.BuildConfig
 import org.tinyvoca.fast.CapitalMode
 import org.tinyvoca.fast.Catalog
@@ -111,7 +114,9 @@ fun AppRoot(model: MainViewModel, onExit: () -> Unit) {
         Screen.Settings -> SettingsScreen(model, snackbar)
         is Screen.SettingsPage -> SettingsPageScreen(model, snackbar, screen.group)
         Screen.Dictionary -> DictionaryScreen(model, snackbar)
+        Screen.Symbols -> SymbolsScreen(model, snackbar)
         Screen.About -> AboutScreen(model)
+        Screen.Logs -> LogsScreen(model, snackbar)
     }
     if (importing) {
         AlertDialog(
@@ -162,6 +167,8 @@ private fun LanguagesScreen(model: MainViewModel, snackbar: SnackbarHostState, o
                                 onClick = { menu = false; model.open(Screen.Settings) })
                             DropdownMenuItem(text = { Text(stringResource(R.string.import_voice)) },
                                 onClick = { menu = false; onImport() })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.logs)) },
+                                onClick = { menu = false; model.open(Screen.Logs) })
                             DropdownMenuItem(text = { Text(stringResource(R.string.about)) },
                                 onClick = { menu = false; model.open(Screen.About) })
                         }
@@ -377,7 +384,15 @@ private fun ReadingSettings(model: MainViewModel) {
                 summary = stringResource(level.label) + ": " + stringResource(when (level) {
                     SymbolLevel.VOICE -> R.string.symbols_summary_voice; SymbolLevel.NONE -> R.string.symbols_summary_none
                     SymbolLevel.SOME -> R.string.symbols_summary_some; SymbolLevel.ALL -> R.string.symbols_summary_all
+                    SymbolLevel.CHOSEN -> R.string.symbols_summary_chosen
                 })) { model.setSymbolLevel(it.id) }
+        }
+        if (SymbolLevel.of(s.symbolLevel) == SymbolLevel.CHOSEN) item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.symbols_choose)) },
+                supportingContent = { Text(chosenCount(model, s)) },
+                modifier = Modifier.clickable(role = Role.Button) { model.open(Screen.Symbols) },
+            )
         }
         item {
             val mode = CapitalMode.of(s.capitals)
@@ -413,6 +428,7 @@ private fun ReadingSettings(model: MainViewModel) {
         }
         item {
             SwitchRow(stringResource(R.string.long_numbers), stringResource(R.string.long_numbers_summary), s.longNumbers) { model.setLongNumbers(it) }
+            SwitchRow(stringResource(R.string.math_reading), stringResource(R.string.math_reading_summary), s.mathReading) { model.setMathReading(it) }
         }
         item {
             ChoiceRow(stringResource(R.string.abbreviations), s.expandAbbreviations, listOf(false, true),
@@ -711,6 +727,45 @@ private fun PronunciationSettings(model: MainViewModel) {
 // ---- pronunciation dictionary ----
 
 @Composable
+private fun chosenCount(model: MainViewModel, s: SettingsState): String = stringResource(R.string.symbols_choose_count,
+    (s.chosenSymbols ?: model.defaultSymbols).length + (if (s.otherSymbols) 1 else 0), model.symbolChoices.size + 1)
+
+/** Every symbol by its name, with a switch: read or not. */
+@Composable
+private fun SymbolsScreen(model: MainViewModel, snackbar: SnackbarHostState) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    val chosen = s.chosenSymbols ?: model.defaultSymbols
+    Scaffold(
+        topBar = { TopAppBar(title = { Title(stringResource(R.string.symbols_choose)) }, navigationIcon = { BackButton(model) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+            item {
+                // said again when one of the buttons below changes it
+                Text(chosenCount(model, s), Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { liveRegion = LiveRegionMode.Polite })
+                Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { model.setChosenSymbols(model.symbolChoices.joinToString("") { it.first.toString() }, true) }) {
+                        Text(stringResource(R.string.symbols_all))
+                    }
+                    TextButton(onClick = { model.setChosenSymbols("", false) }) { Text(stringResource(R.string.symbols_none)) }
+                    TextButton(onClick = { model.setChosenSymbols(null, true) }) { Text(stringResource(R.string.reset)) }
+                }
+            }
+            items(model.symbolChoices, key = { it.first.code }) { (sign, name, _) ->
+                val on = sign in chosen
+                ListItem(
+                    headlineContent = { Text(name) },
+                    leadingContent = { Text(sign.toString(), Modifier.width(24.dp).clearAndSetSemantics {}, style = MaterialTheme.typography.titleLarge) },
+                    trailingContent = { Switch(checked = on, onCheckedChange = null) },
+                    modifier = Modifier.toggleable(value = on, role = Role.Switch) { model.chooseSymbol(sign, it) },
+                )
+            }
+            item { SwitchRow(stringResource(R.string.symbols_other), stringResource(R.string.symbols_other_summary), s.otherSymbols) { model.setOtherSymbols(it) } }
+        }
+    }
+}
+
+@Composable
 private fun DictionaryScreen(model: MainViewModel, snackbar: SnackbarHostState) {
     val s by model.settings.collectAsStateWithLifecycle()
     val entries = s.dictionaryEntries
@@ -905,6 +960,43 @@ private fun scriptName(context: android.content.Context, script: String): String
 }
 
 // ---- about ----
+
+@Composable
+private fun LogsScreen(model: MainViewModel, snackbar: SnackbarHostState) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val logs by model.logs.collectAsStateWithLifecycle()
+    var confirm by remember { mutableStateOf(false) }
+    val about = remember { model.aboutPhone() }
+    val title = stringResource(R.string.logs_share)
+    LaunchedEffect(Unit) { model.loadLogs() }
+    Scaffold(
+        topBar = { TopAppBar(title = { Title(stringResource(R.string.logs)) }, navigationIcon = { BackButton(model) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        LazyColumn(Modifier.fillMaxSize().padding(padding)) {
+            item {
+                Text(stringResource(R.string.logs_summary), Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+            }
+            item {
+                Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Button(onClick = {
+                        scope.launch { model.shareLogs()?.let { context.startActivity(Intent.createChooser(it, title)) } }
+                    }) { Text(title) }
+                    OutlinedButton(enabled = !logs.isNullOrEmpty(), onClick = { confirm = true }) { Text(stringResource(R.string.logs_clear)) }
+                }
+            }
+            item { Text(about, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall) }
+            item { HorizontalDivider() }
+            if (logs?.isEmpty() == true) item { Text(stringResource(R.string.logs_empty), Modifier.padding(16.dp)) }
+            items(logs.orEmpty()) {
+                Text(it, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+    if (confirm) ConfirmDialog(stringResource(R.string.logs_clear_confirm), stringResource(R.string.logs_clear_text),
+        stringResource(R.string.clear), onDismiss = { confirm = false }) { model.clearLogs() }
+}
 
 @Composable
 private fun AboutScreen(model: MainViewModel) {

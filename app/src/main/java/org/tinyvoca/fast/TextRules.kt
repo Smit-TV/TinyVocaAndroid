@@ -9,8 +9,14 @@ enum class SymbolLevel(val id: String, val label: Int) {
     VOICE("voice", R.string.symbols_voice),   // the text as it is: the voice's own front end decides
     NONE("none", R.string.symbols_none),
     SOME("some", R.string.symbols_some),      // @ # % & * … by name, punctuation only as pauses
-    ALL("all", R.string.symbols_all);         // punctuation by name too
+    ALL("all", R.string.symbols_all),         // punctuation by name too
+    CHOSEN("chosen", R.string.symbols_chosen);  // those the user chose, by name; the others are not said ([ChosenSymbols])
     companion object { fun of(id: String) = entries.firstOrNull { it.id == id } ?: VOICE }
+}
+
+/** The symbols read by name with [SymbolLevel.CHOSEN]: of the `listed` ones those in `signs`; with `others` arrows, stars and so on too. */
+class ChosenSymbols(val signs: Set<Char>, val others: Boolean, private val listed: Set<Char>) {
+    fun has(c: Char, punctuation: Boolean): Boolean = TextRules.listed(c, listed)?.let { it in signs } ?: (others && !punctuation)
 }
 
 /** What happens when a single capital letter is read (moving by character). */
@@ -60,6 +66,33 @@ object TextRules {
         }
     }
 
+    private var listing: List<Pair<Char, Boolean>>? = null
+
+    /** The symbols one can choose, and whether each is read with [SymbolLevel.SOME], which is what the choice begins with. */
+    fun choices(context: Context): List<Pair<Char, Boolean>> = synchronized(tables) {
+        listing ?: context.assets.open("symbols/en.tsv").bufferedReader().readLines().map { it.split('\t') }
+            .filter { it.size >= 3 && it[0].length == 1 }.map { it[0][0] to (it[2] != "all") }.also { listing = it }
+    }
+
+    /** What `s` says is read; null when it is not up to the user's choice. */
+    fun chosen(context: Context, s: SettingsState): ChosenSymbols? {
+        if (SymbolLevel.of(s.symbolLevel) != SymbolLevel.CHOSEN) return null
+        val choices = choices(context)
+        val signs = s.chosenSymbols?.toSet() ?: choices.filter { it.second }.map { it.first }.toSet()
+        return ChosenSymbols(signs, s.otherSymbols, choices.map { it.first }.toSet())
+    }
+
+    /** The one of the `list` that `c` is or looks like ("％" is "%"), or null. */
+    fun listed(c: Char, list: Set<Char>): Char? {
+        if (c in list) return c
+        LIKE[c]?.let { if (it in list) return it }
+        val plain = java.text.Normalizer.normalize(c.toString(), java.text.Normalizer.Form.NFKC)
+        return plain.singleOrNull()?.takeIf { it in list }
+    }
+
+    /** The name of `c` in `language`, for the list to choose from. */
+    fun nameOf(context: Context, c: Char, language: String): String = find(c, table(context, language), any = true)?.name ?: c.toString()
+
     private const val PAUSES = ".,!?;:…،؛؟۔।。！？、，；："
 
     /** Signs without a name of their own, and the sign whose name says the same. */
@@ -96,8 +129,9 @@ object TextRules {
      * Speak, drop or keep the symbols of `text` as `level` says. `reads`: does the front end itself say the sign in
      * the first text (such as "5%"), so that it says more than the second one ("5")?
      */
-    fun symbols(context: Context, text: String, language: String, level: SymbolLevel, reads: (String, String) -> Boolean): String =
-        if (level == SymbolLevel.VOICE) smallNumbers(text, reads) else symbols(text, level, table(context, language), reads)
+    fun symbols(context: Context, text: String, language: String, level: SymbolLevel, chosen: ChosenSymbols? = null,
+                reads: (String, String) -> Boolean): String =
+        if (level == SymbolLevel.VOICE) smallNumbers(text, reads) else symbols(text, level, table(context, language), chosen, reads)
 
     private fun isSmallNumber(c: Char) = Character.getType(c) == Character.OTHER_NUMBER.toInt()
 
@@ -109,11 +143,16 @@ object TextRules {
         return out.toString()
     }
 
+    private val SQUARED = setOf("m", "mm", "cm", "dm", "km", "ft", "in", "м", "мм", "см", "дм", "км")
+
     private fun smallNumber(text: String, i: Int, reads: (String, String) -> Boolean): String {
         val c = text[i]
         val raised = c in "²³¹" || c in '\u2070'..'\u2089'
         val before = text.getOrNull(i - 1)
-        if (if (raised || before?.isDigit() == true) reads("5$c", "5") else reads("$c", "")) return "$c"
+        // Vietnamese reads "5²" and "m²", but leaves the sign out after a word: a note's number ("word²")
+        val word = if (raised) text.substring(0, i).takeLastWhile { it.isLetter() } else ""
+        val said = word.isEmpty() || word.lowercase() in SQUARED || reads("$word$c", word)
+        if (said && if (raised || before?.isDigit() == true) reads("5$c", "5") else reads("$c", "")) return "$c"
         val plain = java.text.Normalizer.normalize(c.toString(), java.text.Normalizer.Form.NFKC).replace('\u2044', '/')
         // the digits of one exponent (10¹²) stay together, and the word after it apart (H₂O)
         return (if (before != null && isSmallNumber(before)) "" else " ") + plain +
@@ -130,8 +169,19 @@ object TextRules {
         return !more(1) && !more(-1)
     }
 
-    fun symbols(text: String, level: SymbolLevel, table: Map<Char, Symbol>, reads: (String, String) -> Boolean): String {
-        val all = level == SymbolLevel.ALL
+    /** A symbol that was not chosen: punctuation still makes its pauses, the other symbols are left out. */
+    private fun unchosen(text: String, i: Int, punctuation: Boolean): Char {
+        val c = text[i]
+        if (c != '/') return if (punctuation || c in PAUSES) c else ' '
+        // "km/h" and "n/a" are one word to the voice; "and/or" and "/home/me" would be read with "slash"
+        fun run(step: Int): Int { var k = i + step; while (text.getOrNull(k)?.isLetter() == true) k += step; return kotlin.math.abs(k - i) - 1 }
+        val before = run(-1)
+        val after = run(1)
+        return if (before > 0 && after > 0 && (before == 1 || after == 1)) c else ' '
+    }
+
+    fun symbols(text: String, level: SymbolLevel, table: Map<Char, Symbol>, chosen: ChosenSymbols? = null,
+                reads: (String, String) -> Boolean): String {
         val out = StringBuilder(text.length + 16)
         for (i in text.indices) {
             val c = text[i]
@@ -139,6 +189,8 @@ object TextRules {
             if (isSmallNumber(c)) { out.append(smallNumber(text, i, reads)); continue }
             if (!isSign(c)) { out.append(c); continue }
             val after = text.getOrNull(i + 1)
+            val all = level == SymbolLevel.ALL || level == SymbolLevel.CHOSEN && chosen != null &&
+                chosen.has(c, c in PAUSES || find(c, table, any = false)?.punctuation == true)
             val digitBefore = before?.isDigit() == true
             val digitAfter = after?.isDigit() == true
             // An apostrophe inside a word (don't) and the point or comma of one number (3.5, 1,000) belong to it. Other marks between
@@ -149,6 +201,7 @@ object TextRules {
                 out.append(c); continue
             }
             val symbol = find(c, table, any = all)
+            if (level == SymbolLevel.CHOSEN && !all) { out.append(unchosen(text, i, symbol?.punctuation == true)); continue }
             // "$5", "50%", "2+2": front ends say many signs at a number, and in the right form; the others are named here
             if ((digitBefore || digitAfter) && (c in SIGNS || Character.getType(c).toByte().let {
                     it == Character.CURRENCY_SYMBOL || it == Character.MATH_SYMBOL || it == Character.OTHER_SYMBOL } || c in "‰§")) {
@@ -162,7 +215,7 @@ object TextRules {
                     symbol != null && !symbol.punctuation -> out.append(' ').append(symbol.name).append(' ')
                     else -> out.append(c)
                 }
-                SymbolLevel.ALL -> when {
+                SymbolLevel.ALL, SymbolLevel.CHOSEN -> when {
                     symbol != null -> out.append(' ').append(symbol.name)
                         .append(if (c in PAUSES && after?.isLetterOrDigit() != true) c.toString() else " ")
                     else -> out.append(c)

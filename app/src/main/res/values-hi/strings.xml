@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">इमोजी का नाम पढ़ें; बंद होने पर उन्हें छोड़ दिया जाता है</string>
     <string name="long_numbers">लंबी संख्याएँ एक संख्या के रूप में</string>
     <string name="long_numbers_summary">1234567890 को एक संख्या के रूप में पढ़ें; बंद होने पर 7 या अधिक अंकों की संख्याएँ एक-एक अंक करके पढ़ी जाती हैं</string>
+    <string name="math_reading">गणित का बेहतर वाचन</string>
+    <string name="math_reading_summary">अंग्रेज़ी आवाज़ें सूत्रों को वैसे पढ़ती हैं जैसे वे बोले जाते हैं: 7x को “seven x”, x^2 को “x squared”</string>
     <string name="split_sentences">देरी घटाने के लिए वाक्य अलग करें</string>
     <string name="split_sentences_summary">लंबा टेक्स्ट पहले वाक्य के बाद ही बोला जाने लगता है</string>
     <string name="split_symbols">वाक्य अलग करने वाले चिह्न</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">चिह्न नहीं बोले जाते; विराम चिह्न केवल ठहराव देते हैं</string>
     <string name="symbols_summary_some">\@ # % &amp; जैसे चिह्नों के नाम बोले जाते हैं; विराम चिह्न ठहराव देते हैं</string>
     <string name="symbols_summary_all">विराम चिह्नों के नाम भी बोले जाते हैं</string>
+    <string name="symbols_chosen">जो मैं चुनूँ</string>
+    <string name="symbols_summary_chosen">केवल आपके चुने हुए चिह्न नाम से बोले जाते हैं; विराम चिह्न अब भी विराम देते हैं</string>
+    <string name="symbols_choose">पढ़े जाने वाले चिह्न</string>
+    <string name="symbols_choose_count">चुने हुए: %2$d में से %1$d</string>
+    <string name="symbols_other">अन्य चिह्न</string>
+    <string name="symbols_other_summary">तीर, तारे और अन्य चिह्न जो इस सूची में नहीं हैं</string>
     <string name="capitals">बड़े अक्षर</string>
     <string name="capitals_none">कुछ नहीं</string>
     <string name="capitals_pitch">सुर ऊँचा करें</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">लॉग</string>
+    <string name="logs_summary">स्पीच इंजन ने क्या किया और क्या गड़बड़ हुई। पढ़ा जाने वाला टेक्स्ट कभी दर्ज नहीं होता।</string>
+    <string name="logs_share">लॉग शेयर करें</string>
+    <string name="logs_clear">लॉग साफ़ करें</string>
+    <string name="logs_clear_confirm">लॉग साफ़ करें?</string>
+    <string name="logs_clear_text">अब तक दर्ज सब कुछ फ़ोन से मिटा दिया जाएगा।</string>
+    <string name="logs_cleared">लॉग साफ़ हो गए</string>
+    <string name="logs_empty">अभी तक कुछ दर्ज नहीं हुआ</string>
 </resources>

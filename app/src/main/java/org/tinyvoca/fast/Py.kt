@@ -84,6 +84,20 @@ object Py {
         abbreviations = expand
     }
 
+    @Volatile private var formulas: Boolean? = null
+
+    /** Settings > Reading text > Improved math reading. */
+    @Synchronized
+    fun setFormulas(context: Context, on: Boolean) {
+        if (formulas == on) return
+        api(context).callAttr("set_formulas", on)
+        formulas = on
+    }
+
+    /** English `text` with its formulas in words. */
+    @Synchronized
+    fun formulas(context: Context, text: String): String = api(context).callAttr("say_formulas", text).toString()
+
     /** The extra pronunciation dictionaries, as JSON ([Dictionaries.apply]). */
     @Synchronized
     fun setDictionaries(context: Context, config: String) {

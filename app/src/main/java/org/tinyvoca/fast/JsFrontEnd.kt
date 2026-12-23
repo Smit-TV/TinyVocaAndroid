@@ -1,7 +1,6 @@
 package org.tinyvoca.fast
 
 import android.content.Context
-import android.util.Log
 import androidx.javascriptengine.IsolateStartupParameters
 import androidx.javascriptengine.JavaScriptIsolate
 import androidx.javascriptengine.JavaScriptSandbox
@@ -48,7 +47,7 @@ object JsFrontEnd {
             isolate(language).evaluateJavaScriptAsync(call).get(TIMEOUT, TimeUnit.SECONDS)
         } catch (e: Exception) {
             // Android may end the sandbox's process to free memory: started again once.
-            Log.w("TinyVocaFast", "JavaScript sandbox: started again", e)
+            Logs.problem("JavaScript sandbox: started again", e)
             close()
             isolate(language).evaluateJavaScriptAsync(call).get(TIMEOUT, TimeUnit.SECONDS)
         }

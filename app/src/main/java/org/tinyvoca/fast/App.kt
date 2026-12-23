@@ -15,6 +15,11 @@ class App : Application() {
     val settings by lazy { Settings(this, scope) }
     val speech by lazy { Speech(this, store, engine, settings) }
 
+    override fun onCreate() {
+        super.onCreate()
+        Logs.start(this)
+    }
+
     companion object {
         fun of(context: Context) = context.applicationContext as App
     }

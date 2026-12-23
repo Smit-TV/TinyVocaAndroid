@@ -63,6 +63,8 @@
     <string name="read_emoji_summary">Называть эмодзи; если выключено, они пропускаются</string>
     <string name="long_numbers">Длинные числа одним числом</string>
     <string name="long_numbers_summary">Читать 1234567890 как одно число; если выключено, числа от 7 цифр читаются по одной цифре</string>
+    <string name="math_reading">Улучшенное чтение математики</string>
+    <string name="math_reading_summary">Английские голоса читают формулы так, как их произносят: 7x — “seven x”, x^2 — “x squared”</string>
     <string name="split_sentences">Делить на предложения для меньшей задержки</string>
     <string name="split_sentences_summary">Длинный текст начинает звучать после первого предложения</string>
     <string name="split_symbols">Символы конца предложения</string>
@@ -91,6 +93,12 @@
     <string name="symbols_summary_none">Символы не произносятся, знаки препинания дают только паузы</string>
     <string name="symbols_summary_some">Символы вроде @ # % &amp; называются, знаки препинания дают паузы</string>
     <string name="symbols_summary_all">Знаки препинания тоже называются</string>
+    <string name="symbols_chosen">Выбранные мной</string>
+    <string name="symbols_summary_chosen">Называются только выбранные символы, знаки препинания по-прежнему дают паузы</string>
+    <string name="symbols_choose">Какие символы читать</string>
+    <string name="symbols_choose_count">Выбрано: %1$d из %2$d</string>
+    <string name="symbols_other">Другие символы</string>
+    <string name="symbols_other_summary">Стрелки, звёзды и другие символы, которых нет в этом списке</string>
     <string name="capitals">Заглавные буквы</string>
     <string name="capitals_none">Ничего</string>
     <string name="capitals_pitch">Повышать тон</string>
@@ -178,4 +186,12 @@
     <string name="eq_band_hz">%1$d Гц</string>
     <string name="eq_band_khz">%1$.1f кГц</string>
     <string name="eq_gain">%1$+d дБ</string>
+    <string name="logs">Журнал</string>
+    <string name="logs_summary">Что делал синтезатор речи и какие были ошибки. Читаемый текст никогда не записывается.</string>
+    <string name="logs_share">Поделиться журналом</string>
+    <string name="logs_clear">Очистить журнал</string>
+    <string name="logs_clear_confirm">Очистить журнал?</string>
+    <string name="logs_clear_text">Все записи журнала будут удалены с телефона.</string>
+    <string name="logs_cleared">Журнал очищен</string>
+    <string name="logs_empty">Записей пока нет</string>
 </resources>

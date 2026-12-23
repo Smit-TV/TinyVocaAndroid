@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Soma emoji kwa majina yake; ikizimwa, zinarukwa</string>
     <string name="long_numbers">Nambari ndefu kama nambari moja</string>
     <string name="long_numbers_summary">Soma 1234567890 kama nambari moja; ikizimwa, nambari za tarakimu 7 au zaidi zinasomwa tarakimu moja moja</string>
+    <string name="math_reading">Usomaji bora wa hisabati</string>
+    <string name="math_reading_summary">Sauti za Kiingereza husoma fomula jinsi zinavyotamkwa: 7x kama “seven x”, x^2 kama “x squared”</string>
     <string name="split_sentences">Tenganisha sentensi ili kupunguza kusubiri</string>
     <string name="split_sentences_summary">Maandishi marefu huanza kusomwa baada ya sentensi ya kwanza</string>
     <string name="split_symbols">Alama zinazotenganisha sentensi</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Alama hazitamkwi; alama za uakifishaji huleta vituo tu</string>
     <string name="symbols_summary_some">Alama kama @ # % &amp; hutamkwa kwa majina; uakifishaji huleta vituo</string>
     <string name="symbols_summary_all">Alama za uakifishaji pia hutamkwa kwa majina</string>
+    <string name="symbols_chosen">Nitakazochagua</string>
+    <string name="symbols_summary_chosen">Ni alama unazochagua tu zinazotajwa kwa jina; alama za uakifishaji bado huleta mapumziko</string>
+    <string name="symbols_choose">Alama za kusomwa</string>
+    <string name="symbols_choose_count">Zilizochaguliwa: %1$d kati ya %2$d</string>
+    <string name="symbols_other">Alama nyingine</string>
+    <string name="symbols_other_summary">Mishale, nyota na alama nyingine zisizo kwenye orodha hii</string>
     <string name="capitals">Herufi kubwa</string>
     <string name="capitals_none">Hakuna kitu</string>
     <string name="capitals_pitch">Pandisha sauti juu</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Kumbukumbu</string>
+    <string name="logs_summary">Kile injini ya matamshi ilifanya na hitilafu zilizotokea. Maandishi yanayosomwa hayarekodiwi kamwe.</string>
+    <string name="logs_share">Shiriki kumbukumbu</string>
+    <string name="logs_clear">Futa kumbukumbu</string>
+    <string name="logs_clear_confirm">Ungependa kufuta kumbukumbu?</string>
+    <string name="logs_clear_text">Kila kitu kilichorekodiwa hadi sasa kitafutwa kwenye simu.</string>
+    <string name="logs_cleared">Kumbukumbu zimefutwa</string>
+    <string name="logs_empty">Bado hakuna kilichorekodiwa</string>
 </resources>

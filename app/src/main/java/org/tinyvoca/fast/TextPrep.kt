@@ -173,7 +173,7 @@ object TextPrep {
      */
     fun splitFirstClause(pieces: List<String>, minLength: Int = 60, minPart: Int = 15): List<String> {
         val first = pieces.firstOrNull() ?: return pieces
-        if (first.length < minLength) return pieces
+        if (spokenLength(first) < minLength) return pieces
         var i = minPart - 1
         while (i < first.length - minPart) {
             val c = first[i]
@@ -184,6 +184,66 @@ object TextPrep {
                 }
             }
             i++
+        }
+        return pieces
+    }
+
+    private val FILE_THEN_NUMBER = Regex("""(?<!\S)(\S*[\p{L}\d]\.\p{L}[\p{L}\d]{1,4})[ \t]+(?=\d)""")
+    private val TIME_THEN_NUMBER = Regex("""(?<!\S)(\d{1,2}:\d\d(?::\d\d)?)[ \t]+(?=\d+(?![\d:]))""")
+
+    /**
+     * "app-20250310.apk 31.2 MB 2025-03-10 09:40 64 downloads", as screen readers join the lines of a list: a line break
+     * after the file name and after the time. They are different things, and the first is heard sooner.
+     */
+    fun breakList(text: String): String =
+        if (spokenLength(text) < 100) text
+        else TIME_THEN_NUMBER.replace(FILE_THEN_NUMBER.replace(text) { it.groupValues[1] + "\n" }) { it.groupValues[1] + "\n" }
+
+    /** With sentence splitting off, a text is read whole, but the first line of a long one is not waited for with the others. */
+    fun splitLines(text: String): List<String> {
+        val pieces = splitEquations(text)
+        if (pieces.size > 1 || spokenLength(text) < 100) return pieces
+        val end = text.trimStart().indexOf('\n')
+        if (end < 0) return pieces
+        val (first, rest) = text.trimStart().let { it.substring(0, end).trim() to it.substring(end + 1).trim() }
+        return if (rest.isEmpty() || rest.first().isLowerCase()) pieces else listOf(first, rest)  // a sentence that goes on
+    }
+
+    /** With sentence splitting off: not a list of equations either, they do not belong together. */
+    fun splitEquations(text: String): List<String> {
+        fun isEquation(line: String) = line.any { it in "=<>≤≥≠≈" } || " equals " in line
+        val lines = text.lines().filter { it.isNotBlank() }
+        if (lines.count(::isEquation) < 2) return listOf(text)
+        val out = ArrayList<String>()
+        for ((i, line) in lines.withIndex()) {
+            if (i > 0 && !isEquation(line) && !isEquation(lines[i - 1])) out[out.lastIndex] += "\n" + line else out += line
+        }
+        return out
+    }
+
+    /** About how many letters `text` has when it is said: "7" is "seven" and "=" is "equals". */
+    fun spokenLength(text: String): Int = text.sumOf { c -> if (c.isDigit()) 5L else if (c in "=+*/^<>%$€£×÷±≤≥≠") 7L else 1L }.toInt()
+
+    /**
+     * A long first piece without a clause mark, cut between two words: the model needs a second or more for it, and
+     * more than twice as long for twice the text. Not beside a number, which must be heard as one, except before
+     * the next number of a list ("1 B 2 A 3 C").
+     */
+    fun splitLongStart(pieces: List<String>, longest: Int = 160, target: Int = 90): List<String> {
+        val first = pieces.firstOrNull() ?: return pieces
+        if (spokenLength(first) <= longest) return pieces
+        fun plain(word: String) = word.length > 1 && word.all { it.isLetter() }
+        var spoken = 0
+        for (i in first.indices) {
+            spoken += spokenLength(first[i].toString())
+            if (first[i] != ' ' || spoken < target) continue
+            if (spokenLength(first.substring(i)) < 40) break
+            val before = first.substring(0, i).split(' ').takeLast(2)
+            val after = first.substring(i + 1).substringBefore(' ')
+            val item = before.size == 2 && before[0].firstOrNull()?.isDigit() == true && before[1].singleOrNull()?.isLetter() == true &&
+                after.firstOrNull()?.isDigit() == true
+            if (item || spoken < longest && plain(before.last()) && plain(after))
+                return listOf(first.substring(0, i), first.substring(i + 1)) + pieces.drop(1)
         }
         return pieces
     }
@@ -251,6 +311,42 @@ object TextPrep {
             }
         }
         return out.toString()
+    }
+
+    /**
+     * `text` without what is written in another alphabet than `script` (a voice's own): a voice reads its own language
+     * only, and an alphabet without a voice is not read. Latin letters stay, since names, addresses and units are written
+     * in them everywhere, and so does a single Greek letter, a sign of mathematics (π, μ). Empty if nothing else is left.
+     */
+    fun ownText(text: String, script: String?): String {
+        val own = if (script == KAZAKH) "Cyrillic" else script ?: return text
+        fun other(at: Int): Boolean {
+            val s = scriptOf(text.codePointAt(at))
+            if (s == null || s == own || s == "Latin" || own == "Kana" && s == "Han") return false
+            return s != "Greek" || at > 0 && scriptOf(text.codePointBefore(at)) == s ||
+                text.offsetByCodePoints(at, 1).let { it < text.length && scriptOf(text.codePointAt(it)) == s }
+        }
+        val out = StringBuilder(text.length)
+        var i = 0
+        var left = false
+        var leaving = false
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            val type = Character.getType(cp).toByte()
+            val mark = type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK || type == Character.ENCLOSING_MARK
+            if (other(i) || leaving && mark) {
+                if (!leaving) out.append(' ')
+                leaving = true
+                left = true
+            } else {
+                leaving = false
+                out.appendCodePoint(cp)
+            }
+            i += Character.charCount(cp)
+        }
+        if (!left) return text
+        // the marks around what was left out ("《》", "，") are no text of their own
+        return if (out.any { it.isLetterOrDigit() || it.isSurrogate() }) out.toString().replace(Regex(" {2,}"), " ").trim() else ""
     }
 
     /** The words of `text` with letters of another alphabet than `script` (a voice's own). */

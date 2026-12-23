@@ -126,17 +126,104 @@ class NothingSkippedTest {
 
     /** Words of another alphabet, when no voice for it is installed. */
     @Test
-    fun wordsOfOtherAlphabetsHaveSounds() {
+    fun latinWordsHaveSoundsInEveryVoice() {
         val app = App.of(context)
         val lost = ArrayList<String>()
         for (v in app.speech.installedSpeakers().distinctBy { it.packageId }) {
             val script = TextPrep.scriptOfLanguage(app.speech.language(v))
-            for (word in TextPrep.foreignWords("Google Привет қазақ العربية שלום हिन्दी 한국어 中文 ελληνικά ქართული ไทย", script)) {
+            for (word in TextPrep.foreignWords("Google Wi-Fi Bluetooth", script)) {
                 if (app.engine.unread(listOf(word), v).isEmpty()) continue
                 val written = Transliteration.into(word, script)
                 if (app.engine.unread(listOf(written), v).isNotEmpty()) lost += "${v.id}: $word as $written"
             }
         }
         assertTrue("no sounds: $lost", lost.isEmpty())
+    }
+
+    /** A voice reads its own language: an alphabet without a voice is left out, and the phrase still ends as others do. */
+    @Test
+    fun alphabetsWithoutAVoiceAreNotRead() {
+        val app = App.of(context)
+        val voice = app.speech.installedSpeakers().first { it.packageId == "en-tinyvoca" }
+        assumeTrue(listOf("Han", "Kana", "Hangul").all { app.speech.voiceForScript(it) == null })
+        fun bytes(text: String): Int {
+            var n = 0
+            assertTrue(app.speech.speak(text, voice, 1f, 1f, 1f, { false }) { n += it.size; true })
+            return n
+        }
+        for (text in listOf("下载", "下", "《中文》，中文。", "こんにちは", "안녕하세요")) assertEquals(text, 0, bytes(text))
+        assertEquals(bytes("64").toDouble(), bytes("64 下载").toDouble(), 200.0)
+        assertTrue(bytes("Привет") > 0)  // it has a voice
+        val id = "chinese"
+        assertTrue("it did not end", say(id, "下载", TextToSpeech.QUEUE_FLUSH).await(5, TimeUnit.SECONDS))
+        assertEquals("done", ended[id])
+    }
+
+    /** "7x" is "seven x", not "seven times" (tvf/formulas.py). */
+    @Test
+    fun formulasAreReadAsTheyAreSaid() {
+        val app = App.of(context)
+        assumeTrue(app.store.isInstalled("en-tinyvoca"))
+        val config = java.io.File(app.store.dir("en-tinyvoca"), "model.json").takeIf { it.exists() }?.path
+        fun said(text: String) = Py.encode(context, "en", config, text, "en", false, false).flatMap { it.first.toList() }
+        assertEquals(said("seven x plus three equals twenty four"), said("7x + 3 = 24"))
+        assertEquals(said("x squared minus five"), said("x^2 - 5"))
+        assertEquals(said("ten times faster"), said("10x faster"))
+        // the setting's own explanation, as a screen reader joins it
+        val summary = context.getString(R.string.math_reading) + "\n" + context.getString(R.string.math_reading_summary) + "\nSwitch Checked"
+        val heard = app.engine.formulas(summary, app.speech.installedSpeakers().first { it.packageId == "en-tinyvoca" })
+        assertTrue(heard, "times" !in heard)
+        val voice = app.speech.installedSpeakers().first { it.packageId == "en-tinyvoca" }
+        for (level in SymbolLevel.entries) {  // signs of a formula are not named one by one ("caret")
+            val text = TextRules.symbols(context, app.engine.formulas("x^2 - 5", voice), "en", level) { _, _ -> true }
+            assertEquals("$level", said("x squared minus five"), said(text))
+        }
+        try {
+            Py.setFormulas(context, false)
+            assertEquals(said("seven times"), said("7x"))
+        } finally {
+            Py.setFormulas(context, true)
+        }
+    }
+
+    /** Random mixtures of words, numbers and signs, with every symbols setting: nothing fails, and what has words is heard. */
+    @Test
+    fun oddTextsAreRead() {
+        val app = App.of(context)
+        val voices = app.speech.installedSpeakers().filter { it.packageId in listOf("en-tinyvoca", "ru-tinyvoca") }.distinctBy { it.packageId }
+        assumeTrue(voices.size == 2)
+        val parts = listOf("x", "a", "word", "слово", "7", "12.5", "2025-03-10", "09:40", "app-2.apk", "7x", "=", "+", "-", "/", "*", "^", "(", ")", "²", "½",
+            "!", "%", "$", "下载", "かな", "π", "👍", "№", "«", "»", "&", "@", "#", "\n", " ", " ", " ", " ", ", ", ". ")
+        val random = java.util.Random(7)
+        val before = app.settings.current
+        val lost = ArrayList<String>()
+        try {
+            for (level in SymbolLevel.entries) {
+                kotlinx.coroutines.runBlocking { app.settings.setSymbolLevel(level.id); app.settings.setSplitSentences(level != SymbolLevel.SOME) }
+                Thread.sleep(300)
+                repeat(45) { n ->
+                    val text = (1..1 + random.nextInt(9)).joinToString("") { parts[random.nextInt(parts.size)] }
+                    var bytes = 0
+                    val ok = runCatching { app.speech.speak(text, voices[n % 2], 2.7f, 1f, 1f, { false }) { bytes += it.size; true } }
+                    if (ok.isFailure || bytes == 0 && Regex("word|слово|\\d").containsMatchIn(text)) lost += "$level ${voices[n % 2].packageId} [$text] $ok"
+                }
+            }
+        } finally {
+            kotlinx.coroutines.runBlocking { app.settings.setSymbolLevel(before.symbolLevel); app.settings.setSplitSentences(before.splitSentences) }
+        }
+        assertTrue("${lost.size}: $lost", lost.isEmpty())
+    }
+
+    /** Rubber Band takes 22 seconds at once: what is longer must be sped up to its end. */
+    @Test
+    fun longSoundsAreSpedUpToTheEnd() {
+        for (seconds in listOf(1, 11, 21, 23, 32)) {
+            val wave = FloatArray(seconds * Engine.SAMPLE_RATE) { 0.4f * kotlin.math.sin(it * 0.04f) }
+            for (method in Speedup.Method.entries.filter { it != Speedup.Method.MODEL }) {
+                val out = Speedup.apply(method, wave, 2.5f)
+                assertEquals("$method, $seconds s", wave.size / 2.5, out.size.toDouble(), wave.size * 0.02)
+                assertTrue("$method, $seconds s: the end is silent", out.takeLast(4000).take(2000).any { kotlin.math.abs(it) > 0.2f })
+            }
+        }
     }
 }

@@ -57,6 +57,8 @@
     <string name="read_emoji_summary">絵文字を名前で読み上げます。オフの場合は読み飛ばします</string>
     <string name="long_numbers">長い数字を一つの数として読む</string>
     <string name="long_numbers_summary">1234567890 を一つの数として読み上げます。オフの場合は7桁以上の数字を1桁ずつ読み上げます</string>
+    <string name="math_reading">数式の読み上げを改善</string>
+    <string name="math_reading_summary">英語の音声が数式を実際の言い方で読み上げます。7x は “seven x”、x^2 は “x squared” になります</string>
     <string name="split_sentences">文を分割して待ち時間を短縮</string>
     <string name="split_sentences_summary">長いテキストも最初の文ができしだい読み上げを始めます</string>
     <string name="split_symbols">文を分割する記号</string>
@@ -85,6 +87,12 @@
     <string name="symbols_summary_none">記号は読まず、句読点は間を作るだけです</string>
     <string name="symbols_summary_some">\@ # % &amp; などの記号を名前で読み、句読点は間を作ります</string>
     <string name="symbols_summary_all">句読点も名前で読みます</string>
+    <string name="symbols_chosen">自分で選ぶ</string>
+    <string name="symbols_summary_chosen">選んだ記号だけを名前で読みます。句読点では引き続き間を置きます</string>
+    <string name="symbols_choose">読み上げる記号</string>
+    <string name="symbols_choose_count">選択済み：%2$d 個中 %1$d 個</string>
+    <string name="symbols_other">その他の記号</string>
+    <string name="symbols_other_summary">矢印、星など、この一覧にない記号</string>
     <string name="capitals">大文字</string>
     <string name="capitals_none">何もしない</string>
     <string name="capitals_pitch">声を高くする</string>
@@ -169,4 +177,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">ログ</string>
+    <string name="logs_summary">音声エンジンの動作と発生した問題の記録です。読み上げたテキストは記録されません。</string>
+    <string name="logs_share">ログを共有</string>
+    <string name="logs_clear">ログを消去</string>
+    <string name="logs_clear_confirm">ログを消去しますか？</string>
+    <string name="logs_clear_text">これまでの記録がすべて端末から削除されます。</string>
+    <string name="logs_cleared">ログを消去しました</string>
+    <string name="logs_empty">まだ記録はありません</string>
 </resources>

@@ -77,6 +77,36 @@ class SymbolsTest {
         assertEquals("-5 a b", read("-5 a (b", SymbolLevel.NONE))
     }
 
+    /** Only the chosen symbols are said; the others are left out, and punctuation and numbers stay as they are. */
+    @Test
+    fun onlyChosenSymbolsAreSaid() {
+        val listed = assets.resolve("symbols/en.tsv").readLines().filter { it.isNotBlank() }.map { it[0] }.toSet()
+        fun read(text: String, chosen: String, others: Boolean = false, reads: Boolean = false) =
+            TextRules.symbols(text, SymbolLevel.CHOSEN, en, ChosenSymbols(chosen.toSet(), others, listed)) { _, _ -> reads }
+        assertEquals("a at-sign b c", read("a @ b # c", "@"))
+        assertEquals("a b hash sign c", read("a @ b # c", "#"))
+        assertEquals("(a), b.", read("(a), b.", ""))
+        assertEquals("left paren a), b.", read("(a), b.", "("))
+        assertEquals("a comma, b.", read("a, b.", ","))
+        assertEquals("15:04 22.12.2026 3.5 1,000 -5 10-20 22/12", read("15:04 22.12.2026 3.5 1,000 -5 10-20 22/12", ""))
+        assertEquals("15 colon 04 3.5 1,000", read("15:04 3.5 1,000", ":.,"))
+        assertEquals("50 and 5", read("50% and $5", "", reads = true))
+        assertEquals("50% and $5", read("50% and $5", "%$", reads = true))
+        assertEquals("50 percent", read("50%", "%"))
+        assertEquals("50 percent", read("50％", "%"))
+        assertEquals("and or 5 km/h n/a", read("and/or 5 km/h n/a", ""))
+        assertEquals("and slash or", read("and/or", "/"))
+        assertEquals("don't well-known", read("don't well-known", "'"))
+        assertEquals("a b", read("a → b", "@"))
+        assertEquals("a right-pointing arrow b", read("a → b", "", others = true))
+        assertEquals("a b", read("a @ b", "", others = true))
+        assertEquals("5 2", read("5²", ""))
+        for (c in listed) {
+            assertTrue("$c", TextRules.find(c, en, true)!!.name in read("a $c b", "$c"))
+            assertTrue("$c", TextRules.find(c, en, true)!!.name !in read("a $c b", listed.joinToString("").replace("$c", "")))
+        }
+    }
+
     @Test
     fun vowelSignsAreNeverTakenOut() {
         for (level in SymbolLevel.entries) for (text in listOf("हिन्दी", "می‌روم", "كِتَابٌ", "తెలుగు", "සිංහල"))
@@ -93,6 +123,13 @@ class SymbolsTest {
     }
 
     /** At every level, "voice" too: ² and ½ are numbers, not signs. */
+    /** Vietnamese says "m²" and "5²", and nothing for the sign after another word. */
+    @Test
+    fun aRaisedNumberAfterAWordIsSaid() {
+        val reads = { with: String, _: String -> with == "5²" }
+        assertEquals("nhà 2 rộng 50 m² và 5²", TextRules.smallNumbers("nhà² rộng 50 m² và 5²", reads))
+    }
+
     @Test
     fun smallNumbersAreSaid() {
         for ((text, said) in listOf("5 м²" to "5 м 2", "10²" to "10 2", "10¹²" to "10 12", "H₂O" to "H 2 O", "½" to " 1/2",

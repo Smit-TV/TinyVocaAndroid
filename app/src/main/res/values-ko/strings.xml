@@ -57,6 +57,8 @@
     <string name="read_emoji_summary">이모지를 이름으로 읽습니다. 끄면 건너뜁니다</string>
     <string name="long_numbers">긴 숫자를 하나의 수로 읽기</string>
     <string name="long_numbers_summary">1234567890을 하나의 수로 읽습니다. 끄면 7자리 이상의 숫자를 한 자리씩 읽습니다</string>
+    <string name="math_reading">향상된 수식 읽기</string>
+    <string name="math_reading_summary">영어 음성이 수식을 실제로 말하는 방식으로 읽습니다. 7x는 “seven x”, x^2는 “x squared”로 읽습니다</string>
     <string name="split_sentences">문장을 나누어 지연 줄이기</string>
     <string name="split_sentences_summary">긴 텍스트도 첫 문장이 준비되면 바로 읽기 시작합니다</string>
     <string name="split_symbols">문장을 나누는 기호</string>
@@ -85,6 +87,12 @@
     <string name="symbols_summary_none">기호를 읽지 않으며 문장 부호는 쉼만 만듭니다</string>
     <string name="symbols_summary_some">\@ # % &amp; 같은 기호를 이름으로 읽으며 문장 부호는 쉼을 만듭니다</string>
     <string name="symbols_summary_all">문장 부호도 이름으로 읽습니다</string>
+    <string name="symbols_chosen">직접 선택</string>
+    <string name="symbols_summary_chosen">선택한 기호만 이름으로 읽습니다. 문장 부호에서는 계속 쉽니다</string>
+    <string name="symbols_choose">읽을 기호</string>
+    <string name="symbols_choose_count">선택됨: %2$d개 중 %1$d개</string>
+    <string name="symbols_other">기타 기호</string>
+    <string name="symbols_other_summary">화살표, 별 등 이 목록에 없는 기호</string>
     <string name="capitals">대문자</string>
     <string name="capitals_none">없음</string>
     <string name="capitals_pitch">음높이 올리기</string>
@@ -169,4 +177,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">로그</string>
+    <string name="logs_summary">음성 엔진이 한 일과 발생한 문제입니다. 읽는 텍스트는 절대 기록되지 않습니다.</string>
+    <string name="logs_share">로그 공유</string>
+    <string name="logs_clear">로그 지우기</string>
+    <string name="logs_clear_confirm">로그를 지울까요?</string>
+    <string name="logs_clear_text">지금까지 기록된 내용이 모두 휴대전화에서 삭제됩니다.</string>
+    <string name="logs_cleared">로그를 지웠습니다</string>
+    <string name="logs_empty">아직 기록된 내용이 없습니다</string>
 </resources>

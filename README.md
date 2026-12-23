@@ -21,9 +21,10 @@ samples.
   Kazakh and Russian sentences are told apart and each is read by its own voice.
 
 **Reading text**
-* Symbols: none, some, or all said by name, or left to the voice.
+* Symbols: none, some, all or only the ones you choose said by name, or left to the voice.
 * Capital letters when moving by character: raise the pitch, say "capital", or nothing.
 * Emoji read by their names (CLDR) or skipped.
+* English formulas read as they are said (7x, x^2, 3x - 5 = 10); can be turned off.
 * Common abbreviations (max, e.g., т.е., и т.д.) read in full or as written.
 * Your own pronunciation dictionary: replacements with "match case" and "whole word only". They also
   apply to single characters, such as keys read aloud while typing.
@@ -32,7 +33,7 @@ samples.
   or override it.
 
 **Speed and sound**
-* Speech up to 6x. Speed-up methods: Rubber Band (faster or finer engine), Sonic, a smooth WSOLA
+* Speech up to 6x. Speed-up methods: Sonic (the default), Rubber Band (faster or finer engine), a smooth WSOLA
   stretch, or the model alone.
 * Low latency:
   * Long text starts speaking after its first sentence, and a long first sentence after its first clause.
@@ -41,6 +42,9 @@ samples.
   on the NPU falls back to the CPU automatically.
 * A 5-band equalizer with presets (clarity, warm, bass, treble, small speaker, headphones) and a custom
   setting. It is off by default.
+
+**Logs:** More options, Logs shows what the engine did and what went wrong, and shares it as a text file. The logs stay on
+the phone until you share them, and never hold the text that was read.
 
 **Interface:** Jetpack Compose, translated into every language it speaks (28 translations besides English), designed to be used with a screen reader.
 
@@ -160,8 +164,10 @@ No part of a text may be skipped. Three sets of tests see to it:
   ```
 
   Through Android's text-to-speech, a phrase that interrupts another is read; loading voices does not disturb one that is
-  speaking; every installed voice says short phrases loud enough to hear, and has sounds for words of other alphabets.
+  speaking; every installed voice says short phrases loud enough to hear, has sounds for words in Latin letters, and leaves out alphabets without a voice.
   (`connectedAndroidTest` would remove the app and its voices afterwards.)
+  `StreamingOnPhoneTest` needs a voice that is made in parts (a zip with `model.onnx`, `decoder.onnx` and `model.json`) as
+  `files/streaming*.zip` of the app (one or more), and is skipped without it.
 
 ## Licenses
 

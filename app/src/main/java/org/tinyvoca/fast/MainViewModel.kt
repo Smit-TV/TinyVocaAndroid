@@ -28,7 +28,9 @@ sealed interface Screen {
     /** A group of settings: [SettingsGroup] */
     data class SettingsPage(val group: SettingsGroup) : Screen
     data object Dictionary : Screen
+    data object Symbols : Screen
     data object About : Screen
+    data object Logs : Screen
 }
 
 enum class SettingsGroup { VOICES, READING, PRONUNCIATION, SOUND, SPEED, SYSTEM }
@@ -89,10 +91,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 app.store.install(p.id, { done, total ->
                     if (isActive) _downloads.update { it + (p.id to if (total > 0) done.toFloat() / total else 0f) }
                 }, { !isActive })
+                Logs.info("Installed ${p.id}")
                 _messages.tryEmit(string(R.string.installed_message, p.name))
             } catch (e: CancellationException) {
                 // cancelled by the user
             } catch (e: Exception) {
+                Logs.problem("Could not install ${p.id}", e, message = true)
                 _messages.tryEmit(string(R.string.install_failed, p.name, e.message ?: e.javaClass.simpleName))
             } finally {
                 jobs.remove(p.id, coroutineContext[Job])
@@ -197,8 +201,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 written += pcm.size / 2
                 isActive
             }
-            if (plain) app.engine.speak(text, speaker, Engine.Options(), { !isActive }, write)
-            else app.speech.speak(text, speaker, 1f, 1f, 1f, { !isActive }, write)
+            if (plain) app.engine.speak(text, speaker, Engine.Options(), { !isActive }, onAudio = write)
+            else app.speech.speak(text, speaker, 1f, 1f, 1f, { !isActive }, onAudio = write)
             // Android starts to play when the buffer is full: a letter or a short word alone would never be heard
             val short = track.bufferSizeInFrames - written
             if (isActive && short > 0) write(ByteArray(2 * short))
@@ -221,6 +225,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 _messages.tryEmit(string(R.string.imported_message, p.name, Catalog.displayName(p.locale)))
             } catch (e: Exception) {
+                Logs.problem("Could not import a voice", e)
                 _messages.tryEmit(string(R.string.import_failed, e.message ?: e.javaClass.simpleName))
             } finally {
                 _importing.value = false
@@ -239,11 +244,24 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setAutoSwitch(on: Boolean) = viewModelScope.launch { app.settings.setAutoSwitch(on) }
     fun setReadEmoji(on: Boolean) = viewModelScope.launch { app.settings.setReadEmoji(on) }
+    fun setMathReading(on: Boolean) = viewModelScope.launch { app.settings.setMathReading(on) }
     fun setLongNumbers(on: Boolean) = viewModelScope.launch { app.settings.setLongNumbers(on) }
     fun setSplitSentences(on: Boolean) = viewModelScope.launch { app.settings.setSplitSentences(on) }
     fun setSplitSymbols(s: String) = viewModelScope.launch { app.settings.setSplitSymbols(s) }
     fun setSpeedMethod(id: String) = viewModelScope.launch { app.settings.setSpeedMethod(id) }
     fun setSymbolLevel(id: String) = viewModelScope.launch { app.settings.setSymbolLevel(id) }
+    /** The symbols to choose from: the sign, its name in the language of the app, and whether it is read while nothing was chosen. */
+    val symbolChoices: List<Triple<Char, String, Boolean>> get() {
+        val language = app.resources.configuration.locales[0].language.let { if (it == "iw") "he" else it }
+        namedSymbols?.let { (of, list) -> if (of == language) return list }
+        return TextRules.choices(app).map { (sign, read) -> Triple(sign, TextRules.nameOf(app, sign, language), read) }
+            .also { namedSymbols = language to it }
+    }
+    private var namedSymbols: Pair<String, List<Triple<Char, String, Boolean>>>? = null
+    val defaultSymbols: String by lazy { symbolChoices.filter { it.third }.joinToString("") { it.first.toString() } }
+    fun chooseSymbol(sign: Char, on: Boolean) = viewModelScope.launch { app.settings.chooseSymbol(sign, on, defaultSymbols) }
+    fun setOtherSymbols(on: Boolean) = viewModelScope.launch { app.settings.setOtherSymbols(on) }
+    fun setChosenSymbols(signs: String?, others: Boolean) = viewModelScope.launch { app.settings.setChosenSymbols(signs, others) }
     fun setCapitals(id: String) = viewModelScope.launch { app.settings.setCapitals(id) }
     fun setCapitalPitch(percent: Int) = viewModelScope.launch { app.settings.setCapitalPitch(percent) }
     fun setExpandAbbreviations(on: Boolean) = viewModelScope.launch { app.settings.setExpandAbbreviations(on) }
@@ -271,6 +289,31 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _messages.tryEmit(string(R.string.no_voices_installed)); return
         }
         playJob = viewModelScope.launch { speakText(text, speaker) }
+    }
+
+    // ---- logs ----
+
+    /** The entries, the newest first; null until they are read. */
+    private val _logs = MutableStateFlow<List<String>?>(null)
+    val logs: StateFlow<List<String>?> = _logs
+
+    fun aboutPhone(): String = Logs.about(app)
+
+    fun loadLogs() = viewModelScope.launch(Dispatchers.IO) { _logs.value = Logs.entries().asReversed() }
+
+    fun clearLogs() = viewModelScope.launch(Dispatchers.IO) {
+        Logs.clear()
+        _logs.value = emptyList()
+        _messages.tryEmit(string(R.string.logs_cleared))
+    }
+
+    suspend fun shareLogs(): android.content.Intent? = withContext(Dispatchers.IO) {
+        try {
+            Logs.share(app)
+        } catch (e: java.io.IOException) {
+            Logs.problem("Could not write the logs to share", e, message = true)
+            null
+        }
     }
 
     // ---- storage and battery ----

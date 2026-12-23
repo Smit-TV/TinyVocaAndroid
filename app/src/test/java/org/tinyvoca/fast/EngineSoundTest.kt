@@ -15,11 +15,20 @@ class EngineSoundTest {
     fun quietSpeechIsRaised() {
         val wave = tone(600, 0.03f)
         Engine.level(wave, 1f)
-        assertTrue("${wave.peak()}", wave.peak() in 0.13f..0.16f)
+        assertTrue("${wave.peak()}", wave.peak() in 0.14f..0.2f)
         val word = tone(300, 0.012f)   // a short word of the Kazakh voices
         Engine.level(word, 4.5f)
         assertTrue("${word.peak()}", word.peak() > 0.12f)
         assertTrue(Engine.trim(word, 0f).size > Engine.SAMPLE_RATE / 4)
+    }
+
+    /** "six", "clicks": a short vowel among pauses and soft consonants was raised to twice the loudness of other words. */
+    @Test
+    fun shortVowelsAreNotRaised() {
+        val soft = tone(150, 0.02f)
+        val word = soft + tone(60, 0.35f) + FloatArray(Engine.SAMPLE_RATE / 10) + soft + soft
+        Engine.level(word, 1f)
+        assertEquals(0.35f, word.peak(), 0.01f)
     }
 
     @Test

@@ -27,6 +27,12 @@
     <string name="symbols_summary_none">Os símbolos não são lidos; a pontuação só faz pausas</string>
     <string name="symbols_summary_some">Símbolos como @ # % &amp; são lidos pelo nome; a pontuação faz pausas</string>
     <string name="symbols_summary_all">O nome da pontuação também é lido</string>
+    <string name="symbols_chosen">Os que eu escolher</string>
+    <string name="symbols_summary_chosen">Só os símbolos que escolher são ditos pelo nome; a pontuação continua a fazer pausas</string>
+    <string name="symbols_choose">Símbolos a ler</string>
+    <string name="symbols_choose_count">Escolhidos: %1$d de %2$d</string>
+    <string name="symbols_other">Outros símbolos</string>
+    <string name="symbols_other_summary">Setas, estrelas e outros símbolos que não estão nesta lista</string>
     <string name="capitals_pitch">Subir o tom</string>
     <string name="capitals_summary">Quando é lida uma única letra, como ao navegar por caracteres</string>
     <string name="abbreviations">Abreviaturas</string>
@@ -57,4 +63,14 @@
     <string name="equalizer_on">Ativado: as bandas abaixo dão forma à voz</string>
     <string name="eq_small_speaker">Altifalante do telemóvel</string>
     <string name="eq_headphones">Auscultadores</string>
+    <string name="logs">Registos</string>
+    <string name="logs_summary">O que o motor de voz fez e o que correu mal. O texto lido nunca é registado.</string>
+    <string name="logs_share">Partilhar registos</string>
+    <string name="logs_clear">Limpar registos</string>
+    <string name="logs_clear_confirm">Limpar os registos?</string>
+    <string name="logs_clear_text">Tudo o que foi registado até agora será eliminado do telemóvel.</string>
+    <string name="logs_cleared">Registos limpos</string>
+    <string name="logs_empty">Ainda não foi registado nada</string>
+    <string name="math_reading">Leitura melhorada de matemática</string>
+    <string name="math_reading_summary">As vozes inglesas leem as fórmulas como se dizem: 7x como “seven x”, x^2 como “x squared”</string>
 </resources>

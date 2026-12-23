@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Soma emoji n\'amannya gaazo; bwe kiggyibwako, zibuukibwa</string>
     <string name="long_numbers">Ennamba empanvu ng\'ennamba emu</string>
     <string name="long_numbers_summary">Soma 1234567890 ng\'ennamba emu; bwe kiggyibwako, ennamba ez\'emiwendo 7 n\'okusingawo zisomebwa omuwendo ku muwendo</string>
+    <string name="math_reading">Okusoma okubala okulongooseddwa</string>
+    <string name="math_reading_summary">Amaloboozi g\'Olungereza gasoma ensengeka z\'okubala nga bwe zoogerwa: 7x nga “seven x”, x^2 nga “x squared”</string>
     <string name="split_sentences">Yawula emboozi okukendeeza okulinda</string>
     <string name="split_sentences_summary">Ekiwandiiko ekiwanvu kitandika okusomebwa oluvannyuma lw\'emboozi esooka</string>
     <string name="split_symbols">Obubonero obwawula emboozi</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Obubonero tebwogerwa; obw\'empandiika buleeta kuwummulamu kwokka</string>
     <string name="symbols_summary_some">Obubonero nga @ # % &amp; bwogerwa n\'amannya; obw\'empandiika buleeta okuwummulamu</string>
     <string name="symbols_summary_all">Obubonero bw\'empandiika nabwo bwogerwa n\'amannya</string>
+    <string name="symbols_chosen">Bye nnonda</string>
+    <string name="symbols_summary_chosen">Obubonero bw’olonda bwokka bwe busomebwa amannya; obubonero bw’empandiika busigala buleeta okuwummula</string>
+    <string name="symbols_choose">Obubonero obw’okusoma</string>
+    <string name="symbols_choose_count">Ebirondeddwa: %1$d ku %2$d</string>
+    <string name="symbols_other">Obubonero obulala</string>
+    <string name="symbols_other_summary">Obusaale, emmunyeenye n’obubonero obulala obutali ku lukalala luno</string>
     <string name="capitals">Ennukuta ennene</string>
     <string name="capitals_none">Tewali kikolebwa</string>
     <string name="capitals_pitch">Yimusa eddoboozi</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Ebiwandiikiddwa</string>
+    <string name="logs_summary">Ebyo enjini y\'okwogera by\'ekoze n\'ebisobye. Ebigambo by\'esoma tebiwandiikibwa n\'akatono.</string>
+    <string name="logs_share">Gabana ebiwandiikiddwa</string>
+    <string name="logs_clear">Yonja ebiwandiikiddwa</string>
+    <string name="logs_clear_confirm">Yonja ebiwandiikiddwa?</string>
+    <string name="logs_clear_text">Byonna ebiwandiikiddwa okutuusa kati bijja kusangulwa ku ssimu.</string>
+    <string name="logs_cleared">Ebiwandiikiddwa biyonjeddwa</string>
+    <string name="logs_empty">Tewannabaawo kiwandiikiddwa</string>
 </resources>

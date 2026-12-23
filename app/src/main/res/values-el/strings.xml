@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Ανάγνωση των emoji με το όνομά τους· αν είναι ανενεργό, παραλείπονται</string>
     <string name="long_numbers">Μεγάλοι αριθμοί ως ένας αριθμός</string>
     <string name="long_numbers_summary">Ανάγνωση του 1234567890 ως ενός αριθμού· αν είναι ανενεργό, οι αριθμοί με 7 ή περισσότερα ψηφία διαβάζονται ψηφίο προς ψηφίο</string>
+    <string name="math_reading">Βελτιωμένη ανάγνωση μαθηματικών</string>
+    <string name="math_reading_summary">Οι αγγλικές φωνές διαβάζουν τους τύπους όπως λέγονται: 7x ως “seven x”, x^2 ως “x squared”</string>
     <string name="split_sentences">Διαχωρισμός προτάσεων για λιγότερη αναμονή</string>
     <string name="split_sentences_summary">Η ανάγνωση μεγάλου κειμένου αρχίζει μετά την πρώτη πρόταση</string>
     <string name="split_symbols">Σύμβολα που χωρίζουν προτάσεις</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Τα σύμβολα δεν εκφωνούνται· η στίξη δημιουργεί μόνο παύσεις</string>
     <string name="symbols_summary_some">Σύμβολα όπως @ # % &amp; εκφωνούνται με το όνομά τους· η στίξη δημιουργεί παύσεις</string>
     <string name="symbols_summary_all">Και τα σημεία στίξης εκφωνούνται με το όνομά τους</string>
+    <string name="symbols_chosen">Όσα επιλέγω</string>
+    <string name="symbols_summary_chosen">Μόνο τα σύμβολα που επιλέγετε λέγονται με το όνομά τους· η στίξη εξακολουθεί να κάνει παύσεις</string>
+    <string name="symbols_choose">Σύμβολα που διαβάζονται</string>
+    <string name="symbols_choose_count">Επιλεγμένα: %1$d από %2$d</string>
+    <string name="symbols_other">Άλλα σύμβολα</string>
+    <string name="symbols_other_summary">Βέλη, αστέρια και άλλα σύμβολα που δεν υπάρχουν σε αυτή τη λίστα</string>
     <string name="capitals">Κεφαλαία γράμματα</string>
     <string name="capitals_none">Τίποτα</string>
     <string name="capitals_pitch">Ψηλότερος τόνος φωνής</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Αρχείο καταγραφής</string>
+    <string name="logs_summary">Τι έκανε η μηχανή ομιλίας και τι πήγε στραβά. Το κείμενο που διαβάζεται δεν καταγράφεται ποτέ.</string>
+    <string name="logs_share">Κοινοποίηση αρχείου καταγραφής</string>
+    <string name="logs_clear">Εκκαθάριση αρχείου καταγραφής</string>
+    <string name="logs_clear_confirm">Εκκαθάριση αρχείου καταγραφής;</string>
+    <string name="logs_clear_text">Ό,τι έχει καταγραφεί ως τώρα θα διαγραφεί από το τηλέφωνο.</string>
+    <string name="logs_cleared">Το αρχείο καταγραφής εκκαθαρίστηκε</string>
+    <string name="logs_empty">Δεν έχει καταγραφεί τίποτα ακόμη</string>
 </resources>

@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">ඉමොජි නමින් කියවයි; අක්‍රිය විට ඒවා මඟ හරියි</string>
     <string name="long_numbers">දිගු සංඛ්‍යා එක සංඛ්‍යාවක් ලෙස</string>
     <string name="long_numbers_summary">1234567890 එක සංඛ්‍යාවක් ලෙස කියවයි; අක්‍රිය විට ඉලක්කම් 7ක් හෝ වැඩි සංඛ්‍යා ඉලක්කමෙන් ඉලක්කම කියවයි</string>
+    <string name="math_reading">වැඩිදියුණු කළ ගණිත කියවීම</string>
+    <string name="math_reading_summary">ඉංග්‍රීසි හඬවල් සූත්‍ර පවසන ආකාරයටම කියවයි: 7x “seven x” ලෙස, x^2 “x squared” ලෙස</string>
     <string name="split_sentences">ප්‍රමාදය අඩු කිරීමට වාක්‍ය වෙන් කරන්න</string>
     <string name="split_sentences_summary">දිගු පෙළ පළමු වාක්‍යයෙන් පසුවම කියවීම අරඹයි</string>
     <string name="split_symbols">වාක්‍ය වෙන් කරන සලකුණු</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">සංකේත නොකියයි; විරාම ලකුණු නැවතීම් පමණක් ඇති කරයි</string>
     <string name="symbols_summary_some">\@ # % &amp; වැනි සංකේත නමින් කියයි; විරාම ලකුණු නැවතීම් ඇති කරයි</string>
     <string name="symbols_summary_all">විරාම ලකුණු ද නමින් කියයි</string>
+    <string name="symbols_chosen">මා තෝරන ඒවා</string>
+    <string name="symbols_summary_chosen">ඔබ තෝරන සංකේත පමණක් නමින් කියවේ; විරාම ලකුණු තවමත් විරාම ඇති කරයි</string>
+    <string name="symbols_choose">කියවන සංකේත</string>
+    <string name="symbols_choose_count">තෝරා ඇත: %2$d න් %1$d</string>
+    <string name="symbols_other">වෙනත් සංකේත</string>
+    <string name="symbols_other_summary">ඊතල, තරු සහ මෙම ලැයිස්තුවේ නැති වෙනත් සංකේත</string>
     <string name="capitals">ලොකු අකුරු</string>
     <string name="capitals_none">කිසිවක් නැත</string>
     <string name="capitals_pitch">හඬේ උස වැඩි කරන්න</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">සටහන්</string>
+    <string name="logs_summary">කථන එන්ජිම කළ දේ සහ වැරදුණු දේ. කියවන පෙළ කිසිවිටෙක සටහන් නොවේ.</string>
+    <string name="logs_share">සටහන් බෙදාගන්න</string>
+    <string name="logs_clear">සටහන් හිස් කරන්න</string>
+    <string name="logs_clear_confirm">සටහන් හිස් කරන්නද?</string>
+    <string name="logs_clear_text">මෙතෙක් සටහන් වූ සියල්ල දුරකථනයෙන් මකා දමනු ලැබේ.</string>
+    <string name="logs_cleared">සටහන් හිස් කළා</string>
+    <string name="logs_empty">තවම කිසිවක් සටහන් වී නැත</string>
 </resources>

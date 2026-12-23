@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Vakina amin\'ny anarany ny emoji; raha maty dia dinganina</string>
     <string name="long_numbers">Isa lava ho isa iray</string>
     <string name="long_numbers_summary">Vakina ho isa iray ny 1234567890; raha maty dia vakina tsirairay ny tarehimarika amin\'ny isa misy tarehimarika 7 na mihoatra</string>
+    <string name="math_reading">Famakiana matematika nohatsaraina</string>
+    <string name="math_reading_summary">Vakin\'ny feo anglisy araka ny filazana azy ny raikipohy: 7x dia “seven x”, x^2 dia “x squared”</string>
     <string name="split_sentences">Hanasaraka fehezanteny mba hampihenana ny fiandrasana</string>
     <string name="split_sentences_summary">Manomboka vakina aorian\'ny fehezanteny voalohany ny lahatsoratra lava</string>
     <string name="split_symbols">Marika manasaraka fehezanteny</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Tsy vakina ny marika; fiatoana fotsiny no ataon\'ny mari-piatoana</string>
     <string name="symbols_summary_some">Vakina amin\'ny anarany ny marika toy ny @ # % &amp;; manao fiatoana ny mari-piatoana</string>
     <string name="symbols_summary_all">Vakina amin\'ny anarany koa ny mari-piatoana</string>
+    <string name="symbols_chosen">Izay fidiko</string>
+    <string name="symbols_summary_chosen">Izay marika fidinao ihany no tononina amin’ny anarany; ny mari-piatoana dia mbola manao fiatoana</string>
+    <string name="symbols_choose">Marika hovakina</string>
+    <string name="symbols_choose_count">Voafidy: %1$d amin’ny %2$d</string>
+    <string name="symbols_other">Marika hafa</string>
+    <string name="symbols_other_summary">Zana-tsipìka, kintana ary marika hafa tsy ao anatin’ity lisitra ity</string>
     <string name="capitals">Sora-baventy</string>
     <string name="capitals_none">Tsy misy atao</string>
     <string name="capitals_pitch">Hampiakatra ny haavon\'ny feo</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Diary</string>
+    <string name="logs_summary">Izay nataon\'ny motera miteny sy izay tsy nety. Tsy voarakitra mihitsy ny soratra vakina.</string>
+    <string name="logs_share">Hizara ny diary</string>
+    <string name="logs_clear">Hamafa ny diary</string>
+    <string name="logs_clear_confirm">Hamafa ny diary?</string>
+    <string name="logs_clear_text">Hofafana amin\'ny finday izay rehetra voarakitra hatreto.</string>
+    <string name="logs_cleared">Voafafa ny diary</string>
+    <string name="logs_empty">Mbola tsy misy voarakitra</string>
 </resources>

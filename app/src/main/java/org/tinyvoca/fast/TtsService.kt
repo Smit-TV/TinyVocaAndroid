@@ -6,7 +6,7 @@ import android.speech.tts.SynthesisRequest
 import android.speech.tts.TextToSpeech
 import android.speech.tts.TextToSpeechService
 import android.speech.tts.Voice
-import android.util.Log
+import android.os.SystemClock
 import java.util.Locale
 import org.tinyvoca.fast.TextPrep.KAZAKH
 
@@ -18,21 +18,31 @@ import org.tinyvoca.fast.TextPrep.KAZAKH
 class TtsService : TextToSpeechService() {
     private val app get() = App.of(this)
     private val stops = Stops()
+    /** when a phrase was last being read */
+    @Volatile private var lastSpoke = 0L
     @Volatile private var current: Triple<String, String, String> = Triple("eng", "USA", "")
 
     override fun onCreate() {
         super.onCreate()
+        Logs.info("Speech service started")
         Thread({
             runCatching {
                 val voice = app.speech.defaultVoice(Locale.getDefault().language) ?: app.speech.installedSpeakers().firstOrNull()
-                voice?.let { app.engine.preload(it) }
+                voice?.let { app.speech.reader(it) }?.let {
+                    app.engine.preload(it)
+                    app.speech.warmUp(it)
+                }
                 // With automatic language switching, the voices of the other alphabets are needed soon too
                 // (the engine keeps three models loaded).
                 if (app.settings.current.autoSwitch) {
                     val others = (listOf("Latin", "Cyrillic", KAZAKH) + app.settings.current.extraScripts)
                         .mapNotNull { app.speech.voiceForScript(it) }.filter { it.packageId != voice?.packageId }
                         .distinctBy { it.packageId }.take(2)
-                    others.forEach { app.engine.preload(it) }
+                    // They take turns with the front ends of the voice that speaks: not while something is read.
+                    for (other in others) {
+                        while (SystemClock.elapsedRealtime() - lastSpoke < QUIET) Thread.sleep(200)
+                        app.engine.preload(other)
+                    }
                 }
             }
         }, "tvf-preload").apply { isDaemon = true }.start()
@@ -68,7 +78,7 @@ class TtsService : TextToSpeechService() {
                 val l = locale(voice)
                 current = Triple(runCatching { l.isO3Language }.getOrDefault(l.language),
                     runCatching { l.isO3Country }.getOrDefault(l.country), "")
-                app.engine.preload(voice)
+                app.engine.preload(app.speech.reader(voice))
             }
         }
         return result
@@ -83,7 +93,7 @@ class TtsService : TextToSpeechService() {
 
     override fun onLoadVoice(voiceName: String?): Int {
         val voice = app.speech.installedSpeakers().firstOrNull { it.id == voiceName } ?: return TextToSpeech.ERROR
-        app.engine.preload(voice)
+        app.engine.preload(app.speech.reader(voice))
         return TextToSpeech.SUCCESS
     }
 
@@ -105,6 +115,7 @@ class TtsService : TextToSpeechService() {
             ?: speech.defaultVoice(Locale.getDefault().language, installed)
             ?: installed.firstOrNull()
         if (voice == null) {
+            Logs.problem("Asked to speak, but no voice is installed")
             callback.error(TextToSpeech.ERROR_NOT_INSTALLED_YET)
             return
         }
@@ -114,9 +125,23 @@ class TtsService : TextToSpeechService() {
         if (callback.start(Engine.SAMPLE_RATE, AudioFormat.ENCODING_PCM_16BIT, 1) != TextToSpeech.SUCCESS) return
         val max = callback.maxBufferSize
         val phrase = stops.phrase { callback.audioAvailable(ByteArray(2), 0, 2) == TextToSpeech.SUCCESS }
+        val start = SystemClock.elapsedRealtime()
+        lastSpoke = start
+        val startWork = SystemClock.currentThreadTimeMillis()
+        var heard = false
+        // A phone that freezes the app shows here: much time passes and little of it is processor time.
+        fun report(what: String, work: String = "") = Logs.problem("$what after ${SystemClock.elapsedRealtime() - start} ms, of them " +
+            "${SystemClock.currentThreadTimeMillis() - startWork} ms of work: ${voice.packageId}, ${text.length} characters${if (work.isEmpty()) "" else " ($work)"}")
+        fun late() = SystemClock.elapsedRealtime() - start > LATE
         try {
             // Android itself applies the volume an app asks for (KEY_PARAM_VOLUME), when it plays the sound
-            speech.speak(text, voice, rate, pitch, 1f, phrase::isStopped) { pcm ->
+            app.engine.begin()
+            speech.speak(text, voice, rate, pitch, 1f, phrase::isStopped, stops.interrupt) { pcm ->
+                lastSpoke = SystemClock.elapsedRealtime()
+                if (!heard) {
+                    heard = true
+                    if (late()) report("First sound only", app.engine.lastWork)
+                }
                 var off = 0
                 while (off < pcm.size && !phrase.isStopped()) {
                     val n = minOf(max, pcm.size - off)
@@ -125,11 +150,25 @@ class TtsService : TextToSpeechService() {
                 }
                 !phrase.isStopped()
             }
+            if (!heard && phrase.isStopped() && late()) report("Stopped before the first sound,")
             callback.done()
         } catch (e: Exception) {
-            Log.e("TinyVocaFast", "synthesis failed", e)
+            Logs.problem("A phrase of ${text.length} characters failed with ${voice.packageId}", e)
             callback.error(TextToSpeech.ERROR_SYNTHESIS)
         }
+    }
+
+    override fun onDestroy() {
+        Logs.info("Speech service ended")
+        super.onDestroy()
+    }
+
+    private companion object {
+        /** the first sound of a phrase usually comes within 200 ms */
+        const val LATE = 700L
+
+        /** how long nothing is read before other voices are loaded */
+        const val QUIET = 1500L
     }
 }
 
@@ -141,7 +180,13 @@ class TtsService : TextToSpeechService() {
 class Stops {
     @Volatile private var asked = false
 
-    fun ask() { asked = true }
+    /** ends the model's work on the phrase being read */
+    val interrupt = Interrupt()
+
+    fun ask() {
+        asked = true
+        interrupt.now()
+    }
 
     fun phrase(takesSound: () -> Boolean) = Phrase(takesSound)
 
@@ -157,5 +202,26 @@ class Stops {
             }
             return stopped
         }
+    }
+}
+
+/** A way to end, from another thread, the piece of work that is under way (if any). */
+class Interrupt {
+    class Run(val end: () -> Unit) { @Volatile var interrupted = false }
+
+    private var run: Run? = null
+
+    @Synchronized
+    fun begin(end: () -> Unit) = Run(end).also { run = it }
+
+    /** After this `run` is no longer ended: what it works with may be closed. */
+    @Synchronized
+    fun end(run: Run) { if (this.run === run) this.run = null }
+
+    @Synchronized
+    fun now() {
+        val current = run ?: return
+        current.interrupted = true
+        current.end()
     }
 }

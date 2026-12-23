@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Эмодзиді атауымен оқу; өшірулі болса, олар өткізіп жіберіледі</string>
     <string name="long_numbers">Ұзын сандарды бір сан ретінде оқу</string>
     <string name="long_numbers_summary">1234567890 бір сан ретінде оқылады; өшірулі болса, 7 және одан көп цифрлы сандар цифрлап оқылады</string>
+    <string name="math_reading">Математиканы жақсартып оқу</string>
+    <string name="math_reading_summary">Ағылшын дауыстары формулаларды айтылуынша оқиды: 7x — “seven x”, x^2 — “x squared”</string>
     <string name="split_sentences">Кідірісті азайту үшін сөйлемдерді бөлу</string>
     <string name="split_sentences_summary">Ұзын мәтін бірінші сөйлемінен кейін-ақ оқыла бастайды</string>
     <string name="split_symbols">Сөйлемдерді бөлетін белгілер</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Белгілер айтылмайды; тыныс белгілері тек кідіріс жасайды</string>
     <string name="symbols_summary_some">\@ # % &amp; сияқты белгілер атауымен айтылады; тыныс белгілері кідіріс жасайды</string>
     <string name="symbols_summary_all">Тыныс белгілері де атауымен айтылады</string>
+    <string name="symbols_chosen">Өзім таңдағандар</string>
+    <string name="symbols_summary_chosen">Тек сіз таңдаған белгілер атауымен айтылады; тыныс белгілері бұрынғыдай кідіріс жасайды</string>
+    <string name="symbols_choose">Оқылатын белгілер</string>
+    <string name="symbols_choose_count">Таңдалғаны: %2$d ішінен %1$d</string>
+    <string name="symbols_other">Басқа белгілер</string>
+    <string name="symbols_other_summary">Бұл тізімде жоқ көрсеткілер, жұлдызшалар және басқа белгілер</string>
     <string name="capitals">Бас әріптер</string>
     <string name="capitals_none">Ештеңе</string>
     <string name="capitals_pitch">Дауыс биіктігін көтеру</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Журнал</string>
+    <string name="logs_summary">Сөйлеу синтезаторының не істегені және қандай қателер болғаны. Оқылатын мәтін ешқашан жазылмайды.</string>
+    <string name="logs_share">Журналмен бөлісу</string>
+    <string name="logs_clear">Журналды тазалау</string>
+    <string name="logs_clear_confirm">Журнал тазалансын ба?</string>
+    <string name="logs_clear_text">Журналдағы барлық жазба телефоннан жойылады.</string>
+    <string name="logs_cleared">Журнал тазаланды</string>
+    <string name="logs_empty">Әзірге жазба жоқ</string>
 </resources>

@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Emojilarni nomi bilan o\'qish; o\'chiq bo\'lsa, ular tashlab ketiladi</string>
     <string name="long_numbers">Uzun sonlarni bitta son sifatida o\'qish</string>
     <string name="long_numbers_summary">1234567890 bitta son sifatida o\'qiladi; o\'chiq bo\'lsa, 7 va undan ko\'p raqamli sonlar raqamma-raqam o\'qiladi</string>
+    <string name="math_reading">Matematikani yaxshilab o\'qish</string>
+    <string name="math_reading_summary">Ingliz ovozlari formulalarni aytilishicha o\'qiydi: 7x — “seven x”, x^2 — “x squared”</string>
     <string name="split_sentences">Kutishni kamaytirish uchun gaplarni ajratish</string>
     <string name="split_sentences_summary">Uzun matn birinchi gapidan keyinoq o\'qila boshlaydi</string>
     <string name="split_symbols">Gaplarni ajratuvchi belgilar</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Belgilar aytilmaydi; tinish belgilari faqat pauza hosil qiladi</string>
     <string name="symbols_summary_some">\@ # % &amp; kabi belgilar nomi bilan aytiladi; tinish belgilari pauza hosil qiladi</string>
     <string name="symbols_summary_all">Tinish belgilari ham nomi bilan aytiladi</string>
+    <string name="symbols_chosen">Men tanlaganlar</string>
+    <string name="symbols_summary_chosen">Faqat siz tanlagan belgilar nomi bilan aytiladi; tinish belgilari avvalgidek pauza beradi</string>
+    <string name="symbols_choose">O‘qiladigan belgilar</string>
+    <string name="symbols_choose_count">Tanlangan: %2$d tadan %1$d ta</string>
+    <string name="symbols_other">Boshqa belgilar</string>
+    <string name="symbols_other_summary">Strelkalar, yulduzchalar va bu ro‘yxatda yo‘q boshqa belgilar</string>
     <string name="capitals">Bosh harflar</string>
     <string name="capitals_none">Hech narsa</string>
     <string name="capitals_pitch">Ovoz balandligini ko\'tarish</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Jurnal</string>
+    <string name="logs_summary">Nutq sintezatori nima qilgani va qanday xatolar boʻlgani. Oʻqiladigan matn hech qachon yozib olinmaydi.</string>
+    <string name="logs_share">Jurnalni ulashish</string>
+    <string name="logs_clear">Jurnalni tozalash</string>
+    <string name="logs_clear_confirm">Jurnal tozalansinmi?</string>
+    <string name="logs_clear_text">Shu paytgacha yozilganlarning hammasi telefondan oʻchiriladi.</string>
+    <string name="logs_cleared">Jurnal tozalandi</string>
+    <string name="logs_empty">Hozircha hech narsa yozilmagan</string>
 </resources>

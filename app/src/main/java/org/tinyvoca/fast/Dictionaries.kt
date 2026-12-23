@@ -120,7 +120,7 @@ object Dictionaries {
             if (!choice.enabled) continue
             val d = chosen(context, lang, choice) ?: continue
             val path = runCatching { file(context, d).path }.getOrElse {
-                android.util.Log.w("TinyVocaFast", "dictionary ${d.id} is not usable", it); null
+                Logs.problem("Dictionary ${d.id} is not usable", it, message = true); null
             } ?: continue
             config.put(lang, JSONObject().put("path", path).put("prefer", choice.prefer))
         }

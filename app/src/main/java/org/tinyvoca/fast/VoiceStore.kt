@@ -193,7 +193,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
                     while (true) {
                         val entry = zip.nextEntry ?: break
                         val name = entry.name.substringAfterLast('/')
-                        if (entry.isDirectory || name !in setOf("model.onnx", "model.json") || name in found) continue
+                        if (entry.isDirectory || name !in setOf("model.onnx", "model.json", Streaming.DECODER) || name in found) continue
                         val out = File(staging, name)
                         out.outputStream().use { zip.copyTo(it) }
                         found[name] = out
@@ -202,6 +202,9 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
             }
             val model = found["model.onnx"] ?: throw IOException(context.getString(R.string.import_no_model))
             val config = found["model.json"] ?: throw IOException(context.getString(R.string.import_no_model))
+            // half of a voice that is made in parts: its numbers would be played as sound, a loud noise
+            if (Streaming.DECODER !in found && runCatching { Ort.env.createSession(model.path).use { "frames" in it.outputNames } }.getOrDefault(false))
+                throw IOException(context.getString(R.string.import_no_model))
             val frontend = detect(config) ?: throw IOException(context.getString(R.string.import_unknown_language))
             val folder = frontend.removePrefix("fork:")  // "pt_br" is Portuguese as spoken in Brazil
             val language = folder.substringBefore('_')
@@ -209,7 +212,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
             val names = meta.optJSONArray("voices") ?: meta.optJSONArray("speakers") ?: JSONArray().put(base)
             var id = importedId(base)
             if (catalog.packages[id]?.imported == false) id += "-2"
-            val files = listOf(model, config).map {
+            val files = listOfNotNull(model, config, found[Streaming.DECODER]).map {
                 PackageFile(it.name, it.name, it.length(), sha256(it))
             }
             val voices = JSONArray()

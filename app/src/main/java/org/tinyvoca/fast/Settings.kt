@@ -25,6 +25,7 @@ data class SettingsState(
     /** scripts added to the settings beyond Latin and Cyrillic, in the order they were added */
     val extraScripts: List<String> = emptyList(),
     val readEmoji: Boolean = true,
+    val mathReading: Boolean = true,  // English formulas as they are said: 7x is "seven x"
     val longNumbers: Boolean = true,  // 1234567890 as one number, not digit by digit
     val splitSentences: Boolean = true,
     val splitSymbols: String = DEFAULT_SYMBOLS,
@@ -32,6 +33,10 @@ data class SettingsState(
     val speedMethod: String = Speedup.Method.DEFAULT.id,
     /** [SymbolLevel] id */
     val symbolLevel: String = SymbolLevel.VOICE.id,
+    /** the symbols read with [SymbolLevel.CHOSEN]; null: nothing was chosen yet, the same as [SymbolLevel.SOME] */
+    val chosenSymbols: String? = null,
+    /** with [SymbolLevel.CHOSEN]: also those that are not in the list to choose from (arrows, stars) */
+    val otherSymbols: Boolean = true,
     /** [CapitalMode] id */
     val capitals: String = CapitalMode.NONE.id,
     /** how much higher a capital letter is said with [CapitalMode.PITCH], in percent */
@@ -64,11 +69,14 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         val scriptVoices = stringSetPreferencesKey("script_voices")   // "Script=speakerId"
         val extraScripts = stringPreferencesKey("extra_scripts")      // "Han,Arabic"
         val readEmoji = booleanPreferencesKey("read_emoji")
+        val mathReading = booleanPreferencesKey("math_reading")
         val longNumbers = booleanPreferencesKey("long_numbers")
         val splitSentences = booleanPreferencesKey("split_sentences")
         val splitSymbols = stringPreferencesKey("split_symbols")
         val speedMethod = stringPreferencesKey("speed_method")
         val symbolLevel = stringPreferencesKey("symbol_level")
+        val chosenSymbols = stringPreferencesKey("chosen_symbols")
+        val otherSymbols = booleanPreferencesKey("other_symbols")
         val capitals = stringPreferencesKey("capitals")
         val capitalPitch = intPreferencesKey("capital_pitch")
         val expandAbbreviations = booleanPreferencesKey("expand_abbreviations")
@@ -89,11 +97,14 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         }.toMap(),
         extraScripts = (p[Keys.extraScripts] ?: "").split(',').filter { it.isNotBlank() },
         readEmoji = p[Keys.readEmoji] ?: true,
+        mathReading = p[Keys.mathReading] ?: true,
         longNumbers = p[Keys.longNumbers] ?: true,
         splitSentences = p[Keys.splitSentences] ?: true,
         splitSymbols = p[Keys.splitSymbols] ?: SettingsState.DEFAULT_SYMBOLS,
         speedMethod = p[Keys.speedMethod] ?: Speedup.Method.DEFAULT.id,
         symbolLevel = p[Keys.symbolLevel] ?: SymbolLevel.VOICE.id,
+        chosenSymbols = p[Keys.chosenSymbols],
+        otherSymbols = p[Keys.otherSymbols] ?: true,
         capitals = p[Keys.capitals] ?: CapitalMode.NONE.id,
         capitalPitch = p[Keys.capitalPitch] ?: 30,
         expandAbbreviations = p[Keys.expandAbbreviations] ?: false,
@@ -114,11 +125,23 @@ class Settings(private val context: Context, scope: CoroutineScope) {
 
     suspend fun setAutoSwitch(on: Boolean) = context.dataStore.edit { it[Keys.autoSwitch] = on }
     suspend fun setReadEmoji(on: Boolean) = context.dataStore.edit { it[Keys.readEmoji] = on }
+    suspend fun setMathReading(on: Boolean) = context.dataStore.edit { it[Keys.mathReading] = on }
     suspend fun setLongNumbers(on: Boolean) = context.dataStore.edit { it[Keys.longNumbers] = on }
     suspend fun setSplitSentences(on: Boolean) = context.dataStore.edit { it[Keys.splitSentences] = on }
     suspend fun setSplitSymbols(symbols: String) = context.dataStore.edit { it[Keys.splitSymbols] = symbols }
     suspend fun setSpeedMethod(id: String) = context.dataStore.edit { it[Keys.speedMethod] = id }
     suspend fun setSymbolLevel(id: String) = context.dataStore.edit { it[Keys.symbolLevel] = id }
+    /** Read `sign` or not; `default` is what is read while nothing was chosen. */
+    suspend fun chooseSymbol(sign: Char, on: Boolean, default: String) = context.dataStore.edit {
+        val now = (it[Keys.chosenSymbols] ?: default).replace(sign.toString(), "")
+        it[Keys.chosenSymbols] = if (on) now + sign else now
+    }
+    suspend fun setOtherSymbols(on: Boolean) = context.dataStore.edit { it[Keys.otherSymbols] = on }
+    /** All the choices at once; null goes back to the default. */
+    suspend fun setChosenSymbols(signs: String?, others: Boolean) = context.dataStore.edit {
+        if (signs == null) it.remove(Keys.chosenSymbols) else it[Keys.chosenSymbols] = signs
+        it[Keys.otherSymbols] = others
+    }
     suspend fun setCapitals(id: String) = context.dataStore.edit { it[Keys.capitals] = id }
     suspend fun setCapitalPitch(percent: Int) = context.dataStore.edit { it[Keys.capitalPitch] = percent.coerceIn(0, 100) }
     suspend fun setExpandAbbreviations(on: Boolean) = context.dataStore.edit { it[Keys.expandAbbreviations] = on }

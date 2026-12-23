@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Emoji bij naam noemen; als dit uit staat, worden ze overgeslagen</string>
     <string name="long_numbers">Lange getallen als één getal</string>
     <string name="long_numbers_summary">1234567890 als één getal voorlezen; als dit uit staat, worden getallen van 7 of meer cijfers cijfer voor cijfer gelezen</string>
+    <string name="math_reading">Wiskunde beter voorlezen</string>
+    <string name="math_reading_summary">Engelse stemmen lezen formules zoals je ze uitspreekt: 7x als “seven x”, x^2 als “x squared”</string>
     <string name="split_sentences">Zinnen scheiden om sneller te beginnen</string>
     <string name="split_sentences_summary">Lange tekst wordt al na de eerste zin uitgesproken</string>
     <string name="split_symbols">Tekens die zinnen scheiden</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Symbolen worden niet uitgesproken; leestekens geven alleen pauzes</string>
     <string name="symbols_summary_some">Symbolen als @ # % &amp; worden bij naam genoemd; leestekens geven pauzes</string>
     <string name="symbols_summary_all">Ook leestekens worden bij naam genoemd</string>
+    <string name="symbols_chosen">Die ik kies</string>
+    <string name="symbols_summary_chosen">Alleen de gekozen symbolen worden bij naam genoemd; leestekens geven nog steeds pauzes</string>
+    <string name="symbols_choose">Symbolen die worden voorgelezen</string>
+    <string name="symbols_choose_count">Gekozen: %1$d van %2$d</string>
+    <string name="symbols_other">Andere symbolen</string>
+    <string name="symbols_other_summary">Pijlen, sterren en andere symbolen die niet in deze lijst staan</string>
     <string name="capitals">Hoofdletters</string>
     <string name="capitals_none">Niets</string>
     <string name="capitals_pitch">Toonhoogte verhogen</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Logboek</string>
+    <string name="logs_summary">Wat de spraakengine deed en wat er misging. De voorgelezen tekst wordt nooit vastgelegd.</string>
+    <string name="logs_share">Logboek delen</string>
+    <string name="logs_clear">Logboek wissen</string>
+    <string name="logs_clear_confirm">Logboek wissen?</string>
+    <string name="logs_clear_text">Alles wat tot nu toe is vastgelegd, wordt van de telefoon verwijderd.</string>
+    <string name="logs_cleared">Logboek gewist</string>
+    <string name="logs_empty">Er is nog niets vastgelegd</string>
 </resources>

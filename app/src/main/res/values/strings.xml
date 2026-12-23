@@ -60,6 +60,8 @@
     <string name="read_emoji_summary">Read emoji by name; when off they are skipped</string>
     <string name="long_numbers">Long numbers as one number</string>
     <string name="long_numbers_summary">Read 1234567890 as one number; when off, numbers of 7 digits or more are read digit by digit</string>
+    <string name="math_reading">Improved math reading</string>
+    <string name="math_reading_summary">English voices read formulas as they are said: 7x as “seven x”, x^2 as “x squared”</string>
     <string name="split_sentences">Separate sentences to reduce latency</string>
     <string name="split_sentences_summary">Long text starts speaking after its first sentence</string>
     <string name="split_symbols">Symbols for splitting sentences</string>
@@ -88,6 +90,12 @@
     <string name="symbols_summary_none">Symbols are not spoken; punctuation only makes pauses</string>
     <string name="symbols_summary_some">Symbols like @ # % &amp; are said by name; punctuation makes pauses</string>
     <string name="symbols_summary_all">Punctuation is said by name too</string>
+    <string name="symbols_chosen">The ones I choose</string>
+    <string name="symbols_summary_chosen">Only the symbols you choose are said by name; punctuation still makes pauses</string>
+    <string name="symbols_choose">Symbols to read</string>
+    <string name="symbols_choose_count">Chosen: %1$d of %2$d</string>
+    <string name="symbols_other">Other symbols</string>
+    <string name="symbols_other_summary">Arrows, stars and other symbols that are not in this list</string>
     <string name="capitals">Capital letters</string>
     <string name="capitals_none">Nothing</string>
     <string name="capitals_pitch">Raise the pitch</string>
@@ -177,4 +185,12 @@
     <string name="eq_gain">%1$+d dB</string>
     <string name="eq_sample_en" translatable="false">This is how the voice sounds with the equalizer.</string>
     <string name="eq_sample_ru" translatable="false">Так звучит голос с эквалайзером.</string>
+    <string name="logs">Logs</string>
+    <string name="logs_summary">What the speech engine did and what went wrong. The text it reads is never recorded.</string>
+    <string name="logs_share">Share logs</string>
+    <string name="logs_clear">Clear logs</string>
+    <string name="logs_clear_confirm">Clear the logs?</string>
+    <string name="logs_clear_text">Everything recorded so far is deleted from the phone.</string>
+    <string name="logs_cleared">Logs cleared</string>
+    <string name="logs_empty">Nothing has been recorded yet</string>
 </resources>

@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">ઇમોજીનું નામ વાંચો; બંધ હોય ત્યારે તે છોડી દેવાય છે</string>
     <string name="long_numbers">લાંબી સંખ્યાઓ એક સંખ્યા તરીકે</string>
     <string name="long_numbers_summary">1234567890 ને એક સંખ્યા તરીકે વાંચો; બંધ હોય ત્યારે 7 કે વધુ અંકની સંખ્યાઓ એક એક અંક કરીને વંચાય છે</string>
+    <string name="math_reading">ગણિતનું સુધારેલું વાંચન</string>
+    <string name="math_reading_summary">અંગ્રેજી અવાજો સૂત્રોને બોલાય તેમ વાંચે છે: 7x ને “seven x”, x^2 ને “x squared”</string>
     <string name="split_sentences">વિલંબ ઘટાડવા વાક્યો અલગ કરો</string>
     <string name="split_sentences_summary">લાંબું લખાણ પહેલા વાક્ય પછી તરત બોલાવા લાગે છે</string>
     <string name="split_symbols">વાક્યો અલગ કરતાં ચિહ્નો</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">ચિહ્નો બોલાતાં નથી; વિરામચિહ્નો ફક્ત અટકાવ આપે છે</string>
     <string name="symbols_summary_some">\@ # % &amp; જેવાં ચિહ્નોનાં નામ બોલાય છે; વિરામચિહ્નો અટકાવ આપે છે</string>
     <string name="symbols_summary_all">વિરામચિહ્નોનાં નામ પણ બોલાય છે</string>
+    <string name="symbols_chosen">હું પસંદ કરું તે</string>
+    <string name="symbols_summary_chosen">ફક્ત તમે પસંદ કરેલાં ચિહ્નો નામથી બોલાય છે; વિરામચિહ્નો હજી પણ વિરામ આપે છે</string>
+    <string name="symbols_choose">વાંચવાનાં ચિહ્નો</string>
+    <string name="symbols_choose_count">પસંદ કરેલાં: %2$d માંથી %1$d</string>
+    <string name="symbols_other">અન્ય ચિહ્નો</string>
+    <string name="symbols_other_summary">તીર, તારા અને આ યાદીમાં ન હોય તેવાં અન્ય ચિહ્નો</string>
     <string name="capitals">મોટા અક્ષરો</string>
     <string name="capitals_none">કંઈ નહીં</string>
     <string name="capitals_pitch">સૂર ઊંચો કરો</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">લૉગ</string>
+    <string name="logs_summary">સ્પીચ એન્જિને શું કર્યું અને શું ખોટું થયું. વાંચવામાં આવતું લખાણ ક્યારેય નોંધાતું નથી.</string>
+    <string name="logs_share">લૉગ શેર કરો</string>
+    <string name="logs_clear">લૉગ સાફ કરો</string>
+    <string name="logs_clear_confirm">લૉગ સાફ કરવા છે?</string>
+    <string name="logs_clear_text">અત્યાર સુધી નોંધાયેલું બધું ફોનમાંથી કાઢી નાખવામાં આવશે.</string>
+    <string name="logs_cleared">લૉગ સાફ થયા</string>
+    <string name="logs_empty">હજી કંઈ નોંધાયું નથી</string>
 </resources>

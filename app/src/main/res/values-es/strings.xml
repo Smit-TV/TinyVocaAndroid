@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Decir el nombre de los emojis; si está desactivado, se omiten</string>
     <string name="long_numbers">Números largos como un solo número</string>
     <string name="long_numbers_summary">Leer 1234567890 como un solo número; si está desactivado, los números de 7 cifras o más se leen cifra por cifra</string>
+    <string name="math_reading">Lectura mejorada de matemáticas</string>
+    <string name="math_reading_summary">Las voces inglesas leen las fórmulas como se dicen: 7x como “seven x”, x^2 como “x squared”</string>
     <string name="split_sentences">Separar las frases para reducir la espera</string>
     <string name="split_sentences_summary">El texto largo empieza a sonar después de su primera frase</string>
     <string name="split_symbols">Símbolos para separar frases</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Los símbolos no se dicen; la puntuación solo hace pausas</string>
     <string name="symbols_summary_some">Los símbolos como @ # % &amp; se dicen por su nombre; la puntuación hace pausas</string>
     <string name="symbols_summary_all">También se dice el nombre de la puntuación</string>
+    <string name="symbols_chosen">Los que yo elija</string>
+    <string name="symbols_summary_chosen">Solo se nombran los símbolos que elija; la puntuación sigue haciendo pausas</string>
+    <string name="symbols_choose">Símbolos que se leen</string>
+    <string name="symbols_choose_count">Elegidos: %1$d de %2$d</string>
+    <string name="symbols_other">Otros símbolos</string>
+    <string name="symbols_other_summary">Flechas, estrellas y otros símbolos que no están en esta lista</string>
     <string name="capitals">Mayúsculas</string>
     <string name="capitals_none">Nada</string>
     <string name="capitals_pitch">Subir el tono</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Registros</string>
+    <string name="logs_summary">Qué hizo el motor de voz y qué falló. El texto que lee nunca se registra.</string>
+    <string name="logs_share">Compartir registros</string>
+    <string name="logs_clear">Borrar registros</string>
+    <string name="logs_clear_confirm">¿Borrar los registros?</string>
+    <string name="logs_clear_text">Todo lo registrado hasta ahora se eliminará del teléfono.</string>
+    <string name="logs_cleared">Registros borrados</string>
+    <string name="logs_empty">Todavía no hay nada registrado</string>
 </resources>

@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Emojileri adıyla oku; kapalıyken atlanırlar</string>
     <string name="long_numbers">Uzun sayıları tek sayı olarak okuma</string>
     <string name="long_numbers_summary">1234567890 tek sayı olarak okunur; kapalıyken 7 veya daha fazla basamaklı sayılar rakam rakam okunur</string>
+    <string name="math_reading">Geliştirilmiş matematik okuma</string>
+    <string name="math_reading_summary">İngilizce sesler formülleri söylendiği gibi okur: 7x “seven x”, x^2 “x squared” olarak okunur</string>
     <string name="split_sentences">Beklemeyi azaltmak için cümleleri ayır</string>
     <string name="split_sentences_summary">Uzun metin, ilk cümlesi hazır olunca okunmaya başlar</string>
     <string name="split_symbols">Cümleleri ayıran simgeler</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Simgeler okunmaz; noktalama yalnızca duraklatır</string>
     <string name="symbols_summary_some">\@ # % &amp; gibi simgeler adıyla okunur; noktalama duraklatır</string>
     <string name="symbols_summary_all">Noktalama işaretleri de adıyla okunur</string>
+    <string name="symbols_chosen">Benim seçtiklerim</string>
+    <string name="symbols_summary_chosen">Yalnızca seçtiğiniz simgeler adıyla okunur; noktalama yine duraklama yapar</string>
+    <string name="symbols_choose">Okunacak simgeler</string>
+    <string name="symbols_choose_count">Seçilen: %1$d / %2$d</string>
+    <string name="symbols_other">Diğer simgeler</string>
+    <string name="symbols_other_summary">Oklar, yıldızlar ve bu listede olmayan diğer simgeler</string>
     <string name="capitals">Büyük harfler</string>
     <string name="capitals_none">Hiçbir şey</string>
     <string name="capitals_pitch">Ses perdesini yükselt</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Günlükler</string>
+    <string name="logs_summary">Konuşma motorunun ne yaptığı ve neyin ters gittiği. Okunan metin asla kaydedilmez.</string>
+    <string name="logs_share">Günlükleri paylaş</string>
+    <string name="logs_clear">Günlükleri temizle</string>
+    <string name="logs_clear_confirm">Günlükler temizlensin mi?</string>
+    <string name="logs_clear_text">Şimdiye kadar kaydedilen her şey telefondan silinir.</string>
+    <string name="logs_cleared">Günlükler temizlendi</string>
+    <string name="logs_empty">Henüz bir şey kaydedilmedi</string>
 </resources>

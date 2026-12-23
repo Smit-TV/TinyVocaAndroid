@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">ایموجی کا نام پڑھیں؛ بند ہو تو انہیں چھوڑ دیا جاتا ہے</string>
     <string name="long_numbers">لمبے اعداد ایک عدد کے طور پر</string>
     <string name="long_numbers_summary">1234567890 کو ایک عدد کے طور پر پڑھیں؛ بند ہو تو 7 یا زیادہ ہندسوں والے اعداد ایک ایک ہندسہ کر کے پڑھے جاتے ہیں</string>
+    <string name="math_reading">ریاضی کی بہتر پڑھائی</string>
+    <string name="math_reading_summary">انگریزی آوازیں فارمولے ویسے پڑھتی ہیں جیسے بولے جاتے ہیں: 7x کو “seven x” اور x^2 کو “x squared”</string>
     <string name="split_sentences">تاخیر کم کرنے کے لیے جملے الگ کریں</string>
     <string name="split_sentences_summary">لمبا متن پہلے جملے کے بعد ہی بولا جانے لگتا ہے</string>
     <string name="split_symbols">جملے الگ کرنے والی علامتیں</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">علامتیں نہیں بولی جاتیں؛ رموزِ اوقاف صرف وقفہ دیتے ہیں</string>
     <string name="symbols_summary_some">\@ # % &amp; جیسی علامتوں کے نام بولے جاتے ہیں؛ رموزِ اوقاف وقفہ دیتے ہیں</string>
     <string name="symbols_summary_all">رموزِ اوقاف کے نام بھی بولے جاتے ہیں</string>
+    <string name="symbols_chosen">جو میں منتخب کروں</string>
+    <string name="symbols_summary_chosen">صرف آپ کی منتخب کردہ علامتیں نام سے بولی جاتی ہیں؛ رموزِ اوقاف پر اب بھی وقفہ ہوتا ہے</string>
+    <string name="symbols_choose">پڑھی جانے والی علامتیں</string>
+    <string name="symbols_choose_count">منتخب: %2$d میں سے %1$d</string>
+    <string name="symbols_other">دیگر علامتیں</string>
+    <string name="symbols_other_summary">تیر، ستارے اور دیگر علامتیں جو اس فہرست میں نہیں ہیں</string>
     <string name="capitals">بڑے حروف</string>
     <string name="capitals_none">کچھ نہیں</string>
     <string name="capitals_pitch">آواز کا سُر اونچا کریں</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">لاگز</string>
+    <string name="logs_summary">اسپیچ انجن نے کیا کیا اور کیا خرابی ہوئی۔ پڑھا جانے والا متن کبھی ریکارڈ نہیں ہوتا۔</string>
+    <string name="logs_share">لاگز شیئر کریں</string>
+    <string name="logs_clear">لاگز صاف کریں</string>
+    <string name="logs_clear_confirm">لاگز صاف کریں؟</string>
+    <string name="logs_clear_text">اب تک ریکارڈ ہونے والا سب کچھ فون سے حذف ہو جائے گا۔</string>
+    <string name="logs_cleared">لاگز صاف ہو گئے</string>
+    <string name="logs_empty">ابھی تک کچھ ریکارڈ نہیں ہوا</string>
 </resources>

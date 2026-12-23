@@ -59,6 +59,8 @@
     <string name="read_emoji_summary">Emojis beim Namen nennen; wenn aus, werden sie übersprungen</string>
     <string name="long_numbers">Lange Zahlen als eine Zahl</string>
     <string name="long_numbers_summary">1234567890 als eine Zahl vorlesen; wenn aus, werden Zahlen ab 7 Stellen Ziffer für Ziffer gelesen</string>
+    <string name="math_reading">Verbessertes Vorlesen von Mathematik</string>
+    <string name="math_reading_summary">Englische Stimmen lesen Formeln so, wie man sie spricht: 7x als “seven x”, x^2 als “x squared”</string>
     <string name="split_sentences">Sätze trennen, um schneller zu beginnen</string>
     <string name="split_sentences_summary">Bei langem Text beginnt die Sprache nach dem ersten Satz</string>
     <string name="split_symbols">Zeichen, die Sätze trennen</string>
@@ -87,6 +89,12 @@
     <string name="symbols_summary_none">Symbole werden nicht gesprochen; Satzzeichen machen nur Pausen</string>
     <string name="symbols_summary_some">Symbole wie @ # % &amp; werden beim Namen genannt; Satzzeichen machen Pausen</string>
     <string name="symbols_summary_all">Auch Satzzeichen werden beim Namen genannt</string>
+    <string name="symbols_chosen">Die ich auswähle</string>
+    <string name="symbols_summary_chosen">Nur die ausgewählten Symbole werden beim Namen genannt; Satzzeichen machen weiterhin Pausen</string>
+    <string name="symbols_choose">Vorgelesene Symbole</string>
+    <string name="symbols_choose_count">Ausgewählt: %1$d von %2$d</string>
+    <string name="symbols_other">Andere Symbole</string>
+    <string name="symbols_other_summary">Pfeile, Sterne und andere Symbole, die nicht in dieser Liste stehen</string>
     <string name="capitals">Großbuchstaben</string>
     <string name="capitals_none">Nichts</string>
     <string name="capitals_pitch">Tonhöhe anheben</string>
@@ -172,4 +180,12 @@
     <string name="eq_band_hz">%1$d Hz</string>
     <string name="eq_band_khz">%1$.1f kHz</string>
     <string name="eq_gain">%1$+d dB</string>
+    <string name="logs">Protokoll</string>
+    <string name="logs_summary">Was die Sprachausgabe getan hat und was schiefging. Der vorgelesene Text wird nie aufgezeichnet.</string>
+    <string name="logs_share">Protokoll teilen</string>
+    <string name="logs_clear">Protokoll leeren</string>
+    <string name="logs_clear_confirm">Protokoll leeren?</string>
+    <string name="logs_clear_text">Alles bisher Aufgezeichnete wird vom Telefon gelöscht.</string>
+    <string name="logs_cleared">Protokoll geleert</string>
+    <string name="logs_empty">Noch nichts aufgezeichnet</string>
 </resources>
