@@ -1,0 +1,2 @@
+Weights: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+Vocos (the part that makes the sound): MIT License, https://github.com/gemelo-ai/vocos

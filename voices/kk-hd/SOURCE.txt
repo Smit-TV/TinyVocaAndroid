@@ -1,0 +1,8 @@
+Kazakh voices Raya HD and Iseke HD for Tiny Voca Fast for Android, fine-tuned from tiny-voca-ru and made of two parts,
+so that speech starts before all of it is ready.
+
+Base model: https://huggingface.co/egnch/tiny-voca-ru (Apache-2.0)
+Training recordings: KazakhTTS by ISSAI, Nazarbayev University, speakers F1 (Raya) and M1 (Iseke) (CC BY 4.0),
+https://huggingface.co/datasets/issai/KazakhTTS
+Vocoder: https://huggingface.co/charactr/vocos-mel-24khz (MIT)
+License of these weights: CC BY 4.0

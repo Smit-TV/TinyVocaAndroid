@@ -1,0 +1,7 @@
+English voices Jessica HD and Adam HD for Tiny Voca Fast for Android, fine-tuned from tiny-voca and made of two parts,
+so that speech starts before all of it is ready.
+
+Base model: https://huggingface.co/n4ze3m/tiny-voca (Apache-2.0)
+Training speech: made with Kokoro-82M, voices af_jessica and am_adam, https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)
+Vocoder: https://huggingface.co/charactr/vocos-mel-24khz (MIT)
+License of these weights: Apache-2.0
