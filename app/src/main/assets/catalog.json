@@ -1891,6 +1891,98 @@
     }
    ],
    "size": 21399727
+  },
+  "kk-hd": {
+   "repo": "github.com/Smit-TV/TinyVocaAndroid",
+   "rev": "3177c15bbe50e329a3520f9e40bb7c0299edc080",
+   "language": "kk",
+   "locale": "kk-KZ",
+   "name": "Қазақша HD: Raya, Iseke",
+   "license": "CC-BY-4.0 (recordings: ISSAI KazakhTTS)",
+   "frontend": "kk",
+   "gain": 4.5,
+   "voices": [
+    [
+     "kk-rayaHD",
+     "Raya HD (әйел)",
+     "female",
+     0
+    ],
+    [
+     "kk-isekeHD",
+     "Iseke HD (ер)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/kk-hd/model.onnx",
+     "dest": "model.onnx",
+     "size": 12625088,
+     "sha256": "a44a32f35453611046653b253c8dbf8da55f1b716edefa0246e42c2a7c3f0727"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/kk-hd/decoder.onnx",
+     "dest": "decoder.onnx",
+     "size": 25487183,
+     "sha256": "a580f20d854ff668b91cd250ae9b57d29e7c07474cc9419d24b69831b6dc3e7d"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/kk-hd/model.json",
+     "dest": "model.json",
+     "size": 823,
+     "sha256": "f09c4c9f66c8c1914eefba891054edde60a78b9a3357a3c771be36fdfef83a75"
+    }
+   ],
+   "size": 38113094
+  },
+  "en-kokoro-hd": {
+   "repo": "github.com/Smit-TV/TinyVocaAndroid",
+   "rev": "3177c15bbe50e329a3520f9e40bb7c0299edc080",
+   "language": "en",
+   "locale": "en-US",
+   "requires": [
+    "en-phonemizer"
+   ],
+   "name": "English HD: Jessica, Adam",
+   "license": "Apache-2.0",
+   "frontend": "en",
+   "voices": [
+    [
+     "en-jessicaHD",
+     "English Jessica HD (female)",
+     "female",
+     0
+    ],
+    [
+     "en-adamHD",
+     "English Adam HD (male)",
+     "male",
+     1
+    ]
+   ],
+   "files": [
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/en-kokoro-hd/model.onnx",
+     "dest": "model.onnx",
+     "size": 12520152,
+     "sha256": "ffba5b7d54d91293cd1db83e7e2ce7f584ff0c2aeee224541405ee3036be528e"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/en-kokoro-hd/decoder.onnx",
+     "dest": "decoder.onnx",
+     "size": 25289402,
+     "sha256": "f1f63d8c10cffd35836209aaf61cf1330698685296765815b61b768454d46ff5"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/en-kokoro-hd/model.json",
+     "dest": "model.json",
+     "size": 1055,
+     "sha256": "bada0703d9d10d68f5596fdbd54a2e8bd1056f9e6af675383bb154c923a2184e"
+    }
+   ],
+   "size": 37810609
   }
  }
 }

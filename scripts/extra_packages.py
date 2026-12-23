@@ -12,12 +12,14 @@ GH, RAW = "https://github.com/", "https://raw.githubusercontent.com/"  # files o
 # This project's "voices" branch: converted models and samples. A voice keeps the commit it was published with (a new
 # rev makes the app download it again); SAMPLES_COMMIT is the newest one, with the samples of all voices.
 CONVERTED, KAZAKH = "376ecb1f2274d9667c1acbd3b433e8fc8ed610ab", "b3dd6dd2f34221943cfa57710aa3ae01aa867a72"
-SAMPLES_COMMIT = KAZAKH
+HD = "3177c15bbe50e329a3520f9e40bb7c0299edc080"
+SAMPLES_COMMIT = HD
 
 
-def own(commit, voice):
+def own(commit, voice, parts=False):
     base = RAW + f"Smit-TV/TinyVocaAndroid/{commit}/voices/{voice}/"
-    return {base + "model.onnx": "model.onnx", base + "model.json": "model.json"}
+    names = ["model.onnx", "decoder.onnx", "model.json"] if parts else ["model.onnx", "model.json"]  # parts: the HD voices
+    return {base + n: n for n in names}
 
 PACKAGES = {
     # Arabic: the CATT diacritizer (shared by every Arabic model), then the models.
@@ -144,4 +146,11 @@ PACKAGES = {
         name="Қазақша: tiny-voca-kk (F, M)", license="CC-BY-4.0 (recordings: ISSAI KazakhTTS)", frontend="kk", files=own(KAZAKH, "kk-tinyvoca"),
         gain=4.5,  # its speech is that much quieter than the other voices'
         voices=[["kk-F", "Қазақша, әйел", "female", 0], ["kk-M", "Қазақша, ер", "male", 1]]),
+    "kk-hd": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=HD, language="kk", locale="kk-KZ",
+        name="Қазақша HD: Raya, Iseke", license="CC-BY-4.0 (recordings: ISSAI KazakhTTS)", frontend="kk", files=own(HD, "kk-hd", parts=True),
+        gain=4.5,  # as kk-tinyvoca
+        voices=[["kk-rayaHD", "Raya HD (әйел)", "female", 0], ["kk-isekeHD", "Iseke HD (ер)", "male", 1]]),
+    "en-kokoro-hd": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=HD, language="en", locale="en-US", requires=["en-phonemizer"],
+        name="English HD: Jessica, Adam", license="Apache-2.0", frontend="en", files=own(HD, "en-kokoro-hd", parts=True),
+        voices=[["en-jessicaHD", "English Jessica HD (female)", "female", 0], ["en-adamHD", "English Adam HD (male)", "male", 1]]),
 }

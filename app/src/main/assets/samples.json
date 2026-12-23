@@ -1,5 +1,5 @@
 {
- "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/b3dd6dd2f34221943cfa57710aa3ae01aa867a72/samples/",
+ "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/samples/",
  "sha256": {
   "en-F2": "120ac829a2e3e3841935511461216d0d6f63f165be405fe38820529f67c31fa6",
   "en-M2": "710e27564ffb35230e6b1ca5e5ec029023f5f1440e028c5c96ded7262d32c003",
@@ -106,6 +106,10 @@
   "te-F": "dbe5730ec3f5229532f1ce4cddeef14855062f9e8b37ff50dc3c4ea40f6b0408",
   "te-M": "7ec8ea84862631d326f79861fa27a7fe57346bd19a566907c96d0cb1dc6f0f85",
   "kk-F": "6a85bbf50a8105003e9c1aacf1d3f3299c1e82552d45237212b3e966cdf90ff7",
-  "kk-M": "84a7011a5a15dd12b373db49552a50712ff7342e3d8bf840db83eae6c0263ad3"
+  "kk-M": "84a7011a5a15dd12b373db49552a50712ff7342e3d8bf840db83eae6c0263ad3",
+  "kk-rayaHD": "e92fd1ad70039baaa34f3e3982ff873c2c5231670a82c06295b73d5e16d509f4",
+  "kk-isekeHD": "e6dc6c00d649ce671bf7f6430383506ebae0a4e0d8d95f686e26e8086289801d",
+  "en-jessicaHD": "ac7a3fc6473db78ef1750e2fdf0f7c74be9935103f749d09fbac98c05a772e4d",
+  "en-adamHD": "96d5e2b32fff28e783efd95df7f7db0ee297ec7afc27fe02bef08ddaa83d9c16"
  }
 }
