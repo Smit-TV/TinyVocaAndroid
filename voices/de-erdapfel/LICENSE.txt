@@ -1,0 +1,15 @@
+Erdapfel-TinyVoca - Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Based on Kartoffel-TinyVoca v0.3 by Sebastian Bodza (CC BY 4.0),
+https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca
+Changes by apptor (https://apptor.at): acoustic model fine-tuned with an Austrian accent style "AT"
+(Mozilla Common Voice German, CC0), austrian.py, erdapfel_tinyvoca.py, ONNX export, JavaScript port of the
+dizione phonemizer and the browser demo (web/). Not an official Kartoffel-TinyVoca release.
+
+Third-party parts keep their own licences:
+- tiny-voca (https://github.com/n4ze3m/tiny-voca), Apache License 2.0
+- dizione phonemizer (src/dizione, web/dizione.js port), Apache License 2.0; its lexicon is built from
+  Wiktionary / WikiPron pronunciations (CC BY-SA)
+- ONNX Runtime Web (web/ort/), MIT License
+- lamejs (web/lame/), LGPL

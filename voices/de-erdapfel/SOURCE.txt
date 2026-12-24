@@ -1,0 +1,7 @@
+Erdapfel-TinyVoca: 74 German voices with an Austrian accent, for Tiny Voca Fast for Android.
+
+Model: https://huggingface.co/apptor/Erdapfel-TinyVoca at 61e7738f34df8b059fdc861a797b31710b841a26 (apptor, CC BY 4.0),
+based on Kartoffel-TinyVoca by Sebastian Bodza (CC BY 4.0) and tiny-voca by Muhammed Nazeem (Apache-2.0).
+Changes: the published encoder and decoder (web/models) and the steps between them joined into one ONNX model, with the
+accent set to 1.6 (scripts/convert_erdapfel.py). The weights are unchanged. The vocoder is used as published.
+License of these weights: CC BY 4.0
