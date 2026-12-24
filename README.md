@@ -168,6 +168,8 @@ No part of a text may be skipped. Three sets of tests see to it:
   (`connectedAndroidTest` would remove the app and its voices afterwards.)
   `StreamingOnPhoneTest` needs a voice that is made in parts (a zip with `model.onnx`, `decoder.onnx` and `model.json`) as
   `files/streaming*.zip` of the app (one or more), and is skipped without it.
+  `SpeedOnPhoneTest` downloads an English and a Russian voice if they are not there, and writes to the log how long they
+  take to load and phrases to be heard the first and the second time (`adb logcat -s TinyVocaTime | grep SPEED`).
 
 ## Licenses
 
