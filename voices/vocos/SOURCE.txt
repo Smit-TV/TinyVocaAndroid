@@ -1,0 +1,6 @@
+Vocos for Tiny Voca Fast for Android: takes the finished sound of a voice (24 kHz) and makes it anew, a little smoother.
+
+Model: https://huggingface.co/charactr/vocos-mel-24khz (MIT), its weights unchanged but for being kept in 8 bits
+Paper and code: https://github.com/gemelo-ai/vocos
+Converted to ONNX with scripts/make_vocos.py of this project
+License of these weights: MIT
