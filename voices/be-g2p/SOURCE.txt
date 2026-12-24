@@ -1,0 +1,4 @@
+Belarusian dictionaries for Tiny Voca Fast for Android: which vowel of a word is stressed (stress.tvd), and the words BelG2P reads in a way of their own (grammar.tvd).
+Source: https://huggingface.co/archivartaunik/SmallBE_TTS_Advanced at e65b048169db863f6814c28b06cbff73b7a9f3d8: data/stresses-nohomographs.json.gz and g2p/grammar.json.gz
+License: LGPL-3.0 (BelVoice; BelG2P and GrammarDB); see LICENSE-BelVoice.md and LICENSE-BelG2P.md
+Change: written in the app's own dictionary format by scripts/make_be.py; the entries are unchanged.
