@@ -1,0 +1,4 @@
+What the Danish voice of tiny-voca-da reads its text with: https://huggingface.co/gowombat/tiny-voca-da at 25da95097d92c6aa6e9b133ff67d99b86c53804c
+License: Apache-2.0 (the model that reads unknown words); the pronunciation dictionary is NST's (National Library of Norway), CC0, see NST_NOTICE.txt
+Changes for Tiny Voca Fast for Android (scripts/convert_da_g2p.py): the reading model was converted from PyTorch to two ONNX files with 8-bit weights;
+the dictionary was written as a sorted text file, with the same words and sounds.

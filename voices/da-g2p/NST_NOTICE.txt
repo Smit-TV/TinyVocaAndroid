@@ -1,0 +1,26 @@
+NST Danish pronunciation lexicon: derived runtime resource
+
+Original author: Nordic Language Technology (NST).
+Made available by the National Library of Norway / Sprakbanken.
+Release: dan030224NST, 24 February 2003.
+Catalogue: https://www.nb.no/sprakbanken/ressurskatalog/en/oai-nb-no-sbr-26/
+Persistent identifier: hdl:21.11146/26
+Source: https://www.nb.no/sbfil/leksikalske_databaser/leksikon/da_leksikon.tar.gz
+
+The catalogue licenses the Danish lexicon under CC0-1.0.
+The full CC0 text is included as NST_CC0-1.0.txt.
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+
+This package filters GARB entries and malformed transcription variants,
+selects a documented deterministic canonical variant, and represents NST
+SAMPA segments in a separate nst: token namespace. Source record IDs and
+alternative transcriptions are retained in the compiled resource.
+
+The resource is not a pronunciation-quality certification. It does not
+provide contextual homograph disambiguation or ensure spoken Danish stød.
+The separate eSpeak fallback and model code retain their own licenses.
+
+Dictionary archive SHA256:
+c54a27fa45ea0773bc05ecdfd362044f59e7a9538d142e71b245b81e1bd40102
+Uncompressed source member SHA256:
+e60f5ecd3c79df8ac0d651eb669acfcc715af557e424b66898c0dc0b5e9c2984
