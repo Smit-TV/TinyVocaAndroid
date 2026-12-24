@@ -1,0 +1,69 @@
+{
+ "sample_rate": 24000,
+ "hop": 256,
+ "voices": [
+  "female",
+  "male"
+ ],
+ "symbols": [
+  "<pad>",
+  "<bos>",
+  "<eos>",
+  "<sp>",
+  "<unk>",
+  ",",
+  "?",
+  "!",
+  ".",
+  "a",
+  "e",
+  "i",
+  "o",
+  "u",
+  "p",
+  "b",
+  "t",
+  "d",
+  "k",
+  "g",
+  "f",
+  "s",
+  "x",
+  "S",
+  "C",
+  "m",
+  "n",
+  "N",
+  "l",
+  "r",
+  "R",
+  "j",
+  "w"
+ ],
+ "max_tokens": 512,
+ "max_frames": 3000,
+ "step": 3000,
+ "frontend_fingerprint": "5f311162496ea79058767317096a7e513a5798985be491986e13f99ecbd403cb",
+ "inputs": [
+  "tokens",
+  "weight",
+  "voice",
+  "speed",
+  "pitch_shift",
+  "pitch_range"
+ ],
+ "outputs": [
+  "audio",
+  "durations"
+ ],
+ "polish": {
+  "pitch_smooth": 3,
+  "consonant_limit": 1000.0,
+  "open_limit": 4500.0,
+  "sharpen": 1.6,
+  "sharpen_from": 8,
+  "sharpen_to": 40,
+  "noise_cap": -15.0,
+  "treble": 4.0
+ }
+}

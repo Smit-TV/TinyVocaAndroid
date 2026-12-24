@@ -1,0 +1,3 @@
+Voice: https://github.com/xiaoliukuailiu/tiny-voca-zh at f1f361831f4be8eab78ecec72991d92081752640
+License: Apache-2.0
+Change: converted from the published PyTorch weights to ONNX for Tiny Voca Fast for Android (scripts/convert_voca.py, tiny-voca's own faster graph); the weights are unchanged.

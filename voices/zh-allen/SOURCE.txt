@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/AllenReder/tiny-voca-chinese at d1be1de5f7eae9b618091418aade3165fc957511
+License: Apache-2.0
+Change: converted from the published PyTorch weights to ONNX for Tiny Voca Fast for Android (scripts/convert_voca.py, tiny-voca's own faster graph); the weights are unchanged.

@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/songLucasXXX/tiny-voca-zh at 9d6b4631bd59b1fa69b398913b852d03f22071d2
+License: Apache-2.0
+Change: converted from the published PyTorch weights to ONNX for Tiny Voca Fast for Android (scripts/convert_voca.py, tiny-voca's own faster graph); the weights are unchanged.
