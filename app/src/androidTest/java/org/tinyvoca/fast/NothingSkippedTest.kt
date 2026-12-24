@@ -208,6 +208,19 @@ class NothingSkippedTest {
         }
     }
 
+    /** A letter typed in the Arabic alphabet is said by its name, which is much longer than its bare sound. */
+    @Test
+    fun arabicLettersAreSaidByName() {
+        val app = App.of(context)
+        val voices = app.speech.installedSpeakers().filter { app.speech.language(it) in setOf("ar", "fa", "ur") }.distinctBy { it.packageId }
+        assumeTrue(voices.isNotEmpty())
+        for (v in voices) for (letter in "ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئىة\u064e\u0651") {
+            var bytes = 0
+            assertTrue(app.speech.speak("$letter", v, 1f, 1f, 1f, { false }) { bytes += it.size; true })
+            assertTrue("${v.id} U+${letter.code.toString(16)}: ${bytes / 48} ms", bytes / 48 > 150)
+        }
+    }
+
     /** Random mixtures of words, numbers and signs, with every symbols setting: nothing fails, and what has words is heard. */
     @Test
     fun oddTextsAreRead() {

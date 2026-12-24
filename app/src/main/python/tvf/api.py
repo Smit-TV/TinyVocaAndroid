@@ -370,6 +370,9 @@ class _Fork:
             text.prepare(_voices)
         self.letters = getattr(text, "LETTERS", {})
         self._spell = getattr(text, "spell", None)
+        if folder == "ur":
+            from . import arabic
+            self.letters = arabic.URDU
         self._phonemize = module.phonemize
         self._nothing = text.NothingToPronounce
         self._finish = _finish
@@ -383,6 +386,8 @@ class _Fork:
             import importlib
             numbers = importlib.import_module(text.__package__ + ".numbers")
             self._finish = lambda s: numbers.expand_numbers(s.strip())
+            from . import arabic
+            self._spell = arabic.speller(text)
 
     def sentences(self, text):
         return split_sentences(text)
@@ -561,10 +566,13 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
             text = RUSSIAN_LETTER_NAMES.get(alone, text)
         if kind == "kk" and alone in frontend._kazakh.LETTER_NAMES:
             return [list(frontend.spell_letter(alone))]
-        if len(stripped) == 1 and isinstance(frontend, _Fork):
-            named = frontend.spell_character(stripped)
+        if (len(stripped) == 1 or language == "ar" and len(alone) == 1) and isinstance(frontend, _Fork):
+            named = frontend.spell_character(stripped if len(stripped) == 1 else alone)
             if named:
                 return [named]
+        if language in ("ar", "fa", "ur") and isinstance(frontend, _Fork) and _MARKED.fullmatch(stripped):
+            # a letter with its vowel mark
+            return [unit for c in stripped for unit in [frontend.spell_character(c) or list(frontend.encode(c))]]
         letter = stripped.rstrip(".")
         if (kind == "en" and len(letter) == 1 and letter.isascii() and letter.isalpha()
                 and (character_mode or letter.lower() not in ("a", "i"))):
@@ -578,6 +586,9 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
         for part in parts:
             units.extend(_fitting(frontend, part))
         return units
+
+
+_MARKED = re.compile("[\u0621-\u064a\u066e-\u06d3][\u064b-\u0653\u0670]{1,2}")
 
 
 def _short(text: str, most: int = 400) -> list[str]:

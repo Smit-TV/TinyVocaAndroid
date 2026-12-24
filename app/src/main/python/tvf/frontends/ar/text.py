@@ -94,6 +94,8 @@ def _diacritized(phrases):
             with open(path, encoding="utf-8") as f:
                 for line in f:
                     r = json.loads(line); _cache[r["p"]] = r["d"]
+    if len(_cache) > 500:  # Tiny Voca Fast: a reader runs for days
+        _cache.clear()
     missing = [p for p in phrases if p not in _cache]
     if missing:
         for p, d in zip(missing, af.diacritize(missing)):

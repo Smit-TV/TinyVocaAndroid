@@ -61,6 +61,34 @@ class ResponsiveTest {
         }
     }
 
+    /** Arabic is given its vowels before it is read. That took up to minutes, could not be stopped, and all else waited. */
+    @Test
+    fun arabicCanBeInterruptedAndReadToTheEnd() {
+        val app = App.of(context)
+        val arabic = app.speech.installedSpeakers().firstOrNull { app.speech.language(it) == "ar" }
+        assumeTrue(arabic != null)
+        app.engine.preload(arabic!!)
+        val sentence = "أعلنت وزارة الصحة اليوم أن عدد الحالات الجديدة انخفض بشكل ملحوظ خلال الأسبوع الماضي مقارنة بالأسابيع السابقة " +
+            "وأن المستشفيات تعمل بكامل طاقتها لاستقبال المرضى من جميع أنحاء البلاد وتقديم الرعاية اللازمة لهم في أسرع وقت ممكن"
+        fun ms(work: () -> Unit): Long { val t = SystemClock.elapsedRealtime(); work(); return SystemClock.elapsedRealtime() - t }
+        // stopped as Android does it, at different moments of the work
+        val stopped = (0 until 8).map { i ->
+            val stops = Stops()
+            val at = SystemClock.elapsedRealtime() + 30 + 90 * i
+            val phrase = stops.phrase { false }
+            val stopper = Thread { Thread.sleep(maxOf(0, at - SystemClock.elapsedRealtime())); stops.ask() }.apply { start() }
+            app.speech.speak("$sentence $i ${"وقال الوزير إن العمل مستمر ".repeat(i + 1)}", arabic, 1f, 1f, 1f, phrase::isStopped, stops.interrupt) { !phrase.isStopped() }
+            stopper.join()
+            SystemClock.elapsedRealtime() - at
+        }
+        var size = 0
+        val whole = ms { app.speech.speak("$sentence مرة أخرى", arabic, 1f, 1f, 1f, { false }) { size += it.size; true } }
+        android.util.Log.i("TinyVocaTime", "ARABIC ended $stopped ms after the stop; all of ${size / 48} ms of sound in $whole ms")
+        assertTrue("$stopped", stopped.max() < 1500)
+        assertTrue("$size", size / 48 > 8000)
+        assertTrue("$whole ms for ${size / 48} ms", whole < size / 48)
+    }
+
     @Test
     fun aLongPhraseStartsSoon() {
         val app = App.of(context)

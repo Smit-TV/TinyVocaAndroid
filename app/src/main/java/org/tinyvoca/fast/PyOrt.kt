@@ -9,12 +9,40 @@ import java.nio.ByteOrder
 import java.nio.FloatBuffer
 import java.nio.LongBuffer
 
-/** ONNX Runtime for the Python side (python/onnxruntime): the Russian front end's stress model. */
+/** ONNX Runtime for the Python side (python/onnxruntime): the Russian front end's stress model, the Arabic vowels. */
 object PyOrt {
+    /** For the phrase being read: a stop ends the front end's models too ([Py.encode]). Used under Py's lock. */
+    class Stop(val interrupt: Interrupt, val cancelled: () -> Boolean) { @Volatile var stopped = false }
+
+    @Volatile var stop: Stop? = null
+
+    @JvmStatic fun isStopped() = stop?.stopped == true
+
+    private fun OrtSession.answer(inputs: Map<String, OnnxTensor>, wanted: Set<String>): OrtSession.Result {
+        val stop = stop ?: return run(inputs, wanted)
+        fun check() { if (stop.cancelled()) { stop.stopped = true; throw IllegalStateException("stopped") } }
+        while (true) {
+            OrtSession.RunOptions().use { options ->
+                val running = stop.interrupt.begin { options.setTerminate(true) }
+                try {
+                    check()
+                    return run(inputs, wanted, options)
+                } catch (e: ai.onnxruntime.OrtException) {
+                    if (!running.interrupted) throw e
+                    check()  // else the stop was meant for the phrase before this one: once more
+                } finally {
+                    stop.interrupt.end(running)
+                }
+            }
+        }
+    }
+
     private val env: OrtEnvironment get() = Ort.env
 
     private fun options(threads: Int) = OrtSession.SessionOptions().apply {
         setIntraOpNumThreads(threads.coerceIn(1, 4))
+        // Threads that wait sleep: with busy-waiting they take three times the processor time, and are no sooner ready
+        addConfigEntry("session.intra_op.allow_spinning", "0")
         setInterOpNumThreads(1)
     }
 
@@ -40,7 +68,7 @@ object PyOrt {
                     else -> throw IllegalArgumentException("tensor kind ${kinds[i]}") }
                 inputs[names[i]] = OnnxTensor.createTensor(env, buffer, shapes[i], type)
             }
-            session.run(inputs, wanted.toSet()).use { result ->
+            session.answer(inputs, wanted.toSet()).use { result ->
                 val out = ArrayList<Any>()
                 for (name in wanted) {
                     val tensor = result.get(name).get() as OnnxTensor

@@ -8,7 +8,7 @@ attr/_make.py:2639: [pickle] Play nice with pickle.
 attr/_make.py:2905: [pickle] ``__setstate__`` methods for `pickle`.
 attr/_make.py:3056: [pickle] Play nice with pickle.
 attr/_make.py:3062: [pickle] Play nice with pickle.
-catt_tashkeel/models.py:74: [environment] so.intra_op_num_threads = int(os.environ.get("CATT_THREADS", "0")); so.inter_op_num_threads = 1
+catt_tashkeel/models.py:75: [environment] so.intra_op_num_threads = int(os.environ.get("CATT_THREADS", "3")); so.inter_op_num_threads = 1
 cloudpickle/cloudpickle.py:1001: [pickle] raise pickle.PicklingError(
 cloudpickle/cloudpickle.py:1002: [pickle] "Cannot pickle file %s as it cannot be read" % name
 cloudpickle/cloudpickle.py:1061: [import importable] from importable modules.
@@ -320,7 +320,7 @@ tiny_voca_ru/frontend/omograph.py:230: [network] downloaded = hf_hub_download(
 tiny_voca_ru/frontend/omograph.py:241: [files] dst.parent.mkdir(parents=True, exist_ok=True)
 tiny_voca_ru/frontend/stress.py:501: [network, import huggingface_hub] from huggingface_hub import hf_hub_download
 tiny_voca_ru/frontend/stress.py:508: [network] hf_hub_download(
-tvf/api.py:384: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
+tvf/api.py:387: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
 tvf/frontends/ar/text.py:92: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
 tvf/frontends/de/text.py:267: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/de/text.py:278: [programs] result = subprocess.run(

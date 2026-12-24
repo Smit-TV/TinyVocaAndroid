@@ -58,11 +58,25 @@ object Py {
         for (child in children) copyAssets(context, "$path/$child", File(to, child))
     }
 
-    /** Model inputs for `text`: pairs of token ids and stress marks, each short enough for the model. */
+    /** The phrase was stopped while a front end worked on it. */
+    class Stopped : RuntimeException()
+
+    /**
+     * Model inputs for `text`: pairs of token ids and stress marks, each short enough for the model. With `stop`, a stop
+     * ends the models some front ends have (the Arabic vowels), and [Stopped] is thrown.
+     */
     @Synchronized
     fun encode(context: Context, kind: String, config: String?, text: String, language: String,
-               whole: Boolean, characterMode: Boolean): List<Pair<LongArray, LongArray>> {
-        val units = api(context).callAttr("encode", kind, config, text, language, whole, characterMode)
+               whole: Boolean, characterMode: Boolean, stop: PyOrt.Stop? = null): List<Pair<LongArray, LongArray>> {
+        val api = api(context)
+        PyOrt.stop = stop
+        val units = try {
+            api.callAttr("encode", kind, config, text, language, whole, characterMode)
+        } catch (e: com.chaquo.python.PyException) {
+            throw if (stop?.stopped == true) Stopped() else e
+        } finally {
+            PyOrt.stop = null
+        }
         return units.asList().map { unit ->
             val pair = unit.asList()
             pair[0].toJava(LongArray::class.java) to pair[1].toJava(LongArray::class.java)

@@ -71,7 +71,8 @@ class BaseONNXTashkeel(ABC):
             raise FileNotFoundError(f"Decoder ONNX file not found: {decoder_path}")
 
         so = ort.SessionOptions()
-        so.intra_op_num_threads = int(os.environ.get("CATT_THREADS", "0")); so.inter_op_num_threads = 1
+        # Tiny Voca Fast: three threads, for the first sound waits for this (0.4 s instead of 0.9 for 400 letters)
+        so.intra_op_num_threads = int(os.environ.get("CATT_THREADS", "3")); so.inter_op_num_threads = 1
         self.encoder_session = ort.InferenceSession(encoder_path, so)
         self.decoder_session = ort.InferenceSession(decoder_path, so)
 
@@ -233,23 +234,35 @@ class CATTEncoderDecoder(BaseONNXTashkeel):
         return self.decoder_session.run(None, decoder_inputs)[0]
 
     def _process_batch(self, batch_input_ids):
-        """Process batch using encoder-decoder with autoregressive decoding"""
-        src = batch_input_ids
+        """Tiny Voca Fast: each text on its own, without the padding a batch needs."""
+        pad = self.tokenizer.letters_map['<PAD>']
+        out = np.full(batch_input_ids.shape, self.trg_pad_idx, dtype=np.int64)
+        for row, ids in enumerate(batch_input_ids):
+            length = int((ids != pad).sum())
+            out[row, :length] = self._marks(ids[None, :length])
+        return out
+
+    def _marks(self, src):
+        """The marks of one text: the same as when they are found one by one, each from those before it (a run of the
+        decoder for every letter: half a minute for 400 letters), in some five runs. All are guessed at once and the
+        decoder, which sees only what is before a letter, says for every letter what follows from the guess. Up to the
+        first difference the guess was right, and the answer there is right too; the rest is guessed again."""
         enc_src = self._run_encoder(src)
-
-        # Initialize target with BOS token
-        target_ids = np.array([[self.tokenizer.tashkeel_map['<BOS>']]] * len(batch_input_ids), dtype=np.int64)
-
-        # Autoregressive decoding loop
-        for i in range(src.shape[1] - 1):
-            preds = self._run_decoder(target_ids, enc_src, src)
-            next_tokens = np.argmax(preds[:, -1, :], axis=1)
-            target_ids = np.concatenate([target_ids, np.expand_dims(next_tokens, 1)], axis=1)
-
-            # Apply space handling logic
-            target_ids = self._apply_space_mask(target_ids, src[:, :target_ids.shape[1]])
-
-        return target_ids
+        marks = self.tokenizer.tashkeel_map
+        guess = np.full(src.shape, marks[self.tokenizer.no_tashkeel_tag], dtype=np.int64)
+        guess[:, 0] = marks['<BOS>']
+        guess = self._apply_space_mask(guess, src)
+        right = 1
+        while right < src.shape[1]:
+            answer = guess.copy()
+            answer[:, 1:] = np.argmax(self._run_decoder(guess[:, :-1], enc_src, src), axis=-1)
+            answer = self._apply_space_mask(answer, src)
+            wrong = np.flatnonzero(answer[0, right:] != guess[0, right:])
+            if not wrong.size:
+                break
+            right += int(wrong[0]) + 1
+            guess = answer
+        return guess
 
 
 class CATTEncoderOnly(BaseONNXTashkeel):

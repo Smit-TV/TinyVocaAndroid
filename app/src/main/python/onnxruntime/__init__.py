@@ -7,6 +7,10 @@ _PyOrt = jclass("org.tinyvoca.fast.PyOrt")
 _String = jclass("java.lang.String")
 
 
+class Stopped(BaseException):
+    """The phrase was stopped. Not an Exception: the front ends must not try again with a smaller part of the text."""
+
+
 class SessionOptions:
     def __init__(self):
         self.intra_op_num_threads = 1
@@ -49,8 +53,13 @@ class InferenceSession:
                 kinds.append(1); array = np.ascontiguousarray(array, dtype=np.float32)
             data.append(jarray(jbyte)(array.tobytes()))
         wanted = list(output_names) if output_names else [o.name for o in self._outputs]
-        result = _PyOrt.run(self._session, jarray(_String)(names), jarray(jint)(kinds),
-                            jarray(jarray(jbyte))(data), jarray(jarray(jlong))(shapes), jarray(_String)(wanted))
+        try:
+            result = _PyOrt.run(self._session, jarray(_String)(names), jarray(jint)(kinds),
+                                jarray(jarray(jbyte))(data), jarray(jarray(jlong))(shapes), jarray(_String)(wanted))
+        except Exception:
+            if _PyOrt.isStopped():
+                raise Stopped() from None
+            raise
         out = []
         for i in range(len(wanted)):
             raw, shape = result[2 * i], result[2 * i + 1]

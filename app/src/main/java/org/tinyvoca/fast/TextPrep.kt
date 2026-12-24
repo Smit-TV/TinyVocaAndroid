@@ -167,7 +167,7 @@ object TextPrep {
     }
 
     /**
-     * The first piece cut at its first clause mark (, ; : —) when it is long: the model takes time in
+     * The first piece cut at its first clause mark (, ; : — ، ؛) when it is long: the model takes time in
      * proportion to the length of a piece, and the first piece is what is waited for. The mark stays with
      * the first part, so it ends as a clause, not a sentence. Short pieces are left whole.
      */
@@ -177,7 +177,7 @@ object TextPrep {
         var i = minPart - 1
         while (i < first.length - minPart) {
             val c = first[i]
-            if ((c == ',' || c == ';' || c == ':' || c == '—') && first[i + 1].isWhitespace()) {
+            if ((c in ",;:—،؛") && first[i + 1].isWhitespace()) {
                 // not inside a number ("1,5") and not after a single letter or initial
                 if (c != ',' || !(first[i - 1].isDigit() && first.getOrNull(i + 2)?.isDigit() == true)) {
                     return listOf(first.substring(0, i + 1).trim(), first.substring(i + 1).trim()) + pieces.drop(1)
@@ -246,6 +246,45 @@ object TextPrep {
                 return listOf(first.substring(0, i), first.substring(i + 1)) + pieces.drop(1)
         }
         return pieces
+    }
+
+    /** Words that begin with the letter of "and" (و) without meaning it. */
+    private val NOT_AND = ("واحد واحدة وزارة وزير وزراء وسائل وسيلة والد والدة والدي وظيفة وظائف وثيقة وثائق وجود وجوه وحدة وحدات وحده وحدها " +
+        "وطني وطنية وضوح وصول وفاة وقوع وكالة ولاية ولادة وباء واجب واجبات واضح واضحة واسع واسعة").split(' ').toSet()
+    private val SHORT_AND = "ولا وهو وهي وهم وقد ومن وما ولم ولن وأن وإن وان وفي وعن ومع وكل ولو".split(' ').toSet()
+
+    /** Arabic words that belong to the one after them. */
+    private val LEANING = ("ما لا لم لن في من على إلى الى عن أن إن ان أو ثم قد كل مع بين هذا هذه ذلك تلك هو هي كان كانت الذي التي الذين كيف بعض " +
+        "غير عند عندما قبل بعد حتى دون لكن لأن أي يا هل سوف منذ خلال ولا وما ولم ولن وفي ومن وعن ومع وقد وهو وهي وأن وإن وكل").split(' ').toSet()
+
+    private fun isAnd(word: String) = word in SHORT_AND || word.length > 3 && word[0] == 'و' && word !in NOT_AND
+
+    /**
+     * Arabic is given its vowels before it is said, a whole piece at once, and is often written without marks: a long
+     * piece is cut, best before "and" (و), where a speaker takes breath too. With `start` the first part is short, for it
+     * is waited for; each of the others is ready while the one before it is heard. Not beside a number.
+     */
+    fun splitArabic(pieces: List<String>, start: Boolean): List<String> {
+        var wanted = if (start) 50 else 150
+        return pieces.flatMap { piece ->
+            val out = ArrayList<String>()
+            var rest = piece
+            while (rest.length > wanted * 4 / 3) {
+                val cuts = rest.indices.filter { i ->
+                    rest[i] == ' ' && i >= wanted * 3 / 5 && i <= wanted * 5 / 3 && rest.length - i > 25 &&
+                        rest.substring(0, i).substringAfterLast(' ').let { w -> w.length > 1 && w !in LEANING && w.none { it.isDigit() } } &&
+                        rest.substring(i + 1).substringBefore(' ').let { w -> w.length > 1 && w != "جدا" && w != "جداً" && w.none { it.isDigit() } }
+                }
+                fun near(among: List<Int>) = among.minByOrNull { kotlin.math.abs(it - wanted) }
+                val cut = near(cuts.filter { i -> rest.substring(i + 1).substringBefore(' ').let(::isAnd) })
+                    ?: near(cuts) ?: break
+                out += rest.substring(0, cut).trim()
+                rest = rest.substring(cut + 1).trim()
+                wanted = 150
+            }
+            wanted = 150
+            out.apply { add(rest) }
+        }
     }
 
     private val SHORT_FORMS = ("mr mrs ms dr prof st no vs ул им стр рис тел кв тыс руб коп др пр см напр проф").split(' ').toSet()

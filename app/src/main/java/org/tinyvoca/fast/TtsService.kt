@@ -131,7 +131,7 @@ class TtsService : TextToSpeechService() {
         var heard = false
         // A phone that freezes the app shows here: much time passes and little of it is processor time.
         fun report(what: String, work: String = "") = Logs.problem("$what after ${SystemClock.elapsedRealtime() - start} ms, of them " +
-            "${SystemClock.currentThreadTimeMillis() - startWork} ms of work: ${voice.packageId}, ${text.length} characters${if (work.isEmpty()) "" else " ($work)"}")
+            "${SystemClock.currentThreadTimeMillis() - startWork} ms of work: ${voice.packageId}${app.engine.lastPackage.let { if (it.isEmpty() || it == voice.packageId) "" else ", read by $it" }}, ${text.length} characters${if (work.isEmpty()) "" else " ($work)"}")
         fun late() = SystemClock.elapsedRealtime() - start > LATE
         try {
             // Android itself applies the volume an app asks for (KEY_PARAM_VOLUME), when it plays the sound

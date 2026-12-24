@@ -39,6 +39,10 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     /** Where the time before the last sound went, for the log of slow phrases. */
     @Volatile var lastWork = ""
         private set
+
+    /** The package that reads now or read last: with automatic language switching not always the one asked for */
+    @Volatile var lastPackage = ""
+        private set
     @Volatile private var begun = 0L
 
     /** A phrase begins: what passes before [speak] is counted as the work of the text rules. */
@@ -231,11 +235,14 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         speakUnits(text, speaker, o, cancelled, interrupt?.let { Stopper(it, cancelled) }, onMore ?: onAudio, onAudio)
     } catch (e: Stopped) {
         false
+    } catch (e: Py.Stopped) {
+        false
     }
 
     private fun speakUnits(text: String, speaker: Speaker, o: Options, cancelled: () -> Boolean, stopper: Stopper?,
                            onMore: (ByteArray) -> Boolean, onAudio: (ByteArray) -> Boolean): Boolean {
         val p = store.catalog.packages[speaker.packageId] ?: return true
+        lastPackage = p.id
         val kind = kindOf(p)
         val vanya = kind == "vanya"
         Py.setFormulas(context, App.of(context).settings.current.mathReading)
@@ -247,7 +254,8 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val t0 = System.nanoTime()
         val rules = if (begun == 0L) 0 else (t0 - begun) / 1_000_000
         begun = 0L
-        val units = Py.encode(context, kind, configOf(p), text, p.language, o.whole, o.characterMode)
+        val units = Py.encode(context, kind, configOf(p), text, p.language, o.whole, o.characterMode,
+            stopper?.let { PyOrt.Stop(it.interrupt, it.cancelled) })
         if (BuildConfig.DEBUG) android.util.Log.d("TinyVocaTime", "frontend ${(System.nanoTime() - t0) / 1_000_000}ms units=${units.size} chars=${text.length}")
         val front = (System.nanoTime() - t0) / 1_000_000
         val total = o.rate.coerceIn(0.25f, 6f) * if (vanya) 1.2f else 1f

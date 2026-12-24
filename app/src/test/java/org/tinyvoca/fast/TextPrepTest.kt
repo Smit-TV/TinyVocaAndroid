@@ -86,6 +86,22 @@ class TextPrepTest {
     }
 
     @Test
+    fun longArabicIsCutBeforeAnd() {
+        val text = "تفتح المكتبة أبوابها كل صباح للطلاب والزوار الذين يبحثون عن كتب قديمة أو جديدة في غرف واسعة مضيئة وقد يجلس بعضهم قرب النافذة وهو يقرأ قصة قصيرة " +
+            "وقد يكتب آخرون ملاحظات طويلة عن رحلات البحارة أو يرسمون خرائط الجزر البعيدة على أوراق كبيرة ومع اقتراب المساء تطفئ الموظفة المصابيح بهدوء"
+        val cut = TextPrep.splitArabic(listOf(text, "مرحبا"), true)
+        assertEquals("$text مرحبا", cut.joinToString(" "))
+        assertTrue("$cut", cut[0].length in 30..84 && cut.all { it.length <= 250 } && cut.size > 3)
+        assertTrue("$cut", cut.drop(1).dropLast(1).all { it[0] == 'و' })
+        assertTrue(TextPrep.splitArabic(listOf(text), false)[0].length in 90..250)
+        assertEquals(listOf("تم تحديث التطبيق بنجاح"), TextPrep.splitArabic(listOf("تم تحديث التطبيق بنجاح"), true))
+        val numbers = "٥٥٥ ٠١ ٠٢ ".repeat(40).trim()
+        assertEquals(listOf(numbers), TextPrep.splitArabic(listOf(numbers), true))
+        val clause = "أعلنت وزارة الصحة اليوم، أن عدد الحالات الجديدة انخفض بشكل ملحوظ خلال الأسبوع"
+        assertEquals("أعلنت وزارة الصحة اليوم،", TextPrep.splitFirstClause(listOf(clause))[0])
+    }
+
+    @Test
     fun theFirstLineOfAListIsNotWaitedForWithTheOthers() {
         val lines = "some-app-20250310.apk\n31.207 MB 2025-03-10 09:40\n64 downloads"
         assertEquals(lines, TextPrep.breakList(lines))

@@ -108,7 +108,8 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                 clean = TextPrep.emoji(context, clean, lang, s.readEmoji, keepSigns = level != SymbolLevel.VOICE && level != SymbolLevel.NONE)
                 clean = TextRules.symbols(context, clean, lang, level, TextRules.chosen(context, s)) { with, without -> engine.reads(with, without, speaker) }.trim()
                 if (!s.longNumbers) clean = TextRules.digitByDigit(clean)
-                (if (s.splitSentences) TextPrep.splitSentences(clean, s.splitSymbols).let { if (first) TextPrep.splitLongStart(TextPrep.splitFirstClause(it)) else it }
+                (if (s.splitSentences) TextPrep.splitSentences(clean, s.splitSymbols).let { if (first) TextPrep.splitFirstClause(it) else it }
+                    .let { if (lang == "ar") TextPrep.splitArabic(it, first) else if (first) TextPrep.splitLongStart(it) else it }
                     else TextPrep.splitLines(clean)).map { it to false }
             }.filter { it.first.isNotBlank() }
             val capitalPitch = if (single && capitals == CapitalMode.PITCH && TextRules.isCapitalLetter(chunk))

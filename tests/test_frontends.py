@@ -101,6 +101,33 @@ class FrontEnds(unittest.TestCase):
         print(f"{pid}: {words} words, {len(lost)} lost", flush=True)
         self.assertEqual({}, lost)
 
+    def test_arabic_vowels_are_those_found_letter_by_letter(self):
+        """CATTEncoderDecoder._marks finds them in a few runs of the decoder: the same ones, and soon enough to speak."""
+        if self.only and not any(p.startswith("ar") for p in self.only) or not (self.voices / "ar-diacritizer").is_dir():
+            return
+        import numpy as np
+        from catt_tashkeel import CATTEncoderDecoder
+        models = self.voices / "ar-diacritizer"
+        catt = CATTEncoderDecoder(str(models / "encoder.onnx"), str(models / "decoder.onnx"))
+        def one_by_one(src):
+            enc, marks = catt._run_encoder(src), np.array([[catt.tokenizer.tashkeel_map["<BOS>"]]])
+            for _ in range(src.shape[1] - 1):
+                following = np.argmax(catt._run_decoder(marks, enc, src)[:, -1, :], axis=1)
+                marks = np.concatenate([marks, following[:, None]], axis=1)
+                marks = catt._apply_space_mask(marks, src[:, :marks.shape[1]])
+            return marks
+        start, checked = time.time(), 0
+        for text in sorted(set(texts("ar")), key=len, reverse=True)[::4]:
+            ids = catt._prepare_batch_input([catt._preprocess_text(text)])
+            if ids.shape[1] < 4 or ids.shape[1] > 150 or time.time() - start > self.seconds:
+                continue
+            self.assertEqual(one_by_one(ids).tolist(), catt._marks(ids).tolist(), text)
+            checked += 1
+        self.assertGreater(checked, 10)
+        several = [t for t in texts("ar") if len(t) < 60][:6]
+        self.assertEqual([catt.do_tashkeel(t) for t in several], catt.do_tashkeel_batch(several, verbose=False))
+        print(f"ar-diacritizer: {checked} texts")
+
     def test_long_words_and_unknown_signs(self):
         for kind, language in (("en", "en"), ("ru", "ru"), ("kk", "kk")):
             if self.only and not any(p.startswith(language) for p in self.only):
