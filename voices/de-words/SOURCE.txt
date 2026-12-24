@@ -1,0 +1,11 @@
+words.tsv: German pronunciation dictionary, 143,251 words.
+
+Source: German MFA dictionary v3.0.0 by Michael McAuliffe and Morgan Sonderegger, Montreal Corpus Tools, March 2024
+https://github.com/MontrealCorpusTools/mfa-models/tree/main/dictionary/german/mfa/v3.0.0
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+
+Changed by Phony (byteowlz, code under the MIT License, Copyright (c) 2025 byteowlz): the most probable reading of each word was
+taken, 84 readings were corrected, 3 words were added, and the sounds were renamed; the stressed vowels are marked by Phony.
+Taken from the files of the page https://huggingface.co/spaces/Fraunhofer-IEM/designed-voices-tts (Fraunhofer IEM).
+Changed for this app: written as a text file, one character for each sound (scripts/convert_phony_words.py in the branch main).
+The authors of the dictionary do not endorse these changes.

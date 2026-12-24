@@ -1,0 +1,6 @@
+model.onnx, de.json, en.json: tiny-voca-de-en (voca64) by Fraunhofer IEM, Apache License 2.0
+https://huggingface.co/Fraunhofer-IEM/tiny-voca-de-en, revision 2e294032502c57c2661aee84c521693b0887984c
+Changed: converted from model.safetensors to one ONNX file (scripts/convert_fraunhofer.py in the branch main). The weights are the same.
+
+The 64 voices are fictional, designed voices. The authors do not allow using the model to imitate a real person's voice or identity,
+to present generated speech as a recording of a real person, to deceive people, or to make unlawful or defamatory content.
