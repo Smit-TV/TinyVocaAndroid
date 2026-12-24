@@ -1,0 +1,2 @@
+From https://huggingface.co/imaminet/chibi-tts-mimi, revision b1e044ef20c54fafe30ed4f602a9000247dd7d33, chibi-tts-mimi-int8.gguf (Apache-2.0).
+Converted from GGUF (8-bit weights, written out as floats) to ONNX by scripts/convert_chibi.py of Tiny Voca Fast for Android.

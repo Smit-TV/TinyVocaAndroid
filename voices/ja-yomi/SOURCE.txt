@@ -1,0 +1,2 @@
+From https://huggingface.co/simulacra-inc/chibi-yomi, revision d76d99c3c193db5bdd3086cb1723e80fb70749fd (Apache-2.0).
+Converted from safetensors to ONNX with 8-bit weights by scripts/convert_chibi_yomi.py of Tiny Voca Fast for Android; words.tsv is unchanged.

@@ -1,0 +1,2 @@
+From https://huggingface.co/tlano/chibi-tts-torano, revision 1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0 (Apache-2.0).
+Converted from safetensors to ONNX by scripts/convert_chibi.py of Tiny Voca Fast for Android; the weights are unchanged.

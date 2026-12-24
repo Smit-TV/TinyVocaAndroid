@@ -1,0 +1,2 @@
+From https://huggingface.co/gincho19/menene-chibi-tts, revision 6583887e826602f0c087b222d0d65a2c02a08d01, chibi-runtime/chibi-tts-int4.gguf (Apache-2.0).
+Converted from GGUF (4-bit weights, written out as floats) to ONNX by scripts/convert_chibi.py of Tiny Voca Fast for Android.

@@ -1,0 +1,2 @@
+From https://huggingface.co/simulacra-inc/chibi-tts, revision f1d97065f3bd87586e2af41aef24e9acc8569c95 (Apache-2.0).
+Converted from safetensors to ONNX by scripts/convert_chibi.py of Tiny Voca Fast for Android; the weights are unchanged.
