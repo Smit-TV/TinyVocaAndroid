@@ -116,6 +116,7 @@ object TextRules {
     private val SHARP = mapOf(
         "ru" to "шарп", "kk" to "шарп", "ja" to "シャープ", "ko" to "샤프", "zh" to "井", "el" to "σαρπ", "he" to "שארפ", "ar" to "شارب",
         "fa" to "شارپ", "ur" to "شارپ", "hi" to "शार्प", "gu" to "શાર્પ", "te" to "షార్ప్", "si" to "ෂාප්",
+        "bn" to "শার্প", "sa" to "शार्प", "ml" to "ഷാർപ്പ്", "be" to "шарп",
     )
 
     /** "C++" and "C#" as they are said, "C plus plus" and "C sharp": many front ends read both as "C". */
@@ -313,6 +314,7 @@ object TextRules {
         "pt" to "maiúscula", "it" to "maiuscola", "mg" to "renisoratra", "vi" to "hoa", "sw" to "herufi kubwa", "lg" to "nnukuta nnene",
         "uz" to "bosh harf", "el" to "κεφαλαίο", "pl" to "wielkie", "hi" to "बड़ा अक्षर", "gu" to "મોટો અક્ષર", "te" to "పెద్ద అక్షరం",
         "ur" to "بڑا حرف", "fa" to "حرف بزرگ", "he" to "אות גדולה", "zh" to "大写", "ko" to "대문자", "ja" to "おおもじ", "si" to "ලොකු අකුර",
+        "bn" to "বড় হাতের", "sa" to "बृहदक्षरम्", "ml" to "വലിയക്ഷരം", "be" to "вялікая",
     )
 
     fun capitalWord(language: String) = CAPITAL[language] ?: CAPITAL.getValue("en")

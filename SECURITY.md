@@ -1,6 +1,6 @@
 # Security review of the voices and text front ends
 
-Tiny Voca Fast runs third-party code: Python text front ends (two of them JavaScript) and ONNX models from Hugging Face and GitHub.
+Tiny Voca Fast runs third-party code: Python text front ends (three of them wholly or partly JavaScript) and ONNX models from Hugging Face and GitHub.
 Every language is checked before it goes into the catalog. The checks are repeated on every build.
 
 ## 1. What can be downloaded
@@ -46,8 +46,8 @@ CATT: its encoder/decoder tensors). An ONNX graph cannot run code or open the ne
     The Hebrew downloads and second reading method were removed. pt_pt's `__import__("os")` only finds its own
     folder. zh opens its own word list for reading. pypinyin's `tools` and PyInstaller hook are never run.
 
-### JavaScript (Korean, Japanese)
-`assets/js/{ko,ja}` are the published files, unchanged; read for eval, dynamic code, network, storage and
+### JavaScript (Korean, Japanese, Belarusian)
+`assets/js/{ko,ja}` are the published files, unchanged, and `assets/js/be` is BelG2P as published, inside a function of ours; read for eval, dynamic code, network, storage and
 module loading (none), and first run only in a sandbox without network. In the app they run in Android's
 JavaScriptSandbox: a separate isolated process of the system WebView, with no network, no files and no access to
 the app. Text goes in and a list of numbers comes back, which is all the app reads.

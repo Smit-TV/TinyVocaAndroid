@@ -10,7 +10,7 @@
     <string name="sample_failed">Não foi possível reproduzir a amostra: %1$s</string>
     <string name="importing">A importar uma voz</string>
     <string name="importing_text">A ler o ficheiro zip…</string>
-    <string name="needs_webview">O coreano e o japonês precisam de uma versão mais recente do Android System WebView; atualize-o no Google Play</string>
+    <string name="needs_webview">Este idioma precisa de uma versão mais recente do Android System WebView; atualize-o no Google Play</string>
     <string name="import_no_model">o ficheiro zip não contém model.onnx e model.json</string>
     <string name="import_unknown_language">a aplicação não consegue processar texto na língua deste modelo</string>
     <string name="import_license">Importada por si a partir de um ficheiro zip</string>

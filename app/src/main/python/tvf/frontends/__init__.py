@@ -51,10 +51,14 @@ FORKS = {
 	"hi": {},
 	"te": {},
 	"pl": {"TINY_VOCA_FRONTEND": "wymowa"},
+	"bn": {"TINY_VOCA_FRONTEND": "espeak", "TINY_VOCA_INVENTORY": str(HERE / "bn/inventory.json"), "TINY_VOCA_LEXICON": str(HERE / "bn/lexicon.json")},
+	"sa": {},
+	"ml": {},
+	"be": {},
 }
 
 #: the folders whose adapter.py is what api.py uses
-ADAPTED = {"pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl"}
+ADAPTED = {"pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl", "bn", "sa", "ml", "be"}
 
 
 def load(folder: str):

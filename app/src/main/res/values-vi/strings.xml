@@ -7,7 +7,7 @@
     <string name="back">Quay lại</string>
     <string name="app_info">Thông tin ứng dụng</string>
     <string name="version">Phiên bản: %1$s</string>
-    <string name="github_link">tiny-voca trên GitHub</string>
+    <string name="github_link">%1$s trên GitHub</string>
     <string name="about_text">Các giọng nói nơ-ron thuộc họ tiny-voca, được tạo ngay trên điện thoại. Giọng nói được tải từ Hugging Face và GitHub; mỗi giọng giữ giấy phép riêng.</string>
     <plurals name="installed_count">
         <item quantity="other">Đã cài %d giọng nói</item>
@@ -41,7 +41,7 @@
     <string name="importing_text">Đang đọc tệp zip…</string>
     <string name="imported_message">Đã cài đặt %1$s (%2$s)</string>
     <string name="import_failed">Không thể nhập giọng nói: %1$s</string>
-    <string name="needs_webview">Tiếng Hàn và tiếng Nhật cần Android System WebView mới hơn; hãy cập nhật trong Google Play</string>
+    <string name="needs_webview">Ngôn ngữ này cần Android System WebView mới hơn; hãy cập nhật trong Google Play</string>
     <string name="import_no_model">tệp zip không có model.onnx và model.json</string>
     <string name="import_unknown_language">ứng dụng không xử lý được văn bản bằng ngôn ngữ của mô hình này</string>
     <string name="import_license">Do bạn nhập từ tệp zip</string>

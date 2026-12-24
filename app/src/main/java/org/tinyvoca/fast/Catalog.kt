@@ -35,6 +35,8 @@ data class VoicePackage(
     val bilingual: Boolean = false,
     /** makes up for a model that speaks much more quietly than the others */
     val gain: Float = 1f,
+    /** added to the logarithm of the pitch, where the model's author says that its voice sounds right only so */
+    val pitch: Float = 0f,
 ) {
     val genders: List<String> get() = speakers.map { it.gender }.distinct()
 }
@@ -110,6 +112,7 @@ class Catalog(private val context: Context) {
                 imported = imported,
                 bilingual = p.optBoolean("bilingual"),
                 gain = p.optDouble("gain", 1.0).toFloat(),
+                pitch = p.optDouble("pitch", 0.0).toFloat(),
             )
         }
     }
@@ -121,7 +124,7 @@ class Catalog(private val context: Context) {
             "pt" to "pt-BR", "pt_br" to "pt-BR", "pt_pt" to "pt-PT", "de" to "de-DE", "it" to "it-IT", "gu" to "gu-IN",
             "mg" to "mg-MG", "he" to "he-IL", "zh" to "zh-CN", "sw" to "sw-KE", "fa" to "fa-IR", "vi" to "vi-VN",
             "uz" to "uz-UZ", "ur" to "ur-PK", "el" to "el-GR", "hi" to "hi-IN", "te" to "te-IN", "pl" to "pl-PL",
-            "ko" to "ko-KR", "ja" to "ja-JP",
+            "ko" to "ko-KR", "ja" to "ja-JP", "bn" to "bn-BD", "sa" to "sa-IN", "ml" to "ml-IN", "be" to "be-BY",
         )
 
         fun defaultLocale(language: String) = LOCALES[language] ?: language

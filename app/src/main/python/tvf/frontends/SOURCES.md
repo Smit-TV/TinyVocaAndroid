@@ -33,6 +33,10 @@ exec, no files written. Its fingerprint, where the model has one, is checked aga
 | hi | RL10x/tiny-voca-hindi-5m (converted) | hindi_text/ and text.py of the model repo | Apache-2.0 code, CC BY 4.0 weights |
 | te | JaiJaya/telugu-tiny-voca (converted) | the author's GitHub repo | Apache-2.0 |
 | pl | cpral/MikolAI-Tyci-Tyci-4.53M-0.3-Polish-PL-TTS (converted) | src/wymowa of github.com/damaon/slyszeglosy | Apache-2.0 code, OpenMDW-1.1 weights |
+| bn | Xeven7/tiny-swara | the model repo | Apache-2.0 |
+| sa | 77ethers/alpa | alpa/text.py of the model repo; numbers in words after indic-numtowords (AI4Bharat) | Apache-2.0; number words MIT |
+| ml | Cyrax321/tui-voice-mini-ml | written here from the model's own tables of symbols, for eSpeak NG's Malayalam | Apache-2.0 |
+| be | archivartaunik/SmallBE_TTS (7 voices) and archivartaunik/SmallBE_TTS_Advanced (2 voices) | written here in Python after the text code of SmallBE_TTS_Advanced (BelVoice); BelG2P is its JavaScript, in assets/js (run by JsFrontEnd.kt); the dictionaries and the stress model are the package be-g2p | LGPL-3.0; weights MIT (7 voices) and CC BY-NC 4.0 (Advanced) |
 
 `adapter.py` in a folder is ours: it gives the published code the functions api.py calls. Left out as
 unused: a lexicon path taken from the environment (gu), the second reading method and its downloads (he).
@@ -40,5 +44,5 @@ unused: a lexicon path taken from the environment (gu), the second reading metho
 weights from this project's `voices` branch, where each folder names its source and licence. The notices and licences are in
 `licenses/`.
 
-Not added: Malay (no clear licence), Danish (its reading model is 105 MB of PyTorch), Belarusian (needs BelG2P,
-a Java program), Malayalam and the 30M Indic model (no published text front end), Finnish (an experiment).
+Not added: Malay (no clear licence), Danish (its reading model is 105 MB of PyTorch), the 30M Indic model
+(no published text front end), Finnish (an experiment).

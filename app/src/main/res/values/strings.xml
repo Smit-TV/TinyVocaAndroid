@@ -8,7 +8,7 @@
     <string name="back">Back</string>
     <string name="app_info">App info</string>
     <string name="version">Version: %1$s</string>
-    <string name="github_link">tiny-voca on GitHub</string>
+    <string name="github_link">%1$s on GitHub</string>
     <string name="about_text">Neural voices of the tiny-voca family, spoken on the phone itself. Voices are downloaded from Hugging Face and GitHub; each keeps its own license.</string>
     <plurals name="installed_count">
         <item quantity="one">%d voice installed</item>
@@ -44,7 +44,7 @@
     <string name="importing_text">Reading the zip file…</string>
     <string name="imported_message">%1$s is installed (%2$s)</string>
     <string name="import_failed">Could not import the voice: %1$s</string>
-    <string name="needs_webview">Korean and Japanese need a newer Android System WebView; update it in Google Play</string>
+    <string name="needs_webview">This language needs a newer Android System WebView; update it in Google Play</string>
     <string name="import_no_model">the zip file has no model.onnx and model.json</string>
     <string name="import_unknown_language">the app has no text front end for this model\'s language</string>
     <string name="import_license">Imported by you from a zip file</string>

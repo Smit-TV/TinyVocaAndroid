@@ -7,7 +7,7 @@
     <string name="back">Rudi</string>
     <string name="app_info">Maelezo ya programu</string>
     <string name="version">Toleo: %1$s</string>
-    <string name="github_link">tiny-voca kwenye GitHub</string>
+    <string name="github_link">%1$s kwenye GitHub</string>
     <string name="about_text">Sauti za neva za familia ya tiny-voca, zinazotengenezwa kwenye simu yenyewe. Sauti hupakuliwa kutoka Hugging Face na GitHub; kila moja ina leseni yake.</string>
     <plurals name="installed_count">
         <item quantity="one">Sauti %d imesakinishwa</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Inasoma faili ya zip…</string>
     <string name="imported_message">%1$s imesakinishwa (%2$s)</string>
     <string name="import_failed">Imeshindwa kuingiza sauti: %1$s</string>
-    <string name="needs_webview">Kikorea na Kijapani vinahitaji Android System WebView mpya zaidi; isasishe katika Google Play</string>
+    <string name="needs_webview">Lugha hii inahitaji Android System WebView mpya zaidi; isasishe katika Google Play</string>
     <string name="import_no_model">faili ya zip haina model.onnx na model.json</string>
     <string name="import_unknown_language">programu haiwezi kushughulikia maandishi ya lugha ya modeli hii</string>
     <string name="import_license">Uliiingiza kutoka faili ya zip</string>

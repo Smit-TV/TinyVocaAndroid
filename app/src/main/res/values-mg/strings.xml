@@ -7,7 +7,7 @@
     <string name="back">Hiverina</string>
     <string name="app_info">Momba ny fampiharana</string>
     <string name="version">Kinova: %1$s</string>
-    <string name="github_link">tiny-voca ao amin\'ny GitHub</string>
+    <string name="github_link">%1$s ao amin\'ny GitHub</string>
     <string name="about_text">Feo neoronaly avy amin\'ny fianakaviana tiny-voca, foronina eo amin\'ny finday ihany. Alaina avy amin\'ny Hugging Face sy GitHub ny feo; samy manana ny lisansany ny tsirairay.</string>
     <plurals name="installed_count">
         <item quantity="one">Feo %d voapetraka</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Eo am-pamakiana ny rakitra zip…</string>
     <string name="imported_message">Voapetraka ny %1$s (%2$s)</string>
     <string name="import_failed">Tsy tafiditra ny feo: %1$s</string>
-    <string name="needs_webview">Mila Android System WebView vaovao kokoa ny teny koreanina sy japoney; havaozy ao amin\'ny Google Play</string>
+    <string name="needs_webview">Mila Android System WebView vaovao kokoa ity teny ity; havaozy ao amin\'ny Google Play</string>
     <string name="import_no_model">tsy misy model.onnx sy model.json ny rakitra zip</string>
     <string name="import_unknown_language">tsy mahay mikirakira soratra amin\'ny fitenin\'ity modely ity ny fampiharana</string>
     <string name="import_license">Nampidirinao avy amin\'ny rakitra zip</string>

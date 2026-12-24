@@ -370,6 +370,7 @@ class _Fork:
             text.prepare(_voices)
         self.letters = getattr(text, "LETTERS", {})
         self._spell = getattr(text, "spell", None)
+        self._in_full = getattr(text, "in_full", None)
         if folder == "ur":
             from . import arabic
             self.letters = arabic.URDU
@@ -390,7 +391,8 @@ class _Fork:
             self._spell = arabic.speller(text)
 
     def sentences(self, text):
-        return split_sentences(text)
+        # Belarusian: "г. Мінск" in full first, or its stop would end a sentence
+        return split_sentences(self._in_full(text) if self._in_full else text)
 
     def spell_character(self, character):
         """[ids, stress] of the character's name where the front end knows it, else None (read as text)."""
@@ -416,14 +418,21 @@ def _fork_inventory(folder, text):
 
 def _fits(folder, text, fingerprint, module, data) -> bool:
     """Is `data` (a model.json) of a model for this front end? Where the project publishes no fingerprint
-    (Swahili, Vietnamese, Korean, Japanese) the symbols decide; the catalog pins those files by SHA-256 anyway."""
+    (Swahili, Vietnamese, Korean, Japanese, Malayalam) the symbols decide; the catalog pins those files by SHA-256 anyway."""
     known = data.get("frontend_fingerprint")
     if known and known != fingerprint and known not in getattr(text, "ACCEPTED", ()):
         return False
-    if not known and folder not in ("sw", "vi", "ko", "ja"):
+    if not known and folder not in ("sw", "vi", "ko", "ja", "ml"):
         return False
-    symbols = data.get("symbols") or (data.get("frontend") or {}).get("symbols") if data else None
-    return symbols is None or list(module.SYMBOLS) == list(symbols)
+    symbols = _symbols(data)
+    return symbols is None or list(module.SYMBOLS) == symbols
+
+
+def _symbols(data) -> list | None:
+    """The symbols a model.json names, in their order: a list of its own, that of its front end, or the vocabulary."""
+    frontend = data.get("frontend")
+    symbols = data.get("symbols") or (frontend.get("symbols") if isinstance(frontend, dict) else None) or data.get("vocab")
+    return list(symbols) if symbols else None
 
 
 def set_dictionary(directory: str) -> None:
@@ -531,7 +540,7 @@ def sentences(kind: str, config: str | None, text: str) -> list[str]:
 
 
 #: the digits a language's front end knows besides 0-9; those of other scripts are left out by most front ends
-_OWN_DIGITS = {"ar": "٠۰", "fa": "٠۰", "ur": "٠۰", "hi": "०", "gu": "૦", "te": "౦"}
+_OWN_DIGITS = {"ar": "٠۰", "fa": "٠۰", "ur": "٠۰", "hi": "०", "gu": "૦", "te": "౦", "bn": "০", "ml": "൦"}
 #: the longest number a front end has words for; a longer one gives no sound at all
 _LONGEST_NUMBER = {"tr": 15, "ur": 13}
 
@@ -683,7 +692,7 @@ def detect(config: str) -> str | None:
                     text = frontends.load(folder)
                     known, module = _fork_inventory(folder, text)
                 if ((known == fingerprint or fingerprint in getattr(text, "ACCEPTED", ()))
-                        and list(module.SYMBOLS) == list(data.get("symbols", []))):
+                        and list(module.SYMBOLS) == _symbols(data)):
                     return "fork:" + folder
             except Exception:
                 continue
@@ -694,4 +703,4 @@ def detect(config: str) -> str | None:
 
 FORK_LANGUAGES = {"fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
                   "pt_br": "pt", "pt_pt": "pt", **{x: x for x in ("de", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz",
-                                                                  "ur", "el", "hi", "te", "pl")}}
+                                                                  "ur", "el", "hi", "te", "pl", "bn", "sa", "ml", "be")}}

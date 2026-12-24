@@ -7,7 +7,7 @@
     <string name="back">ආපසු</string>
     <string name="app_info">යෙදුමේ තොරතුරු</string>
     <string name="version">අනුවාදය: %1$s</string>
-    <string name="github_link">GitHub හි tiny-voca</string>
+    <string name="github_link">GitHub හි %1$s</string>
     <string name="about_text">tiny-voca පවුලේ ස්නායුක හඬවල්; කථනය දුරකථනයේම සෑදේ. හඬවල් Hugging Face සහ GitHub වෙතින් බාගැනේ; එකිනෙකට තමන්ගේම බලපත්‍රයක් ඇත.</string>
     <plurals name="installed_count">
         <item quantity="one">හඬ %d ක් ස්ථාපිතයි</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">zip ගොනුව කියවමින්…</string>
     <string name="imported_message">%1$s ස්ථාපනය විය (%2$s)</string>
     <string name="import_failed">හඬ ආයාත කළ නොහැකි විය: %1$s</string>
-    <string name="needs_webview">කොරියානු සහ ජපන් සඳහා නව Android System WebView එකක් අවශ්‍යයි; එය Google Play හි යාවත්කාලීන කරන්න</string>
+    <string name="needs_webview">මෙම භාෂාව සඳහා නව Android System WebView එකක් අවශ්‍යයි; එය Google Play හි යාවත්කාලීන කරන්න</string>
     <string name="import_no_model">zip ගොනුවේ model.onnx සහ model.json නැත</string>
     <string name="import_unknown_language">මෙම ආකෘතියේ භාෂාවේ පෙළ යෙදුමට සැකසිය නොහැක</string>
     <string name="import_license">ඔබ zip ගොනුවකින් ආයාත කළ එකකි</string>

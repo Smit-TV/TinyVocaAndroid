@@ -9,11 +9,11 @@ samples.
 ## Features
 
 **Voices and languages**
-* 39 voice packages in 28 languages, downloaded from Hugging Face and GitHub from inside the app: English,
+* 133 speakers in 32 languages (55 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
   Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard and Saudi), Portuguese
   (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
-  Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu and Kazakh. Every voice has a sample you can listen to
-  before you download it. Korean and Japanese need an up-to-date Android System WebView.
+  Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam and Belarusian. Every voice has a sample you can listen to
+  before you download it. Korean, Japanese and Belarusian need an up-to-date Android System WebView.
 * Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Chinese and so on) is read by its
   own voice, and you can choose which voice reads each one.
 * Import your own tiny-voca voice as a zip (`model.onnx` + `model.json`).
@@ -46,7 +46,7 @@ samples.
 **Logs:** More options, Logs shows what the engine did and what went wrong, and shares it as a text file. The logs stay on
 the phone until you share them, and never hold the text that was read.
 
-**Interface:** Jetpack Compose, translated into every language it speaks (28 translations besides English), designed to be used with a screen reader.
+**Interface:** Jetpack Compose, translated into every language it speaks (32 translations besides English), designed to be used with a screen reader.
 
 ## How it works
 
@@ -54,7 +54,7 @@ the phone until you share them, and never hold the text that was read.
 |---|---|
 | App and TTS service (Kotlin, Jetpack Compose) | `app/src/main/java/org/tinyvoca/fast` |
 | Text front ends: text to phoneme ids and stress (Python 3.14 through [Chaquopy](https://chaquo.com/chaquopy/)) | `app/src/main/python` |
-| Korean and Japanese front ends (JavaScript, run in Android's JavaScript sandbox) | `app/src/main/assets/js` |
+| Korean, Japanese and a part of the Belarusian front end (JavaScript, run in Android's JavaScript sandbox) | `app/src/main/assets/js` |
 | Voice models | ONNX Runtime for Android 1.32.0 |
 | Phonemes for most languages | eSpeak NG 1.52.0, built for Android (`app/src/main/jniLibs`) |
 | Speed-up | Rubber Band 4.0.0 and Sonic, in `libtvfspeed.so` (source: `native/speed/speed.cpp`) |
@@ -201,7 +201,7 @@ end), so the app as distributed (the APK) is covered by the **GNU GPL, version 3
 | CATT Arabic diacritizer (abjadai/catt) | Apache-2.0 |
 
 **Language front ends** (`app/src/main/python/tvf/frontends`, `app/src/main/assets/js`): Apache-2.0, except
-Sinhala (GPL-3.0), the Chinese word splitter (jieba, MIT), and two data tables: Portuguese spelling (MPL-1.1) and
+Sinhala (GPL-3.0), Belarusian (LGPL-3.0, BelVoice and BelG2P), the Chinese word splitter (jieba, MIT), and two data tables: Portuguese spelling (MPL-1.1) and
 Italian pronunciations from Wiktionary (CC BY-SA 4.0). See `SOURCES.md` and `licenses/` in that folder.
 
 **Voices** are downloaded, not bundled. Each keeps its own license, shown in the app and listed in
@@ -211,6 +211,7 @@ Italian pronunciations from Wiktionary (CC BY-SA 4.0). See `SOURCES.md` and `lic
 * Sinhala is GPL-3.0.
 * Greek, Hindi and Kazakh are CC BY 4.0 (Kazakh: trained on KazakhTTS by ISSAI), Polish is OpenMDW-1.1. The Uzbek, Greek, Polish, Urdu, Hindi and Telugu authors
   publish PyTorch weights; the ONNX copies are on this project's `voices` branch, with the samples of all voices.
+* Belarusian: the seven voices of SmallBE are MIT; the two of SmallBE Advanced are CC BY-NC 4.0, not for commercial use. Their dictionaries are LGPL-3.0.
 * Tiny Vanya (Russian) is Dialogs OpenRAIL, which has use restrictions.
 * The HD voices Jessica and Adam are Apache-2.0 (trained on speech made with Kokoro-82M), Raya and Iseke CC BY 4.0 (KazakhTTS by ISSAI).
 * Emma and Phoebe have no license granted and are for personal use only: they were fine-tuned on synthetic speech from

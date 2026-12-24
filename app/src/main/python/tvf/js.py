@@ -1,4 +1,4 @@
-"""Korean and Japanese text front ends are JavaScript: Kotlin (JsFrontEnd.kt) runs them in Android's
+"""The Korean, Japanese and Belarusian text front ends are JavaScript: Kotlin (JsFrontEnd.kt) runs them in Android's
 JavaScript sandbox, a process of its own without network or files. Tests on a PC replace `run`."""
 import json
 

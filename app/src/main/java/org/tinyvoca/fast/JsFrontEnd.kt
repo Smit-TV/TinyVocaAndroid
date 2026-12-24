@@ -8,7 +8,7 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 /**
- * The Korean and Japanese text front ends, which their project publishes in JavaScript (assets/js). They run
+ * The Korean, Japanese and Belarusian text front ends, which are published in JavaScript (assets/js). They run
  * in Android's JavaScript sandbox: a separate process of the system WebView with no network, files or Android
  * API, which only takes a text and gives back numbers. Python (tvf/js.py) calls [read].
  */
@@ -20,7 +20,7 @@ object JsFrontEnd {
     /** Set by [Py] before any front end is used. */
     @Volatile var context: Context? = null
 
-    val LANGUAGES = setOf("ko", "ja")
+    val LANGUAGES = setOf("ko", "ja", "be")
 
     /** False where the system WebView is missing or too old. */
     fun supported(): Boolean = runCatching { JavaScriptSandbox.isSupported() }.getOrDefault(false)

@@ -7,7 +7,7 @@
     <string name="back">Назад</string>
     <string name="app_info">О приложении в настройках системы</string>
     <string name="version">Версия: %1$s</string>
-    <string name="github_link">tiny-voca на GitHub</string>
+    <string name="github_link">%1$s на GitHub</string>
     <string name="about_text">Нейронные голоса семейства tiny-voca, синтез прямо на телефоне. Голоса скачиваются с Hugging Face и GitHub, у каждого своя лицензия.</string>
     <plurals name="installed_count">
         <item quantity="one">Установлен %d голос</item>
@@ -47,7 +47,7 @@
     <string name="importing_text">Читаю zip-файл…</string>
     <string name="imported_message">%1$s установлен (%2$s)</string>
     <string name="import_failed">Не удалось импортировать голос: %1$s</string>
-    <string name="needs_webview">Для корейского и японского нужна более новая версия Android System WebView, обновите её в Google Play</string>
+    <string name="needs_webview">Для этого языка нужна более новая версия Android System WebView, обновите её в Google Play</string>
     <string name="import_no_model">в zip-файле нет model.onnx и model.json</string>
     <string name="import_unknown_language">для языка этой модели в приложении нет обработки текста</string>
     <string name="import_license">Импортирован вами из zip-файла</string>

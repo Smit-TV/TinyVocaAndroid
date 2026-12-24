@@ -7,7 +7,7 @@
     <string name="back">Terug</string>
     <string name="app_info">App-info</string>
     <string name="version">Versie: %1$s</string>
-    <string name="github_link">tiny-voca op GitHub</string>
+    <string name="github_link">%1$s op GitHub</string>
     <string name="about_text">Neurale stemmen uit de tiny-voca-familie, gemaakt op de telefoon zelf. Stemmen worden gedownload van Hugging Face en GitHub; elke stem houdt haar eigen licentie.</string>
     <plurals name="installed_count">
         <item quantity="one">%d stem geïnstalleerd</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Het zipbestand wordt gelezen…</string>
     <string name="imported_message">%1$s is geïnstalleerd (%2$s)</string>
     <string name="import_failed">Kan de stem niet importeren: %1$s</string>
-    <string name="needs_webview">Koreaans en Japans hebben een nieuwere Android System WebView nodig; werk die bij in Google Play</string>
+    <string name="needs_webview">Deze taal heeft een nieuwere Android System WebView nodig; werk die bij in Google Play</string>
     <string name="import_no_model">het zipbestand bevat geen model.onnx en model.json</string>
     <string name="import_unknown_language">de app kan tekst in de taal van dit model niet verwerken</string>
     <string name="import_license">Door jou geïmporteerd uit een zipbestand</string>

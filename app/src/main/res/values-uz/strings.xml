@@ -7,7 +7,7 @@
     <string name="back">Orqaga</string>
     <string name="app_info">Ilova ma\'lumoti</string>
     <string name="version">Versiya: %1$s</string>
-    <string name="github_link">GitHub\'dagi tiny-voca</string>
+    <string name="github_link">GitHub\'dagi %1$s</string>
     <string name="about_text">tiny-voca oilasining neyron ovozlari, nutq telefonning o\'zida yaratiladi. Ovozlar Hugging Face va GitHub\'dan yuklab olinadi; har birining o\'z litsenziyasi bor.</string>
     <plurals name="installed_count">
         <item quantity="one">%d ta ovoz o\'rnatilgan</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Zip fayl o\'qilmoqda…</string>
     <string name="imported_message">%1$s o\'rnatildi (%2$s)</string>
     <string name="import_failed">Ovozni import qilib bo\'lmadi: %1$s</string>
-    <string name="needs_webview">Koreys va yapon tillari uchun yangiroq Android System WebView kerak; uni Google Play\'da yangilang</string>
+    <string name="needs_webview">Bu til uchun yangiroq Android System WebView kerak; uni Google Play\'da yangilang</string>
     <string name="import_no_model">zip faylda model.onnx va model.json yo\'q</string>
     <string name="import_unknown_language">ilova bu model tilidagi matnni qayta ishlay olmaydi</string>
     <string name="import_license">Siz zip fayldan import qilgansiz</string>

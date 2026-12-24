@@ -7,7 +7,7 @@
     <string name="back">戻る</string>
     <string name="app_info">アプリ情報</string>
     <string name="version">バージョン: %1$s</string>
-    <string name="github_link">GitHub の tiny-voca</string>
+    <string name="github_link">GitHub の %1$s</string>
     <string name="about_text">スマートフォン上で合成する tiny-voca ファミリーのニューラル音声です。音声は Hugging Face と GitHub からダウンロードされ、それぞれ独自のライセンスがあります。</string>
     <plurals name="installed_count">
         <item quantity="other">%d 件の音声をインストール済み</item>
@@ -41,7 +41,7 @@
     <string name="importing_text">zip ファイルを読み込んでいます…</string>
     <string name="imported_message">%1$sをインストールしました（%2$s）</string>
     <string name="import_failed">音声をインポートできませんでした: %1$s</string>
-    <string name="needs_webview">韓国語と日本語には新しい Android System WebView が必要です。Google Play で更新してください</string>
+    <string name="needs_webview">この言語には新しい Android System WebView が必要です。Google Play で更新してください</string>
     <string name="import_no_model">zip ファイルに model.onnx と model.json がありません</string>
     <string name="import_unknown_language">このモデルの言語のテキストはアプリで処理できません</string>
     <string name="import_license">zip ファイルからインポートした音声</string>

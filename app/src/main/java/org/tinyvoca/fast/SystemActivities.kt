@@ -64,6 +64,10 @@ class GetSampleText : Activity() {
             "pl" to "Cześć! Tak brzmi mój głos. Dziękuję za wysłuchanie.",
             "ko" to "안녕하세요! 제 목소리는 이렇습니다. 들어 주셔서 감사합니다.",
             "ja" to "こんにちは！私の声はこのように聞こえます。聞いてくれてありがとう。",
+            "bn" to "নমস্কার! আমার কণ্ঠস্বর এমন শোনায়। শোনার জন্য ধন্যবাদ।",
+            "sa" to "नमस्ते! मम स्वरः एवं श्रूयते। श्रवणाय धन्यवादः।",
+            "ml" to "നമസ്കാരം! എന്റെ ശബ്ദം ഇങ്ങനെയാണ്. കേട്ടതിന് നന്ദി.",
+            "be" to "Добры дзень! Так гучыць мой голас. Дзякуй, што слухаеце.",
             "lg" to "Gyebale ko! Lino lye ddoboozi lyange. Webale okuwuliriza.",
         )
     }

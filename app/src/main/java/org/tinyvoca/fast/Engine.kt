@@ -296,7 +296,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val front = (System.nanoTime() - t0) / 1_000_000
         val total = o.rate.coerceIn(0.25f, 6f) * if (vanya) 1.2f else 1f
         val (modelSpeed, stretch) = Speedup.split(o.speedMethod, total)
-        var pitch = ln(o.pitch.coerceIn(0.5f, 2f)) + if (vanya) -3 * SEMITONE else 0f
+        var pitch = ln(o.pitch.coerceIn(0.5f, 2f)) + if (vanya) -3 * SEMITONE else p.pitch
         pitch = pitch.coerceIn(-0.6f, 0.6f)
         var first = o.firstPiece
         val settings = App.of(context).settings.current
@@ -543,6 +543,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         try {
             feed["tokens"] = OnnxTensor.createTensor(env, LongBuffer.wrap(ids), longArrayOf(1, n))
             feed["stress"] = OnnxTensor.createTensor(env, LongBuffer.wrap(stress), longArrayOf(1, n))
+            feed["weight"] = longs(stress, 1, n)  // Sanskrit: the weight of the syllable in its place
             feed["voice"] = OnnxTensor.createTensor(env, LongBuffer.wrap(longArrayOf(voice.toLong())), longArrayOf(1))
             feed["speed"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(speed)), longArrayOf(1))
             if ("pitch_offset" in names && noise == null) {

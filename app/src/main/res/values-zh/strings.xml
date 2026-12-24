@@ -7,7 +7,7 @@
     <string name="back">返回</string>
     <string name="app_info">应用信息</string>
     <string name="version">版本：%1$s</string>
-    <string name="github_link">GitHub 上的 tiny-voca</string>
+    <string name="github_link">GitHub 上的 %1$s</string>
     <string name="about_text">tiny-voca 系列神经网络语音，直接在手机上合成。语音从 Hugging Face 和 GitHub 下载，各有各的许可证。</string>
     <plurals name="installed_count">
         <item quantity="other">已安装 %d 个语音</item>
@@ -41,7 +41,7 @@
     <string name="importing_text">正在读取 zip 文件…</string>
     <string name="imported_message">已安装%1$s（%2$s）</string>
     <string name="import_failed">无法导入语音：%1$s</string>
-    <string name="needs_webview">韩语和日语需要较新的 Android System WebView，请在 Google Play 中更新</string>
+    <string name="needs_webview">此语言需要较新的 Android System WebView，请在 Google Play 中更新</string>
     <string name="import_no_model">zip 文件中没有 model.onnx 和 model.json</string>
     <string name="import_unknown_language">应用无法处理此模型所用语言的文本</string>
     <string name="import_license">由您从 zip 文件导入</string>

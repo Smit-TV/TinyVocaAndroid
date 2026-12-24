@@ -287,7 +287,8 @@ object TextPrep {
         }
     }
 
-    private val SHORT_FORMS = ("mr mrs ms dr prof st no vs ул им стр рис тел кв тыс руб коп др пр см напр проф").split(' ').toSet()
+    private val SHORT_FORMS = ("mr mrs ms dr prof st no vs ул им стр рис тел кв тыс руб коп др пр см напр проф " +
+        "вул праспр просп зав пл корп вобл обл тэл стар гл гадз хв").split(' ').toSet()
 
     /** Is the stop at the end of `text` that of an initial or a short form ("А. С. Пушкин", "ул. Абая", "Dr. Smith")? */
     private fun endsShortForm(text: CharSequence): Boolean {

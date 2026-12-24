@@ -13,7 +13,8 @@ GH, RAW = "https://github.com/", "https://raw.githubusercontent.com/"  # files o
 # rev makes the app download it again); SAMPLES_COMMIT is the newest one, with the samples of all voices.
 CONVERTED, KAZAKH = "376ecb1f2274d9667c1acbd3b433e8fc8ed610ab", "b3dd6dd2f34221943cfa57710aa3ae01aa867a72"
 HD = "3177c15bbe50e329a3520f9e40bb7c0299edc080"
-SAMPLES_COMMIT = HD
+NEW = "7836691403e5d98ce7d1832122926ca0beebd7e7"  # Bengali, Sanskrit, Malayalam and Belarusian: their samples and the Belarusian dictionaries
+SAMPLES_COMMIT = NEW or HD
 # Emma and Phoebe are in a repository of their own, with their samples (at EXTRA_SAMPLES).
 EXTRA_SAMPLES = "3325eee4972b9fb94380a9f0b1db48c420885501"
 EXTRA_REPO, EXTRA = "Smit-TV/tinyvoca-extra-voices", "342b62469d5146540d574fd5a761fbec2b0dd999"
@@ -32,6 +33,7 @@ def extra(voice, language, name, speaker, trained_on, parts=False):
         frontend=language, files=own(EXTRA, voice, parts, EXTRA_REPO), voices=[[voice, speaker, "female", 0]])
 
 
+OWN_BE = RAW + f"Smit-TV/TinyVocaAndroid/{NEW}/voices/be-g2p/"
 PACKAGES = {
     # Arabic: the CATT diacritizer (shared by every Arabic model), then the models.
     "ar-diacritizer": dict(repo="Messam174/tiny-voca-arabic-TTS-saudi", hidden=True, language="ar", locale="ar-001",
@@ -161,6 +163,34 @@ PACKAGES = {
         name="Қазақша HD: Raya, Iseke", license="CC-BY-4.0 (recordings: ISSAI KazakhTTS)", frontend="kk", files=own(HD, "kk-hd", parts=True),
         gain=4.5,  # as kk-tinyvoca
         voices=[["kk-rayaHD", "Raya HD (әйел)", "female", 0], ["kk-isekeHD", "Iseke HD (ер)", "male", 1]]),
+    # Bengali, Sanskrit, Malayalam
+    "bn-swara": dict(repo="Xeven7/tiny-swara", rev="9432a340c46249c8acae4ff4b062d46b9cbd1991", language="bn", locale="bn-BD",
+        name="বাংলা: tiny-swara", license="Apache-2.0", frontend="fork:bn", gain=2.5,  # quieter than the other voices
+        files={"onnx/tiny-swara.onnx": "model.onnx", "config.json": "model.json"},
+        voices=[["bn-F", "বাংলা, নারী", "female", 0], ["bn-M", "বাংলা, পুরুষ", "male", 1]]),
+    "sa-alpa": dict(repo="77ethers/alpa", rev="10f84e71ab6bf40f00859e1fa763156a44541763", language="sa", locale="sa-IN",
+        name="संस्कृतम्: alpa 0.2", license="Apache-2.0", frontend="fork:sa",
+        files={"onnx/alpa-v0.2.onnx": "model.onnx", "onnx/alpa-v0.2.json": "model.json"},
+        voices=[["sa-F", "संस्कृतम्, स्त्री", "female", 0], ["sa-M", "संस्कृतम्, पुरुषः", "male", 1]]),
+    "ml-tui": dict(repo="Cyrax321/tui-voice-mini-ml", rev="9c2fee75373d81bbd62fbe2d683b1bad3c4415ea", language="ml", locale="ml-IN",
+        name="മലയാളം: tui-voice-mini-ml", license="Apache-2.0", frontend="fork:ml", pitch=0.15,  # as its author sets it
+        files={"onnx/tui-voice-mini-ml.onnx": "model.onnx", "config.json": "model.json"},
+        voices=[["ml-F", "മലയാളം, സ്ത്രീ", "female", 0]]),
+    # Belarusian: the dictionaries and the stress model (scripts/make_be.py), then the models of two licences
+    "be-g2p": dict(repo="archivartaunik/SmallBE_TTS_Advanced", rev=NEW, hidden=True, language="be", locale="be-BY",
+        name="Belarusian dictionaries (BelVoice, BelG2P)", license="LGPL-3.0 (BelVoice, BelG2P)",
+        files={OWN_BE + "stress.tvd": "stress.tvd", OWN_BE + "grammar.tvd": "grammar.tvd",
+               "https://huggingface.co/archivartaunik/SmallBE_TTS_Advanced/resolve/e65b048169db863f6814c28b06cbff73b7a9f3d8/models/stress-ml.onnx": "stress-ml.onnx"}),
+    "be-tinyvoca": dict(repo="archivartaunik/SmallBE_TTS", rev="79ef96a5919f73a6c1d09a74e556c3291735167c", requires=["be-g2p"], language="be", locale="be-BY",
+        name="Беларуская: SmallBE, 7 галасоў", license="MIT", frontend="fork:be", gain=1.5,
+        files={"tiny-voca-be-multi7.onnx": "model.onnx", "tiny-voca-be-multi7.json": "model.json"},
+        voices=[["be-zyhamont", "Беларуская, Зыгамонт", "male", 0], ["be-melez", "Беларуская, Мележ", "male", 1], ["be-belkorpus", "Беларуская, Белкорпус", "female", 2],
+                ["be-voice4", "Беларуская, голас 4", "male", 3], ["be-voice3", "Беларуская, голас 3", "male", 4], ["be-voice5", "Беларуская, голас 5", "male", 5],
+                ["be-knihi", "Беларуская, Кнігі", "male", 6]]),
+    "be-advanced": dict(repo="archivartaunik/SmallBE_TTS_Advanced", rev="e65b048169db863f6814c28b06cbff73b7a9f3d8", requires=["be-g2p"], language="be", locale="be-BY",
+        name="Беларуская: SmallBE Advanced", license="CC-BY-NC-4.0 (archivartaunik). Not for commercial use.", frontend="fork:be",
+        files={"tiny-voca-be-vocoder.onnx": "model.onnx", "tiny-voca-be-vocoder.json": "model.json"},
+        voices=[["be-female1", "Беларуская Advanced, жаночы", "female", 1], ["be-male1", "Беларуская Advanced, мужчынскі", "male", 0]]),
     "en-kokoro-hd": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=HD, language="en", locale="en-US", requires=["en-phonemizer"],
         name="English HD: Jessica, Adam", license="Apache-2.0", frontend="en", files=own(HD, "en-kokoro-hd", parts=True),
         voices=[["en-jessicaHD", "English Jessica HD (female)", "female", 0], ["en-adamHD", "English Adam HD (male)", "male", 1]]),

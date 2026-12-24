@@ -12,11 +12,15 @@ CLDR = "https://raw.githubusercontent.com/unicode-org/cldr-json/48.0.0/cldr-json
 OWN = {  # marks CLDR does not name
     "zh": "。 句号|， 逗号|、 顿号|！ 感叹号|？ 问号|； 分号|： 冒号|「 左引号|」 右引号|《 左书名号|》 右书名号|（ 左括号|） 右括号",
     "ja": "。 くてん|、 とうてん|！ びっくりマーク|？ はてなマーク|「 かぎかっこ|」 かぎかっことじる|『 にじゅうかぎかっこ|』 にじゅうかぎかっことじる|・ なかぐろ|（ かっこ|） かっことじる|： コロン",
-    "hi": "। पूर्ण विराम|॥ दोहरा दंड", "ur": "۔ ختمہ",
+    "hi": "। पूर्ण विराम|॥ दोहरा दंड", "ur": "۔ ختمہ", "bn": "। দাঁড়ি|॥ দুই দাঁড়ি", "sa": "। दण्डः|॥ द्विदण्डः",
 }
 
 # also without a name in CLDR: the quote, the opening bracket and the number sign
 BASIC = {
+    "be": ("двукоссе", "пачатковая дужка", "нумар"),
+    "bn": ("উদ্ধৃতি চিহ্ন", "প্রথম বন্ধনী শুরু", "নম্বর"),
+    "ml": ("ഉദ്ധരണ ചിഹ്നം", "ബ്രാക്കറ്റ് ആരംഭം", "നമ്പർ"),
+    "sa": ("उद्धरणचिह्नम्", "कोष्ठकारम्भः", "सङ्ख्या"),
     "de": ("Anführungszeichen", "öffnende runde Klammer", "Nummer"),
     "el": ("εισαγωγικά", "αριστερή παρένθεση", "αριθμός"),
     "fa": ("علامت نقل قول", "پرانتز باز", "شماره"),
@@ -36,11 +40,16 @@ BASIC = {
     "zh": ("引号", "左括号", "编号"),
 }
 
+NEAREST = {"sa": "hi"}  # CLDR names a few signs only in Sanskrit: the others in Hindi, which its voice can read
+
 def fetch(path):
     with urllib.request.urlopen(CLDR + path, timeout=60) as r:
         return json.load(r)
 
 def names(lang):
+    return {**(cldr(NEAREST[lang]) if lang in NEAREST else {}), **cldr(lang)}
+
+def cldr(lang):
     whole = fetch(f"cldr-annotations-full/annotations/{lang}/annotations.json")["annotations"]["annotations"]
     derived = fetch(f"cldr-annotations-derived-full/annotationsDerived/{lang}/annotations.json")["annotationsDerived"]["annotations"]
     return {k.replace("\ufe0f", ""): v["tts"][0] for table in (derived, whole) for k, v in table.items() if v.get("tts")}

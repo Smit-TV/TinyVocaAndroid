@@ -7,7 +7,7 @@
     <string name="back">חזרה</string>
     <string name="app_info">פרטי האפליקציה</string>
     <string name="version">גרסה: %1$s</string>
-    <string name="github_link">tiny-voca ב-GitHub</string>
+    <string name="github_link">%1$s ב-GitHub</string>
     <string name="about_text">קולות נוירוניים ממשפחת tiny-voca, הדיבור נוצר בטלפון עצמו. הקולות יורדים מ-Hugging Face ומ-GitHub; לכל אחד רישיון משלו.</string>
     <plurals name="installed_count">
         <item quantity="one">קול אחד מותקן</item>
@@ -45,7 +45,7 @@
     <string name="importing_text">קובץ ה-zip נקרא…</string>
     <string name="imported_message">%1$s הותקן (%2$s)</string>
     <string name="import_failed">לא ניתן לייבא את הקול: %1$s</string>
-    <string name="needs_webview">קוריאנית ויפנית דורשות גרסה חדשה יותר של Android System WebView; יש לעדכן אותה ב-Google Play</string>
+    <string name="needs_webview">שפה זו דורשת גרסה חדשה יותר של Android System WebView; יש לעדכן אותה ב-Google Play</string>
     <string name="import_no_model">בקובץ ה-zip אין model.onnx ו-model.json</string>
     <string name="import_unknown_language">האפליקציה אינה יכולה לעבד טקסט בשפה של המודל הזה</string>
     <string name="import_license">יובא על ידך מקובץ zip</string>

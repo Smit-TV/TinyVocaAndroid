@@ -1,5 +1,5 @@
 {
- "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/samples/",
+ "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/7836691403e5d98ce7d1832122926ca0beebd7e7/samples/",
  "elsewhere": {
   "en-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
   "ru-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/3325eee4972b9fb94380a9f0b1db48c420885501/samples/",
@@ -130,6 +130,20 @@
   "en-phoebe-hd3": "e8c20507b3e3c11250f577f2091d0cbc557ce7905256cea43c3f7ab09008da47",
   "en-phoebe-hd2": "8fa153254725541c9c7d656bb9db191a55f0f1b4a262991592b29184e635b34e",
   "en-phoebe-hd1": "71800421e58c67dbe030c48eebea648eed72239ee407a9af85385114c922e518",
-  "en-phoebe": "24b592ec0fd60f9cb4954150ac173bfc362e6a269f2ddf13c3469bc769ea54a4"
+  "en-phoebe": "24b592ec0fd60f9cb4954150ac173bfc362e6a269f2ddf13c3469bc769ea54a4",
+  "bn-F": "183d53cb26d909e73ce6de74e790775a9345b04fd149f43da9e489f28459e9db",
+  "bn-M": "fdef6501119144ce89b981073d6118b5c7585f1566bd3b9dfd6c27e6f18766cd",
+  "sa-F": "6c10fc65f6bc3c9adc2c4acfb9960dcd8cbc7c67d1a0f81903f416df83ac9c39",
+  "sa-M": "22183d4aaeb09c6b1d1d9a82d6efe03242763f6927f24a496bf1d6acbdfc16d8",
+  "ml-F": "c3f6e80c74e5574505009f390f6348879b8258a865a90da0f84a113fa6750e2c",
+  "be-zyhamont": "84e4652867c393217457a39047eead342614908ff25eb0e35e9a54f2c5a7f0fb",
+  "be-melez": "4026420b72d36f48343567236730e6661f38e400b9701a97fee9ab41c30ec800",
+  "be-belkorpus": "ea273341642ab10f62ca06ff571462eabba09b87e4ae94095fc97574189d4cf1",
+  "be-voice4": "7740665be0291ffc72680719052c95c611e26a1bb5c6c2338441fc412b35c584",
+  "be-voice3": "e04af31bfad6e739513f23e427ea09e7044531141f675991f7f353504879a520",
+  "be-voice5": "e2b36796a4537c9da81e0c4ec66464694fa055adbff2fd92055df62a9a2ec191",
+  "be-knihi": "89d2564ad08360826bc0455c96799dd72d5caddd84fe511168b0cad531c21841",
+  "be-female1": "aae57432e81a2185640de76b9e328a79d43b6baf648a4a1a98bfe66b406efc85",
+  "be-male1": "7fd4b8e23f1082df19bb610bf7d1ce629b40ce7355c963124e8d9863af0289f6"
  }
 }

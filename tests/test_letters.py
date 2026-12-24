@@ -1,4 +1,4 @@
-"""Letters of the Arabic alphabet are said by name when they stand alone, as when one types.
+"""Letters are said by name when they stand alone, as when one types.
 
     TVF_ESPEAK_LIB=/path/to/libespeak-ng.so python3 tests/test_letters.py VOICES
 
@@ -11,7 +11,11 @@ import onnxruntime  # noqa: F401  the real one, before the Android stand-in in p
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app/src/main/python"))
-from tvf import api, arabic  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+from tvf import api, arabic, js  # noqa: E402
+import js_in_node  # noqa: E402
+
+js.run = js_in_node.run
 
 VOICES = Path(sys.argv.pop(1))
 LETTERS = [chr(c) for c in [*range(0x621, 0x63B), *range(0x641, 0x64B)]]
@@ -46,6 +50,21 @@ class Letters(unittest.TestCase):
                 for letter in [*LETTERS, *more]:
                     ids = self.read(package, language, letter)[0][0]
                     self.assertGreaterEqual(len(ids), 3 if letter == "آ" else 4, letter)  # Persian: "â"
+
+    def test_letters_and_vowel_signs(self):
+        """A letter or a vowel sign alone is heard, and two of them are not heard alike (but for letters that people say alike too)."""
+        for language, package, letters in (("bn", "bn-swara", "অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহািীুূৃেৈোৌ্ংঃঁ"),
+                                           ("sa", "sa-alpa", "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहािीुूृेैोौ्ंःँ"),
+                                           ("ml", "ml-tui", "അആഇഈഉഊഋഎഏഐഒഓഔകഖഗഘങചഛജഝഞടഠഡഢണതഥദധനപഫബഭമയരലവശഷസഹളഴറാിീുൂൃെേൈൊോൌ്ംഃൺൻർൽൾ"),
+                                           ("be", "be-tinyvoca", "абвгдеёжзійклмнопрстуўфхцчшыьэюя’")):
+            with self.subTest(language):
+                heard = {}
+                for letter in letters:
+                    said = self.read(package, language, letter)
+                    self.assertGreaterEqual(sum(len(u[0]) for u in said), 3, letter)
+                    heard.setdefault(str(said), []).append(letter)
+                print(language, "alike:", [v for v in heard.values() if len(v) > 1])
+                self.assertGreater(len(heard), 0.8 * len(letters))
 
 
 if __name__ == "__main__":

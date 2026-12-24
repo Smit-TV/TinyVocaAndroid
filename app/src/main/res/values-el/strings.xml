@@ -7,7 +7,7 @@
     <string name="back">Πίσω</string>
     <string name="app_info">Πληροφορίες εφαρμογής</string>
     <string name="version">Έκδοση: %1$s</string>
-    <string name="github_link">tiny-voca στο GitHub</string>
+    <string name="github_link">%1$s στο GitHub</string>
     <string name="about_text">Νευρωνικές φωνές της οικογένειας tiny-voca, με ομιλία που δημιουργείται στο ίδιο το τηλέφωνο. Οι φωνές λαμβάνονται από το Hugging Face και το GitHub· η καθεμία έχει τη δική της άδεια.</string>
     <plurals name="installed_count">
         <item quantity="one">%d εγκατεστημένη φωνή</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Ανάγνωση του αρχείου zip…</string>
     <string name="imported_message">Εγκαταστάθηκε: %1$s (%2$s)</string>
     <string name="import_failed">Δεν ήταν δυνατή η εισαγωγή της φωνής: %1$s</string>
-    <string name="needs_webview">Τα κορεατικά και τα ιαπωνικά χρειάζονται νεότερο Android System WebView· ενημερώστε το στο Google Play</string>
+    <string name="needs_webview">Αυτή η γλώσσα χρειάζεται νεότερο Android System WebView· ενημερώστε το στο Google Play</string>
     <string name="import_no_model">το αρχείο zip δεν περιέχει model.onnx και model.json</string>
     <string name="import_unknown_language">η εφαρμογή δεν μπορεί να επεξεργαστεί κείμενο στη γλώσσα αυτού του μοντέλου</string>
     <string name="import_license">Εισήχθη από εσάς από αρχείο zip</string>

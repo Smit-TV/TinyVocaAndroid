@@ -7,7 +7,7 @@
     <string name="back">Артқа</string>
     <string name="app_info">Қолданба туралы ақпарат</string>
     <string name="version">Нұсқасы: %1$s</string>
-    <string name="github_link">GitHub-тағы tiny-voca</string>
+    <string name="github_link">GitHub-тағы %1$s</string>
     <string name="about_text">tiny-voca тобының нейрондық дауыстары, сөйлеу телефонның өзінде жасалады. Дауыстар Hugging Face пен GitHub-тан жүктеледі; әрқайсысының өз лицензиясы бар.</string>
     <plurals name="installed_count">
         <item quantity="one">%d дауыс орнатылған</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Zip файлы оқылуда…</string>
     <string name="imported_message">%1$s орнатылды (%2$s)</string>
     <string name="import_failed">Дауысты импорттау мүмкін болмады: %1$s</string>
-    <string name="needs_webview">Корей және жапон тілдеріне Android System WebView жаңарақ нұсқасы керек; оны Google Play-де жаңартыңыз</string>
+    <string name="needs_webview">Бұл тілге Android System WebView жаңарақ нұсқасы керек; оны Google Play-де жаңартыңыз</string>
     <string name="import_no_model">zip файлында model.onnx және model.json жоқ</string>
     <string name="import_unknown_language">қолданба бұл модельдің тіліндегі мәтінді өңдей алмайды</string>
     <string name="import_license">Сіз zip файлынан импорттаған</string>

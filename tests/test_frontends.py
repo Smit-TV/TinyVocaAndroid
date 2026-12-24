@@ -2,10 +2,10 @@
 
     TVF_ESPEAK_LIB=/path/to/libespeak-ng.so python3 tests/test_frontends.py VOICES [package ...]
 
-VOICES holds the unpacked voice packages (<id>/model.json, and en-phonemizer, ar-diacritizer, he-g2p, fa-g2p);
+VOICES holds the unpacked voice packages (<id>/model.json, and en-phonemizer, ar-diacritizer, he-g2p, fa-g2p, be-g2p);
 a package that is not there is reported as skipped. Needs Python 3.14 with numpy (and onnxruntime for Arabic,
-Hebrew and Persian). Korean and Japanese run in Android's JavaScript sandbox and are tested on the phone
-(NothingSkippedTest). The texts are the app's own, in all its languages, and the hard cases below."""
+Hebrew, Persian and Belarusian, and for Belarusian Node.js and bwrap: scripts/js_in_node.py). Korean and Japanese run in
+Android's JavaScript sandbox and are tested on the phone (NothingSkippedTest). The texts are the app's own, in all its languages, and the hard cases below."""
 import json
 import os
 import re
@@ -27,10 +27,15 @@ résumé naïve façade Zürich Łódź Dvořák|Pneumonoultramicroscopicsilicov
 әңгіме қазақ өңір ұлы їжак єднання љубав|аааааа ооочень приветттт хахахахаха|хм, тсс, брр, пф, вс, пн""",
     "kk": """Қазақстан Республикасы, Алматы қ., Абай даңғылы, 5-үй|WhatsApp пен Telegram жаңартылды|ҚР, АҚШ, ҰҚК, БҰҰ
 сағат 10:30, 50%, 3-ші|әңгіме өңір үһ хат-хабар|объект съезд щётка|файл user_name дайын""",
+    "be": """г. Мінск, вул. Лясная, д. 5, кв. 12|у 1999 г., 21 кг, 3 км, 100 км/г, 25 °C, 50 %, $100|СССР, ЗША, БДУ, ВКЛ|хм, тсс, брр
+сям’я, аб'ява, пад’езд, дзьмухавец, джынсы, шчыры|1 234 567 і 3,5|сустрэча а 15:04, 2-3 разы|файл user_name гатовы|щётка съезд ї қ""",
+    "bn": """ডঃ রহমান ৫ কেজি আম কিনলেন, দাম ১,২৫০ টাকা|১৫:০৪ মিনিটে, 50% ছাড়, $100|ক্ষমা, জ্ঞান, উজ্জ্বল, ব্রাহ্মণ, হঠাৎ, চাঁদ, দুঃখ|WhatsApp আপডেট""",
+    "sa": """धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।|तत् त्वम् असि॥ १२॥|15:04, 50%, 1234567890, 12.5, -5|क्ष्मा ज्ञानम् श्रीः ॐ सोऽहम् वाक्|क + ख = ग""",
+    "ml": """ശ്രീ. രാജു 5 കിലോ മാങ്ങ വാങ്ങി, വില 1,250 രൂപ|15:04, 50%, -5|ക്ഷമ, ജ്ഞാനം, ഹൃദയം, അവൻ, അവൾ, കണ്ണ്, ഋതു, ദുഃഖം|WhatsApp അപ്ഡേറ്റ്""",
 }
 # Alphabets these front ends do not read; the app writes such words in the voice's own (Transliteration.kt), and
 # api.unread has to name them.
-LATIN_IS_FOREIGN = {"ar", "fa", "he", "hi", "ur"}
+LATIN_IS_FOREIGN = {"ar", "fa", "he", "hi", "ur", "sa", "be"}
 
 
 def texts(language):
@@ -59,8 +64,10 @@ class FrontEnds(unittest.TestCase):
             sys.modules["onnxruntime"] = onnxruntime
         except ImportError:
             pass
-        sys.path.insert(0, str(ROOT / "app/src/main/python"))
-        from tvf import api
+        sys.path[:0] = [str(ROOT / "app/src/main/python"), str(ROOT / "scripts")]
+        from tvf import api, js
+        import js_in_node
+        js.run = js_in_node.run
         cls.api = api
         api.set_dictionary(str(cls.voices / "en-phonemizer/phonemizer"))
 
@@ -84,7 +91,7 @@ class FrontEnds(unittest.TestCase):
                 print(f"{pid}: stopped after {self.seconds} s")
                 break
             parts = [w for w in text.split() if any(c.isalnum() for c in w)]
-            foreign = [w for w in parts if language not in ("ru", "kk") and any(0x400 <= ord(c) < 0x530 for c in w)
+            foreign = [w for w in parts if language not in ("ru", "kk", "be") and any(0x400 <= ord(c) < 0x530 for c in w)
                        or language in LATIN_IS_FOREIGN and any(ord(c) < 0x250 and c.isalpha() for c in w)]
             unread = set(self.api.unread(kind, config, foreign, language)) if foreign else set()
             for i, word in enumerate(parts):
@@ -96,7 +103,7 @@ class FrontEnds(unittest.TestCase):
             # the sentence has the sounds of its words, not only of some of them
             known = " ".join(w for w in parts if w not in unread)
             if known and self.sounds(kind, config, language, known) < 0.5 * sum(
-                    max(1, len(re.sub(r"\W|\d", "", w))) * (0.3 if language in ("ar", "fa", "he", "ur", "zh", "hi", "gu", "te", "si") else 0.6) for w in known.split()):
+                    max(1, len(re.sub(r"\W|\d", "", w))) * (0.3 if language in ("ar", "fa", "he", "ur", "zh", "hi", "gu", "te", "si", "bn", "sa", "ml") else 0.6) for w in known.split()):
                 lost[known] = "too few sounds"
         print(f"{pid}: {words} words, {len(lost)} lost", flush=True)
         self.assertEqual({}, lost)
@@ -277,6 +284,24 @@ class FrontEnds(unittest.TestCase):
         frontend = self.api._frontend("ru", None)
         for text in ("хмм, понятно.", "тсс.", "брр.", "к нам с ним.", "грррр."):  # sounds and prepositions stay
             self.assertEqual([text], frontend.sentences(text))
+
+    def test_belarusian(self):
+        """The dictionary has the stress, short forms are read in full and with the right ending, and the stop in one ends no sentence."""
+        config = self.voices / "be-tinyvoca/model.json"
+        if self.only and "be-tinyvoca" not in self.only or not config.exists():
+            return
+        def said(text):
+            return self.api.encode("fork:be", str(config), text, "be", False)
+        for text, read in (("21 кг", "дваццаць адзін кілаграм"), ("3 кг", "тры кілаграмы"), ("5 кг", "пяць кілаграмаў"), ("50%", "пяцьдзясят працэнтаў"),
+                           ("і г.д.", "і гэтак далей"), ("вул. Лясная, д. 5", "вуліца Лясная, дом пяць"), ("БДУ", "бэ дэ у"), ("15:04", "пятнаццаць нуль чатыры")):
+            self.assertEqual(said(read), said(text), text)
+        self.assertEqual(1, len(said("г. Мінск, вул. Лясная, д. 5")))
+        symbols = self.api._symbols(json.loads(config.read_text(encoding="utf-8")))
+        for word, vowel in (("вада", 2), ("мова", 1), ("беларуская", 3)):
+            ids, stress = said(word)[0]
+            place = [i for i, s in enumerate(stress) if s]
+            self.assertEqual(1, len(place), word)
+            self.assertEqual(vowel, sum(1 for i in ids[:place[0] + 1] if symbols[i] in ("a", "ɔ", "ɛ", "i", "u", "ɨ", "ɐ")), word)
 
     def test_digits_of_other_scripts(self):
         """Most front ends leave them out."""

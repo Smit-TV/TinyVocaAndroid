@@ -2,13 +2,13 @@
 (python/tvf/api.py) and the model, shaped like the add-on's engine (trim, fade, 120 ms between
 sentences). Usage: make_samples2.py catalog.json out_dir sentences.json [package ...]
 Needs a Python with onnxruntime and numpy; eSpeak from TVF_ESPEAK_LIB/TVF_ESPEAK_DATA."""
-import json, os, subprocess, sys, wave
+import json, os, sys, wave
 from pathlib import Path
 import numpy as np
 import onnxruntime as ort  # the real one, before python/ (which has the Android stand-in) is on the path
 
 ROOT = Path(__file__).parents[1]
-VOICES = ROOT / "build/voices"
+VOICES = Path(os.environ.get("TVF_VOICES", ROOT / "build/voices"))
 LIB = Path.home() / ".config/linda/addons/tinyVocaFast/lib"
 os.environ.setdefault("TVF_ESPEAK_LIB", str(ROOT / "native/build-host/src/libespeak-ng/libespeak-ng.so"))
 os.environ.setdefault("TVF_ESPEAK_DATA", str(LIB / "espeakng_loader/espeak-ng-data"))
@@ -16,16 +16,8 @@ sys.path.insert(0, str(ROOT / "app/src/main/python"))
 sys.modules["onnxruntime"] = ort
 from tvf import api, js  # noqa: E402
 
-def run_js(language, text):
-    """Korean and Japanese: what JsFrontEnd.kt does, with Node.js in a box without network or the home folder."""
-    script = """delete globalThis.module; const fs = require("fs"), vm = require("vm"), [l, t] = process.argv.slice(1);
-        for (const f of [l + "/normalize.js", l + "/g2p.js", "tvf.js"]) vm.runInThisContext(fs.readFileSync("/js/" + f, "utf8"));
-        process.stdout.write(tvfRead(l, t));"""
-    box = ["bwrap", "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib", "/lib64", "--symlink", "usr/bin", "/bin",
-           "--dev", "/dev", "--proc", "/proc", "--ro-bind", str(ROOT / "app/src/main/assets/js"), "/js", "--unshare-all", "--clearenv", "--chdir", "/"]
-    return subprocess.run([*box, "/usr/bin/node", "-e", script, language, text], check=True, capture_output=True, text=True).stdout
-
-js.run = run_js
+import js_in_node  # noqa: E402  (beside this file)
+js.run = js_in_node.run
 STRESS = {1: (1.15, 1, 1, 1.5, .3), 2: (.75, .45, .5, -.8, -.3), 3: (.65, .35, .35, -.8, -.6), 5: (.8, 1, 1, -.8, -.3)}  # as in Engine.kt
 def stress_row(packed):
     level, place = packed >> 8, packed >> 4 & 15
@@ -62,8 +54,8 @@ for pid, p in catalog.items():
         pieces = []
         for k, (ids, stress) in enumerate(api.encode(p["frontend"], str(cfg) if cfg.exists() else None, sentences[p["language"]], p["language"], whole=False)):
             n = len(ids); one = lambda v: np.array([v], np.float32)
-            feed = {"tokens": np.array([ids], np.int64), "stress": np.array([stress], np.int64), "voice": np.array([index], np.int64),
-                    "speed": one(speed), "pitch_shift": one(0.0), "pitch_range": one(1.0)}
+            feed = {"tokens": np.array([ids], np.int64), "stress": np.array([stress], np.int64), "weight": np.array([stress], np.int64), "voice": np.array([index], np.int64),
+                    "speed": one(speed), "pitch_shift": one(p.get("pitch", 0.0)), "pitch_range": one(1.0)}
             feed["style"] = np.zeros(1, np.int64)
             if "voice_boost" in names:
                 noise = np.random.default_rng(k).standard_normal((1, 256 * min(3000, 16 * n + 64)), dtype=np.float32)

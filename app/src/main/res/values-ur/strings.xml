@@ -7,7 +7,7 @@
     <string name="back">واپس</string>
     <string name="app_info">ایپ کی معلومات</string>
     <string name="version">ورژن: %1$s</string>
-    <string name="github_link">GitHub پر tiny-voca</string>
+    <string name="github_link">GitHub پر %1$s</string>
     <string name="about_text">tiny-voca خاندان کی نیورل آوازیں، جن کی گفتگو خود فون پر بنتی ہے۔ آوازیں Hugging Face اور GitHub سے ڈاؤن لوڈ ہوتی ہیں؛ ہر ایک کا اپنا لائسنس ہے۔</string>
     <plurals name="installed_count">
         <item quantity="one">%d آواز انسٹال ہے</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">zip فائل پڑھی جا رہی ہے…</string>
     <string name="imported_message">%1$s انسٹال ہو گئی (%2$s)</string>
     <string name="import_failed">آواز درآمد نہیں ہو سکی: %1$s</string>
-    <string name="needs_webview">کوریائی اور جاپانی کے لیے Android System WebView کا نیا ورژن درکار ہے؛ اسے Google Play میں اپ ڈیٹ کریں</string>
+    <string name="needs_webview">اس زبان کے لیے Android System WebView کا نیا ورژن درکار ہے؛ اسے Google Play میں اپ ڈیٹ کریں</string>
     <string name="import_no_model">zip فائل میں model.onnx اور model.json نہیں ہیں</string>
     <string name="import_unknown_language">ایپ اس ماڈل کی زبان کا متن نہیں سمجھ سکتی</string>
     <string name="import_license">آپ نے zip فائل سے درآمد کی</string>

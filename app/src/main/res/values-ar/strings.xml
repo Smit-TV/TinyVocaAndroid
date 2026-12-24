@@ -7,7 +7,7 @@
     <string name="back">رجوع</string>
     <string name="app_info">معلومات التطبيق</string>
     <string name="version">الإصدار: %1$s</string>
-    <string name="github_link">tiny-voca على GitHub</string>
+    <string name="github_link">%1$s على GitHub</string>
     <string name="about_text">أصوات عصبية من عائلة tiny-voca تُنتج على الهاتف نفسه. تُنزَّل الأصوات من Hugging Face وGitHub، ولكل منها رخصته الخاصة.</string>
     <plurals name="installed_count">
         <item quantity="zero">لا أصوات مثبتة</item>
@@ -51,7 +51,7 @@
     <string name="importing_text">جارٍ قراءة ملف zip…</string>
     <string name="imported_message">تم تثبيت %1$s (%2$s)</string>
     <string name="import_failed">تعذر استيراد الصوت: %1$s</string>
-    <string name="needs_webview">تحتاج الكورية واليابانية إلى إصدار أحدث من Android System WebView؛ حدّثه من Google Play</string>
+    <string name="needs_webview">تحتاج هذه اللغة إلى إصدار أحدث من Android System WebView؛ حدّثه من Google Play</string>
     <string name="import_no_model">لا يحتوي ملف zip على model.onnx وmodel.json</string>
     <string name="import_unknown_language">لا يستطيع التطبيق معالجة نص بلغة هذا النموذج</string>
     <string name="import_license">استوردته أنت من ملف zip</string>

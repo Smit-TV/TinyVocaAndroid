@@ -7,7 +7,7 @@
     <string name="back">वापस</string>
     <string name="app_info">ऐप की जानकारी</string>
     <string name="version">वर्शन: %1$s</string>
-    <string name="github_link">GitHub पर tiny-voca</string>
+    <string name="github_link">GitHub पर %1$s</string>
     <string name="about_text">tiny-voca परिवार की न्यूरल आवाज़ें, जिनकी बोली फ़ोन पर ही बनती है। आवाज़ें Hugging Face और GitHub से डाउनलोड होती हैं; हर एक का अपना लाइसेंस है।</string>
     <plurals name="installed_count">
         <item quantity="one">%d आवाज़ इंस्टॉल है</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">zip फ़ाइल पढ़ी जा रही है…</string>
     <string name="imported_message">%1$s इंस्टॉल हो गई (%2$s)</string>
     <string name="import_failed">आवाज़ इंपोर्ट नहीं हो सकी: %1$s</string>
-    <string name="needs_webview">कोरियाई और जापानी के लिए नया Android System WebView चाहिए; इसे Google Play में अपडेट करें</string>
+    <string name="needs_webview">इस भाषा के लिए नया Android System WebView चाहिए; इसे Google Play में अपडेट करें</string>
     <string name="import_no_model">zip फ़ाइल में model.onnx और model.json नहीं हैं</string>
     <string name="import_unknown_language">ऐप इस मॉडल की भाषा का टेक्स्ट नहीं समझ सकता</string>
     <string name="import_license">आपने zip फ़ाइल से इंपोर्ट की</string>

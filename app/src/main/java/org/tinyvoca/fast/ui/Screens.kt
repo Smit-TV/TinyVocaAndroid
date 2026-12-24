@@ -1021,16 +1021,18 @@ private fun AboutScreen(model: MainViewModel) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() })
             Text(stringResource(R.string.version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge)
-            val url = "https://github.com/n4ze3m/tiny-voca"
-            Text(
-                buildAnnotatedString {
-                    withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary,
-                        textDecoration = TextDecoration.Underline)))) {
-                        append(stringResource(R.string.github_link))
-                    }
-                },
-                style = MaterialTheme.typography.bodyLarge,
-            )
+            for ((name, url) in listOf(stringResource(R.string.app_name) to "https://github.com/Smit-TV/TinyVocaAndroid",
+                "tiny-voca" to "https://github.com/n4ze3m/tiny-voca")) {
+                Text(
+                    buildAnnotatedString {
+                        withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary,
+                            textDecoration = TextDecoration.Underline)))) {
+                            append(stringResource(R.string.github_link, name))
+                        }
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
             Text(stringResource(R.string.about_text), style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

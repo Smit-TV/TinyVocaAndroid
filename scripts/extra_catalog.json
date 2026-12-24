@@ -1147,6 +1147,20 @@
   "name": "Қазақша: tiny-voca-kk (F, M)",
   "license": "CC-BY-4.0 (recordings: ISSAI KazakhTTS)",
   "frontend": "kk",
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/b3dd6dd2f34221943cfa57710aa3ae01aa867a72/voices/kk-tinyvoca/model.onnx",
+    "dest": "model.onnx",
+    "size": 21398935,
+    "sha256": "70c22dc4b11ba60460f82226b53a41ecf4089bbbb8a3f334ae91b0a027761193"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/b3dd6dd2f34221943cfa57710aa3ae01aa867a72/voices/kk-tinyvoca/model.json",
+    "dest": "model.json",
+    "size": 792,
+    "sha256": "29e840e2992b0693e6734693bc200da02e8f3db7040431b4f29f951bfe7115e7"
+   }
+  ],
   "gain": 4.5,
   "voices": [
    [
@@ -1162,20 +1176,6 @@
     1
    ]
   ],
-  "files": [
-   {
-    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/b3dd6dd2f34221943cfa57710aa3ae01aa867a72/voices/kk-tinyvoca/model.onnx",
-    "dest": "model.onnx",
-    "size": 21398935,
-    "sha256": "70c22dc4b11ba60460f82226b53a41ecf4089bbbb8a3f334ae91b0a027761193"
-   },
-   {
-    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/b3dd6dd2f34221943cfa57710aa3ae01aa867a72/voices/kk-tinyvoca/model.json",
-    "dest": "model.json",
-    "size": 792,
-    "sha256": "29e840e2992b0693e6734693bc200da02e8f3db7040431b4f29f951bfe7115e7"
-   }
-  ],
   "size": 21399727
  },
  "kk-hd": {
@@ -1186,21 +1186,6 @@
   "name": "Қазақша HD: Raya, Iseke",
   "license": "CC-BY-4.0 (recordings: ISSAI KazakhTTS)",
   "frontend": "kk",
-  "gain": 4.5,
-  "voices": [
-   [
-    "kk-rayaHD",
-    "Raya HD (әйел)",
-    "female",
-    0
-   ],
-   [
-    "kk-isekeHD",
-    "Iseke HD (ер)",
-    "male",
-    1
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/kk-hd/model.onnx",
@@ -1221,7 +1206,275 @@
     "sha256": "f09c4c9f66c8c1914eefba891054edde60a78b9a3357a3c771be36fdfef83a75"
    }
   ],
+  "gain": 4.5,
+  "voices": [
+   [
+    "kk-rayaHD",
+    "Raya HD (әйел)",
+    "female",
+    0
+   ],
+   [
+    "kk-isekeHD",
+    "Iseke HD (ер)",
+    "male",
+    1
+   ]
+  ],
   "size": 38113094
+ },
+ "bn-swara": {
+  "repo": "Xeven7/tiny-swara",
+  "rev": "9432a340c46249c8acae4ff4b062d46b9cbd1991",
+  "language": "bn",
+  "locale": "bn-BD",
+  "name": "বাংলা: tiny-swara",
+  "license": "Apache-2.0",
+  "frontend": "fork:bn",
+  "gain": 2.5,
+  "files": [
+   {
+    "src": "onnx/tiny-swara.onnx",
+    "dest": "model.onnx",
+    "size": 21387142,
+    "sha256": "cef829cff4b6cb38554e32d8f96b9b51f96a4c0e9cb2e406b53ac79d5923d630"
+   },
+   {
+    "src": "config.json",
+    "dest": "model.json",
+    "size": 1756,
+    "sha256": "874e6125e316306b8d6cd45ad2829bbdb1f2f0db16159b0f93f3881353bd1835"
+   }
+  ],
+  "voices": [
+   [
+    "bn-F",
+    "বাংলা, নারী",
+    "female",
+    0
+   ],
+   [
+    "bn-M",
+    "বাংলা, পুরুষ",
+    "male",
+    1
+   ]
+  ],
+  "size": 21388898
+ },
+ "sa-alpa": {
+  "repo": "77ethers/alpa",
+  "rev": "10f84e71ab6bf40f00859e1fa763156a44541763",
+  "language": "sa",
+  "locale": "sa-IN",
+  "name": "संस्कृतम्: alpa 0.2",
+  "license": "Apache-2.0",
+  "frontend": "fork:sa",
+  "files": [
+   {
+    "src": "onnx/alpa-v0.2.onnx",
+    "dest": "model.onnx",
+    "size": 22550089,
+    "sha256": "a4602849514fb0a08553b8728b6ca0e8595124c774d2355cd9568b261af69046"
+   },
+   {
+    "src": "onnx/alpa-v0.2.json",
+    "dest": "model.json",
+    "size": 1391,
+    "sha256": "1bff70e5e03c6d6c5ec0df0bf9ca8dfb298cf6dfb27d8ffa2bfc04f3e3fb2c9f"
+   }
+  ],
+  "voices": [
+   [
+    "sa-F",
+    "संस्कृतम्, स्त्री",
+    "female",
+    0
+   ],
+   [
+    "sa-M",
+    "संस्कृतम्, पुरुषः",
+    "male",
+    1
+   ]
+  ],
+  "size": 22551480
+ },
+ "ml-tui": {
+  "repo": "Cyrax321/tui-voice-mini-ml",
+  "rev": "9c2fee75373d81bbd62fbe2d683b1bad3c4415ea",
+  "language": "ml",
+  "locale": "ml-IN",
+  "name": "മലയാളം: tui-voice-mini-ml",
+  "license": "Apache-2.0",
+  "frontend": "fork:ml",
+  "pitch": 0.15,
+  "files": [
+   {
+    "src": "onnx/tui-voice-mini-ml.onnx",
+    "dest": "model.onnx",
+    "size": 21386372,
+    "sha256": "3fddc5a894eb1dd501921c6342cbbf350d56bbd08a55bf9e2a5a7ac614f355b5"
+   },
+   {
+    "src": "config.json",
+    "dest": "model.json",
+    "size": 2493,
+    "sha256": "d7f53c54b50b810cfe539e77b4ee5ef9b5e638888943f6f99259c68b359e8ab9"
+   }
+  ],
+  "voices": [
+   [
+    "ml-F",
+    "മലയാളം, സ്ത്രീ",
+    "female",
+    0
+   ]
+  ],
+  "size": 21388865
+ },
+ "be-g2p": {
+  "repo": "archivartaunik/SmallBE_TTS_Advanced",
+  "rev": "7836691403e5d98ce7d1832122926ca0beebd7e7",
+  "hidden": true,
+  "language": "be",
+  "locale": "be-BY",
+  "name": "Belarusian dictionaries (BelVoice, BelG2P)",
+  "license": "LGPL-3.0 (BelVoice, BelG2P)",
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/7836691403e5d98ce7d1832122926ca0beebd7e7/voices/be-g2p/stress.tvd",
+    "dest": "stress.tvd",
+    "size": 7859520,
+    "sha256": "e1ad11e079c9439bb8cce067214798b3ab8689382a5adecf16a9943446e612be"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/7836691403e5d98ce7d1832122926ca0beebd7e7/voices/be-g2p/grammar.tvd",
+    "dest": "grammar.tvd",
+    "size": 7190568,
+    "sha256": "a76172b0a5de07be0648b635e274da12def7b7640a1d269fb363007d2c024be7"
+   },
+   {
+    "src": "https://huggingface.co/archivartaunik/SmallBE_TTS_Advanced/resolve/e65b048169db863f6814c28b06cbff73b7a9f3d8/models/stress-ml.onnx",
+    "dest": "stress-ml.onnx",
+    "size": 19197132,
+    "sha256": "d2237aa030413d35c01fdf4bf427e009838b0d271d61316735630a29de23297f"
+   }
+  ],
+  "size": 34247220
+ },
+ "be-tinyvoca": {
+  "repo": "archivartaunik/SmallBE_TTS",
+  "rev": "79ef96a5919f73a6c1d09a74e556c3291735167c",
+  "requires": [
+   "be-g2p"
+  ],
+  "language": "be",
+  "locale": "be-BY",
+  "name": "Беларуская: SmallBE, 7 галасоў",
+  "license": "MIT",
+  "frontend": "fork:be",
+  "gain": 1.5,
+  "files": [
+   {
+    "src": "tiny-voca-be-multi7.onnx",
+    "dest": "model.onnx",
+    "size": 21391415,
+    "sha256": "a52911170788ad49673d62b736a75aba361c791da2ba2b7ac0792e87fc1adf29"
+   },
+   {
+    "src": "tiny-voca-be-multi7.json",
+    "dest": "model.json",
+    "size": 1440,
+    "sha256": "bac9888e78ba34d861f67247c09ca08b8b34c2c1f7bab6d6ec9de667606b568a"
+   }
+  ],
+  "voices": [
+   [
+    "be-zyhamont",
+    "Беларуская, Зыгамонт",
+    "male",
+    0
+   ],
+   [
+    "be-melez",
+    "Беларуская, Мележ",
+    "male",
+    1
+   ],
+   [
+    "be-belkorpus",
+    "Беларуская, Белкорпус",
+    "female",
+    2
+   ],
+   [
+    "be-voice4",
+    "Беларуская, голас 4",
+    "male",
+    3
+   ],
+   [
+    "be-voice3",
+    "Беларуская, голас 3",
+    "male",
+    4
+   ],
+   [
+    "be-voice5",
+    "Беларуская, голас 5",
+    "male",
+    5
+   ],
+   [
+    "be-knihi",
+    "Беларуская, Кнігі",
+    "male",
+    6
+   ]
+  ],
+  "size": 21392855
+ },
+ "be-advanced": {
+  "repo": "archivartaunik/SmallBE_TTS_Advanced",
+  "rev": "e65b048169db863f6814c28b06cbff73b7a9f3d8",
+  "requires": [
+   "be-g2p"
+  ],
+  "language": "be",
+  "locale": "be-BY",
+  "name": "Беларуская: SmallBE Advanced",
+  "license": "CC-BY-NC-4.0 (archivartaunik). Not for commercial use.",
+  "frontend": "fork:be",
+  "files": [
+   {
+    "src": "tiny-voca-be-vocoder.onnx",
+    "dest": "model.onnx",
+    "size": 27976297,
+    "sha256": "1516c4038f4cc4769236da0edf808fab7c54daf75469ff781290ef26bb12ab4e"
+   },
+   {
+    "src": "tiny-voca-be-vocoder.json",
+    "dest": "model.json",
+    "size": 3276,
+    "sha256": "2fbbd9a5ebe7b8ce6924f47eee3924a67cd3bf11f1cc8618b5b44aa332505cd5"
+   }
+  ],
+  "voices": [
+   [
+    "be-female1",
+    "Беларуская Advanced, жаночы",
+    "female",
+    1
+   ],
+   [
+    "be-male1",
+    "Беларуская Advanced, мужчынскі",
+    "male",
+    0
+   ]
+  ],
+  "size": 27979573
  },
  "en-kokoro-hd": {
   "repo": "github.com/Smit-TV/TinyVocaAndroid",
@@ -1234,20 +1487,6 @@
   "name": "English HD: Jessica, Adam",
   "license": "Apache-2.0",
   "frontend": "en",
-  "voices": [
-   [
-    "en-jessicaHD",
-    "English Jessica HD (female)",
-    "female",
-    0
-   ],
-   [
-    "en-adamHD",
-    "English Adam HD (male)",
-    "male",
-    1
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/3177c15bbe50e329a3520f9e40bb7c0299edc080/voices/en-kokoro-hd/model.onnx",
@@ -1268,6 +1507,20 @@
     "sha256": "bada0703d9d10d68f5596fdbd54a2e8bd1056f9e6af675383bb154c923a2184e"
    }
   ],
+  "voices": [
+   [
+    "en-jessicaHD",
+    "English Jessica HD (female)",
+    "female",
+    0
+   ],
+   [
+    "en-adamHD",
+    "English Adam HD (male)",
+    "male",
+    1
+   ]
+  ],
   "size": 37810609
  },
  "en-emma": {
@@ -1281,14 +1534,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Emma voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-emma",
-    "English Emma (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-emma/model.onnx",
@@ -1303,6 +1548,14 @@
     "sha256": "84919e4766f4db64e2df0b10fea1fcf7787cae78aa41a9b9a7107cb2f80bdc38"
    }
   ],
+  "voices": [
+   [
+    "en-emma",
+    "English Emma (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 21361679
  },
  "ru-emma": {
@@ -1313,14 +1566,6 @@
   "name": "Русский: Emma",
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca-ru on synthetic speech from Microsoft's Emma voice. Not affiliated with Microsoft.",
   "frontend": "ru",
-  "voices": [
-   [
-    "ru-emma",
-    "Русский, Emma (женский)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/ru-emma/model.onnx",
@@ -1335,6 +1580,14 @@
     "sha256": "b25cb391a3b5e30d9da7821627fb18e41bd30498612740ca2802a06b38f1b499"
    }
   ],
+  "voices": [
+   [
+    "ru-emma",
+    "Русский, Emma (женский)",
+    "female",
+    0
+   ]
+  ],
   "size": 21398322
  },
  "en-phoebe-hd6": {
@@ -1348,14 +1601,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-phoebe-hd6",
-    "English Phoebe HD 6 (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd6/model.onnx",
@@ -1376,6 +1621,14 @@
     "sha256": "74d8a8bd33894f999c15646b21a714c9dfcdaf377d1074af82e12a12de9a42af"
    }
   ],
+  "voices": [
+   [
+    "en-phoebe-hd6",
+    "English Phoebe HD 6 (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 33104508
  },
  "en-phoebe-hd5": {
@@ -1389,14 +1642,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-phoebe-hd5",
-    "English Phoebe HD 5 (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd5/model.onnx",
@@ -1417,6 +1662,14 @@
     "sha256": "74d8a8bd33894f999c15646b21a714c9dfcdaf377d1074af82e12a12de9a42af"
    }
   ],
+  "voices": [
+   [
+    "en-phoebe-hd5",
+    "English Phoebe HD 5 (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 33265903
  },
  "en-phoebe-hd4": {
@@ -1430,14 +1683,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-phoebe-hd4",
-    "English Phoebe HD 4 (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd4/model.onnx",
@@ -1458,6 +1703,14 @@
     "sha256": "74d8a8bd33894f999c15646b21a714c9dfcdaf377d1074af82e12a12de9a42af"
    }
   ],
+  "voices": [
+   [
+    "en-phoebe-hd4",
+    "English Phoebe HD 4 (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 38946481
  },
  "en-phoebe-hd3": {
@@ -1471,14 +1724,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-phoebe-hd3",
-    "English Phoebe HD 3 (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd3/model.onnx",
@@ -1493,6 +1738,14 @@
     "sha256": "ba133ece7f473713800ddd4a9901e15510f7f7a9290a07488eeda54f30aafa9a"
    }
   ],
+  "voices": [
+   [
+    "en-phoebe-hd3",
+    "English Phoebe HD 3 (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 38417105
  },
  "en-phoebe-hd2": {
@@ -1506,14 +1759,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-phoebe-hd2",
-    "English Phoebe HD 2 (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd2/model.onnx",
@@ -1528,6 +1773,14 @@
     "sha256": "ba133ece7f473713800ddd4a9901e15510f7f7a9290a07488eeda54f30aafa9a"
    }
   ],
+  "voices": [
+   [
+    "en-phoebe-hd2",
+    "English Phoebe HD 2 (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 47829269
  },
  "en-phoebe-hd1": {
@@ -1541,14 +1794,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-phoebe-hd1",
-    "English Phoebe HD 1 (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe-hd1/model.onnx",
@@ -1563,6 +1808,14 @@
     "sha256": "ba133ece7f473713800ddd4a9901e15510f7f7a9290a07488eeda54f30aafa9a"
    }
   ],
+  "voices": [
+   [
+    "en-phoebe-hd1",
+    "English Phoebe HD 1 (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 84135744
  },
  "en-phoebe": {
@@ -1576,14 +1829,6 @@
   ],
   "license": "No license granted. For personal use only, please don't redistribute. Fine-tuned from tiny-voca on synthetic speech from Microsoft's Phoebe voice. Not affiliated with Microsoft.",
   "frontend": "en",
-  "voices": [
-   [
-    "en-phoebe",
-    "English Phoebe (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/342b62469d5146540d574fd5a761fbec2b0dd999/voices/en-phoebe/model.onnx",
@@ -1597,6 +1842,14 @@
     "size": 1044,
     "sha256": "677873a269797e6a75f0e6855048639eb6efa93a2c0ad8ce3afe899f0bf6d7e4"
    }
+  ],
+  "voices": [
+   [
+    "en-phoebe",
+    "English Phoebe (female)",
+    "female",
+    0
+   ]
   ],
   "size": 21361679
  }

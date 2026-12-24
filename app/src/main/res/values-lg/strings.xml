@@ -7,7 +7,7 @@
     <string name="back">Ddayo</string>
     <string name="app_info">Ebikwata ku app</string>
     <string name="version">Omutindo: %1$s</string>
-    <string name="github_link">tiny-voca ku GitHub</string>
+    <string name="github_link">%1$s ku GitHub</string>
     <string name="about_text">Amaloboozi ga tiny-voca agakolebwa ku ssimu yennyini. Amaloboozi gaggyibwa ku Hugging Face ne GitHub; buli limu lirina layisinsi yaalyo.</string>
     <plurals name="installed_count">
         <item quantity="one">Eddoboozi %d liteekeddwamu</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Fayiro ya zip esomebwa…</string>
     <string name="imported_message">%1$s liteekeddwamu (%2$s)</string>
     <string name="import_failed">Eddoboozi terisobose kuyingizibwa: %1$s</string>
-    <string name="needs_webview">Olukoreya n\'Olujapaani byetaaga Android System WebView empya; gizze buggya mu Google Play</string>
+    <string name="needs_webview">Olulimi luno lwetaaga Android System WebView empya; gizze buggya mu Google Play</string>
     <string name="import_no_model">fayiro ya zip temuli model.onnx ne model.json</string>
     <string name="import_unknown_language">app tesobola kukola ku biwandiiko mu lulimi lwa modeli eno</string>
     <string name="import_license">Waliyingiza okuva mu fayiro ya zip</string>

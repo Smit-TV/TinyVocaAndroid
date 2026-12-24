@@ -7,7 +7,7 @@
     <string name="back">Geri</string>
     <string name="app_info">Uygulama bilgisi</string>
     <string name="version">Sürüm: %1$s</string>
-    <string name="github_link">GitHub\'da tiny-voca</string>
+    <string name="github_link">GitHub\'da %1$s</string>
     <string name="about_text">tiny-voca ailesinin yapay sinir ağı sesleri, doğrudan telefonda üretilir. Sesler Hugging Face ve GitHub\'dan indirilir; her biri kendi lisansını korur.</string>
     <plurals name="installed_count">
         <item quantity="one">%d ses yüklü</item>
@@ -43,7 +43,7 @@
     <string name="importing_text">Zip dosyası okunuyor…</string>
     <string name="imported_message">%1$s yüklendi (%2$s)</string>
     <string name="import_failed">Ses içe aktarılamadı: %1$s</string>
-    <string name="needs_webview">Korece ve Japonca için daha yeni bir Android System WebView gerekir; Google Play\'den güncelleyin</string>
+    <string name="needs_webview">Bu dil için daha yeni bir Android System WebView gerekir; Google Play\'den güncelleyin</string>
     <string name="import_no_model">zip dosyasında model.onnx ve model.json yok</string>
     <string name="import_unknown_language">uygulama bu modelin dilindeki metni işleyemiyor</string>
     <string name="import_license">Bir zip dosyasından sizin tarafınızdan içe aktarıldı</string>

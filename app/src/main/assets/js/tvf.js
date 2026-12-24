@@ -1,8 +1,14 @@
 // Tiny Voca Fast for Android: Korean and Japanese text as model inputs, with the published front ends
 // (ko/, ja/: datmt24/pocket-voices, unchanged). Runs in Android's JavaScript sandbox (JsFrontEnd.kt).
-// tvfRead(language, text) returns JSON {ids, tones, places}.
+// tvfRead(language, text) returns JSON {ids, tones, places}. Belarusian (be/: BelG2P) takes JSON {text, grammar}, the
+// words' entries of its dictionary (python/tvf/frontends/be/adapter.py), and returns JSON {ipa}.
 globalThis.tvfRead = function (language, text) {
   "use strict";
+  if (language === "be") {
+    const asked = JSON.parse(text);
+    globalThis.belg2pGrammar = asked.grammar;
+    return JSON.stringify({ ipa: TinyVocaBeG2P.phonemizeIPA(asked.text) });
+  }
   if (language === "ja") {
     const spoken = TinyVocaJaNormalize.normalize(text);
     const t = TINYVOCA_JA_G2P.tokensFromPhones(TINYVOCA_JA_G2P.g2p(spoken), spoken);
