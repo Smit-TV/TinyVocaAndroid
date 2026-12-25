@@ -1,0 +1,2 @@
+repli-ai/lumo-uzbek-tts, https://huggingface.co/repli-ai/lumo-uzbek-tts (Apache-2.0; LICENSE.txt and NOTICE.txt here).
+Changed: written as ONNX by scripts/convert_voca3.py of Tiny Voca Fast for Android, weights in 16 bits.

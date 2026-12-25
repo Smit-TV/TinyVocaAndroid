@@ -1,0 +1,2 @@
+DanielSuncost/parlando-5m, https://huggingface.co/DanielSuncost/parlando-5m, onnx/model.onnx (Apache-2.0).
+Changed: the inputs for style, pauses and melody are fixed to neutral (scripts/neutral_inputs.py of Tiny Voca Fast for Android), weights in 16 bits.

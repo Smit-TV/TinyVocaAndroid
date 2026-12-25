@@ -1,0 +1,3 @@
+sr_accent.tsv.gz of https://github.com/andrijaster/small_tts, release v1.0. License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ .
+By Factory Group, from the lexicon srLex 1.3 (Nikola Ljubešić, CLARIN.SI, http://hdl.handle.net/11356/1233, CC BY-SA 4.0) and Wiktionary, read through Wiktextract (https://kaikki.org, CC BY-SA).
+Changed: packed for searching by scripts/pack_accents.py of Tiny Voca Fast for Android; 50 forms without any accent left out. This copy is under the same license.

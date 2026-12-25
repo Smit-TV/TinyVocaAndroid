@@ -1,0 +1,34 @@
+chibi-tts models distributed in the ことせかい voice catalog
+
+Upstream model and training code: chibi-tts by simulacra-inc
+https://github.com/simulacra-inc/chibi-tts
+https://huggingface.co/simulacra-inc/chibi-tts
+Base model revision: 0742bc4f0a53d39597806fc383bbac3ead26c267
+The upstream model, its base training files and code are Apache License 2.0.
+The upstream code originated from tiny-voca by Muhammed Nazeem (n4ze3m),
+Apache License 2.0: https://github.com/n4ze3m/tiny-voca
+
+Modified by the ことせかい voice catalog project:
+each distributed model adds one synthetic catalog voice using independently
+fine-tuned chibi-tts weights, 700 candidate training sentences (accepted
+counts are in catalog.json), 1000 additional optimization steps and Int4
+GGUF conversion. The two base speakers are removed from the distributed
+checkpoint by retaining only the selected voice's embeddings and phase-noise
+parameter; no additional training is performed for this export. The additional
+voice is not endorsed by upstream authors.
+Distributed model weights are Apache License 2.0; see LICENSE.txt.
+
+Teacher audio generated with Irodori-TTS v4.1-Small and v4.1-Small-MF
+(Aratako, MIT) via speech.cpp (nyosegawa).
+https://github.com/Aratako/Irodori-TTS
+https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small
+https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small-MF
+https://github.com/nyosegawa/speech.cpp
+Codec: Semantic-DACVAE-Japanese-32dim (MIT), based on DACVAE (Apache-2.0).
+The training texts were taken from the chibi-tts corpus (CC0-1.0).
+The teacher model weights, training clips and training tools are not
+included in the distributed chibi-tts GGUF files.
+
+The catalog voices are synthetic. Do not use voices to impersonate
+real people or mislead listeners; this usage guidance is separate from
+the Apache-2.0 license governing the chibi-tts model weights.

@@ -1,0 +1,2 @@
+RustyDrops/esp32s3-tts, https://github.com/RustyDrops/esp32s3-tts (Apache-2.0).
+Changed: written as ONNX by scripts/convert_voca3.py of Tiny Voca Fast for Android, weights in 16 bits.

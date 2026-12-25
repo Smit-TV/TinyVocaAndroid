@@ -1,0 +1,63 @@
+The voices ja-koto-* are those of ことせかい 音声カタログ (limura), https://github.com/limura/NovelSpeaker-VoiceCatalog,
+release voice-catalog-20261223, files chibi-<id>.gguf (Apache-2.0; LICENSE.txt and NOTICE.txt here). Synthetic voices of no real person, not for imitating anyone.
+Changed: written as ONNX by scripts/convert_chibi.py of Tiny Voca Fast for Android; the weights are the same 4-bit ones (scripts/pack_int4.py).
+
+ja-koto-f01  12fc8f02-7534-4b8a-991e-99115a5c72a2  ナレーター1
+ja-koto-f02  eec2c05d-39ae-4537-a02e-947c7bcb2cf7  上司1
+ja-koto-f03  4f12ecd5-b9b9-477f-bff1-ea280b083d22  上司2
+ja-koto-f04  38225fdc-4701-4ffc-a1ea-bf0aa4e8f28c  上司3
+ja-koto-f05  023f76ac-aa8b-41d6-98aa-524ccadd9376  同僚1
+ja-koto-f06  0816e44e-0638-4bb3-908e-e3a55d3fc436  同僚2
+ja-koto-f07  1ce7e9e1-3a82-41a6-97c1-8c87639ef5f0  同僚3
+ja-koto-f08  45b1f747-84b5-4f11-b315-7f62bfeb5610  妖艶なお姉さん1
+ja-koto-f09  d2a4b3ea-e3c0-4f02-9fef-6622bc8c4bfb  妖艶なお姉さん2
+ja-koto-f10  c3fdcc3f-66cd-4742-acc2-8b8e26eb9985  子供2
+ja-koto-f11  30d5755c-e211-4d2f-a47e-9ee94524fdde  子供3
+ja-koto-f12  b95e12ae-47d3-4c7f-a38f-1d9bacc94bf1  子供5
+ja-koto-f13  a72eed22-ed38-40e6-90e9-a36b64369169  子供4 はねっかえり
+ja-koto-f14  631316e9-30fa-4d78-9c87-78107408a2ff  子供1 柔らかい
+ja-koto-f15  02317e0f-ecc5-4cdc-83a6-7da894663843  市民1
+ja-koto-f16  530fab55-fc40-4bb2-b9ee-f584ab5463ff  市民2
+ja-koto-f17  152dfc32-6d3d-4802-99e5-c3945f08ba39  市民3
+ja-koto-f18  541959c4-2c71-424c-a2eb-53216a38a963  市民4
+ja-koto-f19  a8d58493-7de8-45cd-9159-cdc9c1924ef1  市民5
+ja-koto-f20  69dd0b33-6ec5-49b4-8848-24155ff34669  市民6
+ja-koto-f21  afba8944-781f-4862-b180-bc600c622df0  市民7
+ja-koto-f22  20a044fa-353d-424e-91b9-7ff729fe3706  市民8
+ja-koto-f23  20343ecf-a3d2-4248-a566-5f1dd58df834  幼女1
+ja-koto-f24  82b94b6c-8e96-417e-b1f2-6aaebda13e30  幼女2
+ja-koto-f25  726be06d-f1cb-4ad0-974a-e877d03c254a  悪童1
+ja-koto-f26  bb6acd21-a9ec-498d-b8fc-1c107bc8c3dc  気が強い1
+ja-koto-f27  9d48545b-b184-462c-ab4c-9f44a6c7c954  気が強い2
+ja-koto-f28  d6d37c6e-f27c-48a3-bb93-219b52c60548  職人気質1
+ja-koto-f29  01e25dc7-9e95-4b0f-85fc-092e320d2409  職人気質2
+ja-koto-f30  839c7900-86d9-4877-b194-404e0395601a  高齢1
+ja-koto-f31  59cbc335-c3f6-48e5-acaf-74081d643096  高齢2
+ja-koto-m01  be097f64-6576-43bc-a187-fa29dd3f4c64  アナウンサー1
+ja-koto-m02  3e7d03ee-22ac-4821-8182-51892ee01546  ナレーター1
+ja-koto-m03  4088f690-1759-4b0a-9674-48764887c286  上官1
+ja-koto-m04  c9146bce-0698-4283-be17-70f518b4458d  上官2
+ja-koto-m05  5730dd4c-4768-4ee7-ab7c-faf9119256f6  上官3
+ja-koto-m06  f650d921-47e0-4232-a64c-6b5ce37b5113  主人公系1
+ja-koto-m07  3aa3b402-f885-40ab-bd8a-5ea1860ef12b  二枚目1
+ja-koto-m08  2a56f9b0-04a4-4cb8-b8f4-901e5d6fe6b2  二枚目2
+ja-koto-m09  9728c107-a3e7-42b6-9690-58e0135642b1  兵士1
+ja-koto-m10  b7f81761-19dd-4b44-afd3-9d6c29f191e5  兵士2
+ja-koto-m11  dbd5919d-ac03-427a-8f97-6e0a28b0ade6  兵士3
+ja-koto-m12  4ce93b0b-e4ff-407d-863a-dfd26182e762  兵士4
+ja-koto-m13  dddf34bb-7f06-4326-a0e3-ded29c7de029  初老1
+ja-koto-m14  8a6cead9-b22c-492f-ae4a-31441d769d76  初老2
+ja-koto-m15  730419d0-8164-4f52-99b9-8800f0b869bd  商人1 すり寄ってくる感じ
+ja-koto-m16  82980b33-3096-47c2-9093-ce2d59aa6840  威勢が良い1
+ja-koto-m17  5b62f28f-706e-49a6-9fac-fe760109471e  嫌味な男1
+ja-koto-m18  01d4d405-c97f-4208-bfc7-e54df93692b7  嫌味な男2
+ja-koto-m19  f009d53a-1ab0-4d7f-a388-e1c38fa1a27c  子供3
+ja-koto-m20  f77c9d60-9fc9-4a37-a05f-4853ac0099b3  子供4
+ja-koto-m21  b8cb38ee-b57a-44a6-990b-23515355752f  子供2 幼い
+ja-koto-m22  202a1182-4960-4a21-8e91-3e1cbb422fda  子供1 落ち着いてる
+ja-koto-m23  b27db36e-2330-43e0-ab54-412fc41cc484  学生1
+ja-koto-m24  94cc1179-9a82-4702-a86a-565107547d52  老人2
+ja-koto-m25  b36589a4-d610-4bee-8a8c-d0dda482a45e  老人3 長老
+ja-koto-m26  af0a9275-116c-4eb1-bad2-c8fec97b82a6  老人1 高めの声
+ja-koto-m27  3a51d98c-4849-4c7b-98d6-a48a8377fb6f  腹黒系1
+ja-koto-m28  746269ad-ead3-4c15-bd44-d0411b4fcf00  腹黒系2

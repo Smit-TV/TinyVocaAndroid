@@ -1,0 +1,4 @@
+tecra-H/chibi-tts-female-professor-c, https://huggingface.co/tecra-H/chibi-tts-female-professor-c, revision 50969e08f9716fc807ffc2f03e05db0d817f8250,
+chibi-runtime/chibi-tts-int4.gguf. License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Credit: tecra-H.
+Based on chibi-tts by Simulacra (Apache-2.0).
+Changed: written as ONNX by scripts/convert_chibi.py of Tiny Voca Fast for Android; the weights are the same 4-bit ones (scripts/pack_int4.py).

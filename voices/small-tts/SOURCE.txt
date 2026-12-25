@@ -1,0 +1,5 @@
+small_tts_voices.pt of https://github.com/andrijaster/small_tts, release v1.0.
+Required Notice: Copyright (c) 2026 Factory Group, Belgrade, Serbia (https://github.com/andrijaster/small_tts)
+License: MODEL_LICENSE.md here: free for research and other non-commercial use; commercial use needs the written agreement of Factory Group.
+Changed: written as ONNX by scripts/convert_voca3.py of Tiny Voca Fast for Android, weights in 16 bits; of its pairs of voice and language, those in which
+a voice speaks the language it was recorded in. This changed copy is under the same terms.

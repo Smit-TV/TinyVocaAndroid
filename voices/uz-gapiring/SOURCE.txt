@@ -1,0 +1,3 @@
+islomov/gapi-uz-gapiring-nano-v1, https://huggingface.co/islomov/gapi-uz-gapiring-nano-v1, nano.onnx.
+License: CC BY 4.0 (LICENSE.txt here); tiny-voca, on which it is built: Apache-2.0 (LICENSE-tiny-voca.txt here).
+Changed: weights in 16 bits (scripts/halve.py of Tiny Voca Fast for Android).
