@@ -1,0 +1,7 @@
+Елена Соболева (Elena Soboleva), a Russian voice for Tiny Voca Fast.
+
+Licence: GNU General Public License, version 3 (LICENSE.txt).
+Data: made from the recordings of the RHVoice voice created by Никита Харламов (Nikita Kharlamov), with his permission.
+Based on tiny-voca-ru by egnch (Apache-2.0, https://huggingface.co/egnch/tiny-voca-ru), an adaptation of tiny-voca by
+Muhammed Nazeem (Apache-2.0, https://github.com/n4ze3m/tiny-voca).
+model.onnx holds the complete weights as 32-bit floats. In model.json only the name of the voice was changed.
