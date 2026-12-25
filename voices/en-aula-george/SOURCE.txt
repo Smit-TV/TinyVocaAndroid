@@ -1,0 +1,2 @@
+The voice George (UK_George) of aula-voice by Lucas Ávila, https://github.com/lucasavila00/aula-voice, release v0.0.7-george, Apache-2.0.
+Changed: the equalizer of its config.json is in model.onnx (scripts/equalize_george.py of this project), and model.json is that config.json without it.

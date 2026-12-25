@@ -1,0 +1,114 @@
+{
+ "architecture": "aula_voice.model.Student",
+ "format": "aula-voice-raw",
+ "format_version": 1,
+ "hop": 300,
+ "inputs": {
+  "input_ids": {
+   "dtype": "int64",
+   "note": "Kokoro token ids, with the pad id at both ends",
+   "shape": [
+    1,
+    "N"
+   ]
+  },
+  "speed": {
+   "dtype": "float32",
+   "note": "1.0 = as predicted, larger is faster",
+   "shape": [
+    1
+   ]
+  },
+  "voice": {
+   "dtype": "int64",
+   "note": "index into voices",
+   "shape": [
+    1
+   ]
+  }
+ },
+ "outputs": {
+  "audio": {
+   "dtype": "float32",
+   "note": "mono audio at sample_rate",
+   "shape": [
+    1,
+    "samples"
+   ]
+  },
+  "durations": {
+   "dtype": "int64",
+   "note": "frames of hop samples for each input token",
+   "shape": [
+    1,
+    "N"
+   ]
+  }
+ },
+ "sample_rate": 24000,
+ "source_checkpoint": {
+  "sha256": "64ae08844deb325ba0ca60ec650d96649509ab1841bc96b1d20b380ebfc33355",
+  "step": 5000
+ },
+ "student_config": {
+  "acoustic_layers": 5,
+  "aperiodic_bias": -3.0,
+  "breath_noise": true,
+  "channels": 192,
+  "context": false,
+  "dropout": 0.1,
+  "duration_labels": "own-sound",
+  "encoder_layers": 4,
+  "energy_mean": -4.0,
+  "energy_scale": 2.0,
+  "f0_max": 600.0,
+  "f0_min": 50.0,
+  "feedforward": 640,
+  "g2p": "aula-en",
+  "harmonic_limit": 0.1042,
+  "head": "convnext-src",
+  "head_blocks": 8,
+  "head_channels": 256,
+  "head_fft": 600,
+  "head_inner": 768,
+  "head_kernel": 7,
+  "heads": 4,
+  "hop": 300,
+  "kernel": 7,
+  "max_frames": 6000,
+  "max_tokens": 512,
+  "n_fft": 1200,
+  "n_mels": 80,
+  "pitch_reference_hz": 200.0,
+  "predictor_channels": 128,
+  "prosody_layers": 2,
+  "sample_rate": 24000,
+  "source_aperiodic": true,
+  "source_fade": 1.0,
+  "source_phase": "seeded",
+  "speakers": [
+   "UK_George"
+  ],
+  "unvoiced_noise": 4000.0,
+  "vocab_size": 178,
+  "voiced_vowels": false
+ },
+ "tokens": {
+  "pad": "at both ends",
+  "pad_id": 0,
+  "size": 178,
+  "table": "Kokoro v1.0 (src/aula_voice/kokoro_vocab.json)",
+  "vowel_ids": []
+ },
+ "voices": [
+  "UK_George"
+ ],
+ "weights": {
+  "dtype": "float32",
+  "file": "model.safetensors",
+  "names": "PyTorch state dict of the Student",
+  "parameters": 8520587,
+  "tensors": 261
+ },
+ "equalizer": "in model.onnx, by scripts/equalize_george.py of github.com/Smit-TV/TinyVocaAndroid"
+}
