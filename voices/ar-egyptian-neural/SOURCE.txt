@@ -1,0 +1,3 @@
+model.json for the Egyptian Arabic voices of https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching
+at 608ae27657690b44f18559a44f68b743e7c5604e (Apache-2.0): the symbols and settings of its published checkpoint, for the published
+tiny-voca-neural-egyptian-fp32.onnx, which has no such file. The model itself is downloaded from there.

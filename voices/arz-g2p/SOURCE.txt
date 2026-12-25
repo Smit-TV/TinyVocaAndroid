@@ -1,0 +1,11 @@
+arz-g2p/data.tar.xz: what the Egyptian Arabic voices read their words with (Tiny Voca Fast for Android).
+
+- espeak-ng-data/: the data of the voice "arz" of the fork of eSpeak NG by oddadmix, built without changes from its sources,
+  espeak-ng-arz.tar.gz of https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching
+  at 608ae27657690b44f18559a44f68b743e7c5604e (SHA-256 d6d1c6444acd0263b2aebcebf87fe516e3a8708fed012af8607ecb8044e9030f).
+  These sources are complete: they have the word lists (dictsource, tools-arz) and the program's code.
+  The app builds the program's library from the same file (scripts/build.sh).
+- lexicon.tsv, words.json: the forms that the fork's tools-arz/paradigms.py makes, in one sorted file,
+  by scripts/convert_egyptian.py of https://github.com/Smit-TV/TinyVocaAndroid
+
+Licence: GNU General Public License, version 3 (LICENSE.txt).
