@@ -1,0 +1,3 @@
+Voice: https://github.com/larsboesen-prog/tiny-speech at 93b7e67c6413c7a1c216807f2dc7f0359478e965 (vendor/tiny-voca/tiny-voca-mx1-2026-11-21.gguf)
+License: Apache-2.0; see NOTICE
+Change: converted from the published 8-bit weights to ONNX, with the voice MX1 only, for Tiny Voca Fast for Android (scripts/convert_mexican.py). english.json is for reading English.

@@ -1,0 +1,3 @@
+Voice: https://github.com/uchinoko70/voice-park at 9d3fbee18e4514a534c4c204a382f16ffd669e5d (chibi-tts-suzu-int4.gguf)
+License: Apache-2.0; see NOTICE.md
+Change: converted from the published 4-bit weights to ONNX for Tiny Voca Fast for Android (scripts/convert_chibi.py).
