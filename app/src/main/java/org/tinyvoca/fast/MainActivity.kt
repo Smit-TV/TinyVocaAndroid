@@ -22,4 +22,10 @@ open class MainActivity : ComponentActivity() {
             TinyVocaTheme { AppRoot(model, onExit = { finish() }) }
         }
     }
+
+    /** Leaving the app ends a sample; turning the phone does not. */
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) model.stopSample()
+    }
 }

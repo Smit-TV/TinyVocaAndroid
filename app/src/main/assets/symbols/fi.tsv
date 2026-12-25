@@ -1,0 +1,101 @@
+!	huutomerkki	all
+"	lainausmerkki	all
+#	ristikkomerkki	some
+$	dollari	some
+%	prosentti	some
+&	ja	some
+'	heittomerkki	all
+(	vasen sulku	all
+)	oikea sulku	all
+*	tähti	some
++	plus	some
+,	pilkku	all
+-	viiva	all
+.	piste	all
+/	kauttaviiva	some
+:	kaksoispiste	all
+;	puolipiste	all
+<	pienempi kuin	some
+=	on yhtä kuin	some
+>	suurempi kuin	some
+?	kysymysmerkki	all
+@	ät	some
+[	vasen hakasulje	all
+\	kenoviiva	some
+]	oikea hakasulje	all
+^	sirkumfleksi	some
+_	alaviiva	some
+`	gravis	some
+{	vasen aaltosulje	all
+|	pystyviiva	some
+}	oikea aaltosulje	all
+~	aaltoviiva	some
+¡	käänteinen huutomerkki	some
+¢	sentti	some
+£	punta	some
+¥	jeni	some
+§	pykälämerkki	some
+¨	treema	some
+©	tekijänoikeusmerkki	some
+«	vasen kulmalainausmerkki	all
+¬	negaatio	some
+®	rekisteröity-merkki	some
+°	astetta	some
+±	plus miinus	some
+´	akuutti	some
+¶	kappalemerkki	some
+·	rivinkeskinen piste	all
+»	oikea kulmalainausmerkki	all
+¿	käänteinen kysymysmerkki	some
+×	kertaa	some
+÷	jaettuna	some
+،	arabialainen pilkku	all
+؛	arabialainen puolipiste	all
+؟	arabialainen kysymysmerkki	all
+‐	yhdysviiva	all
+–	lyhyt ajatusviiva	all
+—	pitkä ajatusviiva	all
+―	vaakaviiva	all
+‘	vasen heittomerkki	all
+’	oikea heittomerkki	all
+‚	oikea alaheittomerkki	all
+“	vasen lainausmerkki	all
+”	oikea lainausmerkki	all
+„	oikea alalainausmerkki	all
+†	ristimerkki	some
+‡	kaksoisristimerkki	some
+•	luettelomerkki	some
+…	kolme pistettä	all
+‧	tavupiste	some
+‰	promille	some
+′	yläpuolinen indeksointipilkku	some
+″	kaksinkertainen yläpuolinen indeksointipilkku	some
+‴	kolminkertainen yläpuolinen indeksointipilkku	some
+‸	poisjääntimerkki	some
+※	viitemerkki	some
+‼	kaksoishuutomerkki	some
+‽	kysymys-huutomerkki	some
+‾	ylleviivaus	some
+⁂	asterismi	some
+⁄	murtoluvun vinoviiva	some
+⁉	huuto-kysymysmerkki	some
+⁻	miinus	some
+₢	cruzeiro	some
+₣	Ranskan frangi	some
+₤	liira	some
+₥	milli	some
+₨	rupia	some
+₩	won	some
+€	euro	some
+₰	Saksan penni	some
+₱	peso	some
+₳	austral	some
+₶	Toursin livre	some
+₷	spesmilo	some
+₹	Intian rupia	some
+₽	rupla	some
+₿	bitcoin	some
+№	numero	some
+℗	äänitteen tekijänoikeus	some
+™	tavaramerkki	some
+−	miinus	some

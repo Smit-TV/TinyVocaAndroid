@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">その他のオプション</string>
+    <string name="search">検索</string>
+    <string name="search_hint">音声または言語</string>
+    <string name="search_clear">消去</string>
+    <string name="filter_language">言語: %1$s</string>
+    <string name="filter_gender">性別: %1$s</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_both">両方</string>
+    <string name="gender_neutral">中性</string>
+    <string name="search_found">見つかった音声: %1$d、パッケージ: %2$d</string>
     <string name="settings">設定</string>
     <string name="import_voice">音声をインポート</string>
     <string name="about">このアプリについて</string>
@@ -10,7 +19,10 @@
     <string name="github_link">GitHub の %1$s</string>
     <string name="about_text">スマートフォン上で合成する tiny-voca ファミリーのニューラル音声です。音声は Hugging Face と GitHub からダウンロードされ、それぞれ独自のライセンスがあります。</string>
     <plurals name="installed_count">
-        <item quantity="other">%d 件の音声をインストール済み</item>
+        <item quantity="other">話者 %1$d/%2$d 人をインストール済み</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="other">パッケージ %d 個</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="other">話者 %d 人</item>
@@ -30,6 +42,18 @@
     <string name="reset">デフォルト</string>
     <string name="play_sample">%1$sのサンプルを再生</string>
     <string name="stop_sample">%1$sのサンプルを停止</string>
+    <string name="voice_settings">音声の設定</string>
+    <string name="voice_choose">音声</string>
+    <string name="default_voice_change">デフォルトの音声を変えるには、別の音声でこのチェックボックスをオンにしてください</string>
+    <string name="default_voice_for">%1$sのデフォルトの音声</string>
+    <string name="voice_volume">音量</string>
+    <string name="voice_pitch">声の高さ</string>
+    <string name="voice_rate">話す速さ</string>
+    <string name="vocos">より滑らかな音 (Vocos)</string>
+    <string name="vocos_note">負担が増えます。この音声ではスマートフォンの処理量が約2倍になり、電池の消費が増え、話し始めが少し遅れることがあります。</string>
+    <string name="vocos_download">すべての音声に共通で、ダウンロードは1回だけです (%1$s)。</string>
+    <string name="default_for_alphabet">この文字のデフォルトの音声: %1$s</string>
+    <string name="voice_reset">音量、声の高さ、話す速さをリセット</string>
     <string name="license_title">ライセンス: %1$s</string>
     <string name="license_source">提供元: %1$s</string>
     <string name="accept_install">同意してインストール</string>
@@ -55,6 +79,8 @@
     <string name="remove_script">%1$sを削除</string>
     <string name="read_emoji">絵文字を読み上げる</string>
     <string name="read_emoji_summary">絵文字を名前で読み上げます。オフの場合は読み飛ばします</string>
+    <string name="count_repeats">連続する記号を数える</string>
+    <string name="count_repeats_summary">連続する同じ記号や絵文字を、個数を付けて一度だけ読み上げます</string>
     <string name="long_numbers">長い数字を一つの数として読む</string>
     <string name="long_numbers_summary">1234567890 を一つの数として読み上げます。オフの場合は7桁以上の数字を1桁ずつ読み上げます</string>
     <string name="math_reading">数式の読み上げを改善</string>

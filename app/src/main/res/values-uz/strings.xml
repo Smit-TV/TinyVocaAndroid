@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Boshqa parametrlar</string>
+    <string name="search">Qidiruv</string>
+    <string name="search_hint">Ovoz yoki til</string>
+    <string name="search_clear">Tozalash</string>
+    <string name="filter_language">Til: %1$s</string>
+    <string name="filter_gender">Jinsi: %1$s</string>
+    <string name="filter_all">Hammasi</string>
+    <string name="filter_both">Ikkalasi</string>
+    <string name="gender_neutral">Neytral</string>
+    <string name="search_found">Topilgan ovozlar: %1$d, paketlar: %2$d</string>
     <string name="settings">Sozlamalar</string>
     <string name="import_voice">Ovozni import qilish</string>
     <string name="about">Ilova haqida</string>
@@ -10,8 +19,12 @@
     <string name="github_link">GitHub\'dagi %1$s</string>
     <string name="about_text">tiny-voca oilasining neyron ovozlari, nutq telefonning o\'zida yaratiladi. Ovozlar Hugging Face va GitHub\'dan yuklab olinadi; har birining o\'z litsenziyasi bor.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d ta ovoz o\'rnatilgan</item>
-        <item quantity="other">%d ta ovoz o\'rnatilgan</item>
+        <item quantity="one">%1$d/%2$d so\'zlovchi o\'rnatilgan</item>
+        <item quantity="other">%1$d/%2$d so\'zlovchi o\'rnatilgan</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d paket</item>
+        <item quantity="other">%d paket</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d so\'zlovchi</item>
@@ -32,6 +45,18 @@
     <string name="reset">Standart</string>
     <string name="play_sample">Namunani ijro etish: %1$s</string>
     <string name="stop_sample">Namunani to\'xtatish: %1$s</string>
+    <string name="voice_settings">Ovoz sozlamalari</string>
+    <string name="voice_choose">Ovoz</string>
+    <string name="default_voice_change">Standart ovozni almashtirish uchun boshqa ovozda shu katakchani belgilang</string>
+    <string name="default_voice_for">Standart ovoz: %1$s</string>
+    <string name="voice_volume">Ovoz balandligi</string>
+    <string name="voice_pitch">Ovoz toni</string>
+    <string name="voice_rate">Nutq tezligi</string>
+    <string name="vocos">Yumshoqroq tovush (Vocos)</string>
+    <string name="vocos_note">Buning narxi bor: telefon bu ovoz uchun taxminan ikki baravar ko\'p ishlaydi. Batareya ko\'proq sarflanadi va nutq biroz kechroq boshlanishi mumkin.</string>
+    <string name="vocos_download">Barcha ovozlar uchun bitta yuklab olish: %1$s.</string>
+    <string name="default_for_alphabet">Bu alifbo uchun standart ovoz: %1$s</string>
+    <string name="voice_reset">Balandlik, ton va nutq tezligini tiklash</string>
     <string name="license_title">Litsenziya: %1$s</string>
     <string name="license_source">Manba: %1$s</string>
     <string name="accept_install">Qabul qilish va o\'rnatish</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">Olib tashlash: %1$s</string>
     <string name="read_emoji">Emojilarni o\'qish</string>
     <string name="read_emoji_summary">Emojilarni nomi bilan o\'qish; o\'chiq bo\'lsa, ular tashlab ketiladi</string>
+    <string name="count_repeats">Takrorlangan belgilarni sanash</string>
+    <string name="count_repeats_summary">Takrorlangan belgilar va emojilar soni bilan bir marta oʻqiladi</string>
     <string name="long_numbers">Uzun sonlarni bitta son sifatida o\'qish</string>
     <string name="long_numbers_summary">1234567890 bitta son sifatida o\'qiladi; o\'chiq bo\'lsa, 7 va undan ko\'p raqamli sonlar raqamma-raqam o\'qiladi</string>
     <string name="math_reading">Matematikani yaxshilab o\'qish</string>

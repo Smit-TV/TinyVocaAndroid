@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Қосымша опциялар</string>
+    <string name="search">Іздеу</string>
+    <string name="search_hint">Дауыс немесе тіл</string>
+    <string name="search_clear">Тазалау</string>
+    <string name="filter_language">Тіл: %1$s</string>
+    <string name="filter_gender">Жынысы: %1$s</string>
+    <string name="filter_all">Барлығы</string>
+    <string name="filter_both">Екеуі де</string>
+    <string name="gender_neutral">Бейтарап</string>
+    <string name="search_found">Табылған дауыстар: %1$d, бумалар: %2$d</string>
     <string name="settings">Параметрлер</string>
     <string name="import_voice">Дауысты импорттау</string>
     <string name="about">Қолданба туралы</string>
@@ -10,8 +19,12 @@
     <string name="github_link">GitHub-тағы %1$s</string>
     <string name="about_text">tiny-voca тобының нейрондық дауыстары, сөйлеу телефонның өзінде жасалады. Дауыстар Hugging Face пен GitHub-тан жүктеледі; әрқайсысының өз лицензиясы бар.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d дауыс орнатылған</item>
-        <item quantity="other">%d дауыс орнатылған</item>
+        <item quantity="one">%1$d/%2$d диктор орнатылған</item>
+        <item quantity="other">%1$d/%2$d диктор орнатылған</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d бума</item>
+        <item quantity="other">%d бума</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d диктор</item>
@@ -32,6 +45,18 @@
     <string name="reset">Әдепкі</string>
     <string name="play_sample">Үлгісін ойнату: %1$s</string>
     <string name="stop_sample">Үлгісін тоқтату: %1$s</string>
+    <string name="voice_settings">Дауыс параметрлері</string>
+    <string name="voice_choose">Дауыс</string>
+    <string name="default_voice_change">Әдепкі дауысты өзгерту үшін осы құсбелгіні басқа дауысқа қойыңыз</string>
+    <string name="default_voice_for">Әдепкі дауыс: %1$s</string>
+    <string name="voice_volume">Дыбыс деңгейі</string>
+    <string name="voice_pitch">Дауыс биіктігі</string>
+    <string name="voice_rate">Сөйлеу жылдамдығы</string>
+    <string name="vocos">Жұмсағырақ дыбыс (Vocos)</string>
+    <string name="vocos_note">Мұның құны бар: телефон бұл дауыс үшін шамамен екі есе көп жұмыс істейді. Батарея көбірек жұмсалады, сөйлеу сәл кешірек басталуы мүмкін.</string>
+    <string name="vocos_download">Барлық дауысқа бір рет жүктеледі: %1$s.</string>
+    <string name="default_for_alphabet">Осы әліпбидің әдепкі дауысы: %1$s</string>
+    <string name="voice_reset">Дыбыс деңгейін, биіктігін және жылдамдығын қалпына келтіру</string>
     <string name="license_title">Лицензия: %1$s</string>
     <string name="license_source">Дереккөз: %1$s</string>
     <string name="accept_install">Қабылдап, орнату</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">Алып тастау: %1$s</string>
     <string name="read_emoji">Эмодзи оқу</string>
     <string name="read_emoji_summary">Эмодзиді атауымен оқу; өшірулі болса, олар өткізіп жіберіледі</string>
+    <string name="count_repeats">Қайталанған таңбаларды санау</string>
+    <string name="count_repeats_summary">Қайталанған таңбалар мен эмодзилер санымен бірге бір рет оқылады</string>
     <string name="long_numbers">Ұзын сандарды бір сан ретінде оқу</string>
     <string name="long_numbers_summary">1234567890 бір сан ретінде оқылады; өшірулі болса, 7 және одан көп цифрлы сандар цифрлап оқылады</string>
     <string name="math_reading">Математиканы жақсартып оқу</string>

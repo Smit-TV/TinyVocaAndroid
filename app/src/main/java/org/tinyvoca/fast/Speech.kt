@@ -20,9 +20,9 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
 
     fun locale(s: Speaker): String = store.catalog.packages[s.packageId]?.locale ?: "en-US"
 
-    /** The voice for a script: the one chosen in the settings, else the first installed voice of a language written in it. */
-    fun voiceForScript(script: String, installed: List<Speaker> = installedSpeakers()): Speaker? {
-        settings.current.scriptVoices[script]?.let { id -> installed.firstOrNull { it.id == id }?.let { return it } }
+    /** The voice for a script: the one chosen in the settings, else the first installed voice of a language written in it (without `chosen` always that). */
+    fun voiceForScript(script: String, installed: List<Speaker> = installedSpeakers(), chosen: Boolean = true): Speaker? {
+        if (chosen) settings.current.scriptVoices[script]?.let { id -> installed.firstOrNull { it.id == id }?.let { return it } }
         val languages = TextPrep.SCRIPT_LANGUAGES[script] ?: return null
         for (l in languages) installed.firstOrNull { language(it) == l }?.let { return it }
         return null
@@ -53,16 +53,17 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
 
     /**
      * Speak the text with `voice` (or the language's default); audio goes to `onAudio` piece by piece.
-     * Returns false if stopped.
+     * Every voice speaks with the volume, pitch and rate the user gave it, on top of those asked for. `exactly`: `voice`
+     * itself is to be heard, also when another one is chosen for its alphabet. Returns false if stopped.
      */
     fun speak(original: String, voice: Speaker, rate: Float, pitch: Float, volume: Float, cancelled: () -> Boolean,
-              interrupt: Interrupt? = null, onAudio: (ByteArray) -> Boolean): Boolean {
+              interrupt: Interrupt? = null, exactly: Boolean = false, onAudio: (ByteArray) -> Boolean): Boolean {
         val text = TextPrep.plainLetters(original)
         val s = settings.current
         val installed = installedSpeakers()
         fun chosen(script: String?): Speaker? =
             script?.let { s.scriptVoices[it] }?.let { id -> installed.firstOrNull { it.id == id } }
-        val main = reader(voice, installed)
+        val main = if (exactly) voice else reader(voice, installed)
         val mainScript = TextPrep.scriptOfLanguage(language(main))
         val bilingual = store.catalog.packages[main.packageId]?.bilingual == true
         val runs: List<Pair<Speaker, String>> = if (s.autoSwitch) {
@@ -104,9 +105,14 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                     else -> listOf(TextPrep.emoji(context, chunk, lang, s.readEmoji).trim() to true)
                 }
             } else {
-                var clean = replaced ?: engine.formulas(TextPrep.breakList(TextRules.words(chunk, dictionary, s.expandAbbreviations)), speaker)
-                clean = TextPrep.emoji(context, clean, lang, s.readEmoji, keepSigns = level != SymbolLevel.VOICE && level != SymbolLevel.NONE)
-                clean = TextRules.symbols(context, clean, lang, level, TextRules.chosen(context, s)) { with, without -> engine.reads(with, without, speaker) }.trim()
+                val repeats = if (s.countRepeats) Repeats() else null
+                val chosenSigns = TextRules.chosen(context, s)
+                var clean = replaced ?: TextPrep.breakList(TextRules.words(chunk, dictionary, s.expandAbbreviations))
+                if (repeats != null) clean = TextRules.countSigns(context, clean, lang, level, chosenSigns, repeats) { with, without -> engine.reads(with, without, speaker) }
+                if (replaced == null) clean = engine.formulas(clean, speaker)
+                clean = TextPrep.emoji(context, clean, lang, s.readEmoji, keepSigns = level != SymbolLevel.VOICE && level != SymbolLevel.NONE, repeats)
+                clean = TextRules.symbols(context, clean, lang, level, chosenSigns) { with, without -> engine.reads(with, without, speaker) }.trim()
+                if (repeats != null) clean = repeats.words(clean)
                 if (!s.longNumbers) clean = TextRules.digitByDigit(clean)
                 (if (s.splitSentences) TextPrep.splitSentences(clean, s.splitSymbols).let { if (first) TextPrep.splitFirstClause(it) else it }
                     .let { if (lang == "ar") TextPrep.splitArabic(it, first) else if (first) TextPrep.splitLongStart(it) else it }
@@ -117,14 +123,16 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
             for ((piece, character) in pieces) {
                 if (cancelled()) return false
                 if (BuildConfig.DEBUG) android.util.Log.d("TinyVoca", "piece ${speaker.id} char=$character x${"%.2f".format(capitalPitch)}: $piece")
-                val options = Engine.Options(rate, pitch * (if (character) capitalPitch else 1f), volume, whole = !s.splitSentences,
-                    firstPiece = first, characterMode = character, speedMethod = Speedup.Method.of(s.speedMethod))
                 var heard = false
                 fun say(what: String, who: Speaker): Boolean = try {
+                    val own = s.voice(who.id)
+                    val itsRate = rate * own.rate / 100f
+                    val options = Engine.Options(itsRate, pitch * own.pitch / 100f * (if (character) capitalPitch else 1f), volume * own.volume / 100f,
+                        whole = !s.splitSentences, firstPiece = first, characterMode = character, speedMethod = Speedup.Method.of(s.speedMethod), vocos = own.vocos)
                     engine.speak(readable(what, who), who, options, cancelled, interrupt, onMore = onAudio) { pcm ->
                         heard = true
                         // a short pause between pieces, as between sentences
-                        if (!first && !onAudio(Engine.silence((120 / rate.coerceAtLeast(1f)).toInt()))) false
+                        if (!first && !onAudio(Engine.silence((120 / itsRate.coerceAtLeast(1f)).toInt()))) false
                         else { first = false; onAudio(pcm) }
                     }
                 } catch (e: Exception) {

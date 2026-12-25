@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">אפשרויות נוספות</string>
+    <string name="search">חיפוש</string>
+    <string name="search_hint">קול או שפה</string>
+    <string name="search_clear">ניקוי</string>
+    <string name="filter_language">שפה: %1$s</string>
+    <string name="filter_gender">מגדר: %1$s</string>
+    <string name="filter_all">הכול</string>
+    <string name="filter_both">שניהם</string>
+    <string name="gender_neutral">ניטרלי</string>
+    <string name="search_found">קולות שנמצאו: %1$d, חבילות: %2$d</string>
     <string name="settings">הגדרות</string>
     <string name="import_voice">ייבוא קול</string>
     <string name="about">אודות</string>
@@ -10,9 +19,14 @@
     <string name="github_link">%1$s ב-GitHub</string>
     <string name="about_text">קולות נוירוניים ממשפחת tiny-voca, הדיבור נוצר בטלפון עצמו. הקולות יורדים מ-Hugging Face ומ-GitHub; לכל אחד רישיון משלו.</string>
     <plurals name="installed_count">
-        <item quantity="one">קול אחד מותקן</item>
-        <item quantity="two">שני קולות מותקנים</item>
-        <item quantity="other">%d קולות מותקנים</item>
+        <item quantity="one">%1$d/%2$d דובר מותקן</item>
+        <item quantity="two">%1$d/%2$d דוברים מותקנים</item>
+        <item quantity="other">%1$d/%2$d דוברים מותקנים</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">חבילה אחת</item>
+        <item quantity="two">שתי חבילות</item>
+        <item quantity="other">%d חבילות</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">דובר אחד</item>
@@ -34,6 +48,18 @@
     <string name="reset">ברירת מחדל</string>
     <string name="play_sample">השמעת דוגמה של %1$s</string>
     <string name="stop_sample">עצירת הדוגמה של %1$s</string>
+    <string name="voice_settings">הגדרות קול</string>
+    <string name="voice_choose">קול</string>
+    <string name="default_voice_change">כדי לשנות את קול ברירת המחדל, יש לסמן את התיבה הזו בקול אחר</string>
+    <string name="default_voice_for">קול ברירת המחדל עבור %1$s</string>
+    <string name="voice_volume">עוצמת קול</string>
+    <string name="voice_pitch">גובה הצליל</string>
+    <string name="voice_rate">מהירות הדיבור</string>
+    <string name="vocos">צליל חלק יותר (Vocos)</string>
+    <string name="vocos_note">יש לזה מחיר: הטלפון עובד בערך פי שניים עבור הקול הזה. זה צורך יותר סוללה, והדיבור עשוי להתחיל מעט מאוחר יותר.</string>
+    <string name="vocos_download">הורדה אחת לכל הקולות: %1$s.</string>
+    <string name="default_for_alphabet">קול ברירת המחדל לאלפבית הזה: %1$s</string>
+    <string name="voice_reset">איפוס העוצמה, גובה הצליל ומהירות הדיבור</string>
     <string name="license_title">רישיון: %1$s</string>
     <string name="license_source">מקור: %1$s</string>
     <string name="accept_install">אישור והתקנה</string>
@@ -59,6 +85,8 @@
     <string name="remove_script">הסרת %1$s</string>
     <string name="read_emoji">הקראת אמוג\'י</string>
     <string name="read_emoji_summary">הקראת אמוג\'י לפי שמם; כשהאפשרות כבויה מדלגים עליהם</string>
+    <string name="count_repeats">ספירת סמלים חוזרים</string>
+    <string name="count_repeats_summary">סמלים ואמוג\'י חוזרים נקראים פעם אחת, עם מספרם</string>
     <string name="long_numbers">מספרים ארוכים כמספר אחד</string>
     <string name="long_numbers_summary">הקראת 1234567890 כמספר אחד; כשהאפשרות כבויה, מספרים בני 7 ספרות ומעלה מוקראים ספרה אחר ספרה</string>
     <string name="math_reading">הקראה משופרת של מתמטיקה</string>

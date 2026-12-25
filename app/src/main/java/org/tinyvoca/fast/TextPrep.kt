@@ -19,6 +19,7 @@ object TextPrep {
         Triple(0x0E00, 0x0E7F, "Thai"), Triple(0x0E80, 0x0EFF, "Lao"), Triple(0x0F00, 0x0FFF, "Tibetan"), Triple(0x1000, 0x109F, "Myanmar"),
         Triple(0x10A0, 0x10FF, "Georgian"), Triple(0x1C90, 0x1CBF, "Georgian"), Triple(0x1100, 0x11FF, "Hangul"), Triple(0x3130, 0x318F, "Hangul"),
         Triple(0xAC00, 0xD7AF, "Hangul"), Triple(0x1200, 0x139F, "Ethiopic"), Triple(0x1780, 0x17FF, "Khmer"),
+        Triple(0xABC0, 0xABFF, "Meetei Mayek"), Triple(0xAAE0, 0xAAFF, "Meetei Mayek"),
         Triple(0x3040, 0x30FF, "Kana"), Triple(0x31F0, 0x31FF, "Kana"), Triple(0xFF66, 0xFF9F, "Kana"),
         Triple(0x3400, 0x4DBF, "Han"), Triple(0x4E00, 0x9FFF, "Han"), Triple(0xF900, 0xFAFF, "Han"), Triple(0x20000, 0x2FA1F, "Han"),
     ).sortedBy { it.first }
@@ -28,13 +29,13 @@ object TextPrep {
 
     /** Languages written in each script, most likely first. */
     val SCRIPT_LANGUAGES: Map<String, List<String>> = linkedMapOf(
-        "Latin" to listOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "vi", "pl", "cs", "da", "sv", "fi", "id", "sw", "lg", "uz", "mg"),
+        "Latin" to listOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "vi", "pl", "cs", "da", "sv", "fi", "id", "sw", "lg", "uz", "mg", "ku"),
         KAZAKH to listOf("kk"),
         "Cyrillic" to listOf("ru", "uk", "be", "bg", "sr", "mk", "kk", "ky", "mn"), "Greek" to listOf("el"), "Armenian" to listOf("hy"),
-        "Hebrew" to listOf("he"), "Arabic" to listOf("ar", "fa", "ur"), "Syriac" to listOf("syr"), "Thaana" to listOf("dv"),
-        "Devanagari" to listOf("hi", "mr", "ne", "sa"), "Bengali" to listOf("bn"), "Gurmukhi" to listOf("pa"), "Gujarati" to listOf("gu"),
+        "Hebrew" to listOf("he"), "Arabic" to listOf("ar", "fa", "ur", "ckb"), "Syriac" to listOf("syr"), "Thaana" to listOf("dv"),
+        "Devanagari" to listOf("hi", "mr", "ne", "sa", "sd"), "Bengali" to listOf("bn"), "Gurmukhi" to listOf("pa"), "Gujarati" to listOf("gu"),
         "Oriya" to listOf("or"), "Tamil" to listOf("ta"), "Telugu" to listOf("te"), "Kannada" to listOf("kn"), "Malayalam" to listOf("ml"),
-        "Sinhala" to listOf("si"), "Thai" to listOf("th"), "Lao" to listOf("lo"), "Tibetan" to listOf("bo"), "Myanmar" to listOf("my"),
+        "Meetei Mayek" to listOf("mni"), "Sinhala" to listOf("si"), "Thai" to listOf("th"), "Lao" to listOf("lo"), "Tibetan" to listOf("bo"), "Myanmar" to listOf("my"),
         "Georgian" to listOf("ka"), "Hangul" to listOf("ko"), "Ethiopic" to listOf("am"), "Khmer" to listOf("km"), "Kana" to listOf("ja"),
         "Han" to listOf("zh", "ja"),
     )
@@ -433,13 +434,14 @@ object TextPrep {
     /**
      * Emoji replaced by their names (read = true) or taken out (read = false). Signs that are not emoji (— → ≠) stay as
      * they are; those that look like emoji but have no name (✓) are taken out, or kept too if `keepSigns`.
+     * Several of one emoji in a row are a mark of `repeats`.
      */
-    fun emoji(context: Context, text: String, language: String, read: Boolean, keepSigns: Boolean = false): String {
+    fun emoji(context: Context, text: String, language: String, read: Boolean, keepSigns: Boolean = false, repeats: Repeats? = null): String {
         if (text.none { it.isSurrogate() || it.code in 0x2300..0x23FF || it.code in 0x2600..0x2BFF || it.code == 0xFE0F || it.code == 0x20E3 }) return text
-        return emoji(text, emojiNames(context, language), read, keepSigns)
+        return emoji(text, emojiNames(context, language), read, keepSigns, repeats)
     }
 
-    fun emoji(text: String, table: Map<String, String>, read: Boolean, keepSigns: Boolean): String {
+    fun emoji(text: String, table: Map<String, String>, read: Boolean, keepSigns: Boolean, repeats: Repeats? = null): String {
         val longest = table.keys.maxOfOrNull { it.length } ?: 1
         val out = StringBuilder()
         var i = 0
@@ -469,9 +471,15 @@ object TextPrep {
                 end--
             }
             if (name != null) {
-                if (read) out.append(' ').append(name).append(' ')
+                val start = i
                 i += matched
                 while (i < text.length && isEmojiPart(text.codePointAt(i))) i += Character.charCount(text.codePointAt(i))
+                val one = text.substring(start, i)
+                var count = 1
+                if (read && repeats != null && !repeats.full) while (text.startsWith(one, i) &&
+                    (i + one.length == text.length || !isEmojiPart(text.codePointAt(i + one.length)))) { count++; i += one.length }
+                if (count >= Repeats.EMOJI) out.append(repeats!!.mark(count, name))
+                else if (read) out.append(' ').append(name).append(' ')
                 continue
             }
             val cp = text.codePointAt(i)

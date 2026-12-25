@@ -7,6 +7,7 @@ for the other languages (tvf/frontends). The Kotlin side runs the ONNX model and
 kind: "en", "ru", "kk", "vanya" or "fork:<folder>"; config: the package's model.json (or None)."""
 from __future__ import annotations
 
+import functools
 import json
 import re
 import threading
@@ -307,6 +308,30 @@ class _Russian:
         return list(phones.ids), list(phones.stress)
 
 
+class _RussianVoca(_Russian):
+    """The same for the voices of voca-ru, which have the sounds of eSpeak NG (voca_ru.py)."""
+    def encode(self, sentence):
+        from tiny_voca_ru.frontend import accentuate
+        from . import voca_ru
+        try:
+            ids, stress = voca_ru.phonemize(accentuate(sentence, self._stress, "none"))
+        except (self._nothing, ValueError) as error:
+            raise NothingToSay() from error
+        return ids, stress
+
+
+class _RussianSmall(_Russian):
+    """The same for the voices of small_tts (small_ru.py)."""
+    def encode(self, sentence):
+        from tiny_voca_ru.frontend import accentuate
+        from . import small_ru
+        try:
+            ids, stress = small_ru.phonemize(accentuate(sentence, self._stress, "none"))
+        except (self._nothing, ValueError) as error:
+            raise NothingToSay() from error
+        return ids, stress
+
+
 class _Kazakh:
     """Kazakh voices use the 61 symbols of tiny-voca-ru with phones of their own (kazakh.py)."""
     def __init__(self):
@@ -368,6 +393,10 @@ class _Fork:
             raise RuntimeError(f"the {folder} text front end does not match its model")
         if hasattr(text, "prepare"):  # its reading model, from the package that comes with the voice
             text.prepare(_voices)
+        if hasattr(text, "use_english"):  # it reads English words with the English front end
+            text.use_english(_frontend("en", None))
+        if hasattr(text, "expand"):
+            text.expand(_expand_abbreviations)
         self.letters = getattr(text, "LETTERS", {})
         self._spell = getattr(text, "spell", None)
         self._in_full = getattr(text, "in_full", None)
@@ -376,8 +405,8 @@ class _Fork:
             self.letters = arabic.URDU
         self._phonemize = module.phonemize
         self._nothing = text.NothingToPronounce
-        self._finish = _finish
-        if folder == "ar":
+        self._finish = _finish_english if FORK_LANGUAGES[folder] == "en" else _finish
+        if folder in ("ar", "ar_sa", "ar_lv", "ar_cs"):
             # The diacritizer's models come with the ar-diacritizer package (never downloaded by CATT itself).
             from catt_tashkeel import CATTEncoderDecoder
             models = _voices / "ar-diacritizer"
@@ -387,7 +416,15 @@ class _Fork:
             import importlib
             numbers = importlib.import_module(text.__package__ + ".numbers")
             self._finish = lambda s: numbers.expand_numbers(s.strip())
+            if folder != "ar":  # these write numbers out themselves, but for those of English names, and read English words
+                self._finish = str.strip
+                english = _frontend("en", None)._phonemizer
+                text._dizione = lambda: english
             from . import arabic
+            catt = text.af._diacritizer
+            guess = getattr(text.af.diacritize, "guess", text.af.diacritize)
+            text.af.diacritize = arabic.written_marks(catt, guess)
+            text.af.diacritize.guess = guess  # the module is shared by the Arabic voices
             self._spell = arabic.speller(text)
 
     def sentences(self, text):
@@ -418,11 +455,12 @@ def _fork_inventory(folder, text):
 
 def _fits(folder, text, fingerprint, module, data) -> bool:
     """Is `data` (a model.json) of a model for this front end? Where the project publishes no fingerprint
-    (Swahili, Vietnamese, Korean, Japanese, Malayalam) the symbols decide; the catalog pins those files by SHA-256 anyway."""
-    known = data.get("frontend_fingerprint")
+    (Swahili, Vietnamese, Korean, Japanese, Malayalam, Clarvia, Kartoffel), or that of an older version (tiny-broca), the symbols decide; the catalog pins those files by SHA-256 anyway."""
+    own = data.get("frontend")
+    known = data.get("frontend_fingerprint") or (own.get("fingerprint") if isinstance(own, dict) else None)
     if known and known != fingerprint and known not in getattr(text, "ACCEPTED", ()):
         return False
-    if not known and folder not in ("sw", "vi", "ko", "ja", "ml"):
+    if not known and folder not in ("sw", "vi", "ko", "ja", "ja_ms", "ml", "tr_cl", "pt_bc", "de_kf", "de_er", "ckb", "kmr", "ku", "zh_po", "en_au", "en_em", "es_au", "pt_au"):
         return False
     symbols = _symbols(data)
     return symbols is None or list(module.SYMBOLS) == symbols
@@ -467,6 +505,10 @@ def set_abbreviations(expand: bool) -> None:
         if russian is not None:
             _russian_abbreviations(russian)
         _chat_as_set()
+        from . import frontends
+        for module in frontends.loaded():
+            if hasattr(module, "expand"):
+                module.expand(_expand_abbreviations)
         for key in ("en",):
             frontend = _frontends.get(key)
             if frontend is not None:
@@ -502,7 +544,7 @@ def set_dictionaries(choices: str) -> None:
         _dictionary_choice = wanted
         for path in [p for p in _open_dictionaries if p not in {c[0] for c in wanted.values()}]:
             _open_dictionaries.pop(path).close()
-        for key, language in (("en", "en"), ("ru", "ru")):
+        for key, language in (("en", "en"), ("ru", "ru"), ("ru-voca", "ru"), ("ru-small", "ru")):
             frontend = _frontends.get(key)
             if frontend is not None:
                 frontend.use_dictionary(*_extra(language))
@@ -510,12 +552,16 @@ def set_dictionaries(choices: str) -> None:
 
 def _frontend(kind: str, config: str | None):
     key = kind if kind in ("en", "ru", "kk") else f"{kind}|{config}"
+    if kind == "ru" and _voca_sounds(config):
+        key = "ru-voca"
+    if kind == "ru" and _small_sounds(config):
+        key = "ru-small"
     frontend = _frontends.get(key)
     if frontend is None:
         if kind == "en":
             frontend = _English(_dictionary)
         elif kind == "ru":
-            frontend = _Russian()
+            frontend = {"ru-voca": _RussianVoca, "ru-small": _RussianSmall}.get(key, _Russian)()
         elif kind == "kk":
             frontend = _Kazakh()
         elif kind == "vanya":
@@ -562,11 +608,19 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
     """`text` as model inputs: a list of [ids, stress] pairs, each short enough for the model.
     whole=False: one or more per sentence; whole=True: the sentences are joined first, so the text is
     read in as few pieces as the model allows."""
+    units = _encode(kind, config, text, language, whole, character_mode)
+    if kind == "en" and _own_sounds(config):
+        from . import pocket
+        units = [pocket.convert(*unit) for unit in units]
+    return units
+
+
+def _encode(kind, config, text, language, whole, character_mode) -> list:
     with _lock:
         frontend = _frontend(kind, config)
         text = _plain_digits(text, language)
         stripped = text.strip()
-        if kind != "en":  # user_name: read as two words; most front ends leave the whole word out
+        if language != "en":  # user_name: read as two words; most front ends leave the whole word out
             text = re.sub(r"_+", " ", text)
         # "С." and "б)" too, as pieces of their own: the bare consonant is a click that nobody hears
         alone = stripped.rstrip(".)").lower()
@@ -580,8 +634,8 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
             if named:
                 return [named]
         if language in ("ar", "fa", "ur") and isinstance(frontend, _Fork) and _MARKED.fullmatch(stripped):
-            # a letter with its vowel mark
-            return [unit for c in stripped for unit in [frontend.spell_character(c) or list(frontend.encode(c))]]
+            # a letter with its vowel marks, or marks alone
+            return [unit for c in stripped for unit in [frontend.spell_character(c) or _bare(frontend, c)] if unit]
         letter = stripped.rstrip(".")
         if (kind == "en" and len(letter) == 1 and letter.isascii() and letter.isalpha()
                 and (character_mode or letter.lower() not in ("a", "i"))):
@@ -594,10 +648,59 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
         units = []
         for part in parts:
             units.extend(_fitting(frontend, part))
-        return units
+        return [_plain_marks(*unit) for unit in units] if kind == "en" and _knows_few_marks(config) else units
 
 
-_MARKED = re.compile("[\u0621-\u064a\u066e-\u06d3][\u064b-\u0653\u0670]{1,2}")
+@functools.lru_cache(maxsize=None)
+def _knows_few_marks(config: str | None) -> bool:
+    """Was the English model trained without quotation marks, brackets, dashes and ellipses (Fraunhofer's)?"""
+    return bool(config) and json.loads(Path(config).read_text(encoding="utf-8")).get("marks") == ",.?!;:"
+
+
+@functools.lru_cache(maxsize=None)
+def _voca_sounds(config: str | None) -> bool:
+    """Has the Russian model the sounds of tvf/voca_ru.py?"""
+    return bool(config) and json.loads(Path(config).read_text(encoding="utf-8")).get("frontend") == "voca-ru-text"
+
+
+@functools.lru_cache(maxsize=None)
+def _small_sounds(config: str | None) -> bool:
+    """Is it the model of small_tts (tvf/small_ru.py)?"""
+    return bool(config) and json.loads(Path(config).read_text(encoding="utf-8")).get("frontend") == "small_tts"
+
+
+@functools.lru_cache(maxsize=None)
+def _own_sounds(config: str | None) -> bool:
+    """Has the English model the sounds of tvf/pocket.py?"""
+    return bool(config) and json.loads(Path(config).read_text(encoding="utf-8")).get("sounds") == "pocket"
+
+
+def _plain_marks(ids, stress) -> list:
+    """English inputs with the first six marks only: a bracket or a dash is a comma, an ellipsis a full stop, quotation marks are nothing."""
+    space, comma, stop, last = 3, 5, 6, 10  # places in the 76 symbols: marks are 5-16, sounds follow
+    out = [(ids[0], 0)]
+    for token, level in zip(ids[1:], stress[1:]):
+        before = out[-1][0]
+        if last < token < 17:
+            token = {13: comma, 14: comma, 15: comma, 16: stop}.get(token, space)
+            if len(out) == 1 or before <= last and (token != stop or before not in (space, comma)):
+                continue  # nothing was said yet, or there is a mark
+        if token == space and before <= last:
+            continue
+        if before == space and token <= last or before == comma and comma < token <= last:
+            out.pop()
+        out.append((token, level))
+    return [[token for token, _ in out], [level for _, level in out]]
+
+
+_MARKED = re.compile("[\u0621-\u064a\u066e-\u06d3]?[\u064b-\u0655\u0670]{1,4}")
+
+
+def _bare(frontend, character: str):
+    try:
+        return list(frontend.encode(character))
+    except NothingToSay:
+        return None
 
 
 def _short(text: str, most: int = 400) -> list[str]:
@@ -680,6 +783,9 @@ def detect(config: str) -> str | None:
     data = json.loads(Path(config).read_text(encoding="utf-8"))
     if data.get("frontend") == "dizione":
         return "en"
+    if data.get("frontend") == "voca-ru-text":
+        from .voca_ru import SYMBOLS
+        return "ru" if list(data.get("symbols", [])) == list(SYMBOLS) else None
     if data.get("frontend") == "kk":
         from .kazakh import SYMBOLS
         return "kk" if list(data.get("symbols", [])) == list(SYMBOLS) else None
@@ -701,6 +807,8 @@ def detect(config: str) -> str | None:
     return None
 
 
-FORK_LANGUAGES = {"fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
-                  "pt_br": "pt", "pt_pt": "pt", **{x: x for x in ("de", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz",
-                                                                  "ur", "el", "hi", "te", "pl", "bn", "sa", "ml", "be")}}
+FORK_LANGUAGES = {"uz_ga": "uz", "sr": "sr", "es_sm": "es", "fr_sm": "fr", "de_sm": "de", "ar_sm": "ar", "zh_sm": "zh", "en_au": "en", "en_em": "en", "es_au": "es", "pt_au": "pt", "ar_hd": "ar", "es_mx": "es", "zh_yq": "zh", "es_la": "es", "es_lt": "es", "bn_sh": "bn", "zh_mx": "zh", "ar_hb": "ar", "bn_ha": "bn", "gu_ha": "gu", "hi_ha": "hi", "ml_ha": "ml", "bg": "bg", "fi": "fi", "ar_jt": "ar", "zh_fx": "zh", "zh_po": "zh", "ur_ro": "ur", "nl_dm": "nl", "da": "da", "arz": "ar", "ja_ga": "ja", "ja_ms": "ja", "ja_ch": "ja", "ar_cs": "ar", "es_al": "es", "zh_so": "zh", "zh_wa": "zh", "zh_al": "zh",
+                  "ar_ab": "ar", "de_er": "de", "tr_ze": "tr", "it_lc": "it", "de_ap": "de", "de_at": "de", "de_fr": "de", "ckb": "ckb", "ku": "ku", "kmr": "ku", "fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
+                  "ar_sa": "ar", "ar_lv": "ar", "es_mv": "es", "fr_ym": "fr", "tr_cl": "tr", "pt_br": "pt", "pt_bc": "pt", "pt_sf": "pt", "pt_pt": "pt", "de_kf": "de", "fa_od": "fa", "uz_na": "uz",
+                  **{x: x for x in ("de", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz",
+                                                                  "ur", "el", "hi", "te", "pl", "bn", "sa", "ml", "be", "ta", "kn", "mr", "pa", "or", "sd", "mni")}}

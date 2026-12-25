@@ -2,7 +2,7 @@
 
     TVF_ESPEAK_LIB=/path/to/libespeak-ng.so python3 tests/test_frontends.py VOICES [package ...]
 
-VOICES holds the unpacked voice packages (<id>/model.json, and en-phonemizer, ar-diacritizer, he-g2p, fa-g2p, be-g2p);
+VOICES holds the unpacked voice packages (<id>/, and en-phonemizer, ar-diacritizer, he-g2p, fa-g2p, be-g2p);
 a package that is not there is reported as skipped. Needs Python 3.14 with numpy (and onnxruntime for Arabic,
 Hebrew, Persian and Belarusian, and for Belarusian Node.js and bwrap: scripts/js_in_node.py). Korean and Japanese run in
 Android's JavaScript sandbox and are tested on the phone (NothingSkippedTest). The texts are the app's own, in all its languages, and the hard cases below."""
@@ -32,6 +32,36 @@ résumé naïve façade Zürich Łódź Dvořák|Pneumonoultramicroscopicsilicov
     "bn": """ডঃ রহমান ৫ কেজি আম কিনলেন, দাম ১,২৫০ টাকা|১৫:০৪ মিনিটে, 50% ছাড়, $100|ক্ষমা, জ্ঞান, উজ্জ্বল, ব্রাহ্মণ, হঠাৎ, চাঁদ, দুঃখ|WhatsApp আপডেট""",
     "sa": """धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।|तत् त्वम् असि॥ १२॥|15:04, 50%, 1234567890, 12.5, -5|क्ष्मा ज्ञानम् श्रीः ॐ सोऽहम् वाक्|क + ख = ग""",
     "ml": """ശ്രീ. രാജു 5 കിലോ മാങ്ങ വാങ്ങി, വില 1,250 രൂപ|15:04, 50%, -5|ക്ഷമ, ജ്ഞാനം, ഹൃദയം, അവൻ, അവൾ, കണ്ണ്, ഋതു, ദുഃഖം|WhatsApp അപ്ഡേറ്റ്""",
+    "ta": """வணக்கம், நீங்கள் எப்படி இருக்கிறீர்கள்? நான் நலம்.|ஃபோன் ஸ்ரீ க்ஷ ஜீன்ஸ் ஹலோ ஷாப்பிங்|5க்கு 10வது ௧௨௩|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, ₹1,50,000|25/12/2026, 5 km, C++, x86_64|WhatsApp update""",
+    "kn": """ನಮಸ್ಕಾರ, ನೀವು ಹೇಗಿದ್ದೀರಿ? ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ.|ಕ್ಷಮೆ ಜ್ಞಾನ ಋತು ದುಃಖ ಸ್ತ್ರೀ ಫೋನ್|೧೨೩ 5ಕ್ಕೆ|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, ₹1,50,000|25/12/2026, 5 km, C++, x86_64|WhatsApp update""",
+    "mr": """नमस्कार, तुम्ही कसे आहात? मी बरा आहे.|क्षमा ज्ञान ऋतू दुःख वाऱ्यावर कॅमेरा ऑफिस ॲप चंद्र|१२३ 5वा|मुलांना गावी जायचे होते, पण पाऊस आला.|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, ₹1,50,000|25/12/2026, 5 km, C++, x86_64|WhatsApp update""",
+    "pa": """ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ? ਮੈਂ ਠੀਕ ਹਾਂ।|ਪੰਜਾਬ ਅੱਜ ਜ਼ਮੀਨ ਫ਼ੋਨ ਸ਼ਹਿਰ|੧੨੩ 5ਵਾਂ|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, ₹1,50,000|25/12/2026, 5 km, C++, x86_64|WhatsApp update""",
+    "or": """ନମସ୍କାର, ଆପଣ କେମିତି ଅଛନ୍ତି? ମୁଁ ଭଲ ଅଛି।|କ୍ଷମା ଜ୍ଞାନ ଋତୁ ଦୁଃଖ ବଡ଼ ଫୋନ୍|୧୨୩ ୫ଟି|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, ₹1,50,000|25/12/2026, 5 km, C++, x86_64|WhatsApp update""",
+    "sd": """नमस्कार, तव्हां कीअं आहियो? मां ठीकु आहियां।|ॻोठु ॼाण ॾींहं ॿारु सिंधु फ़ोन|१२३|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, ₹1,50,000|25/12/2026, 5 km, C++, x86_64|WhatsApp update""",
+    "ckb": """سڵاو، چۆنی؟ من باشم.|ڕۆژباش هەولێر سلێمانی کوردستان ئێوارە ڤیان ژیان گوڵ ئۆتۆمبێل|١٢٣ 5ەم ۲۰۲۶|منداڵەکان چوون بۆ قوتابخانە، بەڵام باران باری.|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, ٥٠٪, 1234567890, 12.5, -5, 0123, $20|5 km, 10 kg, 1.5.3|Windows button example phone WhatsApp|ئیمەیڵ ضابط طەها ذ ي ك ة""",
+    "ku": """Rojbaş, tu çawa yî? Ez baş im.|Kurdistan Amed Hewlêr çiya şêr jîn gûz xwarin ûn înan êvar ewr aîle|Sala 2026an, 5an, 1ê gulanê|Zarok çûn dibistanê, lê baran barî.|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, $20|5 km, 10 kg, 1.5.3|TV PKK WhatsApp Zürich Łódź résumé""",
+    "mni": """ꯈꯨꯔꯨꯝꯖꯔꯤ, ꯅꯍꯥꯛ ꯀꯔꯝ ꯇꯧꯔꯤ? ꯑꯩ ꯐꯩ꯫|ꯃꯅꯤꯄꯨꯔ ꯏꯝꯐꯥꯜ ꯐꯣꯟ ꯂꯥꯏꯔꯤꯛ|꯱꯲꯳|https://www.example.com/a_b?c=d&e=f, user@example.com|15:04, 50%, 1234567890, 12.5, -5, 0123, ₹1,50,000|25/12/2026, 5 km, C++, x86_64|WhatsApp update""",
+    "es": """El Sr. López llega el 24/12/2026 a las 15:04 a la Av. Central 1234|Cuesta $45,50 y 1.234.567 pesos, -5 °C, 100 km/h, 21 kg
+https://www.example.com/a_b?c=d&e=f, user@example.com|50%, 1234567890, 12.5, -5, 0123, 10/3|TV, ONG, hmm, C++, x86_64, 1.5.3|WhatsApp y WiFi
+Ella yace; lluvia, chico, guerra, pingüino, ñandú, México, Müller, Łódź""",
+    "de": """Das Treffen ist am 24.12.2026 um 15:04 Uhr, vgl. Nr. 5, z. B. in der Goethestr. 12|Es kostet 45,50 €, 1.234.567 Euro oder 1,5 Mio. Euro|50%, 5 km, 100 km/h, -5 °C, 21 kg
+https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 999999999999|TV, EU, USB, ARD, hmm, C++, x86_64, AT&T, ok, np, xD
+Donaudampfschifffahrtsgesellschaft, Übergrößenträger, Rhythmusgitarre|Wie geht's? Er hat's; „Ja“ — (vielleicht) … Müller-Lüdenscheidt|WhatsApp und WiFi, Łódź, café""",
+    "da": """Mødet er kl. 14.30 den 24/12/2026, jf. nr. 5|Det koster $45, 1.234.567 kr. og 1,5 mio. kr.|50%, 5 km, 100 km/t, 25 °C, 21 kg, 5 m²
+https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99.99.2026, 25:70|TV, EU, hmm, C++, x86_64, AT&T, ok
+Rødgrød med fløde på ø'en i å'en|WhatsApp og WiFi, Müller, Łódź, café|What is the time, please?""",
+    "bg": """Срещата е на 24.12.2026 г. в 15:04 ч., вж. т. 5 на стр. 12|Струва 45,50 лв., 1 234 567 лв. и 1,5 млн. евро|50%, 5 км, 100 км/ч, -5 °C, 21 кг, 5 м²
+https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99.99.2026, 25:70|ТВ, ЕС, хм, C++, x86_64, AT&T, ok, кк, нп
+Проф. Петров живее на ул. „Роза“ № 7; ѝ, щъркел, синьо, шофьор, гьол, мильон|WhatsApp и WiFi, Müller, Łódź, café|Ще ли дойдеш? Ами… (може би)!""",
+    "sr": """Др Петровић, ул. Кнеза Милоша бр. 15, живи ту од 24. децембра 2026. године|Састанак је 24.12.2026. у 15:04, тј. на 5. спрату|Кошта 1.234,50 дин, 45 € или $100, -5 °C, 100 km/h, 21 kg, 50%
+https://www.example.com/a_b?c=d&e=f, user@example.com|SMS, TV, EU, xt, kk, C++, x86_64, WiFi 6|1234567890, 12.5, 0123, 1.5.3|Đorđe, Ljubiša i Njegoš jedu džem u Čačku; injekcija, nadživeti, prst, krv, vrt|хм, псст, итд. и сл.|Zürich, Łódź, façade""",
+    "fi": """Kokous on 24.12.2026 klo 15.04, ks. nro 5, esim. Mannerheimintie 12|Se maksaa 45,50 €, 1 234 567 euroa tai 1,5 milj. euroa|50 %, 5 km, 100 km/h, -5 °C, 21 kg, 5 m²
+https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99.99.2026, 25:70, 15:04|TV, EU, hmm, C++, x86_64, AT&T, ok, np, kk
+Hääyöaie, tuuli, tulli, kukka, lentokonesuihkuturbiinimoottori, raa'an, linja-auto|WhatsApp ja WiFi, Müller, Łódź, café, Åbo|What is the time, please?""",
+    "ja": """りんごを123個買って、¥45.60払いました。|午後15:04に始まります。気温は-5℃、湿度は50%です|https://www.example.com/a_b?c=d&e=f, user@example.com|彼女は「こんにちは！」と言った……本当？
+WhatsAppとTelegramを更新しました|NHK、JR、USB、PDF、OK、xD、hmm、np|21kg、3km、100km/h、25°C、1,234,567円、$100|2026/12/24、12月24日、第3回、1.5.3|ア・イ・ウ、ヴァイオリン、っ、ー、㈱、①、ｶﾀｶﾅ、々|C++、F-16、AT&T""",
+    "zh": """我有123个苹果，价格是¥45.60。|下午15:04开会，温度是-5℃，50%|https://www.example.com/a_b?c=d&e=f, user@example.com|嗯，哟，欸，噷，呣，她说：“你好！”……真的吗？
+臺灣的電腦軟體|C++、x86_64、WiFi 6|1234567890, 12.5, 0123, 1.5.3|2026年12月24日|银行行长长大了，重庆很重要，漂亮的孩子们在玩儿""",
 }
 # Alphabets these front ends do not read; the app writes such words in the voice's own (Transliteration.kt), and
 # api.unread has to name them.
@@ -78,9 +108,17 @@ class FrontEnds(unittest.TestCase):
                 continue
             with self.subTest(package=pid):
                 config = self.voices / pid / "model.json"
-                if not config.exists() and kind.startswith(("fork:", "vanya")):
+                if not config.parent.exists() and kind.startswith(("fork:", "vanya")):
                     self.skipTest("not in the voices folder")
                 self.check(pid, kind, str(config) if config.exists() else None, p["language"])
+
+    def test_every_front_end_takes_its_voices(self):
+        """Not refused by api._fits: Swahili was, and only the phone said so. Every model.json of the catalog that is there."""
+        for pid, p in CATALOG.items():
+            config = self.voices / pid / "model.json"
+            if "voices" in p and config.exists() and (not self.only or pid in self.only):
+                with self.subTest(package=pid):
+                    self.api._frontend(p.get("frontend") or "en", str(config))
 
     def check(self, pid, kind, config, language):
         start, words, lost = time.time(), 0, {}
@@ -103,7 +141,7 @@ class FrontEnds(unittest.TestCase):
             # the sentence has the sounds of its words, not only of some of them
             known = " ".join(w for w in parts if w not in unread)
             if known and self.sounds(kind, config, language, known) < 0.5 * sum(
-                    max(1, len(re.sub(r"\W|\d", "", w))) * (0.3 if language in ("ar", "fa", "he", "ur", "zh", "hi", "gu", "te", "si", "bn", "sa", "ml") else 0.6) for w in known.split()):
+                    max(1, len(re.sub(r"\W|\d", "", w))) * (0.3 if language in ("ar", "fa", "he", "ur", "zh", "hi", "gu", "te", "si", "bn", "sa", "ml", "ta", "kn", "mr", "pa", "or", "sd", "mni", "ckb") else 0.6) for w in known.split()):
                 lost[known] = "too few sounds"
         print(f"{pid}: {words} words, {len(lost)} lost", flush=True)
         self.assertEqual({}, lost)

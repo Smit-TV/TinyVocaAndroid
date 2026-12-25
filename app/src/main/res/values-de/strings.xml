@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Weitere Optionen</string>
+    <string name="search">Suche</string>
+    <string name="search_hint">Stimme oder Sprache</string>
+    <string name="search_clear">Löschen</string>
+    <string name="filter_language">Sprache: %1$s</string>
+    <string name="filter_gender">Geschlecht: %1$s</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_both">Beide</string>
+    <string name="gender_neutral">Neutral</string>
+    <string name="search_found">Gefundene Stimmen: %1$d, Pakete: %2$d</string>
     <string name="settings">Einstellungen</string>
     <string name="import_voice">Stimme importieren</string>
     <string name="about">Über</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s auf GitHub</string>
     <string name="about_text">Neuronale Stimmen der tiny-voca-Familie, direkt auf dem Telefon erzeugt. Die Stimmen werden von Hugging Face und GitHub heruntergeladen; jede behält ihre eigene Lizenz.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d Stimme installiert</item>
-        <item quantity="other">%d Stimmen installiert</item>
+        <item quantity="one">%1$d/%2$d Sprecher installiert</item>
+        <item quantity="other">%1$d/%2$d Sprecher installiert</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d Paket</item>
+        <item quantity="other">%d Pakete</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d Sprecher</item>
@@ -32,6 +45,18 @@
     <string name="reset">Standard</string>
     <string name="play_sample">Hörprobe von %1$s abspielen</string>
     <string name="stop_sample">Hörprobe von %1$s stoppen</string>
+    <string name="voice_settings">Stimmeinstellungen</string>
+    <string name="voice_choose">Stimme</string>
+    <string name="default_voice_change">Um die Standardstimme zu ändern, aktivieren Sie dieses Kästchen bei einer anderen Stimme</string>
+    <string name="default_voice_for">Standardstimme für %1$s</string>
+    <string name="voice_volume">Lautstärke</string>
+    <string name="voice_pitch">Tonhöhe</string>
+    <string name="voice_rate">Sprechtempo</string>
+    <string name="vocos">Weicherer Klang (Vocos)</string>
+    <string name="vocos_note">Das hat seinen Preis: Das Telefon arbeitet für diese Stimme etwa doppelt so viel. Das verbraucht mehr Akku, und die Sprache beginnt vielleicht etwas später.</string>
+    <string name="vocos_download">Ein Download von %1$s für alle Stimmen.</string>
+    <string name="default_for_alphabet">Standardstimme für dieses Alphabet: %1$s</string>
+    <string name="voice_reset">Lautstärke, Tonhöhe und Sprechtempo zurücksetzen</string>
     <string name="license_title">Lizenz: %1$s</string>
     <string name="license_source">Quelle: %1$s</string>
     <string name="accept_install">Akzeptieren und installieren</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">%1$s entfernen</string>
     <string name="read_emoji">Emojis vorlesen</string>
     <string name="read_emoji_summary">Emojis beim Namen nennen; wenn aus, werden sie übersprungen</string>
+    <string name="count_repeats">Wiederholte Symbole zählen</string>
+    <string name="count_repeats_summary">Wiederholte Symbole und Emojis werden einmal mit ihrer Anzahl vorgelesen</string>
     <string name="long_numbers">Lange Zahlen als eine Zahl</string>
     <string name="long_numbers_summary">1234567890 als eine Zahl vorlesen; wenn aus, werden Zahlen ab 7 Stellen Ziffer für Ziffer gelesen</string>
     <string name="math_reading">Verbessertes Vorlesen von Mathematik</string>

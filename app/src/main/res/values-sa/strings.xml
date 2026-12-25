@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">अधिकविकल्पाः</string>
+    <string name="search">अन्वेषणम्</string>
+    <string name="search_hint">स्वरः भाषा वा</string>
+    <string name="search_clear">मार्जयतु</string>
+    <string name="filter_language">भाषा: %1$s</string>
+    <string name="filter_gender">लिङ्गम्: %1$s</string>
+    <string name="filter_all">सर्वाः</string>
+    <string name="filter_both">उभयम्</string>
+    <string name="gender_neutral">तटस्थम्</string>
+    <string name="search_found">लब्धाः स्वराः: %1$d, सङ्कुलानि: %2$d</string>
     <string name="settings">विन्यासाः</string>
     <string name="import_voice">स्वरम् आयातयतु</string>
     <string name="about">अनुप्रयोगस्य विषये</string>
@@ -10,8 +19,12 @@
     <string name="github_link">GitHub मध्ये %1$s</string>
     <string name="about_text">tiny-voca कुलस्य कृत्रिमस्वराः, वाक् दूरभाषे एव निर्मीयते। स्वराः Hugging Face तथा GitHub इत्येताभ्याम् अवतार्यन्ते; प्रत्येकस्य स्वकीयम् अनुज्ञापत्रम् अस्ति।</string>
     <plurals name="installed_count">
-        <item quantity="one">%d स्वरः स्थापितः</item>
-        <item quantity="other">%d स्वराः स्थापिताः</item>
+        <item quantity="one">%1$d/%2$d वक्ता स्थापितः</item>
+        <item quantity="other">%1$d/%2$d वक्तारः स्थापिताः</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d सङ्कुलम्</item>
+        <item quantity="other">%d सङ्कुलानि</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d वक्ता</item>
@@ -32,6 +45,18 @@
     <string name="reset">मूलविन्यासः</string>
     <string name="play_sample">%1$s इत्यस्य निदर्शनं श्रावयतु</string>
     <string name="stop_sample">%1$s इत्यस्य निदर्शनं विरमयतु</string>
+    <string name="voice_settings">स्वरविन्यासाः</string>
+    <string name="voice_choose">स्वरः</string>
+    <string name="default_voice_change">मूलस्वरं परिवर्तयितुम् अन्यस्मिन् स्वरे इमां पेटिकाम् अङ्कयतु</string>
+    <string name="default_voice_for">%1$s: मूलस्वरः</string>
+    <string name="voice_volume">ध्वनिमानम्</string>
+    <string name="voice_pitch">तारत्वम्</string>
+    <string name="voice_rate">भाषणवेगः</string>
+    <string name="vocos">श्लक्ष्णतरः ध्वनिः (Vocos)</string>
+    <string name="vocos_note">अस्य मूल्यम् अस्ति: अस्मै स्वराय दूरभाषः प्रायः द्विगुणं कार्यं करोति। विद्युत्कोषः अधिकं व्ययते, भाषणं च किञ्चित् विलम्बेन आरभेत।</string>
+    <string name="vocos_download">सर्वेभ्यः स्वरेभ्यः एकम् एव अवतारणम्: %1$s।</string>
+    <string name="default_for_alphabet">अस्याः लिप्याः मूलस्वरः: %1$s</string>
+    <string name="voice_reset">ध्वनिमानं तारत्वं वेगं च पुनः स्थापयतु</string>
     <string name="license_title">अनुज्ञापत्रम्: %1$s</string>
     <string name="license_source">स्रोतः: %1$s</string>
     <string name="accept_install">स्वीकृत्य स्थापयतु</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">%1$s अपनयतु</string>
     <string name="read_emoji">भावचित्राणां पठनम्</string>
     <string name="read_emoji_summary">भावचित्राणां नामानि पठतु; पिहिते तानि त्यज्यन्ते</string>
+    <string name="count_repeats">पुनरावृत्तचिह्नानां गणना</string>
+    <string name="count_repeats_summary">पुनरावृत्तानि चिह्नानि इमोजी च सङ्ख्यया सह सकृत् पठ्यन्ते</string>
     <string name="long_numbers">दीर्घसङ्ख्याः एकसङ्ख्यारूपेण</string>
     <string name="long_numbers_summary">1234567890 एकसङ्ख्यारूपेण पठतु; पिहिते 7 अथवा अधिकैः अङ्कैः युक्ताः सङ्ख्याः अङ्कशः पठ्यन्ते</string>
     <string name="math_reading">गणितस्य उत्तमं पठनम्</string>

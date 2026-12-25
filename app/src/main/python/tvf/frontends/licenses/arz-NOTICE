@@ -1,0 +1,5 @@
+arz/text.py and arz/arz_frontend/: from https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching (code/),
+revision 608ae27657690b44f18559a44f68b743e7c5604e, Apache License 2.0 (Apache-2.0.txt). Changed: see SOURCES.md.
+
+libespeak-arz.so and the package arz-g2p: the fork of eSpeak NG by oddadmix (espeak-ng-arz.tar.gz of the same page, which has the
+complete sources), GNU General Public License, version 3 or later.

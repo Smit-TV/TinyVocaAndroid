@@ -1,0 +1,40 @@
+hadith-tts
+Copyright the hadith-tts authors.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+ClArTTS
+ClArTTS: Kulkarni and others, "ClArTTS: An Open-Source Classical Arabic
+Text-to-Speech Corpus", Interspeech 2023.
+https://huggingface.co/datasets/MBZUAI/ClArTTS
+Licence of the text and the clip list: CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/
+The audio is cut from the LibriVox recording of Kitab Adab al-Dunya w'al-Din
+by al-Mawardi, read by Youssef Safiljil (public domain in the USA):
+https://librivox.org/kitab-adab-al-dunya-wal-din-the-ethics-of-religion-and-of-this-world-by-abu-al-hasan-ali-ibn-muhammad-ibn-habib-al-mawardi/
+Voice 0 of the model learned from these recordings.
+
+VoxCPM2
+The training speech of voice 1 is the output of VoxCPM2 by OpenBMB, Apache-2.0:
+https://huggingface.co/openbmb/VoxCPM2
+The voice was designed from a text description. It is a machine voice: no
+recording of a person was given to VoxCPM2. The weights of VoxCPM2 are not in
+this repository and not in the model file.
+
+tiny-voca
+Base code, weights and training recipe: tiny-voca by n4ze3m, Apache-2.0.
+https://github.com/n4ze3m/tiny-voca
+This project changes it for Classical Arabic.
+The English weights of tiny-voca were made with the tiny-voca dataset,
+CC BY 4.0: https://huggingface.co/datasets/n4ze3m/tiny-voca
+
+tiny-voca-ar
+vowels.py holds a changed form of the method harakat.vowel_margins of
+tiny-voca-ar by abodacs, Apache-2.0.
+teachers.py holds the word list GROUPS and the carrier sentence of gate H3
+from harakat.py of tiny-voca-ar 0.2.1, Apache-2.0.
+https://github.com/abodacs/tiny-voca-ar
+
+Other credits
+tiny-urdu by Zafar205, the reference for a new language.
+hadith-api by Fawaz Ahmed (Unlicense), the hadith text.
+https://github.com/fawazahmed0/hadith-api

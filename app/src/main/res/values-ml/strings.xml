@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">കൂടുതൽ ഓപ്ഷനുകൾ</string>
+    <string name="search">തിരയുക</string>
+    <string name="search_hint">ശബ്ദം അല്ലെങ്കിൽ ഭാഷ</string>
+    <string name="search_clear">മായ്ക്കുക</string>
+    <string name="filter_language">ഭാഷ: %1$s</string>
+    <string name="filter_gender">ലിംഗം: %1$s</string>
+    <string name="filter_all">എല്ലാം</string>
+    <string name="filter_both">രണ്ടും</string>
+    <string name="gender_neutral">നിഷ്പക്ഷം</string>
+    <string name="search_found">കണ്ടെത്തിയ ശബ്ദങ്ങൾ: %1$d, പാക്കേജുകൾ: %2$d</string>
     <string name="settings">ക്രമീകരണങ്ങൾ</string>
     <string name="import_voice">ശബ്ദം ഇറക്കുമതി ചെയ്യുക</string>
     <string name="about">ആപ്പിനെക്കുറിച്ച്</string>
@@ -10,8 +19,12 @@
     <string name="github_link">GitHub-ലെ %1$s</string>
     <string name="about_text">tiny-voca കുടുംബത്തിലെ ന്യൂറൽ ശബ്ദങ്ങൾ, സംസാരം ഫോണിൽത്തന്നെ നിർമ്മിക്കുന്നു. ശബ്ദങ്ങൾ Hugging Face, GitHub എന്നിവയിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുന്നു; ഓരോന്നിനും സ്വന്തം ലൈസൻസുണ്ട്.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d ശബ്ദം ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്</item>
-        <item quantity="other">%d ശബ്ദങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്</item>
+        <item quantity="one">%1$d/%2$d സ്പീക്കർ ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്</item>
+        <item quantity="other">%1$d/%2$d സ്പീക്കറുകൾ ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ട്</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d പാക്കേജ്</item>
+        <item quantity="other">%d പാക്കേജുകൾ</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d സ്പീക്കർ</item>
@@ -32,6 +45,18 @@
     <string name="reset">ഡിഫോൾട്ട്</string>
     <string name="play_sample">%1$s: സാമ്പിൾ കേൾക്കുക</string>
     <string name="stop_sample">%1$s: സാമ്പിൾ നിർത്തുക</string>
+    <string name="voice_settings">ശബ്ദ ക്രമീകരണങ്ങൾ</string>
+    <string name="voice_choose">ശബ്ദം</string>
+    <string name="default_voice_change">ഡിഫോൾട്ട് ശബ്ദം മാറ്റാൻ മറ്റൊരു ശബ്ദത്തിൽ ഈ ബോക്സ് തിരഞ്ഞെടുക്കുക</string>
+    <string name="default_voice_for">%1$s: ഡിഫോൾട്ട് ശബ്ദം</string>
+    <string name="voice_volume">ശബ്ദത്തിന്റെ അളവ്</string>
+    <string name="voice_pitch">സ്വരം</string>
+    <string name="voice_rate">സംസാര വേഗം</string>
+    <string name="vocos">കൂടുതൽ മൃദുവായ ശബ്ദം (Vocos)</string>
+    <string name="vocos_note">ഇതിന് ചെലവുണ്ട്: ഈ ശബ്ദത്തിനായി ഫോൺ ഏകദേശം ഇരട്ടി ജോലി ചെയ്യുന്നു. ബാറ്ററി കൂടുതൽ ഉപയോഗിക്കും, സംസാരം അല്പം വൈകി തുടങ്ങിയേക്കാം.</string>
+    <string name="vocos_download">എല്ലാ ശബ്ദങ്ങൾക്കും ഒറ്റ ഡൗൺലോഡ്: %1$s.</string>
+    <string name="default_for_alphabet">ഈ ലിപിയുടെ ഡിഫോൾട്ട് ശബ്ദം: %1$s</string>
+    <string name="voice_reset">അളവും സ്വരവും വേഗവും പുനഃസജ്ജമാക്കുക</string>
     <string name="license_title">ലൈസൻസ്: %1$s</string>
     <string name="license_source">ഉറവിടം: %1$s</string>
     <string name="accept_install">അംഗീകരിച്ച് ഇൻസ്റ്റാൾ ചെയ്യുക</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">%1$s നീക്കം ചെയ്യുക</string>
     <string name="read_emoji">ഇമോജി വായന</string>
     <string name="read_emoji_summary">ഇമോജിയുടെ പേര് വായിക്കുക; ഓഫാണെങ്കിൽ അവ ഒഴിവാക്കും</string>
+    <string name="count_repeats">ആവർത്തിക്കുന്ന ചിഹ്നങ്ങൾ എണ്ണുക</string>
+    <string name="count_repeats_summary">ആവർത്തിക്കുന്ന ചിഹ്നങ്ങളും ഇമോജികളും എണ്ണത്തോടെ ഒരു തവണ വായിക്കുന്നു</string>
     <string name="long_numbers">നീണ്ട സംഖ്യകൾ ഒറ്റ സംഖ്യയായി</string>
     <string name="long_numbers_summary">1234567890 ഒറ്റ സംഖ്യയായി വായിക്കുക; ഓഫാണെങ്കിൽ 7 അക്കമോ അതിൽ കൂടുതലോ ഉള്ള സംഖ്യകൾ ഓരോ അക്കമായി വായിക്കും</string>
     <string name="math_reading">മെച്ചപ്പെട്ട ഗണിത വായന</string>

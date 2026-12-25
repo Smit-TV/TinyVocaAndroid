@@ -126,7 +126,7 @@ object Logs {
             "Android System WebView: ${webView ?: "none"}",
             "Unrestricted battery use: ${if (power.isIgnoringBatteryOptimizations(app.packageName)) "on" else "off"}",
             "Voices: ${app.store.installed.value.sorted().joinToString().ifEmpty { "none" }}",
-            "Settings: language switching ${s.autoSwitch}, emoji ${s.readEmoji}, long numbers ${s.longNumbers}, math ${s.mathReading}, sentences ${s.splitSentences}, " +
+            "Settings: language switching ${s.autoSwitch}, emoji ${s.readEmoji}, repeats counted ${s.countRepeats}, long numbers ${s.longNumbers}, math ${s.mathReading}, sentences ${s.splitSentences}, " +
                 "speed ${s.speedMethod}, symbols ${s.symbolLevel}, capitals ${s.capitals}, abbreviations ${s.expandAbbreviations}, " +
                 "equalizer ${s.eqEnabled}, processor ${s.processor}, own dictionary entries ${s.dictionaryEntries.size}",
         ).joinToString("\n"))

@@ -22,6 +22,10 @@ class NothingToPronounce(ValueError):
     pass
 
 
+# what the model's metadata.json names: the project's own front end, which is not published; the symbols are the same
+ACCEPTED = ("d544985efcbde5d71ea0ce027f644b357497b4fcc79209b55cc624b9c67c99f3",)
+
+
 def frontend_fingerprint():
     return "swahili-rule-tvf-1"
 

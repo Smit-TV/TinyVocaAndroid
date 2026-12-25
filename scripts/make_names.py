@@ -12,11 +12,14 @@ CLDR = "https://raw.githubusercontent.com/unicode-org/cldr-json/48.0.0/cldr-json
 OWN = {  # marks CLDR does not name
     "zh": "。 句号|， 逗号|、 顿号|！ 感叹号|？ 问号|； 分号|： 冒号|「 左引号|」 右引号|《 左书名号|》 右书名号|（ 左括号|） 右括号",
     "ja": "。 くてん|、 とうてん|！ びっくりマーク|？ はてなマーク|「 かぎかっこ|」 かぎかっことじる|『 にじゅうかぎかっこ|』 にじゅうかぎかっことじる|・ なかぐろ|（ かっこ|） かっことじる|： コロン",
-    "hi": "। पूर्ण विराम|॥ दोहरा दंड", "ur": "۔ ختمہ", "bn": "। দাঁড়ি|॥ দুই দাঁড়ি", "sa": "। दण्डः|॥ द्विदण्डः",
+    "hi": "। पूर्ण विराम|॥ दोहरा दंड", "ur": "۔ ختمہ", "bn": "। দাঁড়ি|॥ দুই দাঁড়ি", "sa": "। दण्डः|॥ द्विदण्डः", "mr": "। दंड", "pa": "। ਡੰਡੀ", "or": "। ପୂର୍ଣ୍ଣଚ୍ଛେଦ", "sd": "। पूर्ण विराम", "mni": "꯫ ꯆꯩꯈꯩ",
 }
 
 # also without a name in CLDR: the quote, the opening bracket and the number sign
 BASIC = {
+    "bg": ("кавички", "лява скоба", "номер"),
+    "sr": ("наводници", "отворена заграда", "број"),
+    "fi": ("lainausmerkki", "vasen sulku", "numero"),
     "be": ("двукоссе", "пачатковая дужка", "нумар"),
     "bn": ("উদ্ধৃতি চিহ্ন", "প্রথম বন্ধনী শুরু", "নম্বর"),
     "ml": ("ഉദ്ധരണ ചിഹ്നം", "ബ്രാക്കറ്റ് ആരംഭം", "നമ്പർ"),
@@ -40,14 +43,15 @@ BASIC = {
     "zh": ("引号", "左括号", "编号"),
 }
 
-NEAREST = {"sa": "hi"}  # CLDR names a few signs only in Sanskrit: the others in Hindi, which its voice can read
+NEAREST = {"sa": "hi", "sd": "hi"}  # CLDR names a few signs only in Sanskrit, and has Sindhi in Arabic letters: the others in Hindi, which their voices can read
+NONE = {"sd", "mni", "ckb", "ku"}  # nothing (Kurmanji: two signs) in CLDR in the letters that the voice reads: the names of spoken_symbols.py alone
 
 def fetch(path):
     with urllib.request.urlopen(CLDR + path, timeout=60) as r:
         return json.load(r)
 
 def names(lang):
-    return {**(cldr(NEAREST[lang]) if lang in NEAREST else {}), **cldr(lang)}
+    return {**(cldr(NEAREST[lang]) if lang in NEAREST else {}), **({} if lang in NONE else cldr(lang))}
 
 def cldr(lang):
     whole = fetch(f"cldr-annotations-full/annotations/{lang}/annotations.json")["annotations"]["annotations"]
@@ -59,6 +63,8 @@ def rows(file):
 
 def write(lang, table):
     table = {**dict(zip('"(№', BASIC.get(lang, ()))), **table}
+    if lang not in BASIC:
+        table |= spoken_symbols.spoken(lang)
     emoji = [f"{r[0]}\t{table[r[0]]}" for r in rows("emoji/ru.tsv") if r[0] in table]
     symbols = [f"{r[0]}\t{table[r[0]]}\t{r[2]}" for r in rows("symbols/en.tsv") if r[0] in table and r[0] not in "−․"]
     symbols += [f"{m.split(' ', 1)[0]}\t{m.split(' ', 1)[1]}\tall" for m in OWN.get(lang, "").split("|") if m]

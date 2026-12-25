@@ -29,7 +29,9 @@ class DebugSpeak : BroadcastReceiver() {
                 intent.getStringExtra("script")?.let { sc -> kotlinx.coroutines.runBlocking {
                     app.settings.setScriptVoice(sc, intent.getStringExtra("scriptVoice")?.takeIf { it != "-" }) } }
                 kotlinx.coroutines.runBlocking {
+                    intent.getStringExtra("own")?.let { app.settings.changeVoice(voice.id) { _ -> VoiceSettings.of(it) } }  // volume,pitch,rate
                     intent.getStringExtra("symbols")?.let { app.settings.setSymbolLevel(it) }
+                    intent.getStringExtra("count")?.let { app.settings.setCountRepeats(it == "1") }
                     intent.getStringExtra("capitals")?.let { app.settings.setCapitals(it) }
                     intent.getStringExtra("capPitch")?.let { app.settings.setCapitalPitch(it.toInt()) }
                     intent.getStringExtra("abbr")?.let { app.settings.setExpandAbbreviations(it == "1") }

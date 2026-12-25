@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Meer opties</string>
+    <string name="search">Zoeken</string>
+    <string name="search_hint">Stem of taal</string>
+    <string name="search_clear">Wissen</string>
+    <string name="filter_language">Taal: %1$s</string>
+    <string name="filter_gender">Geslacht: %1$s</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_both">Beide</string>
+    <string name="gender_neutral">Neutraal</string>
+    <string name="search_found">Gevonden stemmen: %1$d, pakketten: %2$d</string>
     <string name="settings">Instellingen</string>
     <string name="import_voice">Stem importeren</string>
     <string name="about">Over</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s op GitHub</string>
     <string name="about_text">Neurale stemmen uit de tiny-voca-familie, gemaakt op de telefoon zelf. Stemmen worden gedownload van Hugging Face en GitHub; elke stem houdt haar eigen licentie.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d stem geïnstalleerd</item>
-        <item quantity="other">%d stemmen geïnstalleerd</item>
+        <item quantity="one">%1$d/%2$d spreker geïnstalleerd</item>
+        <item quantity="other">%1$d/%2$d sprekers geïnstalleerd</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d pakket</item>
+        <item quantity="other">%d pakketten</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d spreker</item>
@@ -32,6 +45,18 @@
     <string name="reset">Standaard</string>
     <string name="play_sample">Voorbeeld van %1$s afspelen</string>
     <string name="stop_sample">Voorbeeld van %1$s stoppen</string>
+    <string name="voice_settings">Steminstellingen</string>
+    <string name="voice_choose">Stem</string>
+    <string name="default_voice_change">Vink dit vakje aan bij een andere stem om de standaardstem te wijzigen</string>
+    <string name="default_voice_for">Standaardstem voor %1$s</string>
+    <string name="voice_volume">Volume</string>
+    <string name="voice_pitch">Toonhoogte</string>
+    <string name="voice_rate">Spreeksnelheid</string>
+    <string name="vocos">Zachter geluid (Vocos)</string>
+    <string name="vocos_note">Dit heeft een prijs: de telefoon werkt voor deze stem ongeveer twee keer zo hard. Dat kost meer batterij en de spraak kan iets later beginnen.</string>
+    <string name="vocos_download">Eén download van %1$s voor alle stemmen.</string>
+    <string name="default_for_alphabet">Standaardstem voor dit alfabet: %1$s</string>
+    <string name="voice_reset">Volume, toonhoogte en spreeksnelheid herstellen</string>
     <string name="license_title">Licentie: %1$s</string>
     <string name="license_source">Bron: %1$s</string>
     <string name="accept_install">Accepteren en installeren</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">%1$s verwijderen</string>
     <string name="read_emoji">Emoji voorlezen</string>
     <string name="read_emoji_summary">Emoji bij naam noemen; als dit uit staat, worden ze overgeslagen</string>
+    <string name="count_repeats">Herhaalde symbolen tellen</string>
+    <string name="count_repeats_summary">Herhaalde symbolen en emoji\'s worden één keer voorgelezen, met hun aantal</string>
     <string name="long_numbers">Lange getallen als één getal</string>
     <string name="long_numbers_summary">1234567890 als één getal voorlezen; als dit uit staat, worden getallen van 7 of meer cijfers cijfer voor cijfer gelezen</string>
     <string name="math_reading">Wiskunde beter voorlezen</string>

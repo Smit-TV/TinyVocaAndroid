@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Safidy hafa</string>
+    <string name="search">Hikaroka</string>
+    <string name="search_hint">Feo na fiteny</string>
+    <string name="search_clear">Fafao</string>
+    <string name="filter_language">Fiteny: %1$s</string>
+    <string name="filter_gender">Lahy sa vavy: %1$s</string>
+    <string name="filter_all">Rehetra</string>
+    <string name="filter_both">Izy roa</string>
+    <string name="gender_neutral">Tsy miandany</string>
+    <string name="search_found">Feo hita: %1$d, fonosana: %2$d</string>
     <string name="settings">Fikirana</string>
     <string name="import_voice">Hampiditra feo</string>
     <string name="about">Mombamomba</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s ao amin\'ny GitHub</string>
     <string name="about_text">Feo neoronaly avy amin\'ny fianakaviana tiny-voca, foronina eo amin\'ny finday ihany. Alaina avy amin\'ny Hugging Face sy GitHub ny feo; samy manana ny lisansany ny tsirairay.</string>
     <plurals name="installed_count">
-        <item quantity="one">Feo %d voapetraka</item>
-        <item quantity="other">Feo %d voapetraka</item>
+        <item quantity="one">Mpiteny %1$d/%2$d voapetraka</item>
+        <item quantity="other">Mpiteny %1$d/%2$d voapetraka</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">Fonosana %d</item>
+        <item quantity="other">Fonosana %d</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">Mpiteny %d</item>
@@ -32,6 +45,18 @@
     <string name="reset">Tsotra</string>
     <string name="play_sample">Hihaino santionan\'ny %1$s</string>
     <string name="stop_sample">Hampitsahatra ny santionan\'ny %1$s</string>
+    <string name="voice_settings">Fikiran\'ny feo</string>
+    <string name="voice_choose">Feo</string>
+    <string name="default_voice_change">Raha hanova ny feo tsotra dia mariho amin\'ny feo hafa ity boaty ity</string>
+    <string name="default_voice_for">Feo tsotra ho an\'ny teny: %1$s</string>
+    <string name="voice_volume">Hamafin\'ny feo</string>
+    <string name="voice_pitch">Haavon\'ny feo</string>
+    <string name="voice_rate">Hafainganam-pitenenana</string>
+    <string name="vocos">Feo malefaka kokoa (Vocos)</string>
+    <string name="vocos_note">Misy vidiny izany: miasa manodidina ny avo roa heny ny finday amin\'ity feo ity. Mandany bateria bebe kokoa izany ary mety ho tara kely ny fiandohan\'ny teny.</string>
+    <string name="vocos_download">Fampidinana iray ho an\'ny feo rehetra: %1$s.</string>
+    <string name="default_for_alphabet">Feo tsotra ho an\'ity abidy ity: %1$s</string>
+    <string name="voice_reset">Avereno ny hamafy, ny haavo ary ny hafainganana</string>
     <string name="license_title">Lisansa: %1$s</string>
     <string name="license_source">Loharano: %1$s</string>
     <string name="accept_install">Hanaiky sy hametraka</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">Hanala: %1$s</string>
     <string name="read_emoji">Hamaky emoji</string>
     <string name="read_emoji_summary">Vakina amin\'ny anarany ny emoji; raha maty dia dinganina</string>
+    <string name="count_repeats">Isaina ny marika miverimberina</string>
+    <string name="count_repeats_summary">Vakina indray mandeha miaraka amin\'ny isany ny marika sy emoji miverimberina</string>
     <string name="long_numbers">Isa lava ho isa iray</string>
     <string name="long_numbers_summary">Vakina ho isa iray ny 1234567890; raha maty dia vakina tsirairay ny tarehimarika amin\'ny isa misy tarehimarika 7 na mihoatra</string>
     <string name="math_reading">Famakiana matematika nohatsaraina</string>

@@ -1,0 +1,47 @@
+aula-voice
+Copyright 2026 Lucas Ávila
+
+This product includes code from tiny-voca (https://github.com/n4ze3m/tiny-voca),
+Copyright Muhammed Nazeem, licensed under the Apache License, Version 2.0.
+The changed files are src/aula_voice/model.py, src/aula_voice/export.py and
+src/aula_voice/data/prosody.py (from tiny-voca's src/tiny_voca/prepare.py),
+src/aula_voice/train.py, src/aula_voice/losses.py and src/aula_voice/dataset.py
+(from tiny-voca's src/tiny_voca/train.py, losses.py and data.py). The function
+harmonic_train in src/aula_voice/model.py is changed from pulse_train of tiny-voca's
+src/tiny_voca/model.py.
+
+src/aula_voice/data/rmvpe.py is changed from the RMVPE pitch tracker:
+- RMVPE (https://github.com/Dream-High/RMVPE), Copyright the RMVPE authors,
+  licensed under the Apache License, Version 2.0;
+- the copy in RVC (https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI,
+  infer/rmvpe.py), Copyright the RVC-Project contributors, licensed under the MIT License.
+The data pipeline downloads RVC's RMVPE weights (rmvpe.pt, Hugging Face
+lj1995/VoiceConversionWebUI, MIT License) when the RMVPE option is used. The weights are
+not in this repository and are not in the released model: they only make training labels.
+
+The voice of this weight file (aula-voice v0.0.7-george, voice UK_George) learned
+from speech that Ming-3.0-tts-0.5B (https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B,
+code https://github.com/inclusionAI/Ming-3.0-tts) made with its built-in voice
+UK_George. Ming-3.0-tts is licensed under the MIT License:
+
+  MIT License
+
+  Copyright (c) 2025 inclusionAI
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.

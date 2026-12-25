@@ -51,6 +51,32 @@ espeakng_loader/__init__.py:13: [environment] return os.environ["TVF_ESPEAK_DATA
 espeakng_loader/__init__.py:17: [native] return ctypes.CDLL(get_library_path())
 espeakng_loader/__init__.py:4: [native] import ctypes
 espeakng_loader/__init__.py:9: [environment] return os.environ["TVF_ESPEAK_LIB"]
+joblib/__init__.py:163: [environment] os.environ.setdefault("KMP_INIT_AT_FORK", "FALSE")
+joblib/__init__.py:84: [pickle] 3) **Fast compressed Persistence**: a replacement for pickle to work
+joblib/__init__.py:86: [pickle] *joblib.dump* & *joblib.load* ).
+joblib/__init__.py:89: [files] >>> import shutil ; shutil.rmtree(location)
+joblib/_memmapping_reducer.py:12: [files] import tempfile
+joblib/_memmapping_reducer.py:19: [pickle] from pickle import HIGHEST_PROTOCOL, PicklingError, dumps, loads, whichmodule
+joblib/_memmapping_reducer.py:209: [environment] temp_folder = os.environ.get("JOBLIB_TEMP_FOLDER", None)
+joblib/_memmapping_reducer.py:230: [files] temp_folder = tempfile.gettempdir()
+joblib/_memmapping_reducer.py:583: [pickle] rely on to know where to pickle the temporary memmaps
+joblib/_memmapping_reducer.py:654: [code] delete_folder = __import__(
+joblib/_memmapping_reducer.py:81: [files] """Wrapper around os.unlink with a retry mechanism.
+joblib/_memmapping_reducer.py:94: [files] os.unlink(filename)
+joblib/_multiprocessing_helpers.py:13: [environment] mp = int(os.environ.get("JOBLIB_MULTIPROCESSING", 1)) or None
+joblib/_multiprocessing_helpers.py:29: [files] import tempfile
+joblib/_multiprocessing_helpers.py:32: [files] _rand = tempfile._RandomNameSequence()
+joblib/_parallel_backends.py:132: [import the] from the future-like object.
+joblib/_parallel_backends.py:238: [environment] var_value = os.environ.get(var, default_n_threads)
+joblib/_parallel_backends.py:244: [environment] if self.TBB_ENABLE_IPC_VAR not in os.environ:
+joblib/_parallel_backends.py:745: [import distributed] from distributed import get_worker
+joblib/_store_backends.py:16: [pickle] from pickle import PicklingError
+joblib/_store_backends.py:20: [files] from .disk import memstr_to_bytes, mkdirp, rm_subdirs
+joblib/_store_backends.py:218: [pickle] "Unable to cache to disk: failed to pickle "
+joblib/_store_backends.py:421: [files] shutil.rmtree(location, ignore_errors=True)
+joblib/_store_backends.py:425: [files] mkdirp(location)
+joblib/_store_backends.py:470: [files] mkdirp(self.location)
+joblib/_store_backends.py:486: [files] with open(gitignore, "w") as file:
 joblib/compressor.py:11: [import dummy_threading] from dummy_threading import RLock
 joblib/compressor.py:19: [import lz4] import lz4
 joblib/compressor.py:20: [import lz4] from lz4.frame import LZ4FrameFile
@@ -59,6 +85,16 @@ joblib/disk.py:115: [files] shutil.rmtree(folder_path, ignore_errors=False, oner
 joblib/disk.py:53: [files] def mkdirp(d):
 joblib/disk.py:54: [files] """Ensure directory d exists (like mkdir -p on Unix)
 joblib/disk.py:79: [files] path, exc_info) where func is os.listdir, os.remove, or os.rmdir;
+joblib/externals/loky/backend/_posix_reduction.py:10: [network] import socket
+joblib/externals/loky/backend/_posix_reduction.py:18: [network] hasattr(socket, "CMSG_LEN")
+joblib/externals/loky/backend/_posix_reduction.py:19: [network] and hasattr(socket, "SCM_RIGHTS")
+joblib/externals/loky/backend/_posix_reduction.py:20: [network] and hasattr(socket.socket, "sendmsg")
+joblib/externals/loky/backend/_posix_reduction.py:40: [pickle] "Cannot pickle connection object. This object can only be "
+joblib/externals/loky/backend/_posix_reduction.py:52: [network] return socket.fromfd(fd, family, type, proto)
+joblib/externals/loky/backend/_posix_reduction.py:65: [network] register(socket.socket, _reduce_socket)
+joblib/externals/loky/backend/_posix_reduction.py:66: [network] register(_socket.socket, _reduce_socket)
+joblib/externals/loky/backend/_win_reduction.py:16: [network] register(socket.socket, _reduce_socket)
+joblib/externals/loky/backend/_win_reduction.py:9: [network] import socket
 joblib/externals/loky/backend/context.py:12: [native] import ctypes
 joblib/externals/loky/backend/context.py:16: [programs] import subprocess
 joblib/externals/loky/backend/context.py:205: [import psutil] import psutil
@@ -95,14 +131,6 @@ joblib/externals/loky/backend/popen_loky_win32.py:42: [programs] Start a subproc
 joblib/externals/loky/backend/popen_loky_win32.py:5: [pickle] from pickle import load
 joblib/externals/loky/backend/popen_loky_win32.py:73: [environment] child_env = {**os.environ, **process_obj.env}
 joblib/externals/loky/backend/popen_loky_win32.py:83: [files] with open(wfd, "wb") as to_child:
-joblib/externals/loky/backend/_posix_reduction.py:10: [network] import socket
-joblib/externals/loky/backend/_posix_reduction.py:18: [network] hasattr(socket, "CMSG_LEN")
-joblib/externals/loky/backend/_posix_reduction.py:19: [network] and hasattr(socket, "SCM_RIGHTS")
-joblib/externals/loky/backend/_posix_reduction.py:20: [network] and hasattr(socket.socket, "sendmsg")
-joblib/externals/loky/backend/_posix_reduction.py:40: [pickle] "Cannot pickle connection object. This object can only be "
-joblib/externals/loky/backend/_posix_reduction.py:52: [network] return socket.fromfd(fd, family, type, proto)
-joblib/externals/loky/backend/_posix_reduction.py:65: [network] register(socket.socket, _reduce_socket)
-joblib/externals/loky/backend/_posix_reduction.py:66: [network] register(_socket.socket, _reduce_socket)
 joblib/externals/loky/backend/reduction.py:110: [import cloudpickle] from cloudpickle import CloudPickler as loky_pickler_cls
 joblib/externals/loky/backend/reduction.py:19: [pickle] from pickle import loads, HIGHEST_PROTOCOL
 joblib/externals/loky/backend/reduction.py:205: [pickle] """Replacement for pickle.dump() using _LokyPickler."""
@@ -120,8 +148,6 @@ joblib/externals/loky/backend/utils.py:7: [programs] import subprocess
 joblib/externals/loky/backend/utils.py:81: [programs] subprocess.check_output(
 joblib/externals/loky/backend/utils.py:84: [programs] creationflags=subprocess.CREATE_NO_WINDOW,
 joblib/externals/loky/backend/utils.py:86: [programs] except subprocess.CalledProcessError as e:
-joblib/externals/loky/backend/_win_reduction.py:16: [network] register(socket.socket, _reduce_socket)
-joblib/externals/loky/backend/_win_reduction.py:9: [network] import socket
 joblib/externals/loky/cloudpickle_wrapper.py:3: [import cloudpickle] from cloudpickle import dumps, loads
 joblib/externals/loky/cloudpickle_wrapper.py:83: [pickle] is done with cloudpickle which is typically slower compared to pickle. The
 joblib/externals/loky/initializers.py:15: [import viztracer] import viztracer
@@ -146,33 +172,14 @@ joblib/hashing.py:242: [pickle] self._hash.update(pickle.dumps(obj))
 joblib/hashing.py:41: [pickle] """Class used to hash objects that won't normally pickle"""
 joblib/hashing.py:65: [pickle] except pickle.PicklingError as e:
 joblib/hashing.py:82: [pickle] if type(inst) is type(pickle):
-joblib/__init__.py:163: [environment] os.environ.setdefault("KMP_INIT_AT_FORK", "FALSE")
-joblib/__init__.py:84: [pickle] 3) **Fast compressed Persistence**: a replacement for pickle to work
-joblib/__init__.py:86: [pickle] *joblib.dump* & *joblib.load* ).
-joblib/__init__.py:89: [files] >>> import shutil ; shutil.rmtree(location)
 joblib/logger.py:158: [files] mkdirp(os.path.dirname(logfile))
 joblib/logger.py:163: [files] shutil.move(logfile + ".%i" % i, logfile + ".%i" % (i + 1))
 joblib/logger.py:169: [files] shutil.copy(logfile, logfile + ".1")
 joblib/logger.py:173: [files] with open(logfile, "w") as logfile:
 joblib/logger.py:198: [files] with open(self.logfile, "a") as f:
 joblib/logger.py:20: [files] from .disk import mkdirp
-joblib/_memmapping_reducer.py:12: [files] import tempfile
-joblib/_memmapping_reducer.py:19: [pickle] from pickle import HIGHEST_PROTOCOL, PicklingError, dumps, loads, whichmodule
-joblib/_memmapping_reducer.py:209: [environment] temp_folder = os.environ.get("JOBLIB_TEMP_FOLDER", None)
-joblib/_memmapping_reducer.py:230: [files] temp_folder = tempfile.gettempdir()
-joblib/_memmapping_reducer.py:583: [pickle] rely on to know where to pickle the temporary memmaps
-joblib/_memmapping_reducer.py:654: [code] delete_folder = __import__(
-joblib/_memmapping_reducer.py:81: [files] """Wrapper around os.unlink with a retry mechanism.
-joblib/_memmapping_reducer.py:94: [files] os.unlink(filename)
 joblib/memory.py:1192: [code] def eval(self, func, *args, **kwargs):
 joblib/memory.py:178: [code] (namely eval(repr(memorized_instance)) works).
-joblib/_multiprocessing_helpers.py:13: [environment] mp = int(os.environ.get("JOBLIB_MULTIPROCESSING", 1)) or None
-joblib/_multiprocessing_helpers.py:29: [files] import tempfile
-joblib/_multiprocessing_helpers.py:32: [files] _rand = tempfile._RandomNameSequence()
-joblib/numpy_pickle_compat.py:1: [pickle] """Numpy pickle compatibility functions."""
-joblib/numpy_pickle_compat.py:201: [pickle] dispatch[pickle.BUILD[0]] = load_build
-joblib/numpy_pickle_compat.py:242: [pickle] "python 3 a joblib pickle generated with python 2. "
-joblib/numpy_pickle_compat.py:5: [pickle] import pickle
 joblib/numpy_pickle.py:130: [pickle] pickle.dump(array, pickler.file_handle, protocol=5)
 joblib/numpy_pickle.py:256: [pickle] "To get rid of this warning, regenerate your pickle file "
 joblib/numpy_pickle.py:320: [pickle] Pickle protocol used. Default is pickle.DEFAULT_PROTOCOL.
@@ -189,15 +196,15 @@ joblib/numpy_pickle.py:645: [pickle] "python 3 a joblib pickle generated with py
 joblib/numpy_pickle.py:66: [pickle] This object is used to hack into the pickle machinery and read numpy
 joblib/numpy_pickle.py:685: [pickle] WARNING: joblib.load relies on the pickle module and can therefore
 joblib/numpy_pickle.py:9: [pickle] import pickle
+joblib/numpy_pickle_compat.py:1: [pickle] """Numpy pickle compatibility functions."""
+joblib/numpy_pickle_compat.py:201: [pickle] dispatch[pickle.BUILD[0]] = load_build
+joblib/numpy_pickle_compat.py:242: [pickle] "python 3 a joblib pickle generated with python 2. "
+joblib/numpy_pickle_compat.py:5: [pickle] import pickle
 joblib/numpy_pickle_utils.py:147: [pickle] memory map mode that should be used to open the pickle file. This
 joblib/numpy_pickle_utils.py:167: [pickle] "Please regenerate this pickle file." % filename,
 joblib/numpy_pickle_utils.py:20: [pickle] Unpickler = pickle._Unpickler
 joblib/numpy_pickle_utils.py:21: [pickle] Pickler = pickle._Pickler
 joblib/numpy_pickle_utils.py:9: [pickle] import pickle
-joblib/_parallel_backends.py:132: [import the] from the future-like object.
-joblib/_parallel_backends.py:238: [environment] var_value = os.environ.get(var, default_n_threads)
-joblib/_parallel_backends.py:244: [environment] if self.TBB_ENABLE_IPC_VAR not in os.environ:
-joblib/_parallel_backends.py:745: [import distributed] from distributed import get_worker
 joblib/parallel.py:1018: [import the] from the Python Global Interpreter Lock if the called function
 joblib/parallel.py:581: [environment] method = os.environ.get("JOBLIB_START_METHOD", "").strip() or None
 joblib/pool.py:265: [pickle] Reducers used to pickle objects passed from main process to worker
@@ -205,13 +212,6 @@ joblib/pool.py:268: [pickle] Reducers used to pickle return values from workers 
 joblib/pool.py:272: [programs] with the subprocess is handled (pickling or memmapping)
 joblib/pool.py:31: [pickle] from pickle import HIGHEST_PROTOCOL, Pickler
 joblib/pool.py:52: [pickle] to pickle ephemeral datastructures for interprocess communication
-joblib/_store_backends.py:16: [pickle] from pickle import PicklingError
-joblib/_store_backends.py:20: [files] from .disk import memstr_to_bytes, mkdirp, rm_subdirs
-joblib/_store_backends.py:218: [pickle] "Unable to cache to disk: failed to pickle "
-joblib/_store_backends.py:421: [files] shutil.rmtree(location, ignore_errors=True)
-joblib/_store_backends.py:425: [files] mkdirp(location)
-joblib/_store_backends.py:470: [files] mkdirp(self.location)
-joblib/_store_backends.py:486: [files] with open(gitignore, "w") as file:
 joblib/testing.py:12: [import _pytest] import _pytest
 joblib/testing.py:13: [import pytest] import pytest
 joblib/testing.py:38: [programs] """Runs a command in a subprocess with timeout in seconds.
@@ -299,9 +299,9 @@ phonemizer/backend/festival/festival.py:276: [files] os.remove(data.name)
 phonemizer/backend/festival/festival.py:287: [programs] output = subprocess.check_output(
 phonemizer/backend/festival/festival.py:293: [programs] except subprocess.CalledProcessError as err:  # pragma: nocover
 phonemizer/backend/festival/festival.py:69: [import the] from the system installation.
+pypinyin/__pyinstaller/hook-pypinyin.py:3: [import PyInstaller] from PyInstaller.utils.hooks import collect_data_files  # type: ignore
 pypinyin/constants.py:15: [environment] if os.environ.get('PYPINYIN_NO_PHRASES'):
 pypinyin/constants.py:25: [environment] if not os.environ.get('PYPINYIN_NO_DICT_COPY'):
-pypinyin/__pyinstaller/hook-pypinyin.py:3: [import PyInstaller] from PyInstaller.utils.hooks import collect_data_files  # type: ignore
 tiny_vanya/bilingual.py:111: [environment] directory = os.environ.get("DIZIONE_DATA") or str(Path(__file__).with_name("dizione_data"))
 tiny_vanya/bilingual.py:117: [environment] if overrides := os.environ.get("DIZIONE_OVERRIDES"):
 tiny_vanya/bilingual.py:12: [files] import tempfile
@@ -320,8 +320,41 @@ tiny_voca_ru/frontend/omograph.py:230: [network] downloaded = hf_hub_download(
 tiny_voca_ru/frontend/omograph.py:241: [files] dst.parent.mkdir(parents=True, exist_ok=True)
 tiny_voca_ru/frontend/stress.py:501: [network, import huggingface_hub] from huggingface_hub import hf_hub_download
 tiny_voca_ru/frontend/stress.py:508: [network] hf_hub_download(
-tvf/api.py:388: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
+tvf/api.py:417: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
+tvf/frontends/__init__.py:132: [environment] saved = {name: os.environ.get(name) for name in env}
+tvf/frontends/__init__.py:133: [environment] os.environ.update(env)
+tvf/frontends/__init__.py:135: [code] module = importlib.import_module(package + (".adapter" if folder in ADAPTED else ".text"))
+tvf/frontends/__init__.py:139: [environment] os.environ.pop(name, None)
+tvf/frontends/__init__.py:141: [environment] os.environ[name] = value
+tvf/frontends/__init__.py:143: [programs] if hasattr(text, "subprocess"):
+tvf/frontends/__init__.py:144: [programs] text.subprocess = espeakcli.subprocess
+tvf/frontends/__init__.py:6: [programs] importing, and points the module's `subprocess` and `shutil` at espeakcli, which answers the same
 tvf/frontends/ar/text.py:92: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
+tvf/frontends/ar_ab/text.py:1688: [import jiwer] from jiwer import cer, wer
+tvf/frontends/ar_cs/text.py:127: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
+tvf/frontends/ar_hd/frontend.py:947: [files] REVIEW.write_text("\n".join(lines) + "\n", encoding="utf-8")
+tvf/frontends/ar_jt/adapter.py:2: [import its] from its speak.py, numbers.py) are next to this one. The vowel marks that are not written are added by the model's own second part
+tvf/frontends/ar_lv/french.py:15: [environment] DATA_ROOT = os.environ.get("TV_ESPEAK_DATA_ROOT") or next(
+tvf/frontends/ar_lv/french.py:17: [environment] LEXICON = os.environ.get("TV_FR_LEXICON", os.path.join(DATA_ROOT, "fr_lexicon.jsonl"))
+tvf/frontends/ar_lv/text.py:138: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
+tvf/frontends/ar_sa/text.py:127: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
+tvf/frontends/arz/adapter.py:23: [files] shutil.rmtree(part, ignore_errors=True)
+tvf/frontends/arz/adapter.py:29: [files] target.parent.mkdir(parents=True, exist_ok=True)
+tvf/frontends/arz/adapter.py:30: [files] with tar.extractfile(entry) as source, open(target, "wb") as out:
+tvf/frontends/arz/adapter.py:31: [files] shutil.copyfileobj(source, out, 1 << 20)
+tvf/frontends/arz/arz_frontend/gender.py:13: [import the] from the sentence which reading is meant (:func:`plan`); the pipeline then
+tvf/frontends/arz/arz_frontend/gender.py:2: [import context] from context.
+tvf/frontends/arz/arz_frontend/lexicon.py:280: [files] with open(tools / "lexicon" / "ambiguous.tsv", encoding="utf-8") as f:
+tvf/frontends/arz/arz_frontend/phonemize.py:19: [native, environment] lib = ctypes.CDLL(os.environ["TVF_ESPEAK_ARZ_LIB"])
+tvf/frontends/arz/arz_frontend/phonemize.py:20: [native] lib.espeak_Initialize.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int]
+tvf/frontends/arz/arz_frontend/phonemize.py:21: [native] lib.espeak_SetVoiceByName.argtypes = [ctypes.c_char_p]
+tvf/frontends/arz/arz_frontend/phonemize.py:22: [native] lib.espeak_TextToPhonemes.argtypes = [ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_int]
+tvf/frontends/arz/arz_frontend/phonemize.py:23: [native] lib.espeak_TextToPhonemes.restype = ctypes.c_char_p
+tvf/frontends/arz/arz_frontend/phonemize.py:24: [native] lib.espeak_Synth.argtypes = [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint, ctypes.c_int, ctypes.c_uint, ctypes.c_uint,
+tvf/frontends/arz/arz_frontend/phonemize.py:25: [native] ctypes.c_void_p, ctypes.c_void_p]
+tvf/frontends/arz/arz_frontend/phonemize.py:40: [native] text = ctypes.c_char_p(word.encode("utf-8", "replace"))
+tvf/frontends/arz/arz_frontend/phonemize.py:42: [native] lines.append((_library.espeak_TextToPhonemes(ctypes.byref(text), 1, 2) or b"").decode("utf-8", "replace"))
+tvf/frontends/arz/arz_frontend/phonemize.py:5: [native] import ctypes
 tvf/frontends/bn/text.py:207: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/bn/text.py:216: [programs] result = subprocess.run(
 tvf/frontends/bn/text.py:297: [environment] path = os.environ.get("TINY_VOCA_LEXICON")
@@ -329,28 +362,59 @@ tvf/frontends/bn/text.py:38: [programs] import subprocess
 tvf/frontends/bn/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/bn/text.py:82: [environment] if os.environ.get(INVENTORY_VARIABLE):
 tvf/frontends/bn/text.py:83: [environment] _inv = json.load(open(os.environ[INVENTORY_VARIABLE], encoding="utf-8"))
+tvf/frontends/da/danish_lexicon.py:131: [import lingua] from lingua import Language, LanguageDetectorBuilder
+tvf/frontends/da/text.py:205: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/da/text.py:214: [programs] result = subprocess.run(
+tvf/frontends/da/text.py:38: [programs] import subprocess
+tvf/frontends/da/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/de/text.py:267: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/de/text.py:278: [programs] result = subprocess.run(
 tvf/frontends/de/text.py:40: [programs] import subprocess
 tvf/frontends/de/text.py:48: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "de")   # tiny-voca-de: German by default
 tvf/frontends/de/text.py:56: [environment] _de_revision = int(os.environ.get(DE_REVISION_VARIABLE, "1"))
+tvf/frontends/de_ap/g2p_de.py:18: [environment] MODEL = Path(os.environ.get("APPTOR_G2P_MODEL", HERE / "apptor-g2p-de.onnx"))
+tvf/frontends/de_ap/g2p_de.py:379: [import tiny_voca] from tiny_voca.normalize_de import normalize as normalize_german, prepare
+tvf/frontends/de_ap/g2p_de.py:380: [import tiny_voca] from tiny_voca.text import chunks, normalize_text, tokenize
+tvf/frontends/de_ap/g2p_de.py:382: [import tinyvoca] from tinyvoca.normalize_de import normalize as normalize_german, prepare
+tvf/frontends/de_ap/g2p_de.py:383: [import tinyvoca] from tinyvoca.text import chunks, normalize_text, tokenize
+tvf/frontends/de_ap/normalize_de.py:10: [import math_de] from math_de import speak_math
+tvf/frontends/de_ap/text.py:187: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/de_ap/text.py:196: [programs] result = subprocess.run(
+tvf/frontends/de_ap/text.py:38: [programs] import subprocess
+tvf/frontends/de_ap/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/el/text.py:189: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/el/text.py:198: [programs] result = subprocess.run(
 tvf/frontends/el/text.py:38: [programs] import subprocess
 tvf/frontends/el/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/es/languages/__init__.py:26: [environment] code = os.environ.get(VARIABLE, DEFAULT_LANGUAGE)
 tvf/frontends/es/languages/__init__.py:41: [environment] code = os.environ.get(ACCENT_VARIABLE, profile.DEFAULT_ACCENT)
-tvf/frontends/espeakcli.py:1: [programs] """Stand-ins for the `subprocess` and `shutil` modules of the tiny-voca text front ends.
-tvf/frontends/espeakcli.py:52: [programs] subprocess = SimpleNamespace(run=_run, PIPE=-1, CalledProcessError=RuntimeError, TimeoutExpired=RuntimeError)
 tvf/frontends/es/text.py:195: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/es/text.py:204: [programs] result = subprocess.run(
 tvf/frontends/es/text.py:36: [programs] import subprocess
 tvf/frontends/es/text.py:48: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/es_la/text.py:134: [programs] result = subprocess.run([espeak_executable(), "-q", "--ipa", "--sep=" + SEPARATOR, "-v", VOICE, "--stdin"],
+tvf/frontends/es_la/text.py:20: [programs] import subprocess
+tvf/frontends/es_la/text.py:73: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True,
+tvf/frontends/es_mv/text.py:215: [environment] chosen = os.environ.get(ESPEAK_VARIABLE)
+tvf/frontends/es_mv/text.py:228: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, encoding="utf-8",
+tvf/frontends/es_mv/text.py:234: [programs] result = subprocess.run(
+tvf/frontends/es_mv/text.py:33: [programs] import subprocess
+tvf/frontends/es_mv/text.py:40: [environment] ESPEAK_VOICE = os.environ.get(ACCENT_VARIABLE, "es")
+tvf/frontends/espeakcli.py:1: [programs] """Stand-ins for the `subprocess` and `shutil` modules of the tiny-voca text front ends.
+tvf/frontends/espeakcli.py:52: [programs] subprocess = SimpleNamespace(run=_run, PIPE=-1, CalledProcessError=RuntimeError, TimeoutExpired=RuntimeError)
+tvf/frontends/fi/text.py:146: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/fi/text.py:150: [programs] result = subprocess.run(
+tvf/frontends/fi/text.py:16: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/fi/text.py:8: [programs] import subprocess
 tvf/frontends/fr/text.py:236: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/fr/text.py:245: [programs] result = subprocess.run(
 tvf/frontends/fr/text.py:41: [programs] import subprocess
 tvf/frontends/fr/text.py:50: [environment] LANGUAGE = os.environ.get(LANGUAGE_VARIABLE, "en")
 tvf/frontends/fr/text.py:57: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/fr_ym/text.py:23: [programs] import subprocess
+tvf/frontends/fr_ym/text.py:34: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/fr_ym/text.py:709: [programs] return subprocess.run([executable, "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/fr_ym/text.py:722: [programs] result = subprocess.run(
 tvf/frontends/gu/text.py:215: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/gu/text.py:224: [programs] result = subprocess.run(
 tvf/frontends/gu/text.py:38: [programs] import subprocess
@@ -358,14 +422,13 @@ tvf/frontends/gu/text.py:45: [environment] _frontend = os.environ.get(FRONTEND_V
 tvf/frontends/he/text.py:40: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "renikud")
 tvf/frontends/hi/hindi_text/normalize_hi.py:16: [import small_tts] from small_tts.normalize_hi import normalize_hi
 tvf/frontends/hi/hindi_text/text_norm.py:7: [import composition] from composition, so NFC always produces base letter + U+093C nukta. Typed
-tvf/frontends/__init__.py:6: [programs] importing, and points the module's `subprocess` and `shutil` at espeakcli, which answers the same
-tvf/frontends/__init__.py:76: [environment] saved = {name: os.environ.get(name) for name in env}
-tvf/frontends/__init__.py:77: [environment] os.environ.update(env)
-tvf/frontends/__init__.py:79: [code] module = importlib.import_module(package + (".adapter" if folder in ADAPTED else ".text"))
-tvf/frontends/__init__.py:83: [environment] os.environ.pop(name, None)
-tvf/frontends/__init__.py:85: [environment] os.environ[name] = value
-tvf/frontends/__init__.py:87: [programs] if hasattr(text, "subprocess"):
-tvf/frontends/__init__.py:88: [programs] text.subprocess = espeakcli.subprocess
+tvf/frontends/it_lc/text.py:197: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/it_lc/text.py:206: [programs] result = subprocess.run(
+tvf/frontends/it_lc/text.py:38: [programs] import subprocess
+tvf/frontends/it_lc/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/ja_ch/text.py:124: [import chibi_yomi] import chibi_yomi
+tvf/frontends/ja_ch/text.py:132: [import chibi_yomi] from chibi_yomi import NothingToRead
+tvf/frontends/ja_ch/words.py:129: [files] Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 tvf/frontends/lg/text.py:199: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/lg/text.py:208: [programs] result = subprocess.run(
 tvf/frontends/lg/text.py:41: [programs] import subprocess
@@ -374,7 +437,13 @@ tvf/frontends/nl/text.py:204: [programs] return subprocess.run([espeak_executabl
 tvf/frontends/nl/text.py:213: [programs] result = subprocess.run(
 tvf/frontends/nl/text.py:38: [programs] import subprocess
 tvf/frontends/nl/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/nl_dm/text.py:116: [environment] _language = os.environ.get(LANGUAGE_VARIABLE, "en-us").lower()
+tvf/frontends/nl_dm/text.py:304: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/nl_dm/text.py:38: [programs] import subprocess
+tvf/frontends/nl_dm/text.py:421: [programs] result = subprocess.run(
+tvf/frontends/nl_dm/text.py:47: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/pl/text.py:31: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, FRONTENDS[0])
+tvf/frontends/pt_bc/text.py:51: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "pt")
 tvf/frontends/pt_br/text.py:156: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
 tvf/frontends/pt_br/text.py:165: [programs] result = subprocess.run(
 tvf/frontends/pt_br/text.py:35: [programs] import subprocess
@@ -398,8 +467,23 @@ tvf/frontends/tr/text.py:128: [native] lib.espeak_TextToPhonemes.restype = ctype
 tvf/frontends/tr/text.py:129: [native] lib.espeak_TextToPhonemes.argtypes = [ctypes.POINTER(ctypes.c_char_p), ctypes.c_int, ctypes.c_int]
 tvf/frontends/tr/text.py:140: [native] buf = ctypes.c_char_p(phrase.encode()); ptr = ctypes.pointer(buf); out = []
 tvf/frontends/tr/text.py:20: [native] import ctypes
+tvf/frontends/tr_ze/lang/__init__.py:23: [environment] code = os.environ.get(LANGUAGE_VARIABLE, DEFAULT_LANGUAGE)
+tvf/frontends/tr_ze/lang/__init__.py:37: [import another] from another pack, so it is only meant for one-shot CLI runs.
+tvf/frontends/tr_ze/lang/__init__.py:40: [environment] os.environ[LANGUAGE_VARIABLE] = code
+tvf/frontends/tr_ze/text.py:200: [environment] override = os.environ.get("ZERRE_ESPEAK")
+tvf/frontends/tr_ze/text.py:226: [programs] result = subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True,
+tvf/frontends/tr_ze/text.py:237: [programs] result = subprocess.run(
+tvf/frontends/tr_ze/text.py:30: [programs] import subprocess
+tvf/frontends/tr_ze/text.py:57: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
 tvf/frontends/zh/adapter.py:4: [environment] os.environ.setdefault("PYPINYIN_NO_DICT_COPY", "1")  # half the memory
 tvf/frontends/zh/words.py:31: [files] with open(_HERE / "words.txt", "rb") as f:
+tvf/frontends/zh_fx/adapter.py:5: [environment] os.environ.setdefault("PYPINYIN_NO_DICT_COPY", "1")  # half the memory
+tvf/frontends/zh_so/text.py:208: [programs] return subprocess.run([espeak_executable(), "--version"], capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+tvf/frontends/zh_so/text.py:217: [programs] result = subprocess.run(
+tvf/frontends/zh_so/text.py:38: [programs] import subprocess
+tvf/frontends/zh_so/text.py:46: [environment] _frontend = os.environ.get(FRONTEND_VARIABLE, "espeak")
+tvf/frontends/zh_yq/text.py:1257: [import jieba] import jieba
+tvf/frontends/zh_yq/text.py:1275: [import g2pw] from g2pw import G2PWConverter
 tvf/guard.py:13: [network] _BLOCKED_PREFIXES = ("socket.", "http.", "urllib.", "ftplib.", "smtplib.", "poplib.", "imaplib.", "nntplib.",
 tvf/guard.py:14: [network, programs] "telnetlib.", "webbrowser.", "subprocess.", "os.exec", "os.spawn", "os.posix_spawn")
 tvf/guard.py:15: [programs] _BLOCKED = {"os.system", "os.fork", "os.forkpty", "os.startfile", "pty.spawn", "os.kill", "os.killpg"}

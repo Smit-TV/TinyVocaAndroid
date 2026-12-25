@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Más opciones</string>
+    <string name="search">Buscar</string>
+    <string name="search_hint">Voz o idioma</string>
+    <string name="search_clear">Borrar</string>
+    <string name="filter_language">Idioma: %1$s</string>
+    <string name="filter_gender">Género: %1$s</string>
+    <string name="filter_all">Todos</string>
+    <string name="filter_both">Ambos</string>
+    <string name="gender_neutral">Neutro</string>
+    <string name="search_found">Voces encontradas: %1$d, paquetes: %2$d</string>
     <string name="settings">Ajustes</string>
     <string name="import_voice">Importar una voz</string>
     <string name="about">Acerca de</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s en GitHub</string>
     <string name="about_text">Voces neuronales de la familia tiny-voca, generadas en el propio teléfono. Las voces se descargan de Hugging Face y GitHub; cada una conserva su propia licencia.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d voz instalada</item>
-        <item quantity="other">%d voces instaladas</item>
+        <item quantity="one">%1$d/%2$d hablante instalado</item>
+        <item quantity="other">%1$d/%2$d hablantes instalados</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d paquete</item>
+        <item quantity="other">%d paquetes</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d hablante</item>
@@ -32,6 +45,18 @@
     <string name="reset">Predeterminado</string>
     <string name="play_sample">Reproducir una muestra de %1$s</string>
     <string name="stop_sample">Detener la muestra de %1$s</string>
+    <string name="voice_settings">Ajustes de voz</string>
+    <string name="voice_choose">Voz</string>
+    <string name="default_voice_change">Para cambiar la voz predeterminada, marca esta casilla en otra voz</string>
+    <string name="default_voice_for">Voz predeterminada para %1$s</string>
+    <string name="voice_volume">Volumen</string>
+    <string name="voice_pitch">Tono</string>
+    <string name="voice_rate">Velocidad de la voz</string>
+    <string name="vocos">Sonido más suave (Vocos)</string>
+    <string name="vocos_note">Tiene un coste: el teléfono trabaja aproximadamente el doble con esta voz. Gasta más batería y el habla puede empezar un poco más tarde.</string>
+    <string name="vocos_download">Una sola descarga de %1$s para todas las voces.</string>
+    <string name="default_for_alphabet">Voz predeterminada para este alfabeto: %1$s</string>
+    <string name="voice_reset">Restablecer volumen, tono y velocidad</string>
     <string name="license_title">Licencia: %1$s</string>
     <string name="license_source">Fuente: %1$s</string>
     <string name="accept_install">Aceptar e instalar</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">Quitar %1$s</string>
     <string name="read_emoji">Lectura de emojis</string>
     <string name="read_emoji_summary">Decir el nombre de los emojis; si está desactivado, se omiten</string>
+    <string name="count_repeats">Contar símbolos repetidos</string>
+    <string name="count_repeats_summary">Los símbolos y emojis repetidos se leen una vez, con su cantidad</string>
     <string name="long_numbers">Números largos como un solo número</string>
     <string name="long_numbers_summary">Leer 1234567890 como un solo número; si está desactivado, los números de 7 cifras o más se leen cifra por cifra</string>
     <string name="math_reading">Lectura mejorada de matemáticas</string>

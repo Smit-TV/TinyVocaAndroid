@@ -13,7 +13,7 @@ import sys
 _BLOCKED_PREFIXES = ("socket.", "http.", "urllib.", "ftplib.", "smtplib.", "poplib.", "imaplib.", "nntplib.",
                      "telnetlib.", "webbrowser.", "subprocess.", "os.exec", "os.spawn", "os.posix_spawn")
 _BLOCKED = {"os.system", "os.fork", "os.forkpty", "os.startfile", "pty.spawn", "os.kill", "os.killpg"}
-_LIBRARIES = {"libespeak-ng.so", "libc.so", "libc.so.6", "libm.so", "libdl.so"}
+_LIBRARIES = {"libespeak-ng.so", "libespeak-arz.so", "libc.so", "libc.so.6", "libm.so", "libdl.so"}
 _installed = False
 _writable = ()
 blocked = []  # (event, detail) for the log

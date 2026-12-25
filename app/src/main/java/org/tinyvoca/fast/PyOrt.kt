@@ -55,7 +55,7 @@ object PyOrt {
     @JvmStatic fun outputNames(session: OrtSession): Array<String> = session.outputNames.toTypedArray()
 
     /** Runs the session. Inputs are raw native-order bytes, kind 0 = int64, 1 = float32, 2 = bool;
-     *  returns, for each wanted output, its float32 data as native-order bytes and then its shape. */
+     *  returns, for each wanted output, its data as float32 in native-order bytes and then its shape. */
     @JvmStatic
     fun run(session: OrtSession, names: Array<String>, kinds: IntArray, data: Array<ByteArray>,
             shapes: Array<LongArray>, wanted: Array<String>): Array<Any> {
@@ -72,7 +72,8 @@ object PyOrt {
                 val out = ArrayList<Any>()
                 for (name in wanted) {
                     val tensor = result.get(name).get() as OnnxTensor
-                    val floats = tensor.floatBuffer
+                    // whole numbers too: the places of the likeliest letters
+                    val floats = tensor.floatBuffer ?: java.nio.FloatBuffer.wrap(tensor.longBuffer.let { l -> FloatArray(l.remaining()) { l.get().toFloat() } })
                     val bytes = ByteBuffer.allocate(floats.remaining() * 4).order(ByteOrder.nativeOrder())
                     bytes.asFloatBuffer().put(floats)
                     out += bytes.array()

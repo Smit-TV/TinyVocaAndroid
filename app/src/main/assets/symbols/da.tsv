@@ -1,0 +1,101 @@
+!	udråbstegn	all
+"	anførselstegn	all
+#	havelåge	some
+$	dollar	some
+%	procent	some
+&	og	some
+'	apostrof	all
+(	parentes start	all
+)	parentes slut	all
+*	stjerne	some
++	plus	some
+,	komma	all
+-	bindestreg	all
+.	punktum	all
+/	skråstreg	some
+:	kolon	all
+;	semikolon	all
+<	mindre end	some
+=	lig med	some
+>	større end	some
+?	spørgsmålstegn	all
+@	snabel-a	some
+[	venstre firkantet parentes	all
+\	omvendt skråstreg	some
+]	højre firkantet parentes	all
+^	accent circumfleks	some
+_	understreg	some
+`	accent grave	some
+{	venstre akkolade	all
+|	lodret streg	some
+}	højre akkolade	all
+~	tilde	some
+¡	omvendt udråbstegn	some
+¢	cent	some
+£	pund	some
+¥	yen	some
+§	paragraf	some
+¨	tréma	some
+©	copyright	some
+«	venstre fransk anførselstegn	all
+¬	negation	some
+®	registreret varemærke	some
+°	grader	some
+±	plus minus	some
+´	accent aigu	some
+¶	afsnitstegn	some
+·	underordnet punkttegn	all
+»	højre fransk anførselstegn	all
+¿	omvendt spørgsmålstegn	some
+×	gange	some
+÷	divideret med	some
+،	arabisk komma	all
+؛	arabisk semikolon	all
+؟	arabisk spørgsmålstegn	all
+‐	bindestreg	all
+–	tankestreg	all
+—	lang tankestreg	all
+―	vandret streg	all
+‘	venstre apostrof	all
+’	højre apostrof	all
+‚	lav højre apostrof	all
+“	venstre anførselstegn	all
+”	højre anførselstegn	all
+„	lavt højre anførselstegn	all
+†	korstegn	some
+‡	dobbeltkorstegn	some
+•	punkttegn	some
+…	udeladelsesprikker	all
+‧	bindeprik	some
+‰	promille	some
+′	enkelt anførselstegn	some
+″	dobbelt anførselstegn	some
+‴	tredobbelt anførselstegn	some
+‸	indskudstegn	some
+※	henvisningstegn	some
+‼	dobbelt udråbstegn	some
+‽	interrobang	some
+‾	høj streg	some
+⁂	asterisme	some
+⁄	brøkdel	some
+⁉	udråbstegn og spørgsmålstegn	some
+⁻	minus	some
+₢	cruzeiro	some
+₣	fransk franc	some
+₤	lira	some
+₥	mill	some
+₨	rupee	some
+₩	won	some
+€	euro	some
+₰	tysk pfennig	some
+₱	peso	some
+₳	austral	some
+₶	livre tournois	some
+₷	spesmilo	some
+₹	indisk rupee	some
+₽	rubel	some
+₿	bitcoin	some
+№	nummer	some
+℗	copyright på lydoptagelse	some
+™	varemærke	some
+−	minus	some

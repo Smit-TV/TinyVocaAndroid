@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Другие параметры</string>
+    <string name="search">Поиск</string>
+    <string name="search_hint">Голос или язык</string>
+    <string name="search_clear">Очистить</string>
+    <string name="filter_language">Язык: %1$s</string>
+    <string name="filter_gender">Пол: %1$s</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_both">Оба</string>
+    <string name="gender_neutral">Нейтральный</string>
+    <string name="search_found">Найдено голосов: %1$d, пакетов: %2$d</string>
     <string name="settings">Настройки</string>
     <string name="import_voice">Импортировать голос</string>
     <string name="about">О приложении</string>
@@ -10,10 +19,16 @@
     <string name="github_link">%1$s на GitHub</string>
     <string name="about_text">Нейронные голоса семейства tiny-voca, синтез прямо на телефоне. Голоса скачиваются с Hugging Face и GitHub, у каждого своя лицензия.</string>
     <plurals name="installed_count">
-        <item quantity="one">Установлен %d голос</item>
-        <item quantity="few">Установлено %d голоса</item>
-        <item quantity="many">Установлено %d голосов</item>
-        <item quantity="other">Установлено %d голоса</item>
+        <item quantity="one">Установлен %1$d/%2$d диктор</item>
+        <item quantity="few">Установлено %1$d/%2$d диктора</item>
+        <item quantity="many">Установлено %1$d/%2$d дикторов</item>
+        <item quantity="other">Установлено %1$d/%2$d диктора</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d пакет</item>
+        <item quantity="few">%d пакета</item>
+        <item quantity="many">%d пакетов</item>
+        <item quantity="other">%d пакета</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d диктор</item>
@@ -36,6 +51,18 @@
     <string name="reset">По умолчанию</string>
     <string name="play_sample">Прослушать %1$s</string>
     <string name="stop_sample">Остановить %1$s</string>
+    <string name="voice_settings">Настройки голоса</string>
+    <string name="voice_choose">Голос</string>
+    <string name="default_voice_change">Чтобы сменить голос по умолчанию, установите этот флажок для другого голоса</string>
+    <string name="default_voice_for">Голос по умолчанию для языка: %1$s</string>
+    <string name="voice_volume">Громкость</string>
+    <string name="voice_pitch">Высота голоса</string>
+    <string name="voice_rate">Скорость речи</string>
+    <string name="vocos">Более плавное звучание (Vocos)</string>
+    <string name="vocos_note">У этого есть цена: телефон выполняет для этого голоса примерно вдвое больше работы. Батарея расходуется быстрее, а речь может начинаться чуть позже.</string>
+    <string name="vocos_download">Одна загрузка для всех голосов: %1$s.</string>
+    <string name="default_for_alphabet">Голос по умолчанию для этого алфавита: %1$s</string>
+    <string name="voice_reset">Сбросить громкость, высоту и скорость речи</string>
     <string name="license_title">Лицензия: %1$s</string>
     <string name="license_source">Источник: %1$s</string>
     <string name="accept_install">Принять и установить</string>
@@ -61,6 +88,8 @@
     <string name="remove_script">Убрать: %1$s</string>
     <string name="read_emoji">Чтение эмодзи</string>
     <string name="read_emoji_summary">Называть эмодзи; если выключено, они пропускаются</string>
+    <string name="count_repeats">Считать повторяющиеся символы</string>
+    <string name="count_repeats_summary">Повторяющиеся символы и эмодзи читаются один раз, с их количеством</string>
     <string name="long_numbers">Длинные числа одним числом</string>
     <string name="long_numbers_summary">Читать 1234567890 как одно число; если выключено, числа от 7 цифр читаются по одной цифре</string>
     <string name="math_reading">Улучшенное чтение математики</string>

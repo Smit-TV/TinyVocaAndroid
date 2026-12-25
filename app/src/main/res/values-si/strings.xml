@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">තවත් විකල්ප</string>
+    <string name="search">සොයන්න</string>
+    <string name="search_hint">හඬ හෝ භාෂාව</string>
+    <string name="search_clear">මකන්න</string>
+    <string name="filter_language">භාෂාව: %1$s</string>
+    <string name="filter_gender">ලිංගභේදය: %1$s</string>
+    <string name="filter_all">සියල්ල</string>
+    <string name="filter_both">දෙකම</string>
+    <string name="gender_neutral">මධ්‍යස්ථ</string>
+    <string name="search_found">හමු වූ හඬවල්: %1$d, පැකේජ: %2$d</string>
     <string name="settings">සැකසීම්</string>
     <string name="import_voice">හඬක් ආයාත කරන්න</string>
     <string name="about">පිළිබඳව</string>
@@ -10,8 +19,12 @@
     <string name="github_link">GitHub හි %1$s</string>
     <string name="about_text">tiny-voca පවුලේ ස්නායුක හඬවල්; කථනය දුරකථනයේම සෑදේ. හඬවල් Hugging Face සහ GitHub වෙතින් බාගැනේ; එකිනෙකට තමන්ගේම බලපත්‍රයක් ඇත.</string>
     <plurals name="installed_count">
-        <item quantity="one">හඬ %d ක් ස්ථාපිතයි</item>
-        <item quantity="other">හඬවල් %d ක් ස්ථාපිතයි</item>
+        <item quantity="one">කථිකයන් %1$d/%2$d ක් ස්ථාපිතයි</item>
+        <item quantity="other">කථිකයන් %1$d/%2$d ක් ස්ථාපිතයි</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">පැකේජ %d</item>
+        <item quantity="other">පැකේජ %d</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">කථිකයන් %d</item>
@@ -32,6 +45,18 @@
     <string name="reset">පෙරනිමි</string>
     <string name="play_sample">%1$s නියැදිය වාදනය කරන්න</string>
     <string name="stop_sample">%1$s නියැදිය නවත්වන්න</string>
+    <string name="voice_settings">හඬ සැකසීම්</string>
+    <string name="voice_choose">හඬ</string>
+    <string name="default_voice_change">පෙරනිමි හඬ වෙනස් කිරීමට වෙනත් හඬක මෙම කොටුව සලකුණු කරන්න</string>
+    <string name="default_voice_for">%1$s සඳහා පෙරනිමි හඬ</string>
+    <string name="voice_volume">ශබ්ද මට්ටම</string>
+    <string name="voice_pitch">හඬේ උස</string>
+    <string name="voice_rate">කතා කිරීමේ වේගය</string>
+    <string name="vocos">වඩා සුමට හඬක් (Vocos)</string>
+    <string name="vocos_note">මෙයට මිලක් ඇත: මෙම හඬ සඳහා දුරකථනය දෙගුණයක් පමණ වැඩ කරයි. බැටරිය වැඩියෙන් වැය වන අතර කතාව මඳක් ප්‍රමාද වී ආරම්භ විය හැක.</string>
+    <string name="vocos_download">සියලු හඬවල් සඳහා එක් බාගැනීමක්: %1$s.</string>
+    <string name="default_for_alphabet">මෙම අක්ෂර සඳහා පෙරනිමි හඬ: %1$s</string>
+    <string name="voice_reset">ශබ්ද මට්ටම, හඬේ උස සහ වේගය යළි සකසන්න</string>
     <string name="license_title">බලපත්‍රය: %1$s</string>
     <string name="license_source">මූලාශ්‍රය: %1$s</string>
     <string name="accept_install">පිළිගෙන ස්ථාපනය කරන්න</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">%1$s ඉවත් කරන්න</string>
     <string name="read_emoji">ඉමොජි කියවීම</string>
     <string name="read_emoji_summary">ඉමොජි නමින් කියවයි; අක්‍රිය විට ඒවා මඟ හරියි</string>
+    <string name="count_repeats">නැවත නැවත එන සංකේත ගණන් කරන්න</string>
+    <string name="count_repeats_summary">නැවත නැවත එන සංකේත සහ ඉමොජි ගණන සමඟ එක් වරක් කියවනු ලැබේ</string>
     <string name="long_numbers">දිගු සංඛ්‍යා එක සංඛ්‍යාවක් ලෙස</string>
     <string name="long_numbers_summary">1234567890 එක සංඛ්‍යාවක් ලෙස කියවයි; අක්‍රිය විට ඉලක්කම් 7ක් හෝ වැඩි සංඛ්‍යා ඉලක්කමෙන් ඉලක්කම කියවයි</string>
     <string name="math_reading">වැඩිදියුණු කළ ගණිත කියවීම</string>

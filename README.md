@@ -9,13 +9,18 @@ samples.
 ## Features
 
 **Voices and languages**
-* 133 speakers in 32 languages (55 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
-  Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard and Saudi), Portuguese
+* 755 speakers in 45 languages (221 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
+  Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard, Saudi, Egyptian and Levantine), Portuguese
   (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
-  Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam and Belarusian. Every voice has a sample you can listen to
-  before you download it. Korean, Japanese and Belarusian need an up-to-date Android System WebView.
+  Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam, Belarusian, Danish, Finnish, Bulgarian, Serbian,
+  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), and Kurdish (Sorani and Kurmanji). Every voice has a sample you can listen to
+  before you download it. Korean, Belarusian and the Japanese voices of pocket-voices need an up-to-date Android System WebView.
 * Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Chinese and so on) is read by its
   own voice, and you can choose which voice reads each one.
+* Tap a voice in the list to give it its own volume, pitch and speech rate, or to make it the default voice of its alphabet.
+* Smoother sound for any ordinary voice with [Vocos](https://github.com/gemelo-ai/vocos), a switch in its settings. It is one 19 MB download for all voices, and
+  costs battery and a little time before speech. The HD voices have it already.
+* Search voices by name or language, and filter them by language with region, gender and what is installed.
 * Import your own tiny-voca voice as a zip (`model.onnx` + `model.json`).
 * An imported Kazakh voice needs `"frontend": "kk"` in its `model.json`. With a Russian voice installed too,
   Kazakh and Russian sentences are told apart and each is read by its own voice.
@@ -24,6 +29,7 @@ samples.
 * Symbols: none, some, all or only the ones you choose said by name, or left to the voice. C++ is "C plus plus", and addresses are read with their dots.
 * Capital letters when moving by character: raise the pitch, say "capital", or nothing.
 * Emoji read by their names (CLDR) or skipped.
+* Repeated symbols and emoji counted: five backslashes in a row are "5 backslash"; can be turned off.
 * English formulas read as they are said (7x, x^2, 3x - 5 = 10); can be turned off.
 * Common abbreviations (max, e.g., т.е., и т.д.) read in full or as written.
 * Your own pronunciation dictionary: replacements with "match case" and "whole word only". They also
@@ -46,7 +52,7 @@ samples.
 **Logs:** More options, Logs shows what the engine did and what went wrong, and shares it as a text file. The logs stay on
 the phone until you share them, and never hold the text that was read.
 
-**Interface:** Jetpack Compose, translated into every language it speaks (32 translations besides English), designed to be used with a screen reader.
+**Interface:** Jetpack Compose, translated into 35 languages besides English, designed to be used with a screen reader.
 
 ## How it works
 
@@ -57,6 +63,7 @@ the phone until you share them, and never hold the text that was read.
 | Korean, Japanese and a part of the Belarusian front end (JavaScript, run in Android's JavaScript sandbox) | `app/src/main/assets/js` |
 | Voice models | ONNX Runtime for Android 1.32.0 |
 | Phonemes for most languages | eSpeak NG 1.52.0, built for Android (`app/src/main/jniLibs`) |
+| Phonemes for Egyptian Arabic | oddadmix's fork of eSpeak NG (`libespeak-arz.so`); its data comes with the voice |
 | Speed-up | Rubber Band 4.0.0 and Sonic, in `libtvfspeed.so` (source: `native/speed/speed.cpp`) |
 | Voice list, pinned to a revision with a SHA-256 for every file | `app/src/main/assets/catalog.json` |
 | Pronunciation dictionaries (data only) | `app/src/main/assets/dictionaries` |
@@ -143,6 +150,7 @@ Optional steps:
 Adding a voice:
 * Define it in `scripts/extra_packages.py`.
 * Run `scripts/hf_packages.py` to pin its revision and file hashes into `extra_catalog.json`.
+* Run `scripts/voice_gains.py` (its start says how) so that the voice is about as loud as the others.
 * Run `scripts/build.sh`.
 
 ### Tests
@@ -164,7 +172,7 @@ No part of a text may be skipped. Three sets of tests see to it:
   ```
 
   Through Android's text-to-speech, a phrase that interrupts another is read; loading voices does not disturb one that is
-  speaking; every installed voice says short phrases loud enough to hear, has sounds for words in Latin letters, and leaves out alphabets without a voice.
+  speaking; every installed voice says short phrases loud enough to hear, is about as loud as the others, keeps its own volume, pitch and rate, reads very slow speech to the end, has sounds for words in Latin letters, and leaves out alphabets without a voice.
   (`connectedAndroidTest` would remove the app and its voices afterwards.)
   `StreamingOnPhoneTest` needs a voice that is made in parts (a zip with `model.onnx`, `decoder.onnx` and `model.json`) as
   `files/streaming*.zip` of the app (one or more), and is skipped without it.
@@ -182,6 +190,7 @@ end), so the app as distributed (the APK) is covered by the **GNU GPL, version 3
 |---|---|
 | ONNX Runtime 1.32.0 | MIT |
 | eSpeak NG 1.52.0 and its data | GPL-3.0-or-later |
+| eSpeak NG, fork by oddadmix with an Egyptian voice (sources: `espeak-ng-arz.tar.gz` of [the model's page](https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching), fetched by `scripts/build.sh`) | GPL-3.0-or-later |
 | Rubber Band 4.0.0 | GPL-2.0-or-later |
 | Sonic | Apache-2.0 |
 | Chaquopy / Python 3.14 | MIT / PSF-2.0 |
@@ -202,16 +211,59 @@ end), so the app as distributed (the APK) is covered by the **GNU GPL, version 3
 
 **Language front ends** (`app/src/main/python/tvf/frontends`, `app/src/main/assets/js`): Apache-2.0, except
 Sinhala (GPL-3.0), Belarusian (LGPL-3.0, BelVoice and BelG2P), the Chinese word splitter (jieba, MIT), and two data tables: Portuguese spelling (MPL-1.1) and
-Italian pronunciations from Wiktionary (CC BY-SA 4.0). See `SOURCES.md` and `licenses/` in that folder.
+Italian pronunciations from Wiktionary (CC BY-SA 4.0). The front end of the seven Indian languages is CC BY 4.0 (RL10x), with rules of Epitran and
+number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in that folder.
 
 **Voices** are downloaded, not bundled. Each keeps its own license, shown in the app and listed in
 `catalog.json`:
 * Most are Apache-2.0.
-* Luganda, Gujarati and Swahili weights are CC BY-SA 4.0; Persian is CC BY 4.0.
+* Luganda, Gujarati and Swahili weights are CC BY-SA 4.0; the Persian voice Tiny Ava is CC BY 4.0.
 * Sinhala is GPL-3.0.
-* Greek, Hindi and Kazakh are CC BY 4.0 (Kazakh: trained on KazakhTTS by ISSAI), Polish is OpenMDW-1.1. The Uzbek, Greek, Polish, Urdu, Hindi and Telugu authors
+* Greek, Hindi and Kazakh are CC BY 4.0 (Kazakh: trained on KazakhTTS by ISSAI), and so are the German Kartoffel voices (Sebastian Bodza), the Austrian Erdapfel ones made from them (apptor), the Brazilian
+  Portuguese ones of SemFence (Gustavo Toledo), and the French voice SW, made from the SIWIS corpus.
+* Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi and Manipuri are one model by RL10x, CC BY 4.0, trained on the Rasa recordings of AI4Bharat (CC BY 4.0).
+* Kurdish: Homam TTS v2.1 by Ayoob Nazi is CC BY-SA 4.0. The app offers its voice made from the author's own recordings and the five from Mozilla
+  Common Voice (CC0); those made from radio and television speakers, who were not asked, are left out. kurmanci-tts-piper by atenax is MIT.
+* Polish: MikołAI is OpenMDW-1.1; the first słyszę głosy is CC BY-NC 4.0, not for commercial use; its version 2 is Apache-2.0.
+* The authors of the Uzbek, Greek, Urdu, Hindi, Telugu and MikołAI voices, of the second Persian voice and of the Indian languages model
   publish PyTorch weights; the ONNX copies are on this project's `voices` branch, with the samples of all voices.
+* The ONNX copy of Erdapfel, its two models joined into one, is there too, and those of the Argentinian Spanish voices (alpa-es) and four Chinese
+  models (by songLucasXXX, xiaoliukuailiu, Eddylin03 and Allen Reder), all Apache-2.0. The Argentinian voices learned from OpenSLR 61 by Google (CC BY-SA 4.0).
 * Belarusian: the seven voices of SmallBE are MIT; the two of SmallBE Advanced are CC BY-NC 4.0, not for commercial use. Their dictionaries are LGPL-3.0.
+* The Japanese voices yamato, mio (chibi-tts by Simulacra), torano (tlano), mimi (imaminet), menene (gincho19), shitora (pipolll), professor-c (tecra-H) and ailog (AILogDev) are Apache-2.0, and so is chibi-yomi,
+  which reads their text. Their ONNX copies are on the `voices` branch.
+* The Japanese voices lowyoung, kai, shi, masaki, sae and suzu are Apache-2.0: 音声モデル: うちのこLIFE公式ボイス (Uchinoko LIFE Voice Models), https://github.com/uchinoko70/voice-park,
+  chibi-tts (Apache-2.0): https://github.com/simulacra-inc/chibi-tts. They are designed voices of no real person, not for imitating anyone or deceiving people. The Japanese voices oneesan and
+  sasayaki (sorafjah) and the Chinese voice of chibi-cn-tts (SwufeFox) are Apache-2.0 too. All their ONNX copies are on the `voices` branch.
+* The Japanese voices JVNV F1, F2, M1 and M2 (Mean-Style Tiny-VOCA by WariHima) are CC BY-SA 4.0. They learned from the emotional recordings of the JVNV corpus (Detai Xin,
+  Junfeng Jiang, Shinnosuke Takamichi, Yuki Saito, Akiko Aizawa and Hiroshi Saruwatari, CC BY-SA 4.0). The changed ONNX copies on the `voices` branch have the same licence.
+* Little TTS (English, TuringLogic / ub1979), two voices, is CC BY-NC 4.0, not for commercial use. It learned from Hi-Fi TTS (CC BY 4.0).
+* small_tts (Factory Group, Belgrade), 88 voices in Serbian, English, French, Chinese, German, Spanish, Russian and Arabic: Copyright (c) 2026 Factory Group, Belgrade, Serbia
+  (https://github.com/andrijaster/small_tts). Free for research and other non-commercial use; commercial use needs the written agreement of Factory Group. The ONNX copy on the
+  `voices` branch is under the same terms, and its licence is downloaded with the voices. Recordings: FLEURS-R, SIWIS, ClArTTS and a Serbian set of one speaker (CC BY 4.0), LJ Speech
+  (public domain) and Thorsten-Voice (CC0). The Serbian accents (package `sr-accents`) are CC BY-SA 4.0, by the same group from srLex 1.3 (Nikola Ljubešić) and Wiktionary.
+* The 59 Japanese voices of ことせかい 音声カタログ (limura, https://github.com/limura/NovelSpeaker-VoiceCatalog) are Apache-2.0, made with chibi-tts. They are synthetic voices of no real
+  person, not for imitating anyone.
+* The Japanese voice [female-professor-c](https://huggingface.co/tecra-H/chibi-tts-female-professor-c) is CC BY 4.0, by tecra-H, who agreed to its use here. It is based on chibi-tts by Simulacra (Apache-2.0).
+* Uzbek: Lumo (repli-ai) is Apache-2.0, Gapiring Nano (islomov) CC BY 4.0. English: Parlando 5M (DanielSuncost; here in its neutral style only) and esp32s3-tts (RustyDrops) are Apache-2.0.
+* aula-voice (Lucas Ávila), four voices: British English Emma and George, Latin American Spanish and Brazilian Portuguese Dora, are Apache-2.0. Three of them learned
+  from Kokoro-82M (Apache-2.0), George from Ming-3.0-tts (MIT, inclusionAI).
+* MX1 (tiny-speech by larsboesen-prog), a designed voice that speaks Mexican Spanish and English, is Apache-2.0. hadith-tts (famashines), two voices for Classical Arabic, is Apache-2.0;
+  the first learned from ClArTTS (MBZUAI, CC BY 4.0), recordings of LibriVox read by Youssef Safiljil, the second is a designed voice.
+* The German and English Fraunhofer voices (tiny-voca-de-en by Fraunhofer IEM) are Apache-2.0. They are designed voices of no real person, and their authors do
+  not allow using them to imitate anyone or to deceive people. The German ones are read by the German MFA dictionary (Michael McAuliffe, Morgan Sonderegger, CC BY 4.0)
+  as changed by Phony (byteowlz, MIT), and by the reading model of the apptor voices.
+* Danish (tiny-voca-da) is Apache-2.0. Its pronunciations come from the NST dictionary (Nordisk Språkteknologi, Språkbanken, CC0) and a reading model made with
+  DeepPhonemizer (MIT); both are the package `da-g2p` on the `voices` branch.
+* Bulgarian (Глас БГ by monydochev) is CC BY 4.0, made from Kartoffel-TinyVoca; its stress model and word lists are MIT. Finnish (tiny-voca-fi by Zokker1) is
+  Apache-2.0, and its sound is made by Vocos (MIT).
+* Jata Talk Mini (Arabic) is CC BY-NC 4.0, and the Urdu voice by zafar205, itself Apache-2.0, learned from CC BY-NC 4.0 recordings: not for commercial use.
+* The very small Bengali, Gujarati, Hindi and Malayalam voices by Tamal Hansda are Apache-2.0 (1 million parameters each, so they sound rough). The Bengali word list is by Google, CC BY 4.0.
+* The ONNX copies of these, of the larger Hindi model by RL10x and of Kartoffel Small are on the `voices` branch, each with its source and licence.
+* Apache-2.0 too: Shobdo (Bengali, Muhib Karim), tiny-voca-mix (Chinese with English, huyyxy), tiny-voca-es-419 (Emmanuel Riveros), awaaz-lite (English, from the public
+  domain LJ Speech recordings) and the very small English voice by Tamal Hansda. The Arabic voice Halabi (BenkadourKhaled) is made from the Arabic Speech Corpus by Nawar Halabi, CC BY 4.0.
+* The Latin American voices æ-F1 and æ-M1 (tiny-voca-latam, Yael Méndez) are GPL-3.0, the model they belong to (Marcos Maceo) Apache-2.0.
+* voca-ru (Russian, SuhEugene) is Apache-2.0, released by its author for personal and research use.
 * Tiny Vanya (Russian) is Dialogs OpenRAIL, which has use restrictions.
 * The HD voices Jessica and Adam are Apache-2.0 (trained on speech made with Kokoro-82M), Raya and Iseke CC BY 4.0 (KazakhTTS by ISSAI).
 * Emma and Phoebe have no license granted and are for personal use only: they were fine-tuned on synthetic speech from

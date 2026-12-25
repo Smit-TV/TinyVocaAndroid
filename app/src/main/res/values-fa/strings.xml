@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">گزینه‌های بیشتر</string>
+    <string name="search">جستجو</string>
+    <string name="search_hint">صدا یا زبان</string>
+    <string name="search_clear">پاک کردن</string>
+    <string name="filter_language">زبان: %1$s</string>
+    <string name="filter_gender">جنسیت: %1$s</string>
+    <string name="filter_all">همه</string>
+    <string name="filter_both">هر دو</string>
+    <string name="gender_neutral">خنثی</string>
+    <string name="search_found">صداهای یافت‌شده: %1$d، بسته‌ها: %2$d</string>
     <string name="settings">تنظیمات</string>
     <string name="import_voice">وارد کردن صدا</string>
     <string name="about">درباره</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s در GitHub</string>
     <string name="about_text">صداهای عصبی خانواده tiny-voca که گفتارشان روی خود گوشی ساخته می‌شود. صداها از Hugging Face و GitHub دانلود می‌شوند و هرکدام مجوز خود را دارد.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d صدا نصب شده</item>
-        <item quantity="other">%d صدا نصب شده</item>
+        <item quantity="one">%1$d/%2$d گوینده نصب شده</item>
+        <item quantity="other">%1$d/%2$d گوینده نصب شده</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d بسته</item>
+        <item quantity="other">%d بسته</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d گوینده</item>
@@ -32,6 +45,18 @@
     <string name="reset">پیش‌فرض</string>
     <string name="play_sample">پخش نمونه %1$s</string>
     <string name="stop_sample">توقف نمونه %1$s</string>
+    <string name="voice_settings">تنظیمات صدا</string>
+    <string name="voice_choose">صدا</string>
+    <string name="default_voice_change">برای تغییر صدای پیش‌فرض، این کادر را برای صدای دیگری علامت بزنید</string>
+    <string name="default_voice_for">صدای پیش‌فرض %1$s</string>
+    <string name="voice_volume">بلندی صدا</string>
+    <string name="voice_pitch">زیر و بمی</string>
+    <string name="voice_rate">سرعت گفتار</string>
+    <string name="vocos">صدای نرم‌تر (Vocos)</string>
+    <string name="vocos_note">هزینه دارد: گوشی برای این صدا حدود دو برابر کار می‌کند. باتری بیشتری مصرف می‌شود و گفتار ممکن است کمی دیرتر شروع شود.</string>
+    <string name="vocos_download">یک بار دانلود برای همه صداها: %1$s.</string>
+    <string name="default_for_alphabet">صدای پیش‌فرض این الفبا: %1$s</string>
+    <string name="voice_reset">بازنشانی بلندی، زیر و بمی و سرعت گفتار</string>
     <string name="license_title">مجوز: %1$s</string>
     <string name="license_source">منبع: %1$s</string>
     <string name="accept_install">پذیرش و نصب</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">برداشتن %1$s</string>
     <string name="read_emoji">خواندن شکلک‌ها</string>
     <string name="read_emoji_summary">خواندن نام شکلک‌ها؛ اگر خاموش باشد از آن‌ها رد می‌شود</string>
+    <string name="count_repeats">شمارش نمادهای تکراری</string>
+    <string name="count_repeats_summary">نمادها و ایموجی‌های تکراری یک بار همراه با تعدادشان خوانده می‌شوند</string>
     <string name="long_numbers">خواندن عددهای بلند به‌صورت یک عدد</string>
     <string name="long_numbers_summary">خواندن 1234567890 به‌صورت یک عدد؛ اگر خاموش باشد عددهای ۷ رقمی و بلندتر رقم‌به‌رقم خوانده می‌شوند</string>
     <string name="math_reading">خواندن بهتر ریاضی</string>

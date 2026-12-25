@@ -1,0 +1,10 @@
+Danish front end and voice: tiny-voca-da (gowombat/tiny-voca-da), Apache License 2.0.
+
+Pronunciation dictionary: NST Danish lexicon, Nordisk Språkteknologi, published by
+Språkbanken at the National Library of Norway, CC0 1.0 (public domain).
+
+Reading model for words outside the dictionary: made by the authors of tiny-voca-da with
+DeepPhonemizer (Axel Springer News Media & Tech GmbH & Co. KG, Ideas Engineering), MIT License.
+
+Changed for this app: the reading model runs in ONNX Runtime, the dictionary is searched on
+disk, and letters, addresses, units and signs are read by rules written here.

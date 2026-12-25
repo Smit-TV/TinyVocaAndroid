@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Chaguo zaidi</string>
+    <string name="search">Tafuta</string>
+    <string name="search_hint">Sauti au lugha</string>
+    <string name="search_clear">Futa</string>
+    <string name="filter_language">Lugha: %1$s</string>
+    <string name="filter_gender">Jinsia: %1$s</string>
+    <string name="filter_all">Zote</string>
+    <string name="filter_both">Zote mbili</string>
+    <string name="gender_neutral">Isiyo na jinsia</string>
+    <string name="search_found">Sauti zilizopatikana: %1$d, vifurushi: %2$d</string>
     <string name="settings">Mipangilio</string>
     <string name="import_voice">Ingiza sauti</string>
     <string name="about">Kuhusu</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s kwenye GitHub</string>
     <string name="about_text">Sauti za neva za familia ya tiny-voca, zinazotengenezwa kwenye simu yenyewe. Sauti hupakuliwa kutoka Hugging Face na GitHub; kila moja ina leseni yake.</string>
     <plurals name="installed_count">
-        <item quantity="one">Sauti %d imesakinishwa</item>
-        <item quantity="other">Sauti %d zimesakinishwa</item>
+        <item quantity="one">Msemaji %1$d/%2$d amesakinishwa</item>
+        <item quantity="other">Wasemaji %1$d/%2$d wamesakinishwa</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">Kifurushi %d</item>
+        <item quantity="other">Vifurushi %d</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">Msemaji %d</item>
@@ -32,6 +45,18 @@
     <string name="reset">Chaguomsingi</string>
     <string name="play_sample">Cheza sampuli ya %1$s</string>
     <string name="stop_sample">Simamisha sampuli ya %1$s</string>
+    <string name="voice_settings">Mipangilio ya sauti</string>
+    <string name="voice_choose">Sauti</string>
+    <string name="default_voice_change">Ili kubadilisha sauti chaguomsingi, weka alama kwenye kisanduku hiki kwa sauti nyingine</string>
+    <string name="default_voice_for">Sauti chaguomsingi ya %1$s</string>
+    <string name="voice_volume">Ukubwa wa sauti</string>
+    <string name="voice_pitch">Kiwango cha sauti</string>
+    <string name="voice_rate">Kasi ya kusema</string>
+    <string name="vocos">Sauti laini zaidi (Vocos)</string>
+    <string name="vocos_note">Ina gharama: simu hufanya kazi takriban mara mbili kwa sauti hii. Hutumia betri zaidi, na usemi unaweza kuanza kuchelewa kidogo.</string>
+    <string name="vocos_download">Upakuaji mmoja kwa sauti zote: %1$s.</string>
+    <string name="default_for_alphabet">Sauti chaguomsingi ya alfabeti hii: %1$s</string>
+    <string name="voice_reset">Rejesha ukubwa, kiwango na kasi ya sauti</string>
     <string name="license_title">Leseni: %1$s</string>
     <string name="license_source">Chanzo: %1$s</string>
     <string name="accept_install">Kubali na usakinishe</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">Ondoa %1$s</string>
     <string name="read_emoji">Soma emoji</string>
     <string name="read_emoji_summary">Soma emoji kwa majina yake; ikizimwa, zinarukwa</string>
+    <string name="count_repeats">Hesabu alama zinazojirudia</string>
+    <string name="count_repeats_summary">Alama na emoji zinazojirudia husomwa mara moja, pamoja na idadi yake</string>
     <string name="long_numbers">Nambari ndefu kama nambari moja</string>
     <string name="long_numbers_summary">Soma 1234567890 kama nambari moja; ikizimwa, nambari za tarakimu 7 au zaidi zinasomwa tarakimu moja moja</string>
     <string name="math_reading">Usomaji bora wa hisabati</string>

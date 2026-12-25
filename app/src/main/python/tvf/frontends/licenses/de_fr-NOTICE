@@ -1,0 +1,9 @@
+German text for the voices of tiny-voca-de-en (Fraunhofer-IEM/tiny-voca-de-en), Apache License 2.0, Fraunhofer IEM.
+
+Pronunciation dictionary (package de-words): German MFA dictionary v3.0.0, Michael McAuliffe and Morgan Sonderegger,
+Montreal Corpus Tools, March 2024, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+https://github.com/MontrealCorpusTools/mfa-models/tree/main/dictionary/german/mfa/v3.0.0
+Changed by Phony (MIT License, Copyright (c) 2025 byteowlz): one reading for each word, 87 corrected or added; and for this app:
+written as a text file with one character for each sound. The authors of the dictionary do not endorse the changes.
+
+Words outside the dictionary: the reading model of apptor-tiny-tts (package de-g2p), Apache License 2.0.

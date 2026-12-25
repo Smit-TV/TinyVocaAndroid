@@ -6,7 +6,10 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
 import android.net.Uri
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +27,9 @@ import kotlin.coroutines.cancellation.CancellationException
 sealed interface Screen {
     data object Languages : Screen
     data class Voices(val locale: String) : Screen
+    data object Search : Screen
+    /** The settings of each speaker of a package. */
+    data class Voice(val packageId: String) : Screen
     data object Settings : Screen
     /** A group of settings: [SettingsGroup] */
     data class SettingsPage(val group: SettingsGroup) : Screen
@@ -66,7 +72,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun open(screen: Screen) { stack += screen }
 
+    /** Kept while the settings of a found voice are open. */
+    var filter by mutableStateOf(VoiceFilter())
+    /** The search was just opened: the cursor goes to its edit field. */
+    var searchOpened = false
+
+    fun openSearch() {
+        filter = VoiceFilter()
+        searchOpened = true
+        open(Screen.Search)
+    }
+
     fun back(): Boolean {
+        stopSample()
         if (stack.size <= 1) return false
         stack.removeAt(stack.lastIndex)
         return true
@@ -117,8 +135,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun uninstall(p: VoicePackage) {
         viewModelScope.launch(Dispatchers.IO) {
             stopSample()
+            val used = app.store.required(p.id)
             app.engine.close(p.id)
             app.store.remove(p.id)
+            used.filterNot { app.store.isInstalled(it) }.forEach { app.engine.close(it) }  // a model that languages share
             if (p.imported) _catalogVersion.value++
             _messages.tryEmit(string(R.string.removed_message, p.name))
         }
@@ -184,7 +204,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** Speak `text` to the media stream: `plain` with the engine only, otherwise as the TTS service would. */
-    private suspend fun speakText(text: String, speaker: Speaker, plain: Boolean = false) = withContext(Dispatchers.Default) {
+    private suspend fun speakText(text: String, speaker: Speaker, plain: Boolean = false, exactly: Boolean = false) = withContext(Dispatchers.Default) {
         val track = AudioTrack.Builder()
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
@@ -202,7 +222,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 isActive
             }
             if (plain) app.engine.speak(text, speaker, Engine.Options(), { !isActive }, onAudio = write)
-            else app.speech.speak(text, speaker, 1f, 1f, 1f, { !isActive }, onAudio = write)
+            else app.speech.speak(text, speaker, 1f, 1f, 1f, { !isActive }, exactly = exactly, onAudio = write)
             // Android starts to play when the buffer is full: a letter or a short word alone would never be heard
             val short = track.bufferSizeInFrames - written
             if (isActive && short > 0) write(ByteArray(2 * short))
@@ -240,10 +260,44 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return app.speech.installedSpeakers().filter { app.speech.language(it) in languages }
     }
 
+    /** The voice that reads a language now; null: none is installed. */
+    fun readerOf(language: String): Speaker? = app.speech.defaultVoice(language)?.let { app.speech.reader(it) }
+
+    fun changeVoice(speaker: Speaker, change: (VoiceSettings) -> VoiceSettings) =
+        viewModelScope.launch { app.settings.changeVoice(speaker.id, change) }
+
+    /** The voice that reads an alphabet: the one chosen, or else the one the app takes by itself. */
+    fun isDefaultVoice(speaker: Speaker, script: String): Boolean = app.speech.voiceForScript(script)?.id == speaker.id
+
+    /** Make the speaker the voice of its alphabet, or leave the choice to the app again. */
+    fun setDefaultVoice(speaker: Speaker, script: String, on: Boolean) = viewModelScope.launch {
+        if (!on && app.speech.voiceForScript(script, chosen = false)?.id == speaker.id) {
+            _messages.tryEmit(string(R.string.default_voice_change))  // the app would only take the same voice again
+            return@launch
+        }
+        app.settings.setScriptVoice(script, speaker.id.takeIf { on })
+        if (on && script != "Latin" && script != "Cyrillic") app.settings.addScript(script)  // to be seen in the settings as well
+    }
+
+    /** Vocos for one voice; the first time it is downloaded. */
+    fun setVocos(speaker: Speaker, on: Boolean) {
+        changeVoice(speaker) { it.copy(vocos = on) }
+        val p = app.catalog.packages[Engine.VOCOS] ?: return
+        if (on && !app.store.isInstalled(p.id)) install(p) else if (!on) cancel(p)
+    }
+
+    /** Say an example with this very voice and its settings. */
+    fun tryVoice(speaker: Speaker) {
+        stopSample()
+        val text = GetSampleText.SAMPLES[app.speech.language(speaker)] ?: GetSampleText.SAMPLES.getValue("en")
+        playJob = viewModelScope.launch { speakText(text, speaker, exactly = true) }
+    }
+
     fun speakerName(id: String?): String? = app.catalog.speaker(id)?.name
 
     fun setAutoSwitch(on: Boolean) = viewModelScope.launch { app.settings.setAutoSwitch(on) }
     fun setReadEmoji(on: Boolean) = viewModelScope.launch { app.settings.setReadEmoji(on) }
+    fun setCountRepeats(on: Boolean) = viewModelScope.launch { app.settings.setCountRepeats(on) }
     fun setMathReading(on: Boolean) = viewModelScope.launch { app.settings.setMathReading(on) }
     fun setLongNumbers(on: Boolean) = viewModelScope.launch { app.settings.setLongNumbers(on) }
     fun setSplitSentences(on: Boolean) = viewModelScope.launch { app.settings.setSplitSentences(on) }

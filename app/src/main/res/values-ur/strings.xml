@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">مزید اختیارات</string>
+    <string name="search">تلاش</string>
+    <string name="search_hint">آواز یا زبان</string>
+    <string name="search_clear">صاف کریں</string>
+    <string name="filter_language">زبان: %1$s</string>
+    <string name="filter_gender">جنس: %1$s</string>
+    <string name="filter_all">سب</string>
+    <string name="filter_both">دونوں</string>
+    <string name="gender_neutral">غیر جانبدار</string>
+    <string name="search_found">ملنے والی آوازیں: %1$d، پیکیج: %2$d</string>
     <string name="settings">ترتیبات</string>
     <string name="import_voice">آواز درآمد کریں</string>
     <string name="about">تعارف</string>
@@ -10,8 +19,12 @@
     <string name="github_link">GitHub پر %1$s</string>
     <string name="about_text">tiny-voca خاندان کی نیورل آوازیں، جن کی گفتگو خود فون پر بنتی ہے۔ آوازیں Hugging Face اور GitHub سے ڈاؤن لوڈ ہوتی ہیں؛ ہر ایک کا اپنا لائسنس ہے۔</string>
     <plurals name="installed_count">
-        <item quantity="one">%d آواز انسٹال ہے</item>
-        <item quantity="other">%d آوازیں انسٹال ہیں</item>
+        <item quantity="one">%1$d/%2$d بولنے والا انسٹال ہے</item>
+        <item quantity="other">%1$d/%2$d بولنے والے انسٹال ہیں</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d پیکیج</item>
+        <item quantity="other">%d پیکیج</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d بولنے والا</item>
@@ -32,6 +45,18 @@
     <string name="reset">طے شدہ</string>
     <string name="play_sample">%1$s کا نمونہ چلائیں</string>
     <string name="stop_sample">%1$s کا نمونہ روکیں</string>
+    <string name="voice_settings">آواز کی ترتیبات</string>
+    <string name="voice_choose">آواز</string>
+    <string name="default_voice_change">طے شدہ آواز بدلنے کے لیے کسی دوسری آواز میں یہ خانہ منتخب کریں</string>
+    <string name="default_voice_for">%1$s کی طے شدہ آواز</string>
+    <string name="voice_volume">آواز کی بلندی</string>
+    <string name="voice_pitch">سُر</string>
+    <string name="voice_rate">بولنے کی رفتار</string>
+    <string name="vocos">زیادہ ہموار آواز (Vocos)</string>
+    <string name="vocos_note">اس کی قیمت ہے: اس آواز کے لیے فون تقریباً دگنا کام کرتا ہے۔ بیٹری زیادہ خرچ ہوتی ہے اور بولنا تھوڑی دیر سے شروع ہو سکتا ہے۔</string>
+    <string name="vocos_download">تمام آوازوں کے لیے ایک ہی ڈاؤن لوڈ: %1$s۔</string>
+    <string name="default_for_alphabet">اس رسم الخط کی طے شدہ آواز: %1$s</string>
+    <string name="voice_reset">بلندی، سُر اور رفتار دوبارہ ترتیب دیں</string>
     <string name="license_title">لائسنس: %1$s</string>
     <string name="license_source">ماخذ: %1$s</string>
     <string name="accept_install">قبول کر کے انسٹال کریں</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">%1$s ہٹائیں</string>
     <string name="read_emoji">ایموجی پڑھنا</string>
     <string name="read_emoji_summary">ایموجی کا نام پڑھیں؛ بند ہو تو انہیں چھوڑ دیا جاتا ہے</string>
+    <string name="count_repeats">دہرائی گئی علامات گنیں</string>
+    <string name="count_repeats_summary">دہرائی گئی علامات اور ایموجی اپنی تعداد کے ساتھ ایک بار پڑھے جاتے ہیں</string>
     <string name="long_numbers">لمبے اعداد ایک عدد کے طور پر</string>
     <string name="long_numbers_summary">1234567890 کو ایک عدد کے طور پر پڑھیں؛ بند ہو تو 7 یا زیادہ ہندسوں والے اعداد ایک ایک ہندسہ کر کے پڑھے جاتے ہیں</string>
     <string name="math_reading">ریاضی کی بہتر پڑھائی</string>

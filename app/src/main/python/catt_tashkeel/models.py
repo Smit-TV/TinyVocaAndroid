@@ -242,11 +242,12 @@ class CATTEncoderDecoder(BaseONNXTashkeel):
             out[row, :length] = self._marks(ids[None, :length])
         return out
 
-    def _marks(self, src):
+    def _marks(self, src, allowed=None):
         """The marks of one text: the same as when they are found one by one, each from those before it (a run of the
         decoder for every letter: half a minute for 400 letters), in some five runs. All are guessed at once and the
         decoder, which sees only what is before a letter, says for every letter what follows from the guess. Up to the
-        first difference the guess was right, and the answer there is right too; the rest is guessed again."""
+        first difference the guess was right, and the answer there is right too; the rest is guessed again.
+        allowed: for each letter, which marks it may have (those written in the text, tvf/arabic.py)."""
         enc_src = self._run_encoder(src)
         marks = self.tokenizer.tashkeel_map
         guess = np.full(src.shape, marks[self.tokenizer.no_tashkeel_tag], dtype=np.int64)
@@ -255,7 +256,10 @@ class CATTEncoderDecoder(BaseONNXTashkeel):
         right = 1
         while right < src.shape[1]:
             answer = guess.copy()
-            answer[:, 1:] = np.argmax(self._run_decoder(guess[:, :-1], enc_src, src), axis=-1)
+            scores = self._run_decoder(guess[:, :-1], enc_src, src)
+            if allowed is not None:
+                scores = np.where(allowed[None, 1:], scores, -np.inf)
+            answer[:, 1:] = np.argmax(scores, axis=-1)
             answer = self._apply_space_mask(answer, src)
             wrong = np.flatnonzero(answer[0, right:] != guess[0, right:])
             if not wrong.size:

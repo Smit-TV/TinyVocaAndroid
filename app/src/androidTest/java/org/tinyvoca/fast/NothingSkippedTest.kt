@@ -17,6 +17,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
+import kotlin.math.abs
 import org.junit.runner.RunWith
 
 /**
@@ -109,12 +110,22 @@ class NothingSkippedTest {
         val app = App.of(context)
         val ids = R.string::class.java.fields.map { it.getInt(null) }
         val lost = ArrayList<String>()
-        for (v in app.speech.installedSpeakers().distinctBy { it.packageId }) {
+        // The front ends of all languages together need more memory than a small emulator has: -e part 0/3, 1/3, 2/3.
+        val (part, parts) = (InstrumentationRegistry.getArguments().getString("part") ?: "0/1").split("/").map { it.toInt() }
+        val voices = app.speech.installedSpeakers().distinctBy { it.packageId }.filterIndexed { i, _ -> i % parts == part }
+        for (v in voices) {
             val config = android.content.res.Configuration(context.resources.configuration)
             config.setLocale(Locale.forLanguageTag(app.speech.locale(v)))
             val res = context.createConfigurationContext(config).resources
             val own = ids.map { res.getString(it) }.filter { t -> t.any { it.isLetter() } && '%' !in t }.distinct().sortedBy { it.length }.take(20)
-            for (text in own + listOf("WhatsApp", "12", "Google Play 5", "Привет", "xD", "А. С. Пушкин", "user_name", "𝓱𝓮𝓵𝓵𝓸")) {
+            // One letter or character, as when reading by characters: some models learned only from sentences and hardly said them.
+            val single = when (app.speech.language(v)) {
+                "zh" -> listOf("我", "有", "五", "饿", "一", "二", "A")
+                "ja" -> listOf("あ", "う", "ん")
+                "es" -> listOf("a", "e", "o", "sí", "ya")
+                else -> emptyList()
+            }
+            for (text in single + own + listOf("WhatsApp", "12", "Google Play 5", "Привет", "xD", "А. С. Пушкин", "user_name", "𝓱𝓮𝓵𝓵𝓸")) {
                 val pcm = java.io.ByteArrayOutputStream()
                 app.speech.speak(text, v, 1f, 1f, 1f, { false }) { pcm.write(it); true }
                 val (level, ms) = heard(pcm.toByteArray())
@@ -169,6 +180,8 @@ class NothingSkippedTest {
         assertEquals(said("seven x plus three equals twenty four"), said("7x + 3 = 24"))
         assertEquals(said("x squared minus five"), said("x^2 - 5"))
         assertEquals(said("ten times faster"), said("10x faster"))
+        for (v in app.speech.installedSpeakers().filter { app.speech.language(it) == "en" }.distinctBy { it.packageId }) // before the symbols setting names the signs
+            assertEquals(v.packageId, Py.formulas(context, "7x + 3 = 24"), app.engine.formulas("7x + 3 = 24", v))
         // the setting's own explanation, as a screen reader joins it
         val summary = context.getString(R.string.math_reading) + "\n" + context.getString(R.string.math_reading_summary) + "\nSwitch Checked"
         val heard = app.engine.formulas(summary, app.speech.installedSpeakers().first { it.packageId == "en-tinyvoca" })
@@ -208,16 +221,40 @@ class NothingSkippedTest {
         }
     }
 
+    /** Five signs in a row are "5 backslash", whatever the front end does with signs and formulas. */
+    @Test
+    fun repeatedSignsAreCountedInEveryVoice() {
+        val app = App.of(context)
+        for (v in app.speech.installedSpeakers().distinctBy { it.packageId }) {
+            val lang = app.speech.language(v)
+            for (level in listOf(SymbolLevel.VOICE, SymbolLevel.SOME, SymbolLevel.ALL)) {
+                fun read(text: String): String {
+                    val r = Repeats()
+                    val reads = { a: String, b: String -> app.engine.reads(a, b, v) }
+                    val marked = app.engine.formulas(TextRules.countSigns(context, text, lang, level, null, r, reads), v)
+                    return r.words(TextRules.symbols(context, TextPrep.emoji(context, marked, lang, true, level != SymbolLevel.VOICE, r), lang, level, null, reads))
+                }
+                for (c in "\\*=-+$/") {
+                    val name = TextRules.nameOf(context, c, lang)
+                    val said = read("$c$c$c$c$c")
+                    if (level == SymbolLevel.ALL) assertEquals("${v.id} $level", "5 $name", said.trim())
+                    assertTrue("${v.id} $level \"$said\"", said.trim() == "5 $name" || "$c$c$c$c$c" in said)
+                }
+                android.util.Log.i("SymbolNames", "$lang $level: " + listOf("\\\\\\\\\\", "a ===== b", "x+++2", "-----", "2***3", "wait...", "!!!!", "😂😂😂", "###").joinToString(" | ") { read(it) })
+            }
+        }
+    }
+
     /** A letter typed in the Arabic alphabet is said by its name, which is much longer than its bare sound. */
     @Test
     fun arabicLettersAreSaidByName() {
         val app = App.of(context)
         val voices = app.speech.installedSpeakers().filter { app.speech.language(it) in setOf("ar", "fa", "ur") }.distinctBy { it.packageId }
         assumeTrue(voices.isNotEmpty())
-        for (v in voices) for (letter in "ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئىة\u064e\u0651") {
+        for (v in voices) for (letter in "ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإآؤئىة\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0653\u0654\u0655\u0670".map { "$it" } + "\u0651\u064e" + "ب\u0651\u064e") {
             var bytes = 0
-            assertTrue(app.speech.speak("$letter", v, 1f, 1f, 1f, { false }) { bytes += it.size; true })
-            assertTrue("${v.id} U+${letter.code.toString(16)}: ${bytes / 48} ms", bytes / 48 > 150)
+            assertTrue(app.speech.speak(letter, v, 1f, 1f, 1f, { false }) { bytes += it.size; true })
+            assertTrue("${v.id} ${letter.map { it.code.toString(16) }}: ${bytes / 48} ms", bytes / 48 > 150)
         }
     }
 
@@ -260,5 +297,153 @@ class NothingSkippedTest {
                 assertTrue("$method, $seconds s: the end is silent", out.takeLast(4000).take(2000).any { kotlin.math.abs(it) > 0.2f })
             }
         }
+    }
+
+    /** The level that the loudest tenth of the speech exceeds, in dB. */
+    private fun level(pcm: ByteArray): Double {
+        val x = java.nio.ByteBuffer.wrap(pcm).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val power = DoubleArray(x.limit() / 480) { b -> Math.sqrt((0 until 480).sumOf { val v = x.get(b * 480 + it) / 32768.0; v * v } / 480) }
+        val speech = power.filter { it > 0.1 * power.max() }.sorted()
+        return 20 * Math.log10(speech[speech.size * 9 / 10])
+    }
+
+    private fun sample(v: Speaker): ByteArray {
+        val app = App.of(context)
+        val pcm = java.io.ByteArrayOutputStream()
+        app.speech.speak(GetSampleText.SAMPLES.getValue(app.speech.language(v)), v, 1f, 1f, 1f, { false }, exactly = true) { pcm.write(it); true }
+        return pcm.toByteArray()
+    }
+
+    /** No voice is much quieter than the others by itself. */
+    @Test
+    fun voicesAreAboutEquallyLoud() {
+        val app = App.of(context)
+        val levels = app.speech.installedSpeakers().filter { app.catalog.packages[it.packageId]?.imported == false && app.settings.current.voice(it.id) == VoiceSettings() }
+            .associate { it.id to level(sample(it)) }
+        android.util.Log.i("TinyVocaLoud", levels.entries.joinToString { "${it.key} %.1f".format(it.value) })
+        assertTrue("$levels", levels.values.all { it > -16.5 })
+    }
+
+    @Test
+    fun everyVoiceHasItsOwnVolumePitchAndRate() = kotlinx.coroutines.runBlocking {
+        val app = App.of(context)
+        val (v, other) = app.speech.installedSpeakers().filter { app.speech.language(it) == "en" }.also { assumeTrue(it.size >= 2) }
+        val before = listOf(v, other).associateWith { app.settings.current.voice(it.id) }
+        suspend fun set(who: Speaker, own: VoiceSettings) {
+            app.settings.changeVoice(who.id) { own }
+            while (app.settings.current.voice(who.id) != own) kotlinx.coroutines.delay(10)
+        }
+        try {
+            set(v, VoiceSettings()); set(other, VoiceSettings())
+            val usual = sample(v)
+            val others = sample(other).size
+            set(v, VoiceSettings(volume = 50))
+            assertEquals(level(usual) - 6, level(sample(v)), 0.7)
+            set(v, VoiceSettings(volume = 200))
+            assertTrue(level(sample(v)) > level(usual) + 1.5)
+            set(v, VoiceSettings(rate = 200))
+            assertEquals(0.5, sample(v).size / usual.size.toDouble(), 0.12)
+            assertEquals(1.0, sample(other).size / others.toDouble(), 0.03)
+            set(v, VoiceSettings(pitch = 130))
+            val high = sample(v)
+            assertEquals(1.0, high.size / usual.size.toDouble(), 0.1)
+            assertEquals(1.25, pitch(high) / pitch(usual), 0.15)
+            set(v, VoiceSettings(pitch = 40))
+            assertEquals(0.4, pitch(sample(v)) / pitch(usual), 0.1)
+        } finally { before.forEach { (who, own) -> set(who, own) } }
+    }
+
+    /** The neural Arabic and German models have no input for the pitch (Engine.runStandard): it changes all the same, and the length does not. */
+    @Test
+    fun neuralVoicesChangeTheirPitch() {
+        val app = App.of(context)
+        val voices = app.speech.installedSpeakers().filter { it.packageId.endsWith("-neural") || "aula" in it.packageId }.groupBy { it.packageId }.flatMap { it.value.take(3) }
+        assumeTrue("no neural voice is installed", voices.isNotEmpty())
+        val wrong = ArrayList<String>()
+        fun middle(values: List<Double>) = values.sorted()[values.size / 2]
+        for (v in voices) {
+            fun say(pitch: Float, rate: Float = 1f): ByteArray {
+                val pcm = java.io.ByteArrayOutputStream()
+                app.engine.forgetSaid()
+                app.engine.speak(GetSampleText.SAMPLES.getValue(app.speech.language(v)), v, Engine.Options(rate = rate, pitch = pitch), { false }) { pcm.write(it); true }
+                return pcm.toByteArray()
+            }
+            // these models draw noise, and one of them its lengths, anew each time: the middle of five
+            for (rate in listOf(1f, 2.5f)) {
+                val usual = List(5) { say(1f, rate) }
+                for (pitch in listOf(0.7f, 1.3f)) {
+                    val made = List(5) { say(pitch, rate) }
+                    val height = middle(made.map { pitch(it).toDouble() }) / middle(usual.map { pitch(it).toDouble() })
+                    val length = middle(made.map { it.size.toDouble() }) / middle(usual.map { it.size.toDouble() })
+                    val line = "${v.id} rate $rate pitch $pitch: ${"%.2f".format(height)}, length ${"%.2f".format(length)}"
+                    android.util.Log.i("TinyVocaLoud", line)
+                    if (rate == 1f && abs(height - pitch) > 0.12) wrong += line  // Sonic leaves too little of a period to measure
+                    if (abs(length - 1) > 0.12) wrong += line
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** Vocos changes how speech sounds, not what is said, how long it is or how loud. */
+    @Test
+    fun vocosKeepsTheSpeech() {
+        val app = App.of(context)
+        assumeTrue("Vocos is not installed", app.store.isInstalled(Engine.VOCOS))
+        val wrong = ArrayList<String>()
+        for (v in app.speech.installedSpeakers().distinctBy { it.packageId }.filter { app.catalog.packages.getValue(it.packageId).takesVocos }) {
+            val hello = GetSampleText.SAMPLES.getValue(app.speech.language(v))
+            app.engine.speak(hello, v, Engine.Options(vocos = true), { false }) { true }  // loads the models
+            for ((what, text) in listOf("long" to hello.replace(Regex("[.!?,]"), "") + " " + hello, "short" to hello.substringBefore(' '))) for (rate in listOf(1f, 2.7f)) {
+                fun say(vocos: Boolean): Triple<ByteArray, Long, Long> {
+                    app.engine.forgetSaid()
+                    val pcm = java.io.ByteArrayOutputStream(); val start = System.nanoTime(); var first = 0L
+                    app.engine.speak(text, v, Engine.Options(rate = rate, vocos = vocos), { false }, onMore = { pcm.write(it); true }) { if (first == 0L) first = System.nanoTime() - start; pcm.write(it); true }
+                    return Triple(pcm.toByteArray(), first / 1_000_000, (System.nanoTime() - start) / 1_000_000)
+                }
+                val (a, firstA, allA) = say(false)
+                val (b, firstB, allB) = say(true)
+                val line = "${v.id} $what $rate: length %.3f, level %+.1f dB, first $firstA -> $firstB ms, all $allA -> $allB ms".format(b.size / a.size.toFloat(), level(b) - level(a))
+                android.util.Log.i("TinyVocaLoud", line)
+                if (a.contentEquals(b) || b.size / a.size.toFloat() !in 0.9f..1.1f || Math.abs(level(b) - level(a)) > if (what == "long") 2.0 else 3.5) wrong += line
+            }
+        }
+        assertTrue("$wrong", wrong.isEmpty())
+    }
+
+    /** Very slow speech is as long as it should be: long phrases are not cut off where a model has to stop. */
+    @Test
+    fun slowSpeechIsReadToTheEnd() {
+        val app = App.of(context)
+        val wrong = ArrayList<String>()
+        val text = mapOf("en" to "the garden behind the old house was full of apple trees and children who came there to play every summer afternoon until it became dark and cold",
+            "ru" to "в саду за старым домом росли яблони и каждое лето туда приходили дети которые играли до самого вечера пока не становилось темно и холодно")
+        for (v in app.speech.installedSpeakers().distinctBy { it.packageId }.filter { app.speech.language(it) in text }) for (method in listOf(Speedup.Method.SONIC, Speedup.Method.MODEL)) {
+            fun bytes(rate: Float): Int { var n = 0
+                app.engine.speak(text.getValue(app.speech.language(v)), v, Engine.Options(rate = rate, speedMethod = method), { false }, onMore = { n += it.size; true }) { n += it.size; true }
+                return n }
+            val usual = bytes(1f)
+            for (rate in listOf(0.5f, 0.2f)) { val ratio = bytes(rate) * rate / usual
+                android.util.Log.i("TinyVocaLoud", "${v.id} $method $rate: $ratio")
+                if (ratio !in 0.85f..1.2f) wrong += "${v.id} $method $rate: $ratio" }
+        }
+        assertTrue("$wrong", wrong.isEmpty())
+    }
+
+    /** The middle pitch of the voiced parts, in Hz. */
+    private fun pitch(pcm: ByteArray): Double {
+        val b = java.nio.ByteBuffer.wrap(pcm).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val x = FloatArray(b.limit()) { b.get(it) / 32768f }
+        val found = ArrayList<Double>()
+        for (from in 0 until x.size - 1600 step 600) {
+            fun alike(lag: Int): Float { var ab = 0f; var a = 1e-6f; var c = 1e-6f
+                for (i in from until from + 960) { ab += x[i] * x[i + lag]; a += x[i] * x[i]; c += x[i + lag] * x[i + lag] }
+                return if (a < 0.5f) 0f else ab / kotlin.math.sqrt(a * c) }
+            val all = FloatArray(341) { if (it < 40) 0f else alike(it) }
+            val peaks = (41..339).filter { all[it] > 0.8f && all[it] >= all[it - 1] && all[it] >= all[it + 1] }
+            val most = peaks.maxOfOrNull { all[it] } ?: continue
+            found += Engine.SAMPLE_RATE / peaks.first { all[it] > 0.92f * most }.toDouble()
+        }
+        return found.sorted()[found.size / 2]
     }
 }

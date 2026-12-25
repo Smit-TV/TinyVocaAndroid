@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Іншыя параметры</string>
+    <string name="search">Пошук</string>
+    <string name="search_hint">Голас або мова</string>
+    <string name="search_clear">Ачысціць</string>
+    <string name="filter_language">Мова: %1$s</string>
+    <string name="filter_gender">Пол: %1$s</string>
+    <string name="filter_all">Усе</string>
+    <string name="filter_both">Абодва</string>
+    <string name="gender_neutral">Нейтральны</string>
+    <string name="search_found">Знойдзена галасоў: %1$d, пакетаў: %2$d</string>
     <string name="settings">Налады</string>
     <string name="import_voice">Імпартаваць голас</string>
     <string name="about">Пра праграму</string>
@@ -10,10 +19,16 @@
     <string name="github_link">%1$s на GitHub</string>
     <string name="about_text">Нейронныя галасы сямейства tiny-voca, маўленне ствараецца проста на тэлефоне. Галасы спампоўваюцца з Hugging Face і GitHub, у кожнага свая ліцэнзія.</string>
     <plurals name="installed_count">
-        <item quantity="one">Усталяваны %d голас</item>
-        <item quantity="few">Усталявана %d галасы</item>
-        <item quantity="many">Усталявана %d галасоў</item>
-        <item quantity="other">Усталявана %d голасу</item>
+        <item quantity="one">Усталяваны %1$d/%2$d дыктар</item>
+        <item quantity="few">Усталявана %1$d/%2$d дыктары</item>
+        <item quantity="many">Усталявана %1$d/%2$d дыктараў</item>
+        <item quantity="other">Усталявана %1$d/%2$d дыктара</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d пакет</item>
+        <item quantity="few">%d пакеты</item>
+        <item quantity="many">%d пакетаў</item>
+        <item quantity="other">%d пакета</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d дыктар</item>
@@ -36,6 +51,18 @@
     <string name="reset">Прадвызначана</string>
     <string name="play_sample">Праслухаць узор: %1$s</string>
     <string name="stop_sample">Спыніць узор: %1$s</string>
+    <string name="voice_settings">Налады голасу</string>
+    <string name="voice_choose">Голас</string>
+    <string name="default_voice_change">Каб змяніць прадвызначаны голас, пастаўце гэты сцяжок для іншага голасу</string>
+    <string name="default_voice_for">Прадвызначаны голас для мовы: %1$s</string>
+    <string name="voice_volume">Гучнасць</string>
+    <string name="voice_pitch">Тон</string>
+    <string name="voice_rate">Хуткасць маўлення</string>
+    <string name="vocos">Больш плаўнае гучанне (Vocos)</string>
+    <string name="vocos_note">Гэта мае цану: тэлефон працуе з гэтым голасам прыкладна ўдвая больш. Батарэя расходуецца хутчэй, а маўленне можа пачынацца крыху пазней.</string>
+    <string name="vocos_download">Адна загрузка для ўсіх галасоў: %1$s.</string>
+    <string name="default_for_alphabet">Прадвызначаны голас для гэтага алфавіта: %1$s</string>
+    <string name="voice_reset">Скінуць гучнасць, тон і хуткасць маўлення</string>
     <string name="license_title">Ліцэнзія: %1$s</string>
     <string name="license_source">Крыніца: %1$s</string>
     <string name="accept_install">Прыняць і ўсталяваць</string>
@@ -61,6 +88,8 @@
     <string name="remove_script">Прыбраць: %1$s</string>
     <string name="read_emoji">Чытанне эмодзі</string>
     <string name="read_emoji_summary">Чытаць назвы эмодзі; калі выключана, яны прапускаюцца</string>
+    <string name="count_repeats">Лічыць паўторныя сімвалы</string>
+    <string name="count_repeats_summary">Паўторныя сімвалы і эмодзі чытаюцца адзін раз, з іх колькасцю</string>
     <string name="long_numbers">Доўгія лікі як адзін лік</string>
     <string name="long_numbers_summary">Чытаць 1234567890 як адзін лік; калі выключана, лікі ад 7 лічбаў чытаюцца па адной лічбе</string>
     <string name="math_reading">Палепшанае чытанне матэматыкі</string>

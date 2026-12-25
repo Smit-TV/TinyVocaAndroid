@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Ebirala</string>
+    <string name="search">Noonya</string>
+    <string name="search_hint">Eddoboozi oba olulimi</string>
+    <string name="search_clear">Sangula</string>
+    <string name="filter_language">Olulimi: %1$s</string>
+    <string name="filter_gender">Ekikula: %1$s</string>
+    <string name="filter_all">Zonna</string>
+    <string name="filter_both">Byombi</string>
+    <string name="gender_neutral">Tewali ludda</string>
+    <string name="search_found">Amaloboozi agazuuliddwa: %1$d, ebipapula: %2$d</string>
     <string name="settings">Enteekateeka</string>
     <string name="import_voice">Yingiza eddoboozi</string>
     <string name="about">Ebikwata ku app</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s ku GitHub</string>
     <string name="about_text">Amaloboozi ga tiny-voca agakolebwa ku ssimu yennyini. Amaloboozi gaggyibwa ku Hugging Face ne GitHub; buli limu lirina layisinsi yaalyo.</string>
     <plurals name="installed_count">
-        <item quantity="one">Eddoboozi %d liteekeddwamu</item>
-        <item quantity="other">Amaloboozi %d gateekeddwamu</item>
+        <item quantity="one">Omwogezi %1$d/%2$d ateekeddwamu</item>
+        <item quantity="other">Aboogezi %1$d/%2$d bateekeddwamu</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">Ekipapula %d</item>
+        <item quantity="other">Ebipapula %d</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">Omwogezi %d</item>
@@ -32,6 +45,18 @@
     <string name="reset">Erya bulijjo</string>
     <string name="play_sample">Wuliriza ekyokulabirako kya %1$s</string>
     <string name="stop_sample">Yimiriza ekyokulabirako kya %1$s</string>
+    <string name="voice_settings">Enteekateeka y\'eddoboozi</string>
+    <string name="voice_choose">Eddoboozi</string>
+    <string name="default_voice_change">Okukyusa eddoboozi erya bulijjo, londa akabokisi kano ku ddoboozi eddala</string>
+    <string name="default_voice_for">Eddoboozi erya bulijjo erya %1$s</string>
+    <string name="voice_volume">Obuwanguvu bw\'eddoboozi</string>
+    <string name="voice_pitch">Obuwanvu bw\'eddoboozi</string>
+    <string name="voice_rate">Sipiidi y\'okwogera</string>
+    <string name="vocos">Eddoboozi eriweweevu (Vocos)</string>
+    <string name="vocos_note">Kirina omuwendo: essimu ekola emirimu nga gya mirundi ebiri ku ddoboozi lino. Kikozesa bbaatule nnyingi, era okwogera kuyinza okulwawo katono okutandika.</string>
+    <string name="vocos_download">Okuwanula kumu kwa maloboozi gonna: %1$s.</string>
+    <string name="default_for_alphabet">Eddoboozi erya bulijjo ery\'ennukuta zino: %1$s</string>
+    <string name="voice_reset">Zzaawo obuwanguvu, obuwanvu ne sipiidi ebya bulijjo</string>
     <string name="license_title">Layisinsi: %1$s</string>
     <string name="license_source">Ensibuko: %1$s</string>
     <string name="accept_install">Kkiriza oteekemu</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">Ggyako %1$s</string>
     <string name="read_emoji">Soma emoji</string>
     <string name="read_emoji_summary">Soma emoji n\'amannya gaazo; bwe kiggyibwako, zibuukibwa</string>
+    <string name="count_repeats">Bala obubonero obuddiŋŋanwa</string>
+    <string name="count_repeats_summary">Obubonero n\'emoji ebiddiŋŋanwa bisomebwa omulundi gumu, n\'omuwendo gwabyo</string>
     <string name="long_numbers">Ennamba empanvu ng\'ennamba emu</string>
     <string name="long_numbers_summary">Soma 1234567890 ng\'ennamba emu; bwe kiggyibwako, ennamba ez\'emiwendo 7 n\'okusingawo zisomebwa omuwendo ku muwendo</string>
     <string name="math_reading">Okusoma okubala okulongooseddwa</string>

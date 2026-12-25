@@ -70,7 +70,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
 
     /** Download `id` and what it needs. progress(done, total) is called often. */
     fun install(id: String, progress: (Long, Long) -> Unit, cancelled: () -> Boolean) {
-        if (catalog.packages[id]?.language in JsFrontEnd.LANGUAGES && !JsFrontEnd.supported())
+        if (catalog.packages[id]?.frontend?.removePrefix("fork:") in JsFrontEnd.LANGUAGES && !JsFrontEnd.supported())
             throw IOException(context.getString(R.string.needs_webview))
         val todo = required(id).filterNot { isInstalled(it) }.mapNotNull { catalog.packages[it] }
         val total = todo.sumOf { it.size }
@@ -164,7 +164,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         refresh()
     }
 
-    /** Delete the package, and the hidden ones (the English dictionary) nothing installed needs any more. */
+    /** Delete the package, and the hidden ones (the English dictionary) nothing installed needs any more. Vocos is for any voice, and stays. */
     fun remove(id: String) {
         dir(id).deleteRecursively()
         File(root, "$id.partial").deleteRecursively()
@@ -172,7 +172,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         refresh()
         val needed = _installed.value.filter { catalog.packages[it]?.hidden == false }.flatMap { required(it) }.toSet()
         for (p in _installed.value) {
-            if (catalog.packages[p]?.hidden == true && p !in needed) dir(p).deleteRecursively()
+            if (catalog.packages[p]?.hidden == true && p !in needed && p != Engine.VOCOS) dir(p).deleteRecursively()
         }
         refresh()
     }
@@ -230,7 +230,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
                 .put("files", JSONArray(files.map {
                     JSONObject().put("src", it.src).put("dest", it.dest).put("size", it.size).put("sha256", it.sha256)
                 }))
-            HELPERS[language]?.let { entry.put("requires", JSONArray().put(it)) }
+            (HELPERS[folder] ?: HELPERS[language])?.let { entry.put("requires", JSONArray(it)) }
             val target = dir(id)
             target.deleteRecursively()
             target.mkdirs()
@@ -268,7 +268,10 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         const val MARKER = ".installed.json"
 
         /** The package that voices of a language read their text with. */
-        private val HELPERS = mapOf("en" to "en-phonemizer", "ar" to "ar-diacritizer", "he" to "he-g2p", "fa" to "fa-g2p")
+        private val HELPERS = mapOf("en" to listOf("en-phonemizer"), "ar" to listOf("ar-diacritizer"),
+            "ar_sa" to listOf("ar-diacritizer", "en-phonemizer"), "ar_lv" to listOf("ar-diacritizer", "en-phonemizer"), "ar_cs" to listOf("ar-diacritizer", "en-phonemizer"),
+            "arz" to listOf("arz-g2p", "en-phonemizer"),
+            "ar_hb" to listOf("ar-diacritizer"), "ar_hd" to listOf("ar-diacritizer"), "zh_mx" to listOf("en-phonemizer"), "he" to listOf("he-g2p"), "fa" to listOf("fa-g2p"), "da" to listOf("da-g2p"), "de_ap" to listOf("de-g2p"), "de_at" to listOf("de-g2p"), "de_fr" to listOf("de-words", "de-g2p"), "ja_ch" to listOf("ja-yomi"), "ja_ga" to listOf("ja-yomi"), "ja_ms" to listOf("ja-yomi"))
 
         /** The package id of an imported file. Names in other alphabets keep apart by a hash: all of "Дауыс" would be left out. */
         fun importedId(name: String): String {

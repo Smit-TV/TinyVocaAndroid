@@ -93,7 +93,7 @@ object TextRules {
     /** The name of `c` in `language`, for the list to choose from. */
     fun nameOf(context: Context, c: Char, language: String): String = find(c, table(context, language), any = true)?.name ?: c.toString()
 
-    private const val PAUSES = ".,!?;:…،؛؟۔।。！？、，；："
+    const val PAUSES = ".,!?;:…،؛؟۔।。！？、，；："
 
     private const val MINUS = '\u2212'   // the name of "-" before a number
     private const val DOT = '\u2024'     // and that of "." inside a word, a number or an address
@@ -116,7 +116,9 @@ object TextRules {
     private val SHARP = mapOf(
         "ru" to "шарп", "kk" to "шарп", "ja" to "シャープ", "ko" to "샤프", "zh" to "井", "el" to "σαρπ", "he" to "שארפ", "ar" to "شارب",
         "fa" to "شارپ", "ur" to "شارپ", "hi" to "शार्प", "gu" to "શાર્પ", "te" to "షార్ప్", "si" to "ෂාප්",
-        "bn" to "শার্প", "sa" to "शार्प", "ml" to "ഷാർപ്പ്", "be" to "шарп",
+        "bn" to "শার্প", "sa" to "शार्प", "ml" to "ഷാർപ്പ്", "be" to "шарп", "bg" to "шарп", "sr" to "шарп",
+        "ta" to "ஷார்ப்", "kn" to "ಶಾರ್ಪ್", "mr" to "शार्प", "pa" to "ਸ਼ਾਰਪ", "or" to "ସାର୍ପ୍", "sd" to "शार्प", "mni" to "ꯁꯥꯔꯞ",
+        "ckb" to "شارپ", "ku" to "şarp",
     )
 
     /** "C++" and "C#" as they are said, "C plus plus" and "C sharp": many front ends read both as "C". */
@@ -210,6 +212,24 @@ object TextRules {
             if (level == SymbolLevel.VOICE) reads(with, without) else reads(host(with), host(without))
         }
         return if (level == SymbolLevel.VOICE) smallNumbers(clear, reads) else symbols(clear, level, table(context, language), chosen, reads)
+    }
+
+    /** The rows of one sign in `text`, where `level` says the sign, as the marks of `repeats`. */
+    fun countSigns(context: Context, text: String, language: String, level: SymbolLevel, chosen: ChosenSymbols?, repeats: Repeats,
+                   reads: (String, String) -> Boolean): String =
+        if (level == SymbolLevel.NONE) text else repeats.signs(text) { saidName(it, level, table(context, language), chosen, reads) }
+
+    /** The name said for a sign that stands alone; null where it is not said, or the front end says a row of it only once. */
+    fun saidName(c: Char, level: SymbolLevel, table: Map<Char, Symbol>, chosen: ChosenSymbols?, reads: (String, String) -> Boolean): String? {
+        val symbol = find(c, table, any = level != SymbolLevel.SOME) ?: return null
+        val said = when (level) {
+            SymbolLevel.NONE -> false
+            SymbolLevel.SOME -> !symbol.punctuation
+            SymbolLevel.ALL -> true
+            SymbolLevel.CHOSEN -> chosen?.has(c, c in PAUSES || find(c, table, any = false)?.punctuation == true) == true
+            SymbolLevel.VOICE -> reads("a $c b", "a b") && reads("a $c$c$c$c b", "a $c b")
+        }
+        return symbol.name.takeIf { said }
     }
 
     private fun isSmallNumber(c: Char) = Character.getType(c) == Character.OTHER_NUMBER.toInt()
@@ -309,12 +329,14 @@ object TextRules {
     // ---- capitals ----
 
     private val CAPITAL = mapOf(
-        "en" to "capital", "ru" to "заглавная", "fr" to "majuscule", "es" to "mayúscula", "nl" to "hoofdletter",
+        "en" to "capital", "ru" to "заглавная", "fr" to "majuscule", "es" to "mayúscula", "nl" to "hoofdletter", "da" to "stort", "bg" to "главна", "sr" to "велико", "fi" to "iso",
         "tr" to "büyük", "ar" to "حرف كبير", "uk" to "велика", "de" to "groß", "kk" to "бас әріп",
         "pt" to "maiúscula", "it" to "maiuscola", "mg" to "renisoratra", "vi" to "hoa", "sw" to "herufi kubwa", "lg" to "nnukuta nnene",
         "uz" to "bosh harf", "el" to "κεφαλαίο", "pl" to "wielkie", "hi" to "बड़ा अक्षर", "gu" to "મોટો અક્ષર", "te" to "పెద్ద అక్షరం",
         "ur" to "بڑا حرف", "fa" to "حرف بزرگ", "he" to "אות גדולה", "zh" to "大写", "ko" to "대문자", "ja" to "おおもじ", "si" to "ලොකු අකුර",
         "bn" to "বড় হাতের", "sa" to "बृहदक्षरम्", "ml" to "വലിയക്ഷരം", "be" to "вялікая",
+        "ta" to "பெரிய எழுத்து", "kn" to "ದೊಡ್ಡ ಅಕ್ಷರ", "mr" to "मोठे अक्षर", "pa" to "ਵੱਡਾ ਅੱਖਰ", "or" to "ବଡ଼ ଅକ୍ଷର", "sd" to "वॾो अखरु", "mni" to "ꯑꯆꯧꯕ ꯃꯌꯦꯛ",
+        "ckb" to "پیتی گەورە", "ku" to "tîpa mezin",
     )
 
     fun capitalWord(language: String) = CAPITAL[language] ?: CAPITAL.getValue("en")

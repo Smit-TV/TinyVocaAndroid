@@ -120,6 +120,8 @@ class SymbolsTest {
         assertEquals("C плюс плюс и C шарп", named("C++ и C#", "ru"))
         assertEquals("C 加 加", named("C++", "zh"))
         for (text in listOf("2 + 2", "a+b", "#5", "ABC#", "C#5", "C##", "a # b", "++", "+++")) assertEquals(text, named(text))
+        assertEquals("C шарп", named("C#", "sr"))
+        assertEquals("C шарп", named("C#", "bg"))
         assertEquals("C++ C#", TextRules.signedNames("C++ C#", "en", "plus") { false })
         assertEquals("C plus plus", read("C++"))
     }

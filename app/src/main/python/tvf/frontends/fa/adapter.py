@@ -204,5 +204,5 @@ def phonemize(text):
 
 def spell(character):
     """The name of one letter or mark, or None."""
-    said = _TABLES["letters"].get(character) or _TABLES["symbols"].get(character)
+    said = _TABLES["letters"].get(character) or _TABLES["symbols"].get(character) or {"\u0654": "hamze", "\u0655": "hamze-ye pAyin"}.get(character)
     return _tokens([(None, _words(said))]) if said else None

@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Więcej opcji</string>
+    <string name="search">Szukaj</string>
+    <string name="search_hint">Głos lub język</string>
+    <string name="search_clear">Wyczyść</string>
+    <string name="filter_language">Język: %1$s</string>
+    <string name="filter_gender">Płeć: %1$s</string>
+    <string name="filter_all">Wszystkie</string>
+    <string name="filter_both">Obie</string>
+    <string name="gender_neutral">Neutralna</string>
+    <string name="search_found">Znalezione głosy: %1$d, pakiety: %2$d</string>
     <string name="settings">Ustawienia</string>
     <string name="import_voice">Importuj głos</string>
     <string name="about">O aplikacji</string>
@@ -10,10 +19,16 @@
     <string name="github_link">%1$s na GitHubie</string>
     <string name="about_text">Neuronowe głosy z rodziny tiny-voca, tworzone na samym telefonie. Głosy są pobierane z Hugging Face i GitHuba; każdy zachowuje własną licencję.</string>
     <plurals name="installed_count">
-        <item quantity="one">Zainstalowano %d głos</item>
-        <item quantity="few">Zainstalowano %d głosy</item>
-        <item quantity="many">Zainstalowano %d głosów</item>
-        <item quantity="other">Zainstalowano %d głosu</item>
+        <item quantity="one">Zainstalowano %1$d/%2$d lektora</item>
+        <item quantity="few">Zainstalowano %1$d/%2$d lektorów</item>
+        <item quantity="many">Zainstalowano %1$d/%2$d lektorów</item>
+        <item quantity="other">Zainstalowano %1$d/%2$d lektora</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d pakiet</item>
+        <item quantity="few">%d pakiety</item>
+        <item quantity="many">%d pakietów</item>
+        <item quantity="other">%d pakietu</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d lektor</item>
@@ -36,6 +51,18 @@
     <string name="reset">Domyślne</string>
     <string name="play_sample">Odtwórz próbkę: %1$s</string>
     <string name="stop_sample">Zatrzymaj próbkę: %1$s</string>
+    <string name="voice_settings">Ustawienia głosu</string>
+    <string name="voice_choose">Głos</string>
+    <string name="default_voice_change">Aby zmienić domyślny głos, zaznacz to pole przy innym głosie</string>
+    <string name="default_voice_for">Domyślny głos dla języka: %1$s</string>
+    <string name="voice_volume">Głośność</string>
+    <string name="voice_pitch">Ton</string>
+    <string name="voice_rate">Szybkość mowy</string>
+    <string name="vocos">Gładszy dźwięk (Vocos)</string>
+    <string name="vocos_note">To kosztuje: telefon wykonuje dla tego głosu mniej więcej dwa razy więcej pracy. Zużywa więcej baterii, a mowa może zaczynać się trochę później.</string>
+    <string name="vocos_download">Jedno pobranie dla wszystkich głosów: %1$s.</string>
+    <string name="default_for_alphabet">Domyślny głos dla tego alfabetu: %1$s</string>
+    <string name="voice_reset">Przywróć głośność, ton i szybkość mowy</string>
     <string name="license_title">Licencja: %1$s</string>
     <string name="license_source">Źródło: %1$s</string>
     <string name="accept_install">Akceptuj i zainstaluj</string>
@@ -61,6 +88,8 @@
     <string name="remove_script">Usuń %1$s</string>
     <string name="read_emoji">Czytanie emoji</string>
     <string name="read_emoji_summary">Czytaj nazwy emoji; gdy wyłączone, są pomijane</string>
+    <string name="count_repeats">Licz powtórzone symbole</string>
+    <string name="count_repeats_summary">Powtórzone symbole i emoji są czytane raz, z ich liczbą</string>
     <string name="long_numbers">Długie liczby jako jedna liczba</string>
     <string name="long_numbers_summary">Czytaj 1234567890 jako jedną liczbę; gdy wyłączone, liczby mające 7 lub więcej cyfr są czytane cyfra po cyfrze</string>
     <string name="math_reading">Ulepszone czytanie matematyki</string>

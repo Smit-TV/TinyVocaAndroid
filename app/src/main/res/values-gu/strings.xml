@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">વધુ વિકલ્પો</string>
+    <string name="search">શોધ</string>
+    <string name="search_hint">અવાજ અથવા ભાષા</string>
+    <string name="search_clear">સાફ કરો</string>
+    <string name="filter_language">ભાષા: %1$s</string>
+    <string name="filter_gender">લિંગ: %1$s</string>
+    <string name="filter_all">બધી</string>
+    <string name="filter_both">બંને</string>
+    <string name="gender_neutral">તટસ્થ</string>
+    <string name="search_found">મળેલા અવાજો: %1$d, પેકેજ: %2$d</string>
     <string name="settings">સેટિંગ</string>
     <string name="import_voice">અવાજ આયાત કરો</string>
     <string name="about">પરિચય</string>
@@ -10,8 +19,12 @@
     <string name="github_link">GitHub પર %1$s</string>
     <string name="about_text">tiny-voca પરિવારના ન્યુરલ અવાજો, જેની વાણી ફોન પર જ બને છે. અવાજો Hugging Face અને GitHub પરથી ડાઉનલોડ થાય છે; દરેકનું પોતાનું લાઇસન્સ છે.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d અવાજ ઇન્સ્ટૉલ છે</item>
-        <item quantity="other">%d અવાજો ઇન્સ્ટૉલ છે</item>
+        <item quantity="one">%1$d/%2$d વક્તા ઇન્સ્ટૉલ છે</item>
+        <item quantity="other">%1$d/%2$d વક્તાઓ ઇન્સ્ટૉલ છે</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d પેકેજ</item>
+        <item quantity="other">%d પેકેજ</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d વક્તા</item>
@@ -32,6 +45,18 @@
     <string name="reset">ડિફૉલ્ટ</string>
     <string name="play_sample">%1$s નો નમૂનો વગાડો</string>
     <string name="stop_sample">%1$s નો નમૂનો રોકો</string>
+    <string name="voice_settings">અવાજ સેટિંગ</string>
+    <string name="voice_choose">અવાજ</string>
+    <string name="default_voice_change">ડિફૉલ્ટ અવાજ બદલવા માટે બીજા અવાજમાં આ બૉક્સ પર ટિક કરો</string>
+    <string name="default_voice_for">%1$s માટે ડિફૉલ્ટ અવાજ</string>
+    <string name="voice_volume">વૉલ્યૂમ</string>
+    <string name="voice_pitch">સૂર</string>
+    <string name="voice_rate">બોલવાની ઝડપ</string>
+    <string name="vocos">વધુ સુંવાળો અવાજ (Vocos)</string>
+    <string name="vocos_note">તેની કિંમત છે: આ અવાજ માટે ફોન લગભગ બમણું કામ કરે છે. બૅટરી વધુ વપરાય છે અને બોલવાનું થોડું મોડું શરૂ થઈ શકે છે.</string>
+    <string name="vocos_download">બધા અવાજો માટે એક જ ડાઉનલોડ: %1$s.</string>
+    <string name="default_for_alphabet">આ લિપિ માટે ડિફૉલ્ટ અવાજ: %1$s</string>
+    <string name="voice_reset">વૉલ્યૂમ, સૂર અને બોલવાની ઝડપ રીસેટ કરો</string>
     <string name="license_title">લાઇસન્સ: %1$s</string>
     <string name="license_source">સ્રોત: %1$s</string>
     <string name="accept_install">સ્વીકારો અને ઇન્સ્ટૉલ કરો</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">%1$s કાઢી નાખો</string>
     <string name="read_emoji">ઇમોજી વાંચવા</string>
     <string name="read_emoji_summary">ઇમોજીનું નામ વાંચો; બંધ હોય ત્યારે તે છોડી દેવાય છે</string>
+    <string name="count_repeats">પુનરાવર્તિત ચિહ્નો ગણો</string>
+    <string name="count_repeats_summary">પુનરાવર્તિત ચિહ્નો અને ઇમોજી તેમની સંખ્યા સાથે એક જ વાર વાંચવામાં આવે છે</string>
     <string name="long_numbers">લાંબી સંખ્યાઓ એક સંખ્યા તરીકે</string>
     <string name="long_numbers_summary">1234567890 ને એક સંખ્યા તરીકે વાંચો; બંધ હોય ત્યારે 7 કે વધુ અંકની સંખ્યાઓ એક એક અંક કરીને વંચાય છે</string>
     <string name="math_reading">ગણિતનું સુધારેલું વાંચન</string>

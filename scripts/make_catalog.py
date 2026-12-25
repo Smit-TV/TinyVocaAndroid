@@ -1,5 +1,6 @@
 """The APK's catalog: the public packages of the add-on's catalog (local test voices are left out),
-with the locale each language is listed under."""
+with the locale each language is listed under. Converted voices that are not on the voices branch yet
+are left out too, unless "all" is the third argument (for tests, with their files put in place by hand)."""
 import json, sys
 from pathlib import Path
 
@@ -16,7 +17,13 @@ for pid, p in src["packages"].items():
     packages[pid] = p
 if EXTRA.exists():
     for pid, p in json.loads(EXTRA.read_text()).items():
+        if p["rev"] == "pending" and sys.argv[3:] != ["all"]:
+            continue
         p["locale"] = p.get("locale") or LOCALES[p["language"]]
         packages[pid] = p
+gains = json.loads(Path(__file__).with_name("voice_gains.json").read_text())  # speaker -> gain (voice_gains.py)
+for p in packages.values():
+    if "voices" in p:
+        p["voices"] = [v[:4] + ([gains[v[0]]] if v[0] in gains else []) for v in p["voices"]]
 Path(sys.argv[2]).write_text(json.dumps({"format": 1, "packages": packages}, ensure_ascii=False, indent=1))
 print(len(packages), "packages:", ", ".join(packages))

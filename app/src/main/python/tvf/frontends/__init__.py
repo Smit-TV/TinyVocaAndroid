@@ -19,21 +19,29 @@ from pathlib import Path
 from . import espeakcli
 
 HERE = Path(__file__).parent
-_lock = threading.Lock()
+_lock = threading.RLock()  # a front end may load another one
 _loaded: dict[str, object] = {}
 
 #: folder -> environment variables its text.py reads at import time
 FORKS = {
 	"ar": {},  # Tiny Voca Fast for Android: oddadmix/tiny-voca-arabic-v2.1 code/ (Apache-2.0); needs catt_tashkeel and the ar-diacritizer package
+	"ar_sa": {},  # Saudi and Levantine: English words by the English front end (api.py), French ones by eSpeak NG
+	"ar_lv": {},
 	"fr": {"TINY_VOCA_LANGUAGE": "fr", "TINY_VOCA_FRONTEND": "espeak"},
 	"es": {"TINY_VOCA_LANGUAGE": "es", "TINY_VOCA_FRONTEND": "espeak"},
+	"es_mv": {"MINI_VOZ_ACCENT": "es"},
+	"fr_ym": {},
 	"nl": {"TINY_VOCA_LANGUAGE": "nl", "TINY_VOCA_FRONTEND": "espeak"},
 	"tr": {},
+	"tr_cl": {},
 	"si": {"TINY_VOCA_LANGUAGE": "si", "TINY_VOCA_FRONTEND": "espeak"},
 	"lg": {"TINY_VOCA_FRONTEND": "lug"},
 	# Tiny Voca Fast for Android: more languages (SOURCES.md). A folder with adapter.py is used through it.
 	"pt_br": {},
+	"pt_bc": {},
+	"pt_sf": {},
 	"pt_pt": {"TINY_VOCA_FRONTEND": "pt"},
+	"de_kf": {},
 	"de": {"TINY_VOCA_FRONTEND": "de", "TINY_VOCA_DE_REVISION": "3"},
 	"it": {},
 	"gu": {"TINY_VOCA_FRONTEND": "gujarati"},
@@ -42,10 +50,13 @@ FORKS = {
 	"zh": {},
 	"sw": {},
 	"fa": {},
+	"fa_od": {},
 	"vi": {},
 	"ko": {},
 	"ja": {},
 	"uz": {},
+	"uz_na": {},
+	"uz_ga": {},  # Gapiring Nano: letters, words as uz_na
 	"ur": {},
 	"el": {"TINY_VOCA_FRONTEND": "espeak"},
 	"hi": {},
@@ -55,10 +66,55 @@ FORKS = {
 	"sa": {},
 	"ml": {},
 	"be": {},
+	# seven voices of one model, through indic/ (Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi, Manipuri)
+	**{language: {} for language in ("ta", "kn", "mr", "pa", "or", "sd", "mni")},
+	"ar_ab": {},
+	"ar_cs": {},  # Modern Standard Arabic with English words, as ar_sa
+	"arz": {},  # Egyptian with English words; its eSpeak NG voice (libespeak-arz.so) and lexicon are the package arz-g2p
+	"es_al": {},
+	"zh_so": {"TINY_VOCA_FRONTEND": "zh"},  # three more Chinese ones, through zh/ for all but characters
+	"zh_wa": {},
+	"zh_al": {},
+	"tr_ze": {},
+	"it_lc": {"TINY_VOCA_FRONTEND": "espeak"},
+	"ja_ch": {},  # chibi-tts; its reading model is the package ja-yomi
+	"ja_ga": {},  # tiny-voca-ja, with the readings of ja_ch
+	"ja_ms": {},  # Mean-Style Tiny-VOCA, the same
+	"da": {},  # Danish; its dictionary and reading model are the package da-g2p
+	"de_ap": {"TINY_VOCA_FRONTEND": "espeak"},
+	"de_er": {},  # de_kf with Austrian sounds
+	"de_at": {},  # de_ap with the Austrian readings
+	"de_fr": {},  # Fraunhofer IEM's German voices: text as de_ap, readings of the package de-words
+	"ckb": {},  # Sorani, and Kurmanji by two models: through kurdish/
+	"kmr": {},
+	"ku": {},
+	"ar_jt": {},
+	"bg": {},
+	**{language + "_ha": {} for language in ("bn", "gu", "hi", "ml")},  # four very small voices, through hansda/
+	"fi": {"TINY_VOCA_FRONTEND": "espeak"},
+	"zh_fx": {},
+	"zh_po": {},
+	"ur_ro": {},  # a model for Urdu in Latin letters, through ur/ for text in Urdu ones
+	"es_la": {},  # Latin American, words as es_al
+	"es_lt": {},  # Latin American sounds for the voices of es
+	"bn_sh": {},
+	"zh_mx": {},  # Chinese with English words, by zh, zh_al and the English front end
+	"ar_hb": {},  # Modern Standard Arabic, vowel marks and numbers as ar_ab
+	"ar_hd": {},  # Classical Arabic, vowel marks and numbers as ar_ab
+	"es_mx": {},  # Mexican, words as es_al
+	"zh_yq": {},  # chibi-cn-tts; words, numbers and signs by zh
+	# the voices of aula-voice, through aula/
+	"en_au": {},
+	"en_em": {},  # words as en_au, sounds of Kokoro
+	"es_au": {},  # words as es_al
+	"pt_au": {},  # words as pt_sf
+	# the voices of small_tts, through small/ (Russian: ../small_ru.py; English: the app's own front end)
+	**{folder: {} for folder in ("sr", "es_sm", "fr_sm", "de_sm", "ar_sm", "zh_sm")},
+	"nl_dm": {"TINY_VOCA_LANG": "nl", "TINY_VOCA_FRONTEND": "espeak"},
 }
 
 #: the folders whose adapter.py is what api.py uses
-ADAPTED = {"pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl", "bn", "sa", "ml", "be"}
+ADAPTED = {"uz_ga", "sr", "es_sm", "fr_sm", "de_sm", "ar_sm", "zh_sm", "en_au", "en_em", "es_au", "pt_au", "ar_hd", "es_mx", "zh_yq", "es_la", "es_lt", "bn_sh", "zh_mx", "ar_hb", "bn_ha", "gu_ha", "hi_ha", "ml_ha", "bg", "fi", "ar_jt", "zh_fx", "zh_po", "ur_ro", "nl_dm", "arz", "ja_ga", "ja_ms", "ja_ch", "de_fr", "da", "es_al", "zh_so", "zh_wa", "zh_al", "ar_ab", "de_er", "tr_ze", "it_lc", "de_ap", "de_at", "ckb", "kmr", "ku", "de_kf", "fa_od", "uz_na", "tr_cl", "pt_bc", "pt_sf", "pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl", "bn", "sa", "ml", "be", "ta", "kn", "mr", "pa", "or", "sd", "mni"}
 
 
 def load(folder: str):
@@ -89,3 +145,7 @@ def load(folder: str):
 			text.shutil = espeakcli.shutil
 		_loaded[folder] = module
 		return module
+
+
+def loaded() -> list:
+	return list(_loaded.values())

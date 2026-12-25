@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Tùy chọn khác</string>
+    <string name="search">Tìm kiếm</string>
+    <string name="search_hint">Giọng nói hoặc ngôn ngữ</string>
+    <string name="search_clear">Xóa</string>
+    <string name="filter_language">Ngôn ngữ: %1$s</string>
+    <string name="filter_gender">Giới tính: %1$s</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_both">Cả hai</string>
+    <string name="gender_neutral">Trung tính</string>
+    <string name="search_found">Giọng nói tìm thấy: %1$d, gói: %2$d</string>
     <string name="settings">Cài đặt</string>
     <string name="import_voice">Nhập giọng nói</string>
     <string name="about">Giới thiệu</string>
@@ -10,7 +19,10 @@
     <string name="github_link">%1$s trên GitHub</string>
     <string name="about_text">Các giọng nói nơ-ron thuộc họ tiny-voca, được tạo ngay trên điện thoại. Giọng nói được tải từ Hugging Face và GitHub; mỗi giọng giữ giấy phép riêng.</string>
     <plurals name="installed_count">
-        <item quantity="other">Đã cài %d giọng nói</item>
+        <item quantity="other">Đã cài %1$d/%2$d người nói</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="other">%d gói</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="other">%d người nói</item>
@@ -30,6 +42,18 @@
     <string name="reset">Mặc định</string>
     <string name="play_sample">Phát mẫu của %1$s</string>
     <string name="stop_sample">Dừng mẫu của %1$s</string>
+    <string name="voice_settings">Cài đặt giọng nói</string>
+    <string name="voice_choose">Giọng nói</string>
+    <string name="default_voice_change">Để đổi giọng mặc định, hãy đánh dấu ô này ở một giọng khác</string>
+    <string name="default_voice_for">Giọng mặc định cho %1$s</string>
+    <string name="voice_volume">Âm lượng</string>
+    <string name="voice_pitch">Cao độ</string>
+    <string name="voice_rate">Tốc độ nói</string>
+    <string name="vocos">Âm thanh mượt hơn (Vocos)</string>
+    <string name="vocos_note">Cái giá phải trả: điện thoại làm việc gấp khoảng hai lần cho giọng này. Tốn pin hơn và lời nói có thể bắt đầu muộn hơn một chút.</string>
+    <string name="vocos_download">Tải xuống một lần cho mọi giọng: %1$s.</string>
+    <string name="default_for_alphabet">Giọng mặc định cho bảng chữ này: %1$s</string>
+    <string name="voice_reset">Đặt lại âm lượng, cao độ và tốc độ nói</string>
     <string name="license_title">Giấy phép: %1$s</string>
     <string name="license_source">Nguồn: %1$s</string>
     <string name="accept_install">Chấp nhận và cài đặt</string>
@@ -55,6 +79,8 @@
     <string name="remove_script">Xóa %1$s</string>
     <string name="read_emoji">Đọc biểu tượng cảm xúc</string>
     <string name="read_emoji_summary">Đọc tên biểu tượng cảm xúc; khi tắt, chúng bị bỏ qua</string>
+    <string name="count_repeats">Đếm ký hiệu lặp lại</string>
+    <string name="count_repeats_summary">Ký hiệu và emoji lặp lại được đọc một lần kèm số lượng</string>
     <string name="long_numbers">Đọc số dài như một số</string>
     <string name="long_numbers_summary">Đọc 1234567890 như một số; khi tắt, các số từ 7 chữ số trở lên được đọc từng chữ số</string>
     <string name="math_reading">Đọc toán tốt hơn</string>

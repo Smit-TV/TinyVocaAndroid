@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">Περισσότερες επιλογές</string>
+    <string name="search">Αναζήτηση</string>
+    <string name="search_hint">Φωνή ή γλώσσα</string>
+    <string name="search_clear">Εκκαθάριση</string>
+    <string name="filter_language">Γλώσσα: %1$s</string>
+    <string name="filter_gender">Φύλο: %1$s</string>
+    <string name="filter_all">Όλες</string>
+    <string name="filter_both">Και τα δύο</string>
+    <string name="gender_neutral">Ουδέτερο</string>
+    <string name="search_found">Φωνές που βρέθηκαν: %1$d, πακέτα: %2$d</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="import_voice">Εισαγωγή φωνής</string>
     <string name="about">Σχετικά</string>
@@ -10,8 +19,12 @@
     <string name="github_link">%1$s στο GitHub</string>
     <string name="about_text">Νευρωνικές φωνές της οικογένειας tiny-voca, με ομιλία που δημιουργείται στο ίδιο το τηλέφωνο. Οι φωνές λαμβάνονται από το Hugging Face και το GitHub· η καθεμία έχει τη δική της άδεια.</string>
     <plurals name="installed_count">
-        <item quantity="one">%d εγκατεστημένη φωνή</item>
-        <item quantity="other">%d εγκατεστημένες φωνές</item>
+        <item quantity="one">%1$d/%2$d εγκατεστημένος ομιλητής</item>
+        <item quantity="other">%1$d/%2$d εγκατεστημένοι ομιλητές</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="one">%d πακέτο</item>
+        <item quantity="other">%d πακέτα</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="one">%d ομιλητής</item>
@@ -32,6 +45,18 @@
     <string name="reset">Προεπιλογή</string>
     <string name="play_sample">Αναπαραγωγή δείγματος: %1$s</string>
     <string name="stop_sample">Διακοπή δείγματος: %1$s</string>
+    <string name="voice_settings">Ρυθμίσεις φωνής</string>
+    <string name="voice_choose">Φωνή</string>
+    <string name="default_voice_change">Για να αλλάξετε την προεπιλεγμένη φωνή, επιλέξτε αυτό το πλαίσιο σε άλλη φωνή</string>
+    <string name="default_voice_for">Προεπιλεγμένη φωνή για: %1$s</string>
+    <string name="voice_volume">Ένταση</string>
+    <string name="voice_pitch">Τόνος φωνής</string>
+    <string name="voice_rate">Ταχύτητα ομιλίας</string>
+    <string name="vocos">Πιο ομαλός ήχος (Vocos)</string>
+    <string name="vocos_note">Έχει κόστος: το τηλέφωνο κάνει περίπου διπλάσια δουλειά για αυτή τη φωνή. Καταναλώνει περισσότερη μπαταρία και η ομιλία μπορεί να αρχίζει λίγο αργότερα.</string>
+    <string name="vocos_download">Μία λήψη %1$s για όλες τις φωνές.</string>
+    <string name="default_for_alphabet">Προεπιλεγμένη φωνή για αυτό το αλφάβητο: %1$s</string>
+    <string name="voice_reset">Επαναφορά έντασης, τόνου και ταχύτητας ομιλίας</string>
     <string name="license_title">Άδεια: %1$s</string>
     <string name="license_source">Πηγή: %1$s</string>
     <string name="accept_install">Αποδοχή και εγκατάσταση</string>
@@ -57,6 +82,8 @@
     <string name="remove_script">Κατάργηση: %1$s</string>
     <string name="read_emoji">Ανάγνωση emoji</string>
     <string name="read_emoji_summary">Ανάγνωση των emoji με το όνομά τους· αν είναι ανενεργό, παραλείπονται</string>
+    <string name="count_repeats">Καταμέτρηση επαναλαμβανόμενων συμβόλων</string>
+    <string name="count_repeats_summary">Τα επαναλαμβανόμενα σύμβολα και emoji διαβάζονται μία φορά, με τον αριθμό τους</string>
     <string name="long_numbers">Μεγάλοι αριθμοί ως ένας αριθμός</string>
     <string name="long_numbers_summary">Ανάγνωση του 1234567890 ως ενός αριθμού· αν είναι ανενεργό, οι αριθμοί με 7 ή περισσότερα ψηφία διαβάζονται ψηφίο προς ψηφίο</string>
     <string name="math_reading">Βελτιωμένη ανάγνωση μαθηματικών</string>

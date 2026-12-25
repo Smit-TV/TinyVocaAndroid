@@ -18,13 +18,36 @@ import kotlinx.coroutines.flow.first
 
 private val Context.dataStore by preferencesDataStore("settings")
 
+/** What the user set for one voice: volume, pitch and rate in percent of what they are by themselves, and if [Engine.VOCOS] makes its sound smoother. */
+data class VoiceSettings(val volume: Int = 100, val pitch: Int = 100, val rate: Int = 100, val vocos: Boolean = false) {
+    fun toText() = "$volume,$pitch,$rate,${if (vocos) 1 else 0}"
+
+    /** Within what the sliders offer. */
+    fun checked() = VoiceSettings(volume.coerceIn(VOLUME), pitch.coerceIn(PITCH), rate.coerceIn(RATE), vocos)
+
+    companion object {
+        val VOLUME = 10..200
+        val PITCH = 20..150
+        val RATE = 20..200
+
+        fun of(text: String): VoiceSettings {
+            val n = text.split(',').map { it.toIntOrNull() ?: 100 }
+            return VoiceSettings(n.getOrElse(0) { 100 }, n.getOrElse(1) { 100 }, n.getOrElse(2) { 100 }, n.getOrNull(3) == 1).checked()
+        }
+    }
+}
+
 data class SettingsState(
     val autoSwitch: Boolean = true,
     /** script name -> speaker id ("" or missing: chosen automatically) */
     val scriptVoices: Map<String, String> = emptyMap(),
+    /** speaker id -> its own volume, pitch and rate, where the user changed them */
+    val voices: Map<String, VoiceSettings> = emptyMap(),
     /** scripts added to the settings beyond Latin and Cyrillic, in the order they were added */
     val extraScripts: List<String> = emptyList(),
     val readEmoji: Boolean = true,
+    /** "5 backslash" for five of them in a row */
+    val countRepeats: Boolean = true,
     val mathReading: Boolean = true,  // English formulas as they are said: 7x is "seven x"
     val longNumbers: Boolean = true,  // 1234567890 as one number, not digit by digit
     val splitSentences: Boolean = true,
@@ -56,6 +79,8 @@ data class SettingsState(
 ) {
     fun dictionaryChoice(language: String) = dictionaries[language] ?: DictionaryChoice()
 
+    fun voice(speakerId: String) = voices[speakerId] ?: VoiceSettings()
+
     val dictionaryEntries: List<DictionaryEntry> get() = DictionaryEntry.listFromJson(dictionary)
 
     companion object {
@@ -67,8 +92,10 @@ class Settings(private val context: Context, scope: CoroutineScope) {
     private object Keys {
         val autoSwitch = booleanPreferencesKey("auto_switch")
         val scriptVoices = stringSetPreferencesKey("script_voices")   // "Script=speakerId"
+        val voices = stringSetPreferencesKey("voices")                // "speakerId=volume,pitch,rate,vocos"
         val extraScripts = stringPreferencesKey("extra_scripts")      // "Han,Arabic"
         val readEmoji = booleanPreferencesKey("read_emoji")
+        val countRepeats = booleanPreferencesKey("count_repeats")
         val mathReading = booleanPreferencesKey("math_reading")
         val longNumbers = booleanPreferencesKey("long_numbers")
         val splitSentences = booleanPreferencesKey("split_sentences")
@@ -95,8 +122,11 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         scriptVoices = (p[Keys.scriptVoices] ?: emptySet()).mapNotNull {
             val eq = it.indexOf('='); if (eq > 0) it.substring(0, eq) to it.substring(eq + 1) else null
         }.toMap(),
+        voices = (p[Keys.voices] ?: emptySet()).filter { '=' in it }
+            .associate { it.substringBeforeLast('=') to VoiceSettings.of(it.substringAfterLast('=')) },
         extraScripts = (p[Keys.extraScripts] ?: "").split(',').filter { it.isNotBlank() },
         readEmoji = p[Keys.readEmoji] ?: true,
+        countRepeats = p[Keys.countRepeats] ?: true,
         mathReading = p[Keys.mathReading] ?: true,
         longNumbers = p[Keys.longNumbers] ?: true,
         splitSentences = p[Keys.splitSentences] ?: true,
@@ -124,6 +154,7 @@ class Settings(private val context: Context, scope: CoroutineScope) {
     val current: SettingsState get() = state.value
 
     suspend fun setAutoSwitch(on: Boolean) = context.dataStore.edit { it[Keys.autoSwitch] = on }
+    suspend fun setCountRepeats(on: Boolean) = context.dataStore.edit { it[Keys.countRepeats] = on }
     suspend fun setReadEmoji(on: Boolean) = context.dataStore.edit { it[Keys.readEmoji] = on }
     suspend fun setMathReading(on: Boolean) = context.dataStore.edit { it[Keys.mathReading] = on }
     suspend fun setLongNumbers(on: Boolean) = context.dataStore.edit { it[Keys.longNumbers] = on }
@@ -162,6 +193,12 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         val map = read(p).scriptVoices.toMutableMap()
         if (speakerId.isNullOrEmpty()) map.remove(script) else map[script] = speakerId
         p[Keys.scriptVoices] = map.map { "${it.key}=${it.value}" }.toSet()
+    }
+
+    suspend fun changeVoice(speakerId: String, change: (VoiceSettings) -> VoiceSettings) = context.dataStore.edit { p ->
+        val all = read(p).voices
+        val new = change(all[speakerId] ?: VoiceSettings()).checked()
+        p[Keys.voices] = (if (new == VoiceSettings()) all - speakerId else all + (speakerId to new)).map { "${it.key}=${it.value.toText()}" }.toSet()
     }
 
     suspend fun addScript(script: String) = context.dataStore.edit { p ->

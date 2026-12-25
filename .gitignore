@@ -16,6 +16,7 @@ native/*.log
 native/*.tar.gz
 native/*.tar.bz2
 native/espeak-ng-1.52.0/
+native/espeak-ng-arz/
 native/rubberband-4.0.0/
 native/sonic/
 *.o

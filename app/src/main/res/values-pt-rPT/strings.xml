@@ -7,6 +7,18 @@
     <string name="downloading_percent">A transferir, %1$d%%</string>
     <string name="reset">Predefinição</string>
     <string name="play_sample">Reproduzir uma amostra de %1$s</string>
+    <string name="voice_settings">Definições da voz</string>
+    <string name="voice_choose">Voz</string>
+    <string name="default_voice_change">Para mudar a voz predefinida, assinale esta caixa noutra voz</string>
+    <string name="default_voice_for">Voz predefinida para o idioma: %1$s</string>
+    <string name="voice_volume">Volume</string>
+    <string name="voice_pitch">Tom</string>
+    <string name="voice_rate">Velocidade da fala</string>
+    <string name="vocos">Som mais suave (Vocos)</string>
+    <string name="vocos_note">Isto tem um custo: o telemóvel trabalha cerca de duas vezes mais com esta voz. Gasta mais bateria, e a fala pode começar um pouco mais tarde.</string>
+    <string name="vocos_download">Uma única transferência de %1$s para todas as vozes.</string>
+    <string name="default_for_alphabet">Voz predefinida para este alfabeto: %1$s</string>
+    <string name="voice_reset">Repor volume, tom e velocidade da fala</string>
     <string name="sample_failed">Não foi possível reproduzir a amostra: %1$s</string>
     <string name="importing">A importar uma voz</string>
     <string name="importing_text">A ler o ficheiro zip…</string>
@@ -73,4 +85,5 @@
     <string name="logs_empty">Ainda não foi registado nada</string>
     <string name="math_reading">Leitura melhorada de matemática</string>
     <string name="math_reading_summary">As vozes inglesas leem as fórmulas como se dizem: 7x como “seven x”, x^2 como “x squared”</string>
+    <string name="filter_gender">Género: %1$s</string>
 </resources>

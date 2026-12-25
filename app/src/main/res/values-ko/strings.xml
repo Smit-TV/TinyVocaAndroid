@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">옵션 더보기</string>
+    <string name="search">검색</string>
+    <string name="search_hint">음성 또는 언어</string>
+    <string name="search_clear">지우기</string>
+    <string name="filter_language">언어: %1$s</string>
+    <string name="filter_gender">성별: %1$s</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_both">모두</string>
+    <string name="gender_neutral">중성</string>
+    <string name="search_found">찾은 음성: %1$d, 패키지: %2$d</string>
     <string name="settings">설정</string>
     <string name="import_voice">음성 가져오기</string>
     <string name="about">정보</string>
@@ -10,7 +19,10 @@
     <string name="github_link">GitHub의 %1$s</string>
     <string name="about_text">휴대전화에서 직접 합성하는 tiny-voca 계열 신경망 음성입니다. 음성은 Hugging Face와 GitHub에서 다운로드되며 각각 고유한 라이선스를 따릅니다.</string>
     <plurals name="installed_count">
-        <item quantity="other">설치된 음성 %d개</item>
+        <item quantity="other">설치된 화자 %1$d/%2$d명</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="other">패키지 %d개</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="other">화자 %d명</item>
@@ -30,6 +42,18 @@
     <string name="reset">기본</string>
     <string name="play_sample">%1$s 샘플 재생</string>
     <string name="stop_sample">%1$s 샘플 중지</string>
+    <string name="voice_settings">음성 설정</string>
+    <string name="voice_choose">음성</string>
+    <string name="default_voice_change">기본 음성을 바꾸려면 다른 음성에서 이 상자를 선택하세요</string>
+    <string name="default_voice_for">%1$s 기본 음성</string>
+    <string name="voice_volume">음량</string>
+    <string name="voice_pitch">음높이</string>
+    <string name="voice_rate">말하기 속도</string>
+    <string name="vocos">더 부드러운 소리 (Vocos)</string>
+    <string name="vocos_note">대가가 있습니다. 이 음성에서는 휴대전화가 약 두 배로 일합니다. 배터리를 더 쓰고 말이 조금 늦게 시작될 수 있습니다.</string>
+    <string name="vocos_download">모든 음성에 한 번만 다운로드: %1$s.</string>
+    <string name="default_for_alphabet">이 문자의 기본 음성: %1$s</string>
+    <string name="voice_reset">음량, 음높이, 말하기 속도 초기화</string>
     <string name="license_title">라이선스: %1$s</string>
     <string name="license_source">출처: %1$s</string>
     <string name="accept_install">동의하고 설치</string>
@@ -55,6 +79,8 @@
     <string name="remove_script">%1$s 삭제</string>
     <string name="read_emoji">이모지 읽기</string>
     <string name="read_emoji_summary">이모지를 이름으로 읽습니다. 끄면 건너뜁니다</string>
+    <string name="count_repeats">반복되는 기호 세기</string>
+    <string name="count_repeats_summary">반복되는 기호와 이모지를 개수와 함께 한 번만 읽습니다</string>
     <string name="long_numbers">긴 숫자를 하나의 수로 읽기</string>
     <string name="long_numbers_summary">1234567890을 하나의 수로 읽습니다. 끄면 7자리 이상의 숫자를 한 자리씩 읽습니다</string>
     <string name="math_reading">향상된 수식 읽기</string>

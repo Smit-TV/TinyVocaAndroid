@@ -24,6 +24,7 @@ object Py {
         val py = Python.getInstance()
         val environ = py.getModule("os").get("environ")!!
         environ.callAttr("__setitem__", "TVF_ESPEAK_LIB", File(app.applicationInfo.nativeLibraryDir, "libespeak-ng.so").path)
+        environ.callAttr("__setitem__", "TVF_ESPEAK_ARZ_LIB", File(app.applicationInfo.nativeLibraryDir, "libespeak-arz.so").path)  // the Egyptian voice's
         environ.callAttr("__setitem__", "TVF_ESPEAK_DATA", data.path)
         val tmp = File(app.cacheDir, "py-tmp").apply { mkdirs() }
         environ.callAttr("__setitem__", "TMPDIR", tmp.path)

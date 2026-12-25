@@ -47,8 +47,10 @@ for pid, p in catalog.items():
     cfg = VOICES / pid / "model.json"
     session = ort.InferenceSession(str(VOICES / pid / "model.onnx"), providers=["CPUExecutionProvider"])
     names = {i.name for i in session.get_inputs()}
+    second = VOICES / pid / "vocoder.onnx"
+    vocoder = ort.InferenceSession(str(second), providers=["CPUExecutionProvider"]) if second.exists() else None
     speed = 1.2 if p["frontend"] == "vanya" else 1.0
-    for vid, name, gender, index in p["voices"]:
+    for vid, name, gender, index, *gain in p["voices"]:
         target = out / f"{vid}.wav"
         if target.exists(): continue
         pieces = []
@@ -57,6 +59,8 @@ for pid, p in catalog.items():
             feed = {"tokens": np.array([ids], np.int64), "stress": np.array([stress], np.int64), "weight": np.array([stress], np.int64), "voice": np.array([index], np.int64),
                     "speed": one(speed), "pitch_shift": one(p.get("pitch", 0.0)), "pitch_range": one(1.0)}
             feed["style"] = np.zeros(1, np.int64)
+            feed["input_ids"] = feed["tokens"]  # aula-voice
+            feed.update(speaker=feed["voice"], emotion=feed["style"], strength=one(1.0), noise_scale=one(1.0), accent=one(1.0))
             if "voice_boost" in names:
                 noise = np.random.default_rng(k).standard_normal((1, 256 * min(3000, 16 * n + 64)), dtype=np.float32)
                 feed.update(noise=noise, pitch_offset=np.zeros((1, 1), np.float32), voice_boost=np.zeros((1, 1), np.float32))
@@ -65,12 +69,15 @@ for pid, p in catalog.items():
                             stress=np.array([[stress_row(x) for x in stress]], np.float32), pause=one(1.0))
             elif "pitch_offset" in names: feed["pitch_offset"] = np.zeros((1, n), np.float32)
             result = session.run(None, {k2: v for k2, v in feed.items() if k2 in names})
+            if vocoder:  # the first model gives the spectrogram and the pitch, by name
+                made = dict(zip((o.name for o in session.get_outputs()), result))
+                result = vocoder.run(None, {i.name: made[i.name] for i in vocoder.get_inputs()})
             wave_ = result[0].reshape(-1)
             if p["frontend"] == "fork:sw": wave_ = wave_[result[1][0][0] * 256:wave_.size - result[1][0][-1] * 256]
             w = fade(trim(wave_, 0.0 if k == 0 else 0.03))
             if pieces: pieces.append(np.zeros(int(0.12 * RATE), np.float32))
             pieces.append(w)
-        w = np.concatenate(pieces) * p.get("gain", 1); peak = float(np.abs(w).max())
+        w = np.concatenate(pieces) * (gain[0] if gain else p.get("gain", 1)); peak = float(np.abs(w).max())
         pcm = (np.clip(w * (0.99 / peak if peak > 0.99 else 1), -1, 1) * 32767).astype("<i2").tobytes()
         with wave.open(str(target), "wb") as f:
             f.setnchannels(1); f.setsampwidth(2); f.setframerate(RATE); f.writeframes(pcm)

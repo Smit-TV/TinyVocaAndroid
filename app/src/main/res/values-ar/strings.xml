@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">خيارات إضافية</string>
+    <string name="search">بحث</string>
+    <string name="search_hint">الصوت أو اللغة</string>
+    <string name="search_clear">مسح</string>
+    <string name="filter_language">اللغة: %1$s</string>
+    <string name="filter_gender">الجنس: %1$s</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_both">كلاهما</string>
+    <string name="gender_neutral">محايد</string>
+    <string name="search_found">الأصوات: %1$d، الحزم: %2$d</string>
     <string name="settings">الإعدادات</string>
     <string name="import_voice">استيراد صوت</string>
     <string name="about">حول التطبيق</string>
@@ -10,12 +19,20 @@
     <string name="github_link">%1$s على GitHub</string>
     <string name="about_text">أصوات عصبية من عائلة tiny-voca تُنتج على الهاتف نفسه. تُنزَّل الأصوات من Hugging Face وGitHub، ولكل منها رخصته الخاصة.</string>
     <plurals name="installed_count">
-        <item quantity="zero">لا أصوات مثبتة</item>
-        <item quantity="one">صوت واحد مثبت</item>
-        <item quantity="two">صوتان مثبتان</item>
-        <item quantity="few">%d أصوات مثبتة</item>
-        <item quantity="many">%d صوتًا مثبتًا</item>
-        <item quantity="other">%d صوت مثبت</item>
+        <item quantity="zero">%1$d/%2$d من المتحدثين مثبتون</item>
+        <item quantity="one">%1$d/%2$d من المتحدثين مثبتون</item>
+        <item quantity="two">%1$d/%2$d من المتحدثين مثبتون</item>
+        <item quantity="few">%1$d/%2$d من المتحدثين مثبتون</item>
+        <item quantity="many">%1$d/%2$d من المتحدثين مثبتون</item>
+        <item quantity="other">%1$d/%2$d من المتحدثين مثبتون</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="zero">%d حزم</item>
+        <item quantity="one">حزمة واحدة</item>
+        <item quantity="two">حزمتان</item>
+        <item quantity="few">%d حزم</item>
+        <item quantity="many">%d حزمة</item>
+        <item quantity="other">%d حزمة</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="zero">لا متحدثين</item>
@@ -40,6 +57,18 @@
     <string name="reset">الافتراضي</string>
     <string name="play_sample">تشغيل عينة من %1$s</string>
     <string name="stop_sample">إيقاف عينة %1$s</string>
+    <string name="voice_settings">إعدادات الصوت</string>
+    <string name="voice_choose">الصوت</string>
+    <string name="default_voice_change">لتغيير الصوت الافتراضي، حدد هذا المربع لصوت آخر</string>
+    <string name="default_voice_for">الصوت الافتراضي للغة: %1$s</string>
+    <string name="voice_volume">مستوى الصوت</string>
+    <string name="voice_pitch">طبقة الصوت</string>
+    <string name="voice_rate">سرعة الكلام</string>
+    <string name="vocos">صوت أكثر سلاسة (Vocos)</string>
+    <string name="vocos_note">له ثمن: يبذل الهاتف ضعف الجهد تقريبًا مع هذا الصوت، فيستهلك بطارية أكثر وقد يبدأ الكلام متأخرًا قليلًا.</string>
+    <string name="vocos_download">تنزيل واحد بحجم %1$s لجميع الأصوات.</string>
+    <string name="default_for_alphabet">الصوت الافتراضي لهذه الأبجدية: %1$s</string>
+    <string name="voice_reset">إعادة ضبط مستوى الصوت وطبقته وسرعة الكلام</string>
     <string name="license_title">الرخصة: %1$s</string>
     <string name="license_source">المصدر: %1$s</string>
     <string name="accept_install">قبول وتثبيت</string>
@@ -65,6 +94,8 @@
     <string name="remove_script">إزالة %1$s</string>
     <string name="read_emoji">قراءة الرموز التعبيرية</string>
     <string name="read_emoji_summary">قراءة الرموز التعبيرية بأسمائها؛ وعند الإيقاف يتم تخطيها</string>
+    <string name="count_repeats">عدّ الرموز المتكررة</string>
+    <string name="count_repeats_summary">تُقرأ الرموز والرموز التعبيرية المتكررة مرة واحدة مع عددها</string>
     <string name="long_numbers">قراءة الأرقام الطويلة كعدد واحد</string>
     <string name="long_numbers_summary">قراءة 1234567890 كعدد واحد؛ وعند الإيقاف تُقرأ الأعداد المكوّنة من 7 أرقام أو أكثر رقمًا رقمًا</string>
     <string name="math_reading">قراءة محسّنة للرياضيات</string>

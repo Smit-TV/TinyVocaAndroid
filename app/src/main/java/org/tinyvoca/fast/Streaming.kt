@@ -61,6 +61,9 @@ object Streaming {
         return ends
     }
 
+    /** `sound` with silence after it, up to the end of a frame, and at least as long as [Engine.VOCOS] takes. */
+    fun wholeFrames(sound: FloatArray): FloatArray = sound.copyOf(max(4, (sound.size + HOP - 1) / HOP) * HOP)
+
     /** Joins the parts: the first samples of each are blended with what the part before made of the same moment. */
     class Joiner {
         private var tail: FloatArray? = null
@@ -149,6 +152,40 @@ object Streaming {
         }
 
         private companion object { const val MOST = 0.99f }
+    }
+
+    /**
+     * Speech made louder than the model made it: `volume` times, with the moments that would pass full scale turned down.
+     * It turns down over 5 ms before such a moment and comes back over some 100 ms after it, so that nothing crackles.
+     */
+    class Amplifier(private val volume: Float) {
+        private var held = 1f
+        private var begun = false
+
+        fun process(part: FloatArray) {
+            val blocks = (part.size + BLOCK - 1) / BLOCK
+            val need = FloatArray(blocks) { b ->
+                var peak = 0f
+                for (i in b * BLOCK until minOf(part.size, (b + 1) * BLOCK)) peak = max(peak, abs(part[i]))
+                if (peak * volume > MOST) MOST / (peak * volume) else 1f
+            }
+            if (!begun && blocks > 0) { held = need[0]; begun = true }
+            for (b in 0 until blocks) {
+                val most = if (b + 1 < blocks) minOf(need[b], need[b + 1]) else need[b]
+                val next = minOf(most, held + (1f - held) * BACK)
+                for (i in b * BLOCK until minOf(part.size, (b + 1) * BLOCK)) {
+                    val g = held + (next - held) * (i - b * BLOCK + 1) / BLOCK
+                    part[i] = (part[i] * volume * g).coerceIn(-MOST, MOST)
+                }
+                held = next
+            }
+        }
+
+        private companion object {
+            const val MOST = 0.99f
+            const val BACK = 0.05f
+            const val BLOCK = Engine.SAMPLE_RATE * 5 / 1000
+        }
     }
 
     /**

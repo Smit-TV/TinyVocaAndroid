@@ -1,0 +1,23 @@
+chibi-cn-tts
+Copyright 2026 SwufeFox / chibi-cn-tts contributors
+
+This product is a Mandarin Chinese derivative and adaptation of the Chibi TTS
+ecosystem originally developed by Simulacra Inc. under the Apache License 2.0:
+
+  - chibi-tts      (https://github.com/simulacra-inc/chibi-tts)
+  - chibi-yomi     (https://github.com/simulacra-inc/chibi-yomi)
+  - chibi-runtime  (https://github.com/simulacra-inc/chibi-runtime)
+
+Key upstream architectural components preserved and adapted include the
+non-autoregressive RoPE+DWConv acoustic backbone, differentiable cepstral
+Source-Filter vocoder, GGUF v3 Layout 2 quantization pipeline, and pure-Rust
+single-threaded WebAssembly SIMD inference runtime (`chibi-core`, `chibi-tts`).
+
+Additional third-party open-source models and libraries used during teacher
+data generation, alignment, and frontend distillation:
+
+  - Qwen3-TTS-12Hz-1.7B (VoiceDesign / Base / CustomVoice) & Qwen3-ASR-0.6B
+    by Alibaba Qwen Team (Apache-2.0)
+  - g2pW (https://github.com/GitYCC/g2pW) for Mandarin polyphone teacher labels
+  - Chuatury/wav2vec2-mms-1b-cmn-phonetic for Mandarin CTC forced alignment
+  - torchfcpe for fundamental frequency (F0) extraction

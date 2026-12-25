@@ -40,6 +40,20 @@ fi
 mkdir -p $MAIN/jniLibs/$ABI
 "$NDK"/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip -o $MAIN/jniLibs/$ABI/libespeak-ng.so native/build-$ABI/src/libespeak-ng/libespeak-ng.so
 fi
+# The Egyptian voice's phonemizer: oddadmix's fork of eSpeak NG (GPL-3.0; only the library, its data is the voice package arz-g2p)
+if [ "${REBUILD_NATIVE:-}" = 1 ] || [ ! -f $MAIN/jniLibs/$ABI/libespeak-arz.so ]; then
+if [ ! -d native/espeak-ng-arz ]; then
+	[ -f native/espeak-ng-arz.tar.gz ] || curl -fsSL -o native/espeak-ng-arz.tar.gz https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching/resolve/608ae27657690b44f18559a44f68b743e7c5604e/espeak-ng-arz.tar.gz
+	echo "d6d1c6444acd0263b2aebcebf87fe516e3a8708fed012af8607ecb8044e9030f  native/espeak-ng-arz.tar.gz" | sha256sum -c --quiet || exit 1
+	mkdir -p native/espeak-ng-arz && tar -C native/espeak-ng-arz -xzf native/espeak-ng-arz.tar.gz
+fi
+cmake -S native/espeak-ng-arz -B native/build-arz-$ABI -G Ninja -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
+	-DANDROID_ABI=$ABI -DANDROID_PLATFORM=26 -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DUSE_MBROLA=OFF -DUSE_LIBSONIC=OFF \
+	-DUSE_LIBPCAUDIO=OFF -DUSE_KLATT=OFF -DUSE_SPEECHPLAYER=OFF -DUSE_ASYNC=OFF \
+	-DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384 -Wl,-Bsymbolic"
+cmake --build native/build-arz-$ABI --target espeak-ng
+"$NDK"/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip -o $MAIN/jniLibs/$ABI/libespeak-arz.so native/build-arz-$ABI/src/libespeak-ng/libespeak-ng.so
+fi
 # Speed-up library (Rubber Band 4.0.0 and Sonic)
 if [ "${REBUILD_NATIVE:-}" = 1 ] || [ ! -f $MAIN/jniLibs/$ABI/libtvfspeed.so ]; then scripts/build_speed.sh $ABI; fi
 

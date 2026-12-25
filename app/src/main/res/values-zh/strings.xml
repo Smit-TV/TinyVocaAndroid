@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="more_options">更多选项</string>
+    <string name="search">搜索</string>
+    <string name="search_hint">语音或语言</string>
+    <string name="search_clear">清除</string>
+    <string name="filter_language">语言：%1$s</string>
+    <string name="filter_gender">性别：%1$s</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_both">两者</string>
+    <string name="gender_neutral">中性</string>
+    <string name="search_found">找到的语音：%1$d，语音包：%2$d</string>
     <string name="settings">设置</string>
     <string name="import_voice">导入语音</string>
     <string name="about">关于</string>
@@ -10,7 +19,10 @@
     <string name="github_link">GitHub 上的 %1$s</string>
     <string name="about_text">tiny-voca 系列神经网络语音，直接在手机上合成。语音从 Hugging Face 和 GitHub 下载，各有各的许可证。</string>
     <plurals name="installed_count">
-        <item quantity="other">已安装 %d 个语音</item>
+        <item quantity="other">已安装 %1$d/%2$d 位说话人</item>
+    </plurals>
+    <plurals name="packages">
+        <item quantity="other">%d 个语音包</item>
     </plurals>
     <plurals name="speakers">
         <item quantity="other">%d 位说话人</item>
@@ -30,6 +42,18 @@
     <string name="reset">默认</string>
     <string name="play_sample">播放%1$s的示例</string>
     <string name="stop_sample">停止%1$s的示例</string>
+    <string name="voice_settings">语音设置</string>
+    <string name="voice_choose">语音</string>
+    <string name="default_voice_change">要更改默认语音，请在另一个语音中勾选此复选框</string>
+    <string name="default_voice_for">%1$s的默认语音</string>
+    <string name="voice_volume">音量</string>
+    <string name="voice_pitch">音调</string>
+    <string name="voice_rate">语速</string>
+    <string name="vocos">更柔和的声音 (Vocos)</string>
+    <string name="vocos_note">这是有代价的：使用此语音时，手机的工作量约为原来的两倍，耗电更多，开始说话也可能稍慢。</string>
+    <string name="vocos_download">所有语音只需下载一次（%1$s）。</string>
+    <string name="default_for_alphabet">此文字的默认语音：%1$s</string>
+    <string name="voice_reset">重置音量、音调和语速</string>
     <string name="license_title">许可证：%1$s</string>
     <string name="license_source">来源：%1$s</string>
     <string name="accept_install">接受并安装</string>
@@ -55,6 +79,8 @@
     <string name="remove_script">移除%1$s</string>
     <string name="read_emoji">朗读表情符号</string>
     <string name="read_emoji_summary">读出表情符号的名称；关闭时会跳过</string>
+    <string name="count_repeats">统计重复符号</string>
+    <string name="count_repeats_summary">连续重复的符号和表情只读一次，并读出数量</string>
     <string name="long_numbers">将长数字读作一个数</string>
     <string name="long_numbers_summary">将 1234567890 读作一个数；关闭时，7 位及以上的数字会逐位朗读</string>
     <string name="math_reading">改进数学朗读</string>
