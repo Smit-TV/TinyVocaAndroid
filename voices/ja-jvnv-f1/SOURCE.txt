@@ -1,0 +1,4 @@
+Voice: https://huggingface.co/WariHima/Mean-Style_Tiny-VOCA at 03dd6a7e2ca6ef5c09a65acd3245def5c39e0824, runs/jvnv_f1_gan_5e-4, by WariHima
+Recordings: speaker F1 of the JVNV corpus (Detai Xin, Junfeng Jiang, Shinnosuke Takamichi, Yuki Saito, Akiko Aizawa, Hiroshi Saruwatari), CC BY-SA 4.0
+License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), also for this changed version
+Changes: converted to ONNX for Tiny Voca Fast for Android (scripts/convert_mean_style.py there). The sentence vector, which the original makes with a second model, is always that of one plain sentence; the silence before and after a sentence is at most 0.1 s; quiet speech is made louder. The other weights are unchanged.
