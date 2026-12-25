@@ -9,7 +9,7 @@ samples.
 ## Features
 
 **Voices and languages**
-* 755 speakers in 45 languages (221 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
+* 756 speakers in 45 languages (222 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
   Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard, Saudi, Egyptian and Levantine), Portuguese
   (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
   Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam, Belarusian, Danish, Finnish, Bulgarian, Serbian,
@@ -263,6 +263,8 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 * Apache-2.0 too: Shobdo (Bengali, Muhib Karim), tiny-voca-mix (Chinese with English, huyyxy), tiny-voca-es-419 (Emmanuel Riveros), awaaz-lite (English, from the public
   domain LJ Speech recordings) and the very small English voice by Tamal Hansda. The Arabic voice Halabi (BenkadourKhaled) is made from the Arabic Speech Corpus by Nawar Halabi, CC BY 4.0.
 * The Latin American voices æ-F1 and æ-M1 (tiny-voca-latam, Yael Méndez) are GPL-3.0, the model they belong to (Marcos Maceo) Apache-2.0.
+* Елена Соболева (Russian) is GPL-3.0. It is made from the recordings of the RHVoice voice created by Никита Харламов (Nikita Kharlamov), with his permission, and based on
+  tiny-voca-ru by egnch (Apache-2.0). The model is on the `voices` branch with its licence.
 * voca-ru (Russian, SuhEugene) is Apache-2.0, released by its author for personal and research use.
 * Tiny Vanya (Russian) is Dialogs OpenRAIL, which has use restrictions.
 * The HD voices Jessica and Adam are Apache-2.0 (trained on speech made with Kokoro-82M), Raya and Iseke CC BY 4.0 (KazakhTTS by ISSAI).

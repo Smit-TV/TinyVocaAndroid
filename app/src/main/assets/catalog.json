@@ -11595,6 +11595,44 @@
     ]
    ],
    "size": 21398327
+  },
+  "ru-elena-soboleva": {
+   "repo": "github.com/Smit-TV/TinyVocaAndroid",
+   "rev": "a0f3906a44ea8f41cc5c2d28b41de2963a01e618",
+   "language": "ru",
+   "locale": "ru-RU",
+   "name": "Русский: Елена Соболева",
+   "license": "GPL-3.0. Made from the recordings of the RHVoice voice created by Никита Харламов (Nikita Kharlamov), with his permission; based on tiny-voca-ru (egnch, Apache-2.0)",
+   "frontend": "ru",
+   "files": [
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/a0f3906a44ea8f41cc5c2d28b41de2963a01e618/voices/ru-elena-soboleva/model.onnx",
+     "dest": "model.onnx",
+     "size": 21397399,
+     "sha256": "4d379eac09b57e8906cac39e61bfbed55f13b538915f7b4d3eb29f5230a18779"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/a0f3906a44ea8f41cc5c2d28b41de2963a01e618/voices/ru-elena-soboleva/model.json",
+     "dest": "model.json",
+     "size": 960,
+     "sha256": "fa55e861be5c8d20eb8f4825c63fdedd7ef7b037f456f69766d24ca1647a36ad"
+    },
+    {
+     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/a0f3906a44ea8f41cc5c2d28b41de2963a01e618/voices/ru-elena-soboleva/LICENSE.txt",
+     "dest": "LICENSE.txt",
+     "size": 34674,
+     "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+    }
+   ],
+   "voices": [
+    [
+     "ru-elena-soboleva",
+     "Русский, Елена Соболева (женский)",
+     "female",
+     0
+    ]
+   ],
+   "size": 21433033
   }
  }
 }

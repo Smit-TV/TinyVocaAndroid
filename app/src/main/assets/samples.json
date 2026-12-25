@@ -1,5 +1,5 @@
 {
- "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/f4a26ab8cf2c27250ac3b602a3b654cd3812c947/samples/",
+ "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/a0f3906a44ea8f41cc5c2d28b41de2963a01e618/samples/",
  "elsewhere": {
   "en-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/e2175e06bb8b175bdb50a6b713e2f92f68bab3c8/samples/",
   "ru-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/e2175e06bb8b175bdb50a6b713e2f92f68bab3c8/samples/",
@@ -767,6 +767,7 @@
   "en-au-george": "78f933c4e0ad3f5af71fa4a5b3b52f656d84ed1cd9de7d094a63cc2e579c4f94",
   "es-au-dora": "ce4a1ee21939f4e0dd411568bbb86e77bc8691268fcf97ec8395af1d4e5230be",
   "pt-au-dora": "3e20efaacf3a151826d4f8c11f6ab855ff0c9208cc9b5606f792b35904122966",
-  "ru-phoebe": "a859e899ebc99a2d0b5cbeebfce5abf0e5ad1debb529fe754cc8420a02dbb8fd"
+  "ru-phoebe": "a859e899ebc99a2d0b5cbeebfce5abf0e5ad1debb529fe754cc8420a02dbb8fd",
+  "ru-elena-soboleva": "19df6fc77ffc27e5b9d63095f7e66216c5fe3cb866d669542e9306a7a45f7a5e"
  }
 }

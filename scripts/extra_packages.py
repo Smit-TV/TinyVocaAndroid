@@ -20,13 +20,14 @@ DANISH = "bf1775ddeaedfebe72dca3b76fcb6a933caa2d72"
 JAPANESE = "e6486a64b5cd7a94c23c75809b4b87db7639867e"
 FRAUNHOFER = "4476d3c435a91d2666610c39c51b219aa39fbe43"
 EGYPTIAN = "842cdd9cb96311a6ddcc93eb8f4a49320e154f22"
-SAMPLES_COMMIT = "f4a26ab8cf2c27250ac3b602a3b654cd3812c947"
+SAMPLES_COMMIT = "a0f3906a44ea8f41cc5c2d28b41de2963a01e618"
 FREE = "f9dc76b154ba21995c29373bab054f3cfe2a2bea"  # the voices of December 2026: Bulgarian, Finnish, more of the languages that were there
 MORE = "aec6a62401ca7c3883dfc94a8aae34a14cf3f97f"
 NEWEST = "713934bd6886e75a251a9b7b1d846003dde5304f"  # MX1, chibi-cn-tts and more Japanese voices
 YUANQI = "dcbae72d8c7b5c1488fa3b4b251c2dc6e8ae4f82"  # apart, so that the others need no new download
 JVNV = "bb7b1fbf82ddfac990ea3b1b04e13333d8c2c01f"  # Mean-Style Tiny-VOCA
 MIDNIGHT = "d9b48896439f5edf13d41cc2f0e574bd3cf6a6f7"  # small_tts with Serbian, the catalogue of Kotosekai, more Uzbek and English voices: 25 December 2026
+ELENA = "a0f3906a44ea8f41cc5c2d28b41de2963a01e618"  # Елена Соболева, Russian
 PENDING = "pending"  # converted, but not uploaded: hf_packages.py and make_catalog.py know this word
 INDIC = RAW + f"Smit-TV/TinyVocaAndroid/{ASIA}/voices/indic-30m/"
 HOMAM = GH + "homam931/kurdish-asr-models/releases/download/Kurdish_TTS_v2/Homam-ckb-kmr-tts-v2-"
@@ -657,6 +658,10 @@ PACKAGES = {
         name="Vocos", license="MIT (charactr/vocos-mel-24khz)", files={RAW + f"Smit-TV/TinyVocaAndroid/{VOCOS}/voices/vocos/model.onnx": "model.onnx"}),
     "en-emma": extra("en-emma", "en", "English: Emma", "English Emma (female)", "Emma"),
     "ru-emma": extra("ru-emma", "ru", "Русский: Emma", "Русский, Emma (женский)", "Emma"),
+    "ru-elena-soboleva": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=ELENA, language="ru", locale="ru-RU", name="Русский: Елена Соболева",
+        license="GPL-3.0. Made from the recordings of the RHVoice voice created by Никита Харламов (Nikita Kharlamov), with his permission; based on tiny-voca-ru (egnch, Apache-2.0)",
+        frontend="ru", files={**own(ELENA, "ru-elena-soboleva"), RAW + f"Smit-TV/TinyVocaAndroid/{ELENA}/voices/ru-elena-soboleva/LICENSE.txt": "LICENSE.txt"},
+        voices=[["ru-elena-soboleva", "Русский, Елена Соболева (женский)", "female", 0]]),
     "ru-phoebe": extra("ru-phoebe", "ru", "Русский: Phoebe", "Русский, Phoebe (женский)", "Phoebe", commit=RU_PHOEBE),
     "en-phoebe-hd6": extra("en-phoebe-hd6", "en", "English HD: Phoebe 6 (newest, fastest)", "English Phoebe HD 6 (female)", "Phoebe", parts=True),
     "en-phoebe-hd5": extra("en-phoebe-hd5", "en", "English HD: Phoebe 5", "English Phoebe HD 5 (female)", "Phoebe", parts=True),
