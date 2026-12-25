@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/tecra-H/chibi-tts-professor-c at 9aee5957f7fd191802968cc6f3d816596e25c2de, from https://huggingface.co/simulacra-inc/chibi-tts
+License: Apache-2.0
+Change: converted from the published weights to ONNX for Tiny Voca Fast for Android (scripts/convert_chibi.py); the weights are unchanged.

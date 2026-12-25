@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/pipolll/chibi-tts-shitora at 9a7f2e890ed236de2a832d7aa3c6ae389b14da1e, from https://huggingface.co/simulacra-inc/chibi-tts
+License: Apache-2.0
+Change: converted from the published weights to ONNX for Tiny Voca Fast for Android (scripts/convert_chibi.py); the weights are unchanged.

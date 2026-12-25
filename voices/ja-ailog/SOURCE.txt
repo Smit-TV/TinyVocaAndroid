@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/AILogDev/chibi-tts-ailog at c40de7f23ed963e0195401d69d13c51a4cd90839
+License: Apache-2.0
+Change: converted from the published weights to ONNX for Tiny Voca Fast for Android (scripts/convert_chibi.py); the weights are unchanged.

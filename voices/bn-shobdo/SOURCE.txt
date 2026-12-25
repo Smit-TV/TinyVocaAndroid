@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/muhib-karim/shobdo, code: https://github.com/muhib-karim/shobdo at 291a56ec19d8e423c377ee09e4780e5fc6511c43
+License: Apache-2.0
+Change: one input of the published model is renamed for Tiny Voca Fast for Android (scripts/convert_small_changes.py).

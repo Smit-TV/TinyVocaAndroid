@@ -1,0 +1,3 @@
+Voice: https://github.com/BenkadourKhaled/tiny-voca, release v0.1-ar-demo-kit
+License: Apache-2.0. Recordings: Arabic Speech Corpus by Nawar Halabi (http://en.arabicspeechcorpus.com/), CC BY 4.0
+Change: none

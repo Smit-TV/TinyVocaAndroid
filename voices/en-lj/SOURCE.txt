@@ -1,0 +1,3 @@
+Voice: https://github.com/narendrati-ml/awaaz-lite at c1e8dc7af642e57ed252cd54b023cf5e42416df3
+License: Apache-2.0. Recordings: LJ Speech, public domain
+Change: converted from the published PyTorch weights to ONNX for Tiny Voca Fast for Android (scripts/convert_english.py); the weights are unchanged.
