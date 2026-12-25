@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/Jata-AI/Jata-Talk-Mini
+License: CC BY-NC 4.0, not for commercial use
+Change: the published ONNX model was split into two (the part that adds the vowel marks, and the voice) for Tiny Voca Fast for Android; the weights are unchanged.

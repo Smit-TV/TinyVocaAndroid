@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/datmt24/pocket-voices
+License: Apache-2.0
+Change: model.json was written for Tiny Voca Fast for Android from the published manifest; the model itself is downloaded from its author.

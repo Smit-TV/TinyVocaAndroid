@@ -1,0 +1,3 @@
+Voice: https://huggingface.co/Hansda/gujarati-voice-compact
+License: Apache-2.0
+Change: converted from the published PyTorch weights to ONNX for Tiny Voca Fast for Android; the weights are unchanged.
