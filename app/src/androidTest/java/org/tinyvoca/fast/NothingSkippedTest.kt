@@ -170,6 +170,59 @@ class NothingSkippedTest {
         assertEquals("done", ended[id])
     }
 
+    /** With "Use only voices I assigned" no other voice reads by itself, whatever language is asked for. */
+    @Test
+    fun onlyAssignedVoicesRead() = kotlinx.coroutines.runBlocking {
+        val app = App.of(context)
+        val before = app.settings.current
+        val all = app.speech.installedSpeakers()
+        fun of(l: String) = all.filter { app.speech.language(it) == l }
+        val en = of("en").first(); val ru = of("ru").firstOrNull(); val ja = of("ja"); val zh = of("zh")
+        assumeTrue("Russian, Chinese and two Japanese voices are needed", ru != null && zh.isNotEmpty() && ja.size >= 2)
+        fun who(text: String, asked: Speaker) = app.speech.runs(text, asked).map { it.first.id }.distinct()
+        suspend fun set(only: Boolean, vararg voices: Pair<String, Speaker>) {
+            for (script in listOf("Latin", "Cyrillic", "Kana", "Han", TextPrep.KAZAKH)) app.settings.setScriptVoice(script, voices.toMap()[script]?.id)
+            app.settings.setOnlyAssigned(only)
+            while (app.settings.current.let { it.onlyAssigned != only || it.scriptVoices != voices.associate { v -> v.first to v.second.id } }) Thread.sleep(10)
+        }
+        try {
+            set(false)
+            assertEquals(listOf(zh.first().id), who("東京", en))
+            val mine = ja.last()
+            set(true, "Kana" to mine)
+            for (text in listOf("東京", "これは日本語です", "下载")) assertEquals(text, listOf(mine.id), who(text, en))
+            assertEquals(listOf(mine.id), who("東京 これ", ja.first()))
+            assertEquals(mine.id, app.speech.defaultVoice("ja")?.id)
+            assertEquals(mine.id, app.speech.defaultVoice("zh")?.id)
+            assertEquals("an unassigned voice reads", listOf(en.id), who("Привет", en))
+            assertEquals("the phone would be silent", ru!!.id, app.speech.defaultVoice("ru")?.id)
+            // no Japanese voice: the Chinese one reads the characters beside kana, whatever voice is asked for
+            set(true, "Han" to zh.last())
+            for (asked in listOf(en, zh.first())) {
+                val read = app.speech.runs("日本語、さくら", asked).filter { (v, part) -> v.id == zh.last().id && "日本語" in part }
+                assertEquals("asked for ${asked.id}", 1, read.size)
+                assertTrue(heard(java.io.ByteArrayOutputStream().also { out -> app.speech.speak("日本語、さくら", asked, 1f, 1f, 1f, { false }) { out.write(it); true } }.toByteArray()).second > 300)
+            }
+            // a middle dot between Chinese words is no kana, half-width kana are
+            set(false, "Kana" to mine, "Han" to zh.last())
+            assertEquals(listOf(zh.last().id), who("约翰・史密斯", en))
+            assertEquals(listOf(mine.id), who("東京ｶﾅ", en))
+            // Android hands over the voice of another language where that is the assigned one
+            set(true, "Kana" to mine)
+            tts.setLanguage(Locale.CHINA)
+            assertEquals(mine.id, tts.voice.name)
+            set(true, "Kana" to mine, "Han" to zh.last(), "Cyrillic" to ru)
+            assertEquals(listOf(mine.id), who("日本語、さくら", en))
+            assertEquals(listOf(zh.last().id), who("下载", en))
+            assertEquals(zh.last().id, app.speech.defaultVoice("zh")?.id)
+            assertEquals(listOf(mine.id), who("東京", mine))
+            assertEquals(listOf(ru.id), who("Привет", en))
+            assertEquals(mine.id, tts.run { setLanguage(Locale.JAPAN); voice.name })
+        } finally {
+            set(before.onlyAssigned, *before.scriptVoices.mapNotNull { (k, id) -> all.firstOrNull { it.id == id }?.let { k to it } }.toTypedArray())
+        }
+    }
+
     /** "7x" is "seven x", not "seven times" (tvf/formulas.py). */
     @Test
     fun formulasAreReadAsTheyAreSaid() {
@@ -369,6 +422,8 @@ class NothingSkippedTest {
             assertEquals(1.25, pitch(high) / pitch(usual), 0.15)
             set(v, VoiceSettings(pitch = 40))
             assertEquals(0.4, pitch(sample(v)) / pitch(usual), 0.1)
+            set(v, VoiceSettings(inflection = 0))
+            assertTrue(spread(sample(v)) < 0.75 * spread(usual))
         } finally { before.forEach { (who, own) -> set(who, own) } }
     }
 
@@ -400,6 +455,26 @@ class NothingSkippedTest {
                     if (abs(length - 1) > 0.12) wrong += line
                 }
             }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** Inflection: at 0 the pitch hardly moves, at 2 more than usual; the length and the height stay. Only where the voice screen offers it. */
+    @Test
+    fun inflectionMovesThePitch() {
+        val app = App.of(context)
+        val wrong = ArrayList<String>()
+        for (v in app.speech.installedSpeakers().distinctBy { it.packageId }.filter { app.catalog.packages.getValue(it.packageId).takesInflection }) {
+            fun say(inflection: Float): ByteArray {
+                val pcm = java.io.ByteArrayOutputStream()
+                app.engine.speak(GetSampleText.SAMPLES.getValue(app.speech.language(v)), v, Engine.Options(inflection = inflection), { false }, onMore = { pcm.write(it); true }) { pcm.write(it); true }
+                return pcm.toByteArray()
+            }
+            val (flat, usual, lively) = listOf(0f, 1f, 2f).map { say(it) }
+            val line = "${v.id} spread ${listOf(flat, usual, lively).map { "%.1f".format(spread(it)) }}, length ${"%.2f".format(flat.size / usual.size.toDouble())} ${"%.2f".format(lively.size / usual.size.toDouble())}"
+            android.util.Log.i("TinyVocaLoud", line)
+            if (spread(flat) > 0.75 * spread(usual) || spread(lively) < spread(usual)) wrong += line
+            if (abs(flat.size / usual.size.toDouble() - 1) > 0.1 || abs(lively.size / usual.size.toDouble() - 1) > 0.1) wrong += line
         }
         assertEquals(emptyList<String>(), wrong)
     }
@@ -450,6 +525,13 @@ class NothingSkippedTest {
     }
 
     /** The middle pitch of the voiced parts, in Hz. */
+    /** Semitones between the pitch of the lower and the higher parts of the speech */
+    private fun spread(pcm: ByteArray): Double {
+        val step = Engine.SAMPLE_RATE / 5 * 2  // a fifth of a second
+        val heights = (0 until pcm.size - step step step / 2).map { pitch(pcm.copyOfRange(it, it + step)).toDouble() }.filter { it > 60 && it < 450 }.sorted()
+        return if (heights.size < 4) 0.0 else 12 * kotlin.math.ln(heights[heights.size * 5 / 6] / heights[heights.size / 6]) / kotlin.math.ln(2.0)
+    }
+
     private fun pitch(pcm: ByteArray): Double {
         val b = java.nio.ByteBuffer.wrap(pcm).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()
         val x = FloatArray(b.limit()) { b.get(it) / 32768f }
@@ -463,6 +545,6 @@ class NothingSkippedTest {
             val most = peaks.maxOfOrNull { all[it] } ?: continue
             found += Engine.SAMPLE_RATE / peaks.first { all[it] > 0.92f * most }.toDouble()
         }
-        return found.sorted()[found.size / 2]
+        return if (found.isEmpty()) 0.0 else found.sorted()[found.size / 2]
     }
 }

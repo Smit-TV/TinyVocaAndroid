@@ -26,7 +26,7 @@ object Battery {
      * say so: the question then comes when the service starts again or the app is opened.
      */
     fun ask(context: Context) {
-        if (unrestricted(context) || answered(context)) return
+        if (BatteryQuestion.open || unrestricted(context) || answered(context)) return
         runCatching { context.startActivity(Intent(context, BatteryQuestion::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             .onFailure { Logs.problem("Could not ask for unrestricted battery use", it) }
     }
@@ -39,6 +39,7 @@ object Battery {
 class BatteryQuestion : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        open = true
         if (savedInstanceState != null) return  // the question is on the screen
         if (Battery.unrestricted(this) || Battery.answered(this)) return finish()
         try {
@@ -55,6 +56,17 @@ class BatteryQuestion : Activity() {
         Logs.info("Asked for unrestricted battery use: ${if (Battery.unrestricted(this)) "allowed" else "not allowed"}")
         Battery.setAnswered(this)
         finish()
+    }
+
+    override fun onDestroy() {
+        open = false
+        super.onDestroy()
+    }
+
+    companion object {
+        /** The question is on the screen. Asked again, Android would close it, and that would count as an answer. */
+        @Volatile var open = false
+            private set
     }
 
     /** Another window covered the question before it was answered (the question itself is seen through): it comes again next time. */

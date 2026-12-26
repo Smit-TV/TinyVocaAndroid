@@ -4031,14 +4031,6 @@
   "name": "کوردیی ناوەندی (سۆرانی): AsoSoft",
   "license": "Free, for research and non-commercial use only, with credit to AsoSoft (recordings: AsoSoft TTS Speech Corpus). Trained by Smit TV from tiny-voca-persian (oddadmix, Apache-2.0)",
   "frontend": "fork:ckb",
-  "voices": [
-   [
-    "ckb-sab_sul",
-    "کوردی، sab_sul (ژن)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ckb-tinyvoca/model.onnx",
@@ -4065,6 +4057,14 @@
     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
    }
   ],
+  "voices": [
+   [
+    "ckb-sab_sul",
+    "کوردی، sab_sul (ژن)",
+    "female",
+    0
+   ]
+  ],
   "size": 21410027
  },
  "ku-badini": {
@@ -4075,26 +4075,6 @@
   "name": "کوردی (بادینی): BadiniSpeechNLP",
   "license": "CC BY-NC-ND 4.0, not for commercial use (recordings: BadiniSpeechNLP/badini-asr-benchmark, Mohammadamini et al. 2026). Trained by Smit TV from tiny-voca-persian (oddadmix, Apache-2.0)",
   "frontend": "fork:ku",
-  "voices": [
-   [
-    "ku-spk1_female",
-    "بادینی، spk1_female (ژن)",
-    "female",
-    0
-   ],
-   [
-    "ku-spk5_female",
-    "بادینی، spk5_female (ژن)",
-    "female",
-    1
-   ],
-   [
-    "ku-spk4_male",
-    "بادینی، spk4_male (مێر)",
-    "male",
-    2
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ku-badini/model.onnx",
@@ -4126,6 +4106,26 @@
     "size": 19127,
     "sha256": "38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea"
    }
+  ],
+  "voices": [
+   [
+    "ku-spk1_female",
+    "بادینی، spk1_female (ژن)",
+    "female",
+    0
+   ],
+   [
+    "ku-spk5_female",
+    "بادینی، spk5_female (ژن)",
+    "female",
+    1
+   ],
+   [
+    "ku-spk4_male",
+    "بادینی، spk4_male (مێر)",
+    "male",
+    2
+   ]
   ],
   "size": 21433197
  },
@@ -6506,6 +6506,153 @@
    ]
   ],
   "size": 21335710
+ },
+ "ja-fuuka-sin": {
+  "repo": "github.com/uchinoko70/voice-park",
+  "rev": "c06b0524fc7e42ce7603d4da1c31662b016e0aaf",
+  "requires": [
+   "ja-yomi"
+  ],
+  "language": "ja",
+  "locale": "ja-JP",
+  "name": "日本語: うちのこLIFE公式ボイス、fuukaとsin",
+  "license": "Apache-2.0 (うちのこLIFE公式ボイス, Uchinoko LIFE Voice Models, https://github.com/uchinoko70/voice-park; chibi-tts by Simulacra). Designed voices of no real person, not for imitating anyone.",
+  "frontend": "fork:ja_ch",
+  "voices": [
+   [
+    "ja-ch-fuuka",
+    "日本語、fuuka (女性)",
+    "female",
+    7
+   ],
+   [
+    "ja-ch-sin",
+    "日本語、sin (男性)",
+    "male",
+    8
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/ja-fuuka-sin/model.onnx",
+    "dest": "model.onnx",
+    "size": 21344120,
+    "sha256": "25abab2e6d9be22540082a50a08a0744ac17f1b67cfe837a684d680fe9b31c77"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/ja-fuuka-sin/model.json",
+    "dest": "model.json",
+    "size": 728,
+    "sha256": "c14f6dbf0a0fe2dd52564b91a9ebacd871228295e6e87db9cd850b4a82ba5dd2"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/ja-fuuka-sin/LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 489,
+    "sha256": "73d651241ab0ed1c5ffaf71ac24a3e45a4a11130536f48f9a6ff5ac281421e82"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/ja-fuuka-sin/LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21356678
+ },
+ "id-tinyvoca": {
+  "repo": "kudaliar/tiny-voca-id",
+  "rev": "337fd3010c18eec705265ad768805a0e9db6f19f",
+  "language": "id",
+  "locale": "id-ID",
+  "name": "Bahasa Indonesia: tiny-voca-id",
+  "license": "Apache-2.0 (the tiny-voca-id contributors; synthetic voices)",
+  "frontend": "fork:id",
+  "files": [
+   {
+    "src": "model-q4.onnx",
+    "dest": "model.onnx",
+    "size": 7125188,
+    "sha256": "0adc18ea140282ee4490c6a19ed5c5e56ccad48ada4654ce633802e7b66a8a23"
+   },
+   {
+    "src": "model.json",
+    "dest": "model.json",
+    "size": 1916,
+    "sha256": "dba087c59af54a86bf5aed0a93ed611e0570743c9db604cb44b3ee7de9437b11"
+   }
+  ],
+  "voices": [
+   [
+    "id-PR1",
+    "Bahasa Indonesia, PR1 (perempuan)",
+    "female",
+    0
+   ],
+   [
+    "id-LK1",
+    "Bahasa Indonesia, LK1 (laki-laki)",
+    "male",
+    1
+   ],
+   [
+    "id-AP1",
+    "Bahasa Indonesia, AP1 (anak perempuan)",
+    "female",
+    2
+   ],
+   [
+    "id-AL1",
+    "Bahasa Indonesia, AL1 (anak laki-laki)",
+    "male",
+    3
+   ]
+  ],
+  "size": 7127104
+ },
+ "zh-chibi-zh": {
+  "repo": "github.com/vorojar/chibi-zh",
+  "rev": "c06b0524fc7e42ce7603d4da1c31662b016e0aaf",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：chibi-zh",
+  "license": "Apache-2.0 (vorojar; chibi-tts by Simulacra)",
+  "frontend": "fork:zh_cz",
+  "voices": [
+   [
+    "zh-chibi-design",
+    "中文，chibi-zh（男）",
+    "male",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/zh-chibi-zh/model.onnx",
+    "dest": "model.onnx",
+    "size": 18472955,
+    "sha256": "df1bf1b405c558bd1be4f48f86b95c743ce72edfdf6dfe4efc8898de4465591b"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/zh-chibi-zh/model.json",
+    "dest": "model.json",
+    "size": 938,
+    "sha256": "0d899d9f024c68ce4fecdaad097e9d6e936104adab8a80161ce413a2e1a25869"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/zh-chibi-zh/LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 302,
+    "sha256": "7b06b1e42cc03b4c4916be502f1d471232c440143932a0edb7320e7c114e109a"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/zh-chibi-zh/LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 18485536
  },
  "ja-oneesan": {
   "repo": "github.com/sorafjah/tts",
@@ -10166,20 +10313,6 @@
   "name": "English: John, Anastasia",
   "license": "Free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV (synthetic voices, not real people). Based on tiny-voca (n4ze3m, Apache-2.0)",
   "frontend": "en",
-  "voices": [
-   [
-    "en-anastasia",
-    "English Anastasia (female)",
-    "female",
-    0
-   ],
-   [
-    "en-john",
-    "English John (male)",
-    "male",
-    1
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/en-john-anastasia/model.onnx",
@@ -10206,6 +10339,20 @@
     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
    }
   ],
+  "voices": [
+   [
+    "en-anastasia",
+    "English Anastasia (female)",
+    "female",
+    0
+   ],
+   [
+    "en-john",
+    "English John (male)",
+    "male",
+    1
+   ]
+  ],
   "size": 21373601
  },
  "ru-denis-nastya": {
@@ -10216,20 +10363,6 @@
   "name": "Русский: Денис, Настя",
   "license": "Free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV (synthetic voices, not real people). Based on tiny-voca-ru (egnch, Apache-2.0)",
   "frontend": "ru",
-  "voices": [
-   [
-    "ru-nastya",
-    "Русский, Настя (женский)",
-    "female",
-    0
-   ],
-   [
-    "ru-denis",
-    "Русский, Денис (мужской)",
-    "male",
-    1
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ru-denis-nastya/model.onnx",
@@ -10255,6 +10388,20 @@
     "size": 11358,
     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
    }
+  ],
+  "voices": [
+   [
+    "ru-nastya",
+    "Русский, Настя (женский)",
+    "female",
+    0
+   ],
+   [
+    "ru-denis",
+    "Русский, Денис (мужской)",
+    "male",
+    1
+   ]
   ],
   "size": 21411598
  },

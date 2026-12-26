@@ -9,15 +9,16 @@ samples.
 ## Features
 
 **Voices and languages**
-* 753 speakers in 45 languages (223 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
+* 760 speakers in 46 languages (226 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
   Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard, Saudi, Egyptian and Levantine), Portuguese
   (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
   Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam, Belarusian, Danish, Finnish, Bulgarian, Serbian,
-  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), and Kurdish (Sorani and Badini). Every voice has a sample you can listen to
+  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), Kurdish (Sorani and Badini), and Indonesian. Every voice has a sample you can listen to
   before you download it. Korean, Belarusian and the Japanese voices of pocket-voices need an up-to-date Android System WebView.
 * Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Chinese and so on) is read by its
   own voice, and you can choose which voice reads each one.
-* Tap a voice in the list to give it its own volume, pitch and speech rate, or to make it the default voice of its alphabet.
+* Use only voices I assigned: a setting that keeps every other installed voice from being chosen automatically.
+* Tap a voice in the list to give it its own volume, pitch, inflection (how much the pitch moves, for the voices that can change it) and speech rate, or to make it the default voice of its alphabet.
 * Smoother sound for any ordinary voice with [Vocos](https://github.com/gemelo-ai/vocos), a switch in its settings. It is one 19 MB download for all voices, and
   costs battery and a little time before speech. The HD voices have it already.
 * Search voices by name or language, and filter them by language with region, gender and what is installed.
@@ -52,7 +53,7 @@ samples.
 **Logs:** More options, Logs shows what the engine did and what went wrong, and shares it as a text file. The logs stay on
 the phone until you share them, and never hold the text that was read.
 
-**Interface:** Jetpack Compose, translated into 35 languages besides English, designed to be used with a screen reader.
+**Interface:** Jetpack Compose, translated into 36 languages besides English, designed to be used with a screen reader.
 
 ## How it works
 
@@ -172,7 +173,7 @@ No part of a text may be skipped. Three sets of tests see to it:
   ```
 
   Through Android's text-to-speech, a phrase that interrupts another is read; loading voices does not disturb one that is
-  speaking; every installed voice says short phrases loud enough to hear, is about as loud as the others, keeps its own volume, pitch and rate, reads very slow speech to the end, has sounds for words in Latin letters, and leaves out alphabets without a voice.
+  speaking; every installed voice says short phrases loud enough to hear, is about as loud as the others, keeps its own volume, pitch, inflection and rate, reads very slow speech to the end, has sounds for words in Latin letters, and leaves out alphabets without a voice.
   (`connectedAndroidTest` would remove the app and its voices afterwards.)
   `StreamingOnPhoneTest` needs a voice that is made in parts (a zip with `model.onnx`, `decoder.onnx` and `model.json`) as
   `files/streaming*.zip` of the app (one or more), and is skipped without it.
@@ -227,6 +228,7 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 * Kurdish (Badini): trained by this project from the recordings of BadiniSpeechNLP/badini-asr-benchmark (Mohammadamini et al. 2026), CC BY-NC-ND 4.0, not for commercial use.
 * John and Anastasia (English), Денис and Настя (Russian): free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV; synthetic voices, not real people.
   Based on tiny-voca (n4ze3m) and tiny-voca-ru (egnch), both Apache-2.0.
+* Indonesian (tiny-voca-id by kudaliar and contributors, https://github.com/0xNoramiya/tiny-voca-id), four synthetic voices, is Apache-2.0.
 * Polish: MikołAI is OpenMDW-1.1; the first słyszę głosy is CC BY-NC 4.0, not for commercial use; its version 2 is Apache-2.0.
 * The authors of the Uzbek, Greek, Urdu, Hindi, Telugu and MikołAI voices, of the second Persian voice and of the Indian languages model
   publish PyTorch weights; the ONNX copies are on this project's `voices` branch, with the samples of all voices.
@@ -235,9 +237,9 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 * Belarusian: the seven voices of SmallBE are MIT; the two of SmallBE Advanced are CC BY-NC 4.0, not for commercial use. Their dictionaries are LGPL-3.0.
 * The Japanese voices yamato, mio (chibi-tts by Simulacra), torano (tlano), mimi (imaminet), menene (gincho19), shitora (pipolll), professor-c (tecra-H) and ailog (AILogDev) are Apache-2.0, and so is chibi-yomi,
   which reads their text. Their ONNX copies are on the `voices` branch.
-* The Japanese voices lowyoung, kai, shi, masaki, sae and suzu are Apache-2.0: 音声モデル: うちのこLIFE公式ボイス (Uchinoko LIFE Voice Models), https://github.com/uchinoko70/voice-park,
+* The Japanese voices lowyoung, kai, shi, masaki, sae, suzu, fuuka and sin are Apache-2.0: 音声モデル: うちのこLIFE公式ボイス (Uchinoko LIFE Voice Models), https://github.com/uchinoko70/voice-park,
   chibi-tts (Apache-2.0): https://github.com/simulacra-inc/chibi-tts. They are designed voices of no real person, not for imitating anyone or deceiving people. The Japanese voices oneesan and
-  sasayaki (sorafjah) and the Chinese voice of chibi-cn-tts (SwufeFox) are Apache-2.0 too. All their ONNX copies are on the `voices` branch.
+  sasayaki (sorafjah) and the Chinese voices of chibi-cn-tts (SwufeFox) and chibi-zh (vorojar) are Apache-2.0 too. All their ONNX copies are on the `voices` branch.
 * The Japanese voices JVNV F1, F2, M1 and M2 (Mean-Style Tiny-VOCA by WariHima) are CC BY-SA 4.0. They learned from the emotional recordings of the JVNV corpus (Detai Xin,
   Junfeng Jiang, Shinnosuke Takamichi, Yuki Saito, Akiko Aizawa and Hiroshi Saruwatari, CC BY-SA 4.0). The changed ONNX copies on the `voices` branch have the same licence.
 * Little TTS (English, TuringLogic / ub1979), two voices, is CC BY-NC 4.0, not for commercial use. It learned from Hi-Fi TTS (CC BY 4.0).

@@ -53,6 +53,9 @@ Rødgrød med fløde på ø'en i å'en|WhatsApp og WiFi, Müller, Łódź, café
     "bg": """Срещата е на 24.12.2026 г. в 15:04 ч., вж. т. 5 на стр. 12|Струва 45,50 лв., 1 234 567 лв. и 1,5 млн. евро|50%, 5 км, 100 км/ч, -5 °C, 21 кг, 5 м²
 https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99.99.2026, 25:70|ТВ, ЕС, хм, C++, x86_64, AT&T, ok, кк, нп
 Проф. Петров живее на ул. „Роза“ № 7; ѝ, щъркел, синьо, шофьор, гьол, мильон|WhatsApp и WiFi, Müller, Łódź, café|Ще ли дойдеш? Ами… (може би)!""",
+    "id": """Rapat tgl. 24-12-2026 pukul 15.04 WIB, dgn. Dr. Budi di Jl. Merdeka No. 5|Harganya Rp45.500, Rp1.234.567,50 atau $100|50%, 5 km, 100 km/jam, -5 °C, 21 kg, 5 m²
+https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99.99.2026, 25:70, 15:04|KTP, TV, PT, hmm, C++, x86_64, AT&T, ok, np, kk
+anak-anak, ke-3, dan/atau, nyanyi, bunga, syarat, khusus, Jum'at|WhatsApp dan WiFi, Müller, Łódź, café|What is the time, please?""",
     "sr": """Др Петровић, ул. Кнеза Милоша бр. 15, живи ту од 24. децембра 2026. године|Састанак је 24.12.2026. у 15:04, тј. на 5. спрату|Кошта 1.234,50 дин, 45 € или $100, -5 °C, 100 km/h, 21 kg, 50%
 https://www.example.com/a_b?c=d&e=f, user@example.com|SMS, TV, EU, xt, kk, C++, x86_64, WiFi 6|1234567890, 12.5, 0123, 1.5.3|Đorđe, Ljubiša i Njegoš jedu džem u Čačku; injekcija, nadživeti, prst, krv, vrt|хм, псст, итд. и сл.|Zürich, Łódź, façade""",
     "fi": """Kokous on 24.12.2026 klo 15.04, ks. nro 5, esim. Mannerheimintie 12|Se maksaa 45,50 €, 1 234 567 euroa tai 1,5 milj. euroa|50 %, 5 km, 100 km/h, -5 °C, 21 kg, 5 m²

@@ -32,6 +32,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val rate: Float = 1f,       // 1 = normal
         val pitch: Float = 1f,      // 1 = the voice's own
         val volume: Float = 1f,
+        val inflection: Float = 1f, // how much the pitch moves: 0 = hardly, 1 = as the voice does by itself, 2 = twice as much
         val whole: Boolean = false, // read the text in as few pieces as the model allows
         val characterMode: Boolean = false,
         val firstPiece: Boolean = true,
@@ -217,7 +218,8 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         Py.forgetRead()
         val last = store.catalog.packages[lastPackage.ifEmpty { firstReady }]
         last?.let { TextRules.forgetOthers(it.language) }
-        val keep = last?.let { setOf(it.id, modelOf(it).id) } ?: emptySet()
+        val settings = App.of(context).settings.current
+        val keep = last?.let { p -> setOfNotNull(p.id, modelOf(p).id, VOCOS.takeIf { p.speakers.any { settings.voice(it.id).vocos } }) } ?: emptySet()
         val now = android.os.SystemClock.elapsedRealtime()
         val closed = synchronized(loading) {
             synchronized(this) {
@@ -306,7 +308,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val text = GetSampleText.SAMPLES[p.language]?.substringBefore(' ')?.trimEnd(',', '.', '!', '?') ?: "Hello"
         val units = Py.encode(context, kind, configOf(p), "$text.", p.language, false, false)
         units.firstOrNull()?.let { (ids, stress) ->
-            val made = run(p, ids, stress, speaker.index, 1f, 0f, null)
+            val made = run(p, ids, stress, speaker.index, 1f, 0f, 1f, null)
             if (streams(p)) decode(p, made, 0, made.size / ROW, null)
         }
         if (BuildConfig.DEBUG) android.util.Log.d("TinyVocaTime", "warm-up ${p.id} \"$text\" ${(System.nanoTime() - t0) / 1_000_000}ms")
@@ -348,6 +350,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val total = o.rate.coerceIn(0.1f, 6f) * if (vanya) 1.2f else 1f
         var pitch = ln(o.pitch.coerceIn(0.2f, 2f)) + if (vanya) -3 * SEMITONE else p.pitch
         pitch = pitch.coerceIn(-1.6f, 0.6f)
+        val inflection = o.inflection.coerceIn(0f, 2f)
         var first = o.firstPiece
         val settings = App.of(context).settings.current
         val eq = if (settings.eqEnabled) Equalizer.gains(settings).takeIf { g -> g.any { it != 0 } } else null
@@ -357,7 +360,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             val (modelSpeed, stretch) = Speedup.split(o.speedMethod, total, ids.size)
             // Everything the sound depends on, but for the breath noise that most models draw anew each time: any of it will do.
             val vocos = if (o.vocos) vocosFor(p) else null
-            val key = "${p.id}|${vocos != null}|${processor().id}|${speaker.index}|$modelSpeed|$stretch|${o.speedMethod.id}|$pitch|" +
+            val key = "${p.id}|${vocos != null}|${processor().id}|${speaker.index}|$modelSpeed|$stretch|${o.speedMethod.id}|$pitch|$inflection|" +
                 "${o.volume}|$first|${eq?.joinToString()}|${ids.joinToString()}|${stress.joinToString()}"
             said[key]?.let { pcm ->
                 lastWork = "rules $rules, text $front ms, said before"
@@ -368,12 +371,12 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             }
             val mark = intArrayOf(0)
             var wave = try {
-                run(p, ids, stress, speaker.index, modelSpeed, pitch, stopper, mark)
+                run(p, ids, stress, speaker.index, modelSpeed, pitch, inflection, stopper, mark)
             } catch (e: Exception) {
                 // once more with the model loaded afresh, before this part of the text is given up
                 Logs.problem("${p.id} failed; loading it again", e, message = true)
                 close(modelOf(p).id)
-                run(p, ids, stress, speaker.index, modelSpeed, pitch, stopper, mark)
+                run(p, ids, stress, speaker.index, modelSpeed, pitch, inflection, stopper, mark)
             }
             if (cancelled()) return false
             if (streams(p) || vocos != null) {
@@ -489,24 +492,24 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         }
     }
 
-    private fun run(p: VoicePackage, ids: LongArray, stress: LongArray, voice: Int, speed: Float, pitch: Float, stopper: Stopper?, mark: IntArray? = null): FloatArray {
+    private fun run(p: VoicePackage, ids: LongArray, stress: LongArray, voice: Int, speed: Float, pitch: Float, inflection: Float, stopper: Stopper?, mark: IntArray? = null): FloatArray {
         val processor = processor()
-        if (processor == Processor.CPU) return runOn(p, Processor.CPU, ids, stress, voice, speed, pitch, stopper, mark)
+        if (processor == Processor.CPU) return runOn(p, Processor.CPU, ids, stress, voice, speed, pitch, inflection, stopper, mark)
         return try {
-            runOn(p, processor, ids, stress, voice, speed, pitch, stopper, mark)
+            runOn(p, processor, ids, stress, voice, speed, pitch, inflection, stopper, mark)
         } catch (e: Exception) {
             // A driver that accepted the model may still fail on a phrase: this package goes back to the CPU.
             Logs.problem("${p.id} failed on ${processor.id}; using the CPU", e, message = true)
             synchronized(this) { failed += "${modelOf(p).id}|${processor.id}" }
-            runOn(p, Processor.CPU, ids, stress, voice, speed, pitch, stopper, mark)
+            runOn(p, Processor.CPU, ids, stress, voice, speed, pitch, inflection, stopper, mark)
         }
     }
 
     private fun runOn(p: VoicePackage, processor: Processor, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
-                      pitch: Float, stopper: Stopper?, mark: IntArray?): FloatArray = withSession(p, processor) { s -> runWith(p, s, ids, stress, voice, speed, pitch, stopper, mark) }
+                      pitch: Float, inflection: Float, stopper: Stopper?, mark: IntArray?): FloatArray = withSession(p, processor) { s -> runWith(p, s, ids, stress, voice, speed, pitch, inflection, stopper, mark) }
 
     private fun runWith(p: VoicePackage, s: OrtSession, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
-                        pitch: Float, stopper: Stopper?, mark: IntArray?): FloatArray {
+                        pitch: Float, inflection: Float, stopper: Stopper?, mark: IntArray?): FloatArray {
         val names = s.inputNames
         if ("phoneme_ids" in names) return runTonal(s, ids, stress, voice, speed, pitch, stopper)
         if ("input_lengths" in names) return runVits(p, s, ids, voice, speed, pitch, stopper)
@@ -514,13 +517,13 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             // European Portuguese takes its noise from outside: enough for the longest speech expected, else for the longest possible.
             val usual = min(MAX_FRAMES, (16 * ids.size / speed).toInt() + 64)
             return try {
-                runStandard(p, s, ids, stress, voice, speed, pitch, noise(usual), stopper)
+                runStandard(p, s, ids, stress, voice, speed, pitch, inflection, noise(usual), stopper)
             } catch (e: ai.onnxruntime.OrtException) {
                 if (usual == MAX_FRAMES) throw e
-                runStandard(p, s, ids, stress, voice, speed, pitch, noise(MAX_FRAMES), stopper)
+                runStandard(p, s, ids, stress, voice, speed, pitch, inflection, noise(MAX_FRAMES), stopper)
             }
         }
-        return runStandard(p, s, ids, stress, voice, speed, pitch, null, stopper, mark)
+        return runStandard(p, s, ids, stress, voice, speed, pitch, inflection, null, stopper, mark)
     }
 
     private fun noise(frames: Int): FloatArray {
@@ -630,14 +633,14 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     }
 
     private fun runStandard(p: VoicePackage, s: OrtSession, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
-                            pitch: Float, noise: FloatArray?, stopper: Stopper?, mark: IntArray? = null): FloatArray {
+                            pitch: Float, inflection: Float, noise: FloatArray?, stopper: Stopper?, mark: IntArray? = null): FloatArray {
         val names = s.inputNames
         if (("pitch_shift" !in names && "pitch_offset" !in names || p.frontend == "fork:fi") && abs(pitch) > 0.005f) {
             // The neural Arabic and German voices always speak at their own pitch: made slower or faster, and played that much faster or slower.
             // The Finnish model takes a pitch, and hardly follows it.
             val factor = exp(pitch)
             val (own, stretch) = Speedup.split(Speedup.Method.MODEL, speed / factor, ids.size)
-            val made = Resampler.faster(runStandard(p, s, ids, stress, voice, own, 0f, noise, stopper, mark), factor)
+            val made = Resampler.faster(runStandard(p, s, ids, stress, voice, own, 0f, inflection, noise, stopper, mark), factor)
             return Speedup.apply(Speedup.Method.SONIC, made, stretch)
         }
         val n = ids.size.toLong()
@@ -662,7 +665,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
                 feed["voice_boost"] = floats(floatArrayOf(0f), 1, 1)
             }
             feed["style"] = longs(longArrayOf(0), 1)  // German: neutral
-            feed["pitch_range"] = OnnxTensor.createTensor(env, FloatBuffer.wrap(floatArrayOf(1f)), longArrayOf(1))
+            feed["pitch_range"] = floats(floatArrayOf(inflection), 1)
             // Kartoffel (German) calls the voice so; its emotion 0 is neutral
             feed["speaker"] = longs(longArrayOf(voice.toLong()), 1)
             feed["emotion"] = longs(longArrayOf(0), 1)

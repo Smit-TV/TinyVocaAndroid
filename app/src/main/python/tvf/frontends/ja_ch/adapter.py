@@ -146,4 +146,8 @@ def phonemize(sentence):
         _, ids, pitch = published.model_input(*read(sentence))
     except ValueError as error:  # yomi.NothingToRead too
         raise NothingToPronounce(sentence) from error
+    if [published.SYMBOLS[i] for i in ids if published.SYMBOLS[i] not in ("<bos>", "<eos>", "_", "?", "!")] == ["s", "U"]:
+        at = next(k for k, i in enumerate(ids) if published.SYMBOLS[i] == "U")  # す alone, read letter by letter: a whisper otherwise
+        ids, pitch = list(ids), list(pitch)
+        ids[at], pitch[at - 1:at + 1] = published.SYMBOLS.index("u"), [3, 3]
     return SimpleNamespace(ids=ids, stress=pitch)

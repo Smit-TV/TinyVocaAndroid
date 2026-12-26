@@ -92,7 +92,7 @@ if folder.suffix == ".gguf":
             print(k, tuple(v.shape))
         sys.exit()
     fields = {f.split(".", 1)[1]: v for f, v in meta.items() if f.startswith("chibi-tts.")}
-    assert fields["input.layout"] == text.LAYOUT and fields["input.devoice"] == text.DEVOICE and tuple(fields["input.symbols"]) == text.SYMBOLS
+    assert fields["input.layout"] == text.LAYOUT and fields.get("input.devoice", "none") == text.DEVOICE and tuple(fields["input.symbols"]) == text.SYMBOLS
     known = {f.name for f in dataclasses.fields(checkpoint.Config)}
     values = {f: tuple(v) if isinstance(v, list) else v for f, v in fields.items() if f in known}
     print("left at their defaults:", sorted(known - values.keys()))

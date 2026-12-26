@@ -1,5 +1,5 @@
 {
- "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/samples/",
+ "base": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/samples/",
  "elsewhere": {
   "en-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/e2175e06bb8b175bdb50a6b713e2f92f68bab3c8/samples/",
   "ru-emma": "https://raw.githubusercontent.com/Smit-TV/tinyvoca-extra-voices/e2175e06bb8b175bdb50a6b713e2f92f68bab3c8/samples/",
@@ -765,6 +765,13 @@
   "en-anastasia": "0709107a16f81eec169d68e272a8a1311a91fe5b8b7d0731110e30a85538daf2",
   "en-john": "22c9c3ddac38d09b3ef5720d5d575d18005985c8c51feb6122a8aa79dc8b955b",
   "ru-nastya": "1bdac1f9847d159b5f9ba08fa66f7db39043c600c67abbdd1ee89f1438be3ae2",
-  "ru-denis": "0d7ab6604c6769b07d878ad3b8d6c2aca3640315bc10bf4be8e99474af7f8936"
+  "ru-denis": "0d7ab6604c6769b07d878ad3b8d6c2aca3640315bc10bf4be8e99474af7f8936",
+  "ja-ch-fuuka": "385ed31ab0f2480db14d515ad623e139b339366ba69cf0b5717eccb6492faf12",
+  "ja-ch-sin": "531d546f20e919720998d0afb8056fc318b0c33e9cbe19dead8854db9d2e93a6",
+  "id-PR1": "ce3de6f6632c35f52c2934c863f326eb6661a2f4894b473218313d63e9f41ce9",
+  "id-LK1": "acd9fac7c5da8102d0dec375f515aa7271b79071d0a8890ac82dfe16966dcd38",
+  "id-AP1": "c4f739b3884f71a0143e71de31d95f84f5e75e183eea4f51936c7aecd8834014",
+  "id-AL1": "2b33521f26f676f349041505be4569f4cddad6b9e2122af40d647071341b8c33",
+  "zh-chibi-design": "93edd9fa7053a32b287ab8e52b69675eb8f4c96eecf1352a84d37b9136620098"
  }
 }

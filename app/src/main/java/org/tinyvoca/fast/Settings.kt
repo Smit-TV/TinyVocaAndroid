@@ -18,21 +18,22 @@ import kotlinx.coroutines.flow.first
 
 private val Context.dataStore by preferencesDataStore("settings")
 
-/** What the user set for one voice: volume, pitch and rate in percent of what they are by themselves, and if [Engine.VOCOS] makes its sound smoother. */
-data class VoiceSettings(val volume: Int = 100, val pitch: Int = 100, val rate: Int = 100, val vocos: Boolean = false) {
-    fun toText() = "$volume,$pitch,$rate,${if (vocos) 1 else 0}"
+/** What the user set for one voice: volume, pitch, rate and inflection in percent of what they are by themselves, and if [Engine.VOCOS] makes its sound smoother. */
+data class VoiceSettings(val volume: Int = 100, val pitch: Int = 100, val rate: Int = 100, val vocos: Boolean = false, val inflection: Int = 100) {
+    fun toText() = "$volume,$pitch,$rate,${if (vocos) 1 else 0},$inflection"
 
     /** Within what the sliders offer. */
-    fun checked() = VoiceSettings(volume.coerceIn(VOLUME), pitch.coerceIn(PITCH), rate.coerceIn(RATE), vocos)
+    fun checked() = VoiceSettings(volume.coerceIn(VOLUME), pitch.coerceIn(PITCH), rate.coerceIn(RATE), vocos, inflection.coerceIn(INFLECTION))
 
     companion object {
         val VOLUME = 10..200
         val PITCH = 20..150
         val RATE = 20..200
+        val INFLECTION = 0..200
 
         fun of(text: String): VoiceSettings {
             val n = text.split(',').map { it.toIntOrNull() ?: 100 }
-            return VoiceSettings(n.getOrElse(0) { 100 }, n.getOrElse(1) { 100 }, n.getOrElse(2) { 100 }, n.getOrNull(3) == 1).checked()
+            return VoiceSettings(n.getOrElse(0) { 100 }, n.getOrElse(1) { 100 }, n.getOrElse(2) { 100 }, n.getOrNull(3) == 1, n.getOrElse(4) { 100 }).checked()
         }
     }
 }
@@ -41,6 +42,8 @@ data class SettingsState(
     val autoSwitch: Boolean = true,
     /** script name -> speaker id ("" or missing: chosen automatically) */
     val scriptVoices: Map<String, String> = emptyMap(),
+    /** no voice is chosen automatically: only those of [scriptVoices] read, and the one an app asks for */
+    val onlyAssigned: Boolean = false,
     /** speaker id -> its own volume, pitch and rate, where the user changed them */
     val voices: Map<String, VoiceSettings> = emptyMap(),
     /** scripts added to the settings beyond Latin and Cyrillic, in the order they were added */
@@ -91,8 +94,9 @@ data class SettingsState(
 class Settings(private val context: Context, scope: CoroutineScope) {
     private object Keys {
         val autoSwitch = booleanPreferencesKey("auto_switch")
+        val onlyAssigned = booleanPreferencesKey("only_assigned")
         val scriptVoices = stringSetPreferencesKey("script_voices")   // "Script=speakerId"
-        val voices = stringSetPreferencesKey("voices")                // "speakerId=volume,pitch,rate,vocos"
+        val voices = stringSetPreferencesKey("voices")                // "speakerId=volume,pitch,rate,vocos,inflection"
         val extraScripts = stringPreferencesKey("extra_scripts")      // "Han,Arabic"
         val readEmoji = booleanPreferencesKey("read_emoji")
         val countRepeats = booleanPreferencesKey("count_repeats")
@@ -122,6 +126,7 @@ class Settings(private val context: Context, scope: CoroutineScope) {
         scriptVoices = (p[Keys.scriptVoices] ?: emptySet()).mapNotNull {
             val eq = it.indexOf('='); if (eq > 0) it.substring(0, eq) to it.substring(eq + 1) else null
         }.toMap(),
+        onlyAssigned = p[Keys.onlyAssigned] ?: false,
         voices = (p[Keys.voices] ?: emptySet()).filter { '=' in it }
             .associate { it.substringBeforeLast('=') to VoiceSettings.of(it.substringAfterLast('=')) },
         extraScripts = (p[Keys.extraScripts] ?: "").split(',').filter { it.isNotBlank() },
@@ -154,6 +159,7 @@ class Settings(private val context: Context, scope: CoroutineScope) {
     val current: SettingsState get() = state.value
 
     suspend fun setAutoSwitch(on: Boolean) = context.dataStore.edit { it[Keys.autoSwitch] = on }
+    suspend fun setOnlyAssigned(on: Boolean) = context.dataStore.edit { it[Keys.onlyAssigned] = on }
     suspend fun setCountRepeats(on: Boolean) = context.dataStore.edit { it[Keys.countRepeats] = on }
     suspend fun setReadEmoji(on: Boolean) = context.dataStore.edit { it[Keys.readEmoji] = on }
     suspend fun setMathReading(on: Boolean) = context.dataStore.edit { it[Keys.mathReading] = on }

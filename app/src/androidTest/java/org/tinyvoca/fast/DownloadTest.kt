@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 
-/** Downloads voices as the app does, from where the catalog says they are. Only when asked: -e packages ta-indic,ku-piper-neural */
+/** Downloads voices as the app does, from where the catalog says they are. Only when asked: -e packages ta-indic,ku-badini */
 class DownloadTest {
     @Test
     fun voicesAreDownloaded() {

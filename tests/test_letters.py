@@ -178,6 +178,30 @@ class Letters(unittest.TestCase):
         config = str(VOICES / "bg-glas/model.json")
         self.assertEqual(1, len(api.encode("fork:bg", config, "Това струва 5 млн. лв. и тежи 3 кг.", "bg", False)))
 
+    def test_chibi_zh_short(self):
+        """One or two syllables begin with a pause and end without one: written as in a sentence they were nearly silent."""
+        from tvf.frontends.zh_cz.adapter import SYMBOLS
+        sounds = lambda text: " ".join(SYMBOLS[i] for i in self.read("zh-chibi-zh", "zh_cz", text)[0][0][1:-1])
+        for written, read in {"大": "_ d a", "我": "_ uo ? ?", "网": "_ _ u ang <sp>", "你好！": "_ n i h ao !", "天，地": "_ t ian _ d i", "我们走": "uo m en <sp> z ou _"}.items():
+            self.assertEqual(read, sounds(written), written)
+
+    def test_one_kana(self):
+        from tvf.frontends.ja_ch import text
+        sounds = lambda said: " ".join(text.SYMBOLS[i] for i in self.read("ja-fuuka-sin", "ja_ch", said)[0][0][1:-1])
+        self.assertEqual("s u _", sounds("す"))  # not a whisper
+        self.assertTrue(sounds("行きます").endswith("s U _"))
+
+    def test_indonesian(self):
+        said = lambda text: self.read("id-tinyvoca", "id", text)
+        for written, read in {"5": "lima", "21": "dua puluh satu", "150.000": "seratus lima puluh ribu", "2000000": "dua juta"}.items():
+            self.assertEqual(said(read), said(written), written)
+        self.assertNotEqual(said("5"), said("-5"))
+        self.assertNotEqual(said("15"), said("15:04"))
+        self.assertEqual(said("k k"), said("kk"))
+        letters = "abcdefghijklmnopqrstuvwxyz"
+        self.assertEqual(len(letters), len({str(said(x)) for x in letters}))
+        self.assertEqual(said("m"), said("M"))
+
     def test_serbian(self):
         from tvf.frontends.small import SYMBOLS
         config = str(VOICES / "sr-small/model.json")
@@ -253,6 +277,11 @@ class Letters(unittest.TestCase):
                 names = {x: str(said(x)) for x in letters}
                 same = [x for x in letters if list(names.values()).count(names[x]) > 1]
                 self.assertLessEqual(len(same), 8, same)  # letters that sound alike in the language
+
+    def test_arabic_without_end(self):
+        """One letter over and over, and a number longer than the program that adds the vowels can take."""
+        for text in ("ا" * 60, "س" * 150, "1234567890" * 30):
+            self.assertTrue(self.read("ar-tinyvoca", "ar", text), text[:10])
 
     def test_aula(self):
         from tvf.frontends.aula import SYMBOLS

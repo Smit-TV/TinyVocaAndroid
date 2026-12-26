@@ -101,6 +101,8 @@ FORKS = {
 	"ar_hb": {},  # Modern Standard Arabic, vowel marks and numbers as ar_ab
 	"ar_hd": {},  # Classical Arabic, vowel marks and numbers as ar_ab
 	"es_mx": {},  # Mexican, words as es_al
+	"id": {},  # Indonesian
+	"zh_cz": {},  # chibi-zh, through zh_yq/
 	"zh_yq": {},  # chibi-cn-tts; words, numbers and signs by zh
 	# the voices of aula-voice, through aula/
 	"en_au": {},
@@ -113,7 +115,7 @@ FORKS = {
 }
 
 #: the folders whose adapter.py is what api.py uses
-ADAPTED = {"ku", "uz_ga", "sr", "es_sm", "fr_sm", "de_sm", "ar_sm", "zh_sm", "en_au", "en_em", "es_au", "pt_au", "ar_hd", "es_mx", "zh_yq", "es_la", "es_lt", "bn_sh", "zh_mx", "ar_hb", "bn_ha", "gu_ha", "hi_ha", "ml_ha", "bg", "fi", "ar_jt", "zh_fx", "zh_po", "ur_ro", "nl_dm", "arz", "ja_ga", "ja_ms", "ja_ch", "de_fr", "da", "es_al", "zh_so", "zh_wa", "zh_al", "ar_ab", "de_er", "tr_ze", "it_lc", "de_ap", "de_at", "ckb", "de_kf", "fa_od", "uz_na", "tr_cl", "pt_bc", "pt_sf", "pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl", "bn", "sa", "ml", "be", "ta", "kn", "mr", "pa", "or", "sd", "mni"}
+ADAPTED = {"id", "zh_cz", "ku", "uz_ga", "sr", "es_sm", "fr_sm", "de_sm", "ar_sm", "zh_sm", "en_au", "en_em", "es_au", "pt_au", "ar_hd", "es_mx", "zh_yq", "es_la", "es_lt", "bn_sh", "zh_mx", "ar_hb", "bn_ha", "gu_ha", "hi_ha", "ml_ha", "bg", "fi", "ar_jt", "zh_fx", "zh_po", "ur_ro", "nl_dm", "arz", "ja_ga", "ja_ms", "ja_ch", "de_fr", "da", "es_al", "zh_so", "zh_wa", "zh_al", "ar_ab", "de_er", "tr_ze", "it_lc", "de_ap", "de_at", "ckb", "de_kf", "fa_od", "uz_na", "tr_cl", "pt_bc", "pt_sf", "pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl", "bn", "sa", "ml", "be", "ta", "kn", "mr", "pa", "or", "sd", "mni"}
 
 
 def load(folder: str):

@@ -26,6 +26,12 @@ import kotlin.coroutines.cancellation.CancellationException
 class VoiceStore(private val context: Context, val catalog: Catalog) {
     val root = File(context.filesDir, "voices")
 
+    init {
+        // Packages the app no longer has: nothing can use or remove them any more, and they take up to 140 MB.
+        val gone = GONE.filter { it !in catalog.packages && dir(it).exists() }
+        if (gone.isNotEmpty()) Thread({ gone.forEach { dir(it).deleteRecursively(); Logs.info("Removed $it, which the app no longer uses") } }, "tvf-gone").start()
+    }
+
     private val _installed = MutableStateFlow(scan())
     /** Ids of the installed packages; changes when one is installed or removed. */
     val installed: StateFlow<Set<String>> = _installed
@@ -207,7 +213,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
                 throw IOException(context.getString(R.string.import_no_model))
             val frontend = detect(config) ?: throw IOException(context.getString(R.string.import_unknown_language))
             val folder = frontend.removePrefix("fork:")  // "pt_br" is Portuguese as spoken in Brazil
-            val language = folder.substringBefore('_')
+            val language = folder.substringBefore('_').let { if (it == "arz") "ar" else it }
             val meta = JSONObject(config.readText())
             val names = meta.optJSONArray("voices") ?: meta.optJSONArray("speakers") ?: JSONArray().put(base)
             var id = importedId(base)
@@ -266,6 +272,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
 
     companion object {
         const val MARKER = ".installed.json"
+        val GONE = listOf("homam-tts", "ckb-homam-neural", "ku-homam-neural", "ku-piper-neural")
 
         /** The package that voices of a language read their text with. */
         private val HELPERS = mapOf("en" to listOf("en-phonemizer"), "ar" to listOf("ar-diacritizer"),

@@ -1,0 +1,63 @@
+tiny-voca-id
+Copyright 2026 the tiny-voca-id contributors
+
+Code, lexicon and model weights: Apache License 2.0 (see LICENSE).
+Dataset: CC BY 4.0. The text of each row keeps the licence of its source,
+which is recorded in that row. All audio is synthetic.
+
+
+Text
+
+  Common Voice, Indonesian sentences (CC0 1.0)
+    https://github.com/common-voice/common-voice at fd631f4, server/data/id
+  Tatoeba, Indonesian sentences (CC BY 2.0 FR), export of 19 December 2026
+    https://tatoeba.org
+    Author and link are given with every sentence.
+  Sentences written for this project by Claude, an AI assistant (CC BY 4.0)
+    korpus/tulis, korpus/sulit.tsv
+
+  4,228 of the 6,222 distinct Common Voice sentences also appear in Tatoeba,
+  apart from case and punctuation. We do not know who copied whom, so they
+  follow the stricter licence here, CC BY 2.0 FR, and credit the Tatoeba
+  author.
+
+
+Architecture and training code (Apache License 2.0)
+
+  tiny-voca, Muhammed Nazeem
+    https://github.com/n4ze3m/tiny-voca at f553349
+  tiny-voca-any-language, go-wombat
+    https://github.com/go-wombat/tiny-voca-any-language at 2ee1d94
+  tiny-voca-it, carbogninalberto
+    https://github.com/carbogninalberto/tiny-voca-it at 3af29ad
+
+
+Models and tools used in training and evaluation, not distributed here
+
+  VoxCPM2, OpenBMB (Apache License 2.0), the teacher voice
+    https://huggingface.co/openbmb/VoxCPM2 at 7936080
+    Its model card forbids impersonation, fraud and disinformation, and asks
+    that AI-generated audio is labelled as such.
+  Whisper large-v3, OpenAI (Apache License 2.0)
+    https://huggingface.co/openai/whisper-large-v3 at 06f233f
+  wav2vec2-lv-60-espeak-cv-ft, Meta (Apache License 2.0)
+    https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft at ae45363
+  Vocos (MIT)
+    https://github.com/gemelo-ai/vocos
+  SpeechMOS, UTMOS22 (MIT)
+    https://github.com/tarepan/SpeechMOS
+  DNSMOS, Microsoft (CC BY 4.0)
+    https://github.com/microsoft/DNS-Challenge
+  panphon (MIT)
+    https://github.com/dmort27/panphon
+
+
+Included in the browser demo
+
+  ONNX Runtime, Microsoft (MIT)
+    https://github.com/microsoft/onnxruntime
+  Plus Jakarta Sans, Tokotype (SIL Open Font License 1.1)
+    https://github.com/tokotype/PlusJakartaSans
+
+
+The banner image was made with an AI image generator (Higgsfield).

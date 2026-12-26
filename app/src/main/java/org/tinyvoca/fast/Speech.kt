@@ -20,9 +20,15 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
 
     fun locale(s: Speaker): String = store.catalog.packages[s.packageId]?.locale ?: "en-US"
 
-    /** The voice for a script: the one chosen in the settings, else the first installed voice of a language written in it (without `chosen` always that). */
-    fun voiceForScript(script: String, installed: List<Speaker> = installedSpeakers(), chosen: Boolean = true): Speaker? {
-        if (chosen) settings.current.scriptVoices[script]?.let { id -> installed.firstOrNull { it.id == id }?.let { return it } }
+    /** Those of `installed` that may read without being asked for: all, or with [SettingsState.onlyAssigned] only the ones chosen for an alphabet. */
+    private fun usable(installed: List<Speaker>): List<Speaker> {
+        val s = settings.current
+        return if (s.onlyAssigned) s.scriptVoices.values.toSet().let { assigned -> installed.filter { it.id in assigned } } else installed
+    }
+
+    /** The voice for a script: the one chosen in the settings, else the first of `installed` for a language written in it. */
+    fun voiceForScript(script: String, installed: List<Speaker> = usable(installedSpeakers())): Speaker? {
+        settings.current.scriptVoices[script]?.let { id -> installed.firstOrNull { it.id == id }?.let { return it } }
         val languages = TextPrep.SCRIPT_LANGUAGES[script] ?: return null
         for (l in languages) installed.firstOrNull { language(it) == l }?.let { return it }
         return null
@@ -35,11 +41,17 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
 
     /** The voice an app gets when it asks only for a language, and maybe a country (Portuguese has voices of two). */
     fun defaultVoice(language: String, installed: List<Speaker> = installedSpeakers(), country: String? = null): Speaker? {
-        val code = if (language == "iw") "he" else language  // the old code, which Java's Locale still gives for Hebrew
+        val code = currentCode(language)
         val all = installed.filter { language(it) == code }
         val voices = all.filter { !country.isNullOrEmpty() && inCountry(it, country) }.ifEmpty { all }
         val script = TextPrep.scriptOfLanguage(code)
-        if (script != null) voiceForScript(script, installed)?.takeIf { it in voices }?.let { return it }
+        if (script != null) voiceForScript(script, usable(installed))?.let {
+            if (it in voices) return it
+            // Only assigned voices: another one that reads this alphabet, as the Japanese voice does for Chinese.
+            // Where there is none, the language still gets its first voice: a phone that is asked to speak must not be silent.
+            if (settings.current.onlyAssigned && usable(voices).isEmpty()) return it
+        }
+        usable(voices).firstOrNull()?.let { return it }
         return voices.firstOrNull()
     }
 
@@ -51,6 +63,31 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
         settings.current.scriptVoices[TextPrep.scriptOfLanguage(language(voice))]
             ?.let { id -> installed.firstOrNull { it.id == id } } ?: voice
 
+    /** Which voice reads which part of `text`, for an app that asked for `voice`. */
+    internal fun runs(text: String, voice: Speaker, exactly: Boolean = false): List<Pair<Speaker, String>> {
+        val s = settings.current
+        val all = installedSpeakers()
+        val main = if (exactly) voice else reader(voice, all)
+        if (!s.autoSwitch) return listOf(main to text)
+        val installed = usable(all).let { if (main in it) it else it + main }
+        val mainScript = TextPrep.scriptOfLanguage(language(main))
+        val bilingual = store.catalog.packages[main.packageId]?.bilingual == true
+        fun chosen(script: String): Speaker? = s.scriptVoices[script]?.let { id -> installed.firstOrNull { it.id == id } }
+        // Japanese is written in kana and Chinese characters together: where there is kana, its voice reads both.
+        // Without a Japanese voice the characters go to the Chinese one, and only the kana are left out.
+        val japanese = if (language(main) == "ja") main else if (text.any { TextPrep.scriptOf(it.code) == "Kana" }) voiceForScript("Kana", installed) else null
+        fun pick(script: String?): Speaker = when {
+            script == "Han" && japanese != null -> japanese
+            script == null || script == mainScript -> main
+            else -> chosen(script) ?: (if (bilingual && script == "Latin") main else voiceForScript(script, installed)) ?: main
+        }
+        // Kazakh shares its alphabet with Russian: told apart only when there is a Kazakh voice to read it.
+        val kazakh = if (installed.any { language(it) == "kk" }) language(main) == "kk" else null
+        // "і" is a letter of Belarusian too: it means Kazakh only where the other Cyrillic text isn't read in Belarusian.
+        val sharesI = kazakh == false && language(pick("Cyrillic")) in TextPrep.HAVE_I
+        return TextPrep.splitByScript(text, kazakh, sharesI) { a, b -> pick(a) == pick(b) }.map { (script, chunk) -> pick(script) to chunk }
+    }
+
     /**
      * Speak the text with `voice` (or the language's default); audio goes to `onAudio` piece by piece.
      * Every voice speaks with the volume, pitch and rate the user gave it, on top of those asked for. `exactly`: `voice`
@@ -61,27 +98,8 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
         val text = TextPrep.plainLetters(original)
         val s = settings.current
         val installed = installedSpeakers()
-        fun chosen(script: String?): Speaker? =
-            script?.let { s.scriptVoices[it] }?.let { id -> installed.firstOrNull { it.id == id } }
         val main = if (exactly) voice else reader(voice, installed)
-        val mainScript = TextPrep.scriptOfLanguage(language(main))
-        val bilingual = store.catalog.packages[main.packageId]?.bilingual == true
-        val runs: List<Pair<Speaker, String>> = if (s.autoSwitch) {
-            // Japanese is written in kana and Chinese characters together: where there is kana, its voice reads both.
-            val kana = language(main) == "ja" || text.any { it in '\u3040'..'\u30ff' }
-            fun pick(script: String?): Speaker = when {
-                script == "Han" && kana -> pick("Kana")
-                script == null || script == mainScript -> main
-                else -> chosen(script) ?: (if (bilingual && script == "Latin") main else voiceForScript(script, installed)) ?: main
-            }
-            // Kazakh shares its alphabet with Russian: told apart only when there is a Kazakh voice to read it.
-            val kazakh = if (installed.any { language(it) == "kk" }) language(main) == "kk" else null
-            // "і" is a letter of Belarusian too: it means Kazakh only where the other Cyrillic text isn't read in Belarusian.
-            val sharesI = kazakh == false && language(pick("Cyrillic")) in TextPrep.HAVE_I
-            TextPrep.splitByScript(text, kazakh, sharesI) { a, b -> pick(a) == pick(b) }.map { (script, chunk) -> pick(script) to chunk }
-        } else {
-            listOf(main to text)
-        }
+        val runs = runs(text, voice, exactly)
         var first = true
         val single = text.trim().length == 1
         val level = SymbolLevel.of(s.symbolLevel)
@@ -130,7 +148,7 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                     val own = s.voice(who.id)
                     val itsRate = rate * own.rate / 100f
                     val options = Engine.Options(itsRate, pitch * own.pitch / 100f * (if (character) capitalPitch else 1f), volume * own.volume / 100f,
-                        whole = !s.splitSentences, firstPiece = first, characterMode = character, speedMethod = Speedup.Method.of(s.speedMethod), vocos = own.vocos)
+                        whole = !s.splitSentences, firstPiece = first, characterMode = character, speedMethod = Speedup.Method.of(s.speedMethod), vocos = own.vocos, inflection = own.inflection / 100f)
                     engine.speak(readable(what, who), who, options, cancelled, interrupt, onMore = onAudio) { pcm ->
                         heard = true
                         // a short pause between pieces, as between sentences
@@ -145,9 +163,10 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                 var ok = say(piece, speaker)
                 if (ok && !heard && piece.any { it.isLetterOrDigit() }) {
                     // Words were asked for and none came: another voice reads them.
-                    val other = installed.firstOrNull { it.packageId != speaker.packageId && language(it) == lang }
+                    val usable = usable(installed)
+                    val other = usable.firstOrNull { it.packageId != speaker.packageId && language(it) == lang }
                         ?: main.takeIf { it.packageId != speaker.packageId }
-                        ?: installed.firstOrNull { it.packageId != speaker.packageId }
+                        ?: usable.firstOrNull { it.packageId != speaker.packageId }
                     if (other != null) ok = say(piece, other)
                     if (ok && !heard) Logs.problem("No voice could read a piece of ${piece.length} characters")
                 }

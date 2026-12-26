@@ -738,10 +738,15 @@ def _sayable(text: str) -> bool:
 def _parts(frontend, text: str) -> list:
     """`text` again, word by word where needed; a word that gives no sound ("xD") letter by letter."""
     words = text.split()
+    halves = None
     if len(words) > 1:
         middle = len(words) // 2
+        halves = (" ".join(words[:middle]), " ".join(words[middle:]))
+    elif len(text) > 40:  # one "word" of hundreds of digits or letters is more than some programs can take
+        halves = (text[:len(text) // 2], text[len(text) // 2:])
+    if halves:
         out, failure = [], None
-        for part in (" ".join(words[:middle]), " ".join(words[middle:])):
+        for part in halves:
             try:
                 out.extend(_fitting(frontend, part))
             except Exception as error:
@@ -807,7 +812,7 @@ def detect(config: str) -> str | None:
     return None
 
 
-FORK_LANGUAGES = {"uz_ga": "uz", "sr": "sr", "es_sm": "es", "fr_sm": "fr", "de_sm": "de", "ar_sm": "ar", "zh_sm": "zh", "en_au": "en", "en_em": "en", "es_au": "es", "pt_au": "pt", "ar_hd": "ar", "es_mx": "es", "zh_yq": "zh", "es_la": "es", "es_lt": "es", "bn_sh": "bn", "zh_mx": "zh", "ar_hb": "ar", "bn_ha": "bn", "gu_ha": "gu", "hi_ha": "hi", "ml_ha": "ml", "bg": "bg", "fi": "fi", "ar_jt": "ar", "zh_fx": "zh", "zh_po": "zh", "ur_ro": "ur", "nl_dm": "nl", "da": "da", "arz": "ar", "ja_ga": "ja", "ja_ms": "ja", "ja_ch": "ja", "ar_cs": "ar", "es_al": "es", "zh_so": "zh", "zh_wa": "zh", "zh_al": "zh",
+FORK_LANGUAGES = {"id": "id", "zh_cz": "zh", "uz_ga": "uz", "sr": "sr", "es_sm": "es", "fr_sm": "fr", "de_sm": "de", "ar_sm": "ar", "zh_sm": "zh", "en_au": "en", "en_em": "en", "es_au": "es", "pt_au": "pt", "ar_hd": "ar", "es_mx": "es", "zh_yq": "zh", "es_la": "es", "es_lt": "es", "bn_sh": "bn", "zh_mx": "zh", "ar_hb": "ar", "bn_ha": "bn", "gu_ha": "gu", "hi_ha": "hi", "ml_ha": "ml", "bg": "bg", "fi": "fi", "ar_jt": "ar", "zh_fx": "zh", "zh_po": "zh", "ur_ro": "ur", "nl_dm": "nl", "da": "da", "arz": "ar", "ja_ga": "ja", "ja_ms": "ja", "ja_ch": "ja", "ar_cs": "ar", "es_al": "es", "zh_so": "zh", "zh_wa": "zh", "zh_al": "zh",
                   "ar_ab": "ar", "de_er": "de", "tr_ze": "tr", "it_lc": "it", "de_ap": "de", "de_at": "de", "de_fr": "de", "ckb": "ckb", "ku": "ku", "fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
                   "ar_sa": "ar", "ar_lv": "ar", "es_mv": "es", "fr_ym": "fr", "tr_cl": "tr", "pt_br": "pt", "pt_bc": "pt", "pt_sf": "pt", "pt_pt": "pt", "de_kf": "de", "fa_od": "fa", "uz_na": "uz",
                   **{x: x for x in ("de", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz",

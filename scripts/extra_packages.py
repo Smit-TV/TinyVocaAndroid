@@ -20,7 +20,7 @@ DANISH = "bf1775ddeaedfebe72dca3b76fcb6a933caa2d72"
 JAPANESE = "e6486a64b5cd7a94c23c75809b4b87db7639867e"
 FRAUNHOFER = "4476d3c435a91d2666610c39c51b219aa39fbe43"
 EGYPTIAN = "842cdd9cb96311a6ddcc93eb8f4a49320e154f22"
-SAMPLES_COMMIT = "0045cceaa8a40752acbd4f81868f670b3a1da415"
+SAMPLES_COMMIT = "c06b0524fc7e42ce7603d4da1c31662b016e0aaf"
 FREE = "f9dc76b154ba21995c29373bab054f3cfe2a2bea"  # the voices of December 2026: Bulgarian, Finnish, more of the languages that were there
 MORE = "aec6a62401ca7c3883dfc94a8aae34a14cf3f97f"
 NEWEST = "713934bd6886e75a251a9b7b1d846003dde5304f"  # MX1, chibi-cn-tts and more Japanese voices
@@ -29,6 +29,7 @@ JVNV = "bb7b1fbf82ddfac990ea3b1b04e13333d8c2c01f"  # Mean-Style Tiny-VOCA
 MIDNIGHT = "d9b48896439f5edf13d41cc2f0e574bd3cf6a6f7"  # small_tts with Serbian, the catalogue of Kotosekai, more Uzbek and English voices: 25 December 2026
 ELENA = "a0f3906a44ea8f41cc5c2d28b41de2963a01e618"  # Елена Соболева, Russian
 OWN = "0045cceaa8a40752acbd4f81868f670b3a1da415"  # John, Anastasia, Денис, Настя and the Kurdish voices: trained by this project
+SEVEN = "c06b0524fc7e42ce7603d4da1c31662b016e0aaf"  # fuuka and sin, chibi-zh
 PENDING = "pending"  # converted, but not uploaded: hf_packages.py and make_catalog.py know this word
 INDIC = RAW + f"Smit-TV/TinyVocaAndroid/{ASIA}/voices/indic-30m/"
 VOCOS = "d249e253fab6c8b4e4496dfe634afdec7eda7be0"
@@ -589,6 +590,20 @@ PACKAGES = {
         name="日本語: うちのこLIFE公式ボイス、すず", license="Apache-2.0 (うちのこLIFE公式ボイス, Uchinoko LIFE Voice Models, https://github.com/uchinoko70/voice-park; chibi-tts by Simulacra). "
         "A designed voice of no real person, not for imitating anyone.", frontend="fork:ja_ch", files=own(NEWEST, "ja-suzu"),
         voices=[["ja-ch-suzu", "日本語、すず (女性)", "female", 2]]),
+    "ja-fuuka-sin": dict(repo="github.com/uchinoko70/voice-park", rev=SEVEN, requires=["ja-yomi"], language="ja", locale="ja-JP",
+        name="日本語: うちのこLIFE公式ボイス、fuukaとsin", license="Apache-2.0 (うちのこLIFE公式ボイス, Uchinoko LIFE Voice Models, https://github.com/uchinoko70/voice-park; chibi-tts by Simulacra). "
+        "Designed voices of no real person, not for imitating anyone.", frontend="fork:ja_ch", files=licensed(SEVEN, "ja-fuuka-sin"),
+        voices=[["ja-ch-fuuka", "日本語、fuuka (女性)", "female", 7], ["ja-ch-sin", "日本語、sin (男性)", "male", 8]]),
+    # Indonesian: the author's own 4-bit model, which is as fast as the other one and half its size
+    "id-tinyvoca": dict(repo="kudaliar/tiny-voca-id", rev="337fd3010c18eec705265ad768805a0e9db6f19f", language="id", locale="id-ID",
+        name="Bahasa Indonesia: tiny-voca-id", license="Apache-2.0 (the tiny-voca-id contributors; synthetic voices)", frontend="fork:id",
+        files={"model-q4.onnx": "model.onnx", "model.json": "model.json"},
+        voices=[["id-PR1", "Bahasa Indonesia, PR1 (perempuan)", "female", 0], ["id-LK1", "Bahasa Indonesia, LK1 (laki-laki)", "male", 1],
+                ["id-AP1", "Bahasa Indonesia, AP1 (anak perempuan)", "female", 2], ["id-AL1", "Bahasa Indonesia, AL1 (anak laki-laki)", "male", 3]]),
+    # chibi-zh; converted by scripts/convert_chibi.py
+    "zh-chibi-zh": dict(repo="github.com/vorojar/chibi-zh", rev=SEVEN, language="zh", locale="zh-CN", name="中文：chibi-zh",
+        license="Apache-2.0 (vorojar; chibi-tts by Simulacra)", frontend="fork:zh_cz", files=licensed(SEVEN, "zh-chibi-zh"),
+        voices=[["zh-chibi-design", "中文，chibi-zh（男）", "male", 0]]),
     "ja-oneesan": dict(repo="github.com/sorafjah/tts", rev=NEWEST, requires=["ja-yomi"], language="ja", locale="ja-JP",
         name="日本語: おねえさん", license="Apache-2.0 (sorafjah; chibi-tts by Simulacra)", frontend="fork:ja_ch", files=own(NEWEST, "ja-oneesan"),
         voices=[["ja-ch-oneesan", "日本語、おねえさん (女性)", "female", 2]]),

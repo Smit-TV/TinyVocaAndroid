@@ -1,0 +1,101 @@
+!	tanda seru	all
+"	tanda kutip	all
+#	pagar	some
+$	dolar	some
+%	persen	some
+&	dan	some
+'	apostrof	all
+(	kurung buka	all
+)	kurung tutup	all
+*	bintang	some
++	plus	some
+,	koma	all
+-	strip	all
+.	titik	all
+/	garis miring	some
+:	titik dua	all
+;	titik koma	all
+<	kurang dari	some
+=	sama dengan	some
+>	lebih dari	some
+?	tanda tanya	all
+@	at	some
+[	kurung siku buka	all
+\	garis miring terbalik	some
+]	kurung siku tutup	all
+^	topi	some
+_	garis bawah	some
+`	tanda aksen rendah	some
+{	kurung kurawal buka	all
+|	garis vertikal	some
+}	kurung kurawal tutup	all
+~	tilde	some
+¡	tanda seru terbalik	some
+¢	sen	some
+£	pound	some
+¥	yen	some
+§	bagian	some
+¨	diaeresis	some
+©	hak cipta	some
+«	guillemet kiri	all
+¬	negasi	some
+®	terdaftar	some
+°	derajat	some
+±	plus-minus	some
+´	tanda aksen tirus	some
+¶	tanda paragraf	some
+·	titik tengah	all
+»	guillemet kanan	all
+¿	tanda tanya terbalik	some
+×	kali	some
+÷	dibagi	some
+،	koma arab	all
+؛	titik koma arab	all
+؟	tanda tanya arab	all
+‐	tanda hubung	all
+–	en dash	all
+—	em dash	all
+―	batang horizontal	all
+‘	apostrof kiri	all
+’	apostrof kanan	all
+‚	apostrof kanan bawah	all
+“	tanda petik kiri	all
+”	tanda petik kanan	all
+„	tanda petik kanan bawah	all
+†	tanda dagger	some
+‡	tanda dagger ganda	some
+•	bullet	some
+…	elipsis	all
+‧	titik hubung	some
+‰	permil	some
+′	prime	some
+″	prime ganda	some
+‴	prime tripel	some
+‸	caret	some
+※	tanda referensi	some
+‼	tanda seru ganda	some
+‽	interobang	some
+‾	garis atas	some
+⁂	asterisme	some
+⁄	garis miring pecahan	some
+⁉	tanda seru dan tanya	some
+⁻	minus	some
+₢	cruzeiro	some
+₣	franc prancis	some
+₤	lira	some
+₥	mill	some
+₨	rupee	some
+₩	won	some
+€	euro	some
+₰	penny jerman	some
+₱	peso	some
+₳	austral	some
+₶	livre tournois	some
+₷	spesmilo	some
+₹	rupee india	some
+₽	ruble	some
+₿	bitcoin	some
+№	pagar	some
+℗	hak cipta rekaman suara	some
+™	merek dagang	some
+−	minus	some

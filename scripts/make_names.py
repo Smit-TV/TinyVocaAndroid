@@ -19,6 +19,7 @@ OWN = {  # marks CLDR does not name
 BASIC = {
     "bg": ("кавички", "лява скоба", "номер"),
     "sr": ("наводници", "отворена заграда", "број"),
+    "id": ("tanda kutip", "kurung buka", "pagar"),
     "fi": ("lainausmerkki", "vasen sulku", "numero"),
     "be": ("двукоссе", "пачатковая дужка", "нумар"),
     "bn": ("উদ্ধৃতি চিহ্ন", "প্রথম বন্ধনী শুরু", "নম্বর"),

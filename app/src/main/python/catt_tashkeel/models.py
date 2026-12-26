@@ -254,7 +254,10 @@ class CATTEncoderDecoder(BaseONNXTashkeel):
         guess[:, 0] = marks['<BOS>']
         guess = self._apply_space_mask(guess, src)
         right = 1
-        while right < src.shape[1]:
+        # Ordinary text takes at most ten runs. One letter written over and over may take one for each: the last guess is kept.
+        for _ in range(30):
+            if right >= src.shape[1]:
+                break
             answer = guess.copy()
             scores = self._run_decoder(guess[:, :-1], enc_src, src)
             if allowed is not None:

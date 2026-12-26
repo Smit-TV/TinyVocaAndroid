@@ -266,15 +266,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun changeVoice(speaker: Speaker, change: (VoiceSettings) -> VoiceSettings) =
         viewModelScope.launch { app.settings.changeVoice(speaker.id, change) }
 
-    /** The voice that reads an alphabet: the one chosen, or else the one the app takes by itself. */
-    fun isDefaultVoice(speaker: Speaker, script: String): Boolean = app.speech.voiceForScript(script)?.id == speaker.id
-
     /** Make the speaker the voice of its alphabet, or leave the choice to the app again. */
     fun setDefaultVoice(speaker: Speaker, script: String, on: Boolean) = viewModelScope.launch {
-        if (!on && app.speech.voiceForScript(script, chosen = false)?.id == speaker.id) {
-            _messages.tryEmit(string(R.string.default_voice_change))  // the app would only take the same voice again
-            return@launch
-        }
         app.settings.setScriptVoice(script, speaker.id.takeIf { on })
         if (on && script != "Latin" && script != "Cyrillic") app.settings.addScript(script)  // to be seen in the settings as well
     }
@@ -296,6 +289,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun speakerName(id: String?): String? = app.catalog.speaker(id)?.name
 
     fun setAutoSwitch(on: Boolean) = viewModelScope.launch { app.settings.setAutoSwitch(on) }
+    fun setOnlyAssigned(on: Boolean) = viewModelScope.launch { app.settings.setOnlyAssigned(on) }
     fun setReadEmoji(on: Boolean) = viewModelScope.launch { app.settings.setReadEmoji(on) }
     fun setCountRepeats(on: Boolean) = viewModelScope.launch { app.settings.setCountRepeats(on) }
     fun setMathReading(on: Boolean) = viewModelScope.launch { app.settings.setMathReading(on) }
@@ -306,7 +300,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setSymbolLevel(id: String) = viewModelScope.launch { app.settings.setSymbolLevel(id) }
     /** The symbols to choose from: the sign, its name in the language of the app, and whether it is read while nothing was chosen. */
     val symbolChoices: List<Triple<Char, String, Boolean>> get() {
-        val language = app.resources.configuration.locales[0].language.let { if (it == "iw") "he" else it }
+        val language = app.resources.configuration.locales[0].language.let(::currentCode)
         namedSymbols?.let { (of, list) -> if (of == language) return list }
         return TextRules.choices(app).map { (sign, read) -> Triple(sign, TextRules.nameOf(app, sign, language), read) }
             .also { namedSymbols = language to it }

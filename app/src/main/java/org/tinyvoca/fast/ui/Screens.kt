@@ -432,7 +432,7 @@ private fun VoiceScreen(model: MainViewModel, snackbar: SnackbarHostState, packa
     val script = TextPrep.scriptOfLanguage(language)
     val here = speaker.packageId in installed
     val own = s.voice(speaker.id)
-    val reader = remember(s.scriptVoices, installed) { model.readerOf(language) }
+    val reader = remember(s.scriptVoices, s.onlyAssigned, installed) { model.readerOf(language) }
     Scaffold(
         topBar = { TopAppBar(title = { Title(stringResource(R.string.voice_settings)) }, navigationIcon = { BackButton(model) }) },
         snackbarHost = { SnackbarHost(snackbar) },
@@ -449,6 +449,7 @@ private fun VoiceScreen(model: MainViewModel, snackbar: SnackbarHostState, packa
             key(speaker.id) {
                 PercentSlider(stringResource(R.string.voice_volume), own.volume, VoiceSettings.VOLUME) { v -> model.changeVoice(speaker) { it.copy(volume = v) } }
                 PercentSlider(stringResource(R.string.voice_pitch), own.pitch, VoiceSettings.PITCH) { v -> model.changeVoice(speaker) { it.copy(pitch = v) } }
+                if (p.takesInflection) PercentSlider(stringResource(R.string.voice_inflection), own.inflection, VoiceSettings.INFLECTION) { v -> model.changeVoice(speaker) { it.copy(inflection = v) } }
                 PercentSlider(stringResource(R.string.voice_rate), own.rate, VoiceSettings.RATE) { v -> model.changeVoice(speaker) { it.copy(rate = v) } }
             }
             val vocos = model.app.catalog.packages[org.tinyvoca.fast.Engine.VOCOS]
@@ -470,7 +471,7 @@ private fun VoiceScreen(model: MainViewModel, snackbar: SnackbarHostState, packa
                 )
             }
             if (script != null) {
-                val chosen = remember(s.scriptVoices, installed, speaker) { model.isDefaultVoice(speaker, script) }
+                val chosen = s.scriptVoices[script] == speaker.id  // not where the app only takes it by itself: that could not be unchecked
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.default_for_alphabet, scriptName(context, script))) },
                     leadingContent = { androidx.compose.material3.Checkbox(checked = chosen, onCheckedChange = null, enabled = here) },
@@ -585,6 +586,11 @@ private fun VoicesSettings(model: MainViewModel) {
         item {
             SwitchRow(stringResource(R.string.auto_switch), stringResource(R.string.auto_switch_summary), s.autoSwitch) {
                 model.setAutoSwitch(it)
+            }
+        }
+        item {
+            SwitchRow(stringResource(R.string.only_assigned), stringResource(R.string.only_assigned_summary), s.onlyAssigned) {
+                model.setOnlyAssigned(it)
             }
         }
         val scripts = listOf("Cyrillic", "Latin") + s.extraScripts
@@ -873,7 +879,7 @@ private fun SoundSettings(model: MainViewModel) {
                     val sample = when (val language = context.resources.configuration.locales[0].language) {
                         "ru" -> context.getString(R.string.eq_sample_ru)
                         "en" -> context.getString(R.string.eq_sample_en)
-                        else -> org.tinyvoca.fast.GetSampleText.SAMPLES[if (language == "iw") "he" else language] ?: context.getString(R.string.eq_sample_en)
+                        else -> org.tinyvoca.fast.GetSampleText.SAMPLES[org.tinyvoca.fast.currentCode(language)] ?: context.getString(R.string.eq_sample_en)
                     }
                     model.tryOut(sample)
                 }) { Text(stringResource(R.string.dictionary_test)) }
@@ -1098,8 +1104,8 @@ private fun ScriptVoiceRow(model: MainViewModel, s: SettingsState, script: Strin
     var open by remember { mutableStateOf(false) }
     val voices = model.voicesForScript(script)
     val chosen = s.scriptVoices[script]
-    val current = model.speakerName(chosen)?.takeIf { voices.any { v -> v.id == chosen } }
-        ?: stringResource(R.string.automatic)
+    val none = stringResource(if (s.onlyAssigned) R.string.not_assigned else R.string.automatic)
+    val current = model.speakerName(chosen)?.takeIf { voices.any { v -> v.id == chosen } } ?: none
     val title = stringResource(R.string.script_voice, scriptName(context, script))
     Box {
         ListItem(
@@ -1115,8 +1121,7 @@ private fun ScriptVoiceRow(model: MainViewModel, s: SettingsState, script: Strin
             modifier = Modifier.clickable(enabled = s.autoSwitch, role = Role.DropdownList) { open = true },
         )
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.automatic)) },
-                onClick = { open = false; model.setScriptVoice(script, null) })
+            DropdownMenuItem(text = { Text(none) }, onClick = { open = false; model.setScriptVoice(script, null) })
             for (v in voices) {
                 DropdownMenuItem(text = { Text(v.name) }, onClick = { open = false; model.setScriptVoice(script, v.id) })
             }

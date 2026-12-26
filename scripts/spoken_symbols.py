@@ -30,6 +30,7 @@ SPOKEN = {
     "pl": "- łącznik|− minus|= równa się|@ małpa|_ podkreślenie|× razy|÷ podzielić przez|⁻ minus|' apostrof",
     "el": "+ συν|- παύλα|− μείον|# δίεση|& και|× επί|÷ διά|⁻ μείον|' απόστροφος|^ σιρκουμφλέξ",
     "tr": "+ artı|- tire|− eksi|# kare|& ve|× çarpı|÷ bölü|~ tilde|⁻ eksi|' kesme işareti|^ şapka",
+    "id": "+ plus|- strip|− minus|= sama dengan|& dan|< kurang dari|> lebih dari|/ garis miring|\\ garis miring terbalik|@ at|# pagar|_ garis bawah|× kali|÷ dibagi|⁻ minus|' apostrof|° derajat|% persen|. titik|, koma|: titik dua|; titik koma|! tanda seru|? tanda tanya|( kurung buka|) kurung tutup|* bintang|~ tilde|^ topi",
     "uz": "+ plyus|- chiziqcha|− minus|# panjara|@ at|× karra|÷ bo‘linadi|⁻ minus|' apostrof|^ sirkumfleks|& va|€ yevro",
     "vi": "+ cộng|- gạch ngang|− trừ|= bằng|# thăng|& và|* sao|/ gạch chéo|\\ gạch chéo ngược|. chấm|, phẩy|: hai chấm|_ gạch dưới|"
           "< nhỏ hơn|> lớn hơn|× nhân|÷ chia|± cộng trừ|⁻ trừ|~ ngã|^ mũ|' nháy đơn|\" ngoặc kép|( mở ngoặc|) đóng ngoặc|[ mở ngoặc vuông|] đóng ngoặc vuông|{ mở ngoặc nhọn|} đóng ngoặc nhọn|"

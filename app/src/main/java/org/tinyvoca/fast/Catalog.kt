@@ -6,6 +6,9 @@ import org.json.JSONObject
 import java.io.File
 import java.util.Locale
 
+/** Java's Locale still gives the old codes of Hebrew and Indonesian on some versions of Android. */
+internal fun currentCode(language: String) = when (language) { "iw" -> "he"; "in" -> "id"; else -> language }
+
 /** One file of a voice package: where it is in the Hugging Face repository (or its whole address) and in the package folder. */
 data class PackageFile(val src: String, val dest: String, val size: Long, val sha256: String)
 
@@ -44,6 +47,9 @@ data class VoicePackage(
 ) {
     /** Can Vocos make its sound smoother? The HD and neural voices have something like it inside. */
     val takesVocos: Boolean get() = !hidden && files.none { it.dest == Streaming.DECODER } && !Regex("-(hd\\d*|neural)$").containsMatchIn(id)
+
+    /** Has its model an input for how much the pitch moves (Engine.runStandard)? The neural voices and those made elsewhere have none, or do not follow it. */
+    val takesInflection: Boolean get() = !hidden && !Regex("(?<!small)-neural$|-(pocket\\d*|aula|glas)(-|$)").containsMatchIn(id)
 
     val genders: List<String> get() = speakers.map { it.gender }.distinct()
 }
@@ -93,7 +99,7 @@ class Catalog(private val context: Context) {
     private fun parse(json: JSONObject, imported: Boolean, into: MutableMap<String, VoicePackage>) {
         for (id in json.keys()) {
             val p = json.getJSONObject(id)
-            val language = p.getString("language")
+            val language = p.getString("language").let { if (it == "arz") "ar" else it }  // Egyptian voices that were imported: Arabic, which has an alphabet
             val files = p.optJSONArray("files") ?: JSONArray()
             val voices = p.optJSONArray("voices") ?: JSONArray()
             val gain = p.optDouble("gain", 1.0)  // of a speaker that has none of its own
@@ -138,7 +144,7 @@ class Catalog(private val context: Context) {
             "es_mv" to "es-ES", "tr_cl" to "tr-TR", "pt_bc" to "pt-BR", "pt_sf" to "pt-BR", "fr_ym" to "fr-FR",
             "es_al" to "es-AR", "zh_so" to "zh-CN", "zh_wa" to "zh-CN", "zh_al" to "zh-CN", "ar_cs" to "ar-001", "arz" to "ar-EG",
             "es_la" to "es-US", "es_lt" to "es-US", "zh_mx" to "zh-CN", "bn_sh" to "bn-BD", "ar_hb" to "ar-001",
-            "ar_hd" to "ar-001", "es_mx" to "es-MX", "en_au" to "en-GB", "en_em" to "en-GB", "es_au" to "es-US", "pt_au" to "pt-BR", "zh_yq" to "zh-CN",
+            "ar_hd" to "ar-001", "es_mx" to "es-MX", "en_au" to "en-GB", "en_em" to "en-GB", "es_au" to "es-US", "pt_au" to "pt-BR", "zh_yq" to "zh-CN", "zh_cz" to "zh-CN", "id" to "id-ID",
             "de_kf" to "de-DE", "fa_od" to "fa-IR", "uz_na" to "uz-UZ", "es_sm" to "es-ES", "fr_sm" to "fr-FR", "de_sm" to "de-DE", "ar_sm" to "ar-001", "zh_sm" to "zh-CN", "uz_ga" to "uz-UZ",
             "ta" to "ta-IN", "kn" to "kn-IN", "mr" to "mr-IN", "pa" to "pa-IN", "or" to "or-IN", "sd" to "sd-IN", "mni" to "mni-IN",
             "ckb" to "ckb-IQ", "ku" to "ku-IQ",

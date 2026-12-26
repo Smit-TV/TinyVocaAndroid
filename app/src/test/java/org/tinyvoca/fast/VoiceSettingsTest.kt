@@ -19,6 +19,8 @@ class VoiceSettingsTest {
         assertEquals(VoiceSettings(), VoiceSettings.of(""))
         assertEquals(VoiceSettings(vocos = true), VoiceSettings.of(VoiceSettings(vocos = true).toText()))
         assertEquals(own, VoiceSettings.of("150,90,125"))  // as saved before there was Vocos
+        assertEquals(VoiceSettings(150, 90, 125, true), VoiceSettings.of("150,90,125,1"))  // as saved before there was inflection
+        for (n in listOf(0, 60, 200)) assertEquals(n, VoiceSettings.of(VoiceSettings(inflection = n).toText()).inflection)
         for (n in listOf(0, 1, 256, 257, 5000)) Streaming.wholeFrames(FloatArray(n)).let { assertTrue(it.size % 256 == 0 && it.size >= maxOf(n, 1024)) }
         assertEquals(VoiceSettings(200, 20, 100), VoiceSettings.of("900,1,x"))
         assertEquals(own, SettingsState(voices = mapOf("a" to own)).voice("a"))
