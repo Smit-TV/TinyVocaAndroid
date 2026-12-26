@@ -20,7 +20,7 @@ DANISH = "bf1775ddeaedfebe72dca3b76fcb6a933caa2d72"
 JAPANESE = "e6486a64b5cd7a94c23c75809b4b87db7639867e"
 FRAUNHOFER = "4476d3c435a91d2666610c39c51b219aa39fbe43"
 EGYPTIAN = "842cdd9cb96311a6ddcc93eb8f4a49320e154f22"
-SAMPLES_COMMIT = "a0f3906a44ea8f41cc5c2d28b41de2963a01e618"
+SAMPLES_COMMIT = "0045cceaa8a40752acbd4f81868f670b3a1da415"
 FREE = "f9dc76b154ba21995c29373bab054f3cfe2a2bea"  # the voices of December 2026: Bulgarian, Finnish, more of the languages that were there
 MORE = "aec6a62401ca7c3883dfc94a8aae34a14cf3f97f"
 NEWEST = "713934bd6886e75a251a9b7b1d846003dde5304f"  # MX1, chibi-cn-tts and more Japanese voices
@@ -28,6 +28,7 @@ YUANQI = "dcbae72d8c7b5c1488fa3b4b251c2dc6e8ae4f82"  # apart, so that the others
 JVNV = "bb7b1fbf82ddfac990ea3b1b04e13333d8c2c01f"  # Mean-Style Tiny-VOCA
 MIDNIGHT = "d9b48896439f5edf13d41cc2f0e574bd3cf6a6f7"  # small_tts with Serbian, the catalogue of Kotosekai, more Uzbek and English voices: 25 December 2026
 ELENA = "a0f3906a44ea8f41cc5c2d28b41de2963a01e618"  # Елена Соболева, Russian
+OWN = "0045cceaa8a40752acbd4f81868f670b3a1da415"  # John, Anastasia, Денис, Настя and the Kurdish voices: trained by this project
 PENDING = "pending"  # converted, but not uploaded: hf_packages.py and make_catalog.py know this word
 INDIC = RAW + f"Smit-TV/TinyVocaAndroid/{ASIA}/voices/indic-30m/"
 VOCOS = "d249e253fab6c8b4e4496dfe634afdec7eda7be0"
@@ -41,6 +42,15 @@ def own(commit, voice, parts=False, repo="Smit-TV/TinyVocaAndroid"):
     base = RAW + f"{repo}/{commit}/voices/{voice}/"
     names = ["model.onnx", "decoder.onnx", "model.json"] if parts else ["model.onnx", "model.json"]  # parts: the HD voices
     return {base + n: n for n in names}
+
+
+def licensed(commit, voice, *more):
+    """own(), with the licence files beside the model."""
+    base = RAW + f"Smit-TV/TinyVocaAndroid/{commit}/voices/{voice}/"
+    return {**own(commit, voice), **{base + n: n for n in ("LICENSE.txt", "LICENSE-Apache-2.0.txt", *more)}}
+
+
+FREE_NC = "Free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV (synthetic voices, not real people). "
 
 # the voices of limura's catalogue, by the numbers they have here; its own names
 KOTO = dict(item.split("=") for item in (
@@ -391,9 +401,17 @@ PACKAGES = {
            ("sd", "सिन्धी", "औरत", 9),
            ("mni", "ꯃꯤꯇꯩꯂꯣꯟ", "ꯅꯨꯄꯤ", 10),)},
     # Sorani, trained by this project from the Persian Tiny Voca (Apache-2.0) and AsoSoft's public recordings
-    "ckb-tinyvoca": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=PENDING, language="ckb", locale="ckb-IQ",
-        name="کوردیی ناوەندی (سۆرانی): tiny-voca-ckb", license="Free, non-commercial (recordings: AsoSoft TTS Speech Corpus)", frontend="fork:ckb",
-        files=own(PENDING, "ckb-tinyvoca"), voices=[["ckb-F", "کوردی، ژن", "female", 0]]),
+    "ckb-tinyvoca": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=OWN, language="ckb", locale="ckb-IQ",
+        name="کوردیی ناوەندی (سۆرانی): AsoSoft",
+        license="Free, for research and non-commercial use only, with credit to AsoSoft (recordings: AsoSoft TTS Speech Corpus). Trained by Smit TV from tiny-voca-persian (oddadmix, Apache-2.0)",
+        frontend="fork:ckb", files=licensed(OWN, "ckb-tinyvoca"), voices=[["ckb-sab_sul", "کوردی، sab_sul (ژن)", "female", 0]]),
+    # Badini, trained by this project from the Sorani voice; the names are those of the data set
+    "ku-badini": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=OWN, language="ku", locale="ku-IQ",
+        name="کوردی (بادینی): BadiniSpeechNLP",
+        license="CC BY-NC-ND 4.0, not for commercial use (recordings: BadiniSpeechNLP/badini-asr-benchmark, Mohammadamini et al. 2026). Trained by Smit TV from tiny-voca-persian (oddadmix, Apache-2.0)",
+        frontend="fork:ku", files=licensed(OWN, "ku-badini", "LICENSE-CC-BY-NC-ND-4.0.txt"),
+        voices=[["ku-spk1_female", "بادینی، spk1_female (ژن)", "female", 0], ["ku-spk5_female", "بادینی، spk5_female (ژن)", "female", 1],
+                ["ku-spk4_male", "بادینی، spk4_male (مێر)", "male", 2]]),
     "el-tinyvoca": dict(repo="ComputationalLinguisticsPlatform/tiny-voca-gr", rev=CONVERTED, language="el", locale="el-GR",
         name="Ελληνικά: tiny-voca-gr", license="CC-BY-4.0", frontend="fork:el",
         files=own(CONVERTED, "el-tinyvoca"),
@@ -644,6 +662,12 @@ PACKAGES = {
         name="Vocos", license="MIT (charactr/vocos-mel-24khz)", files={RAW + f"Smit-TV/TinyVocaAndroid/{VOCOS}/voices/vocos/model.onnx": "model.onnx"}),
     "en-emma": extra("en-emma", "en", "English: Emma", "English Emma (female)", "Emma"),
     "ru-emma": extra("ru-emma", "ru", "Русский: Emma", "Русский, Emma (женский)", "Emma"),
+    "en-john-anastasia": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=OWN, requires=["en-phonemizer"], language="en", locale="en-US",
+        name="English: John, Anastasia", license=FREE_NC + "Based on tiny-voca (n4ze3m, Apache-2.0)", frontend="en", files=licensed(OWN, "en-john-anastasia"),
+        voices=[["en-anastasia", "English Anastasia (female)", "female", 0], ["en-john", "English John (male)", "male", 1]]),
+    "ru-denis-nastya": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=OWN, language="ru", locale="ru-RU",
+        name="Русский: Денис, Настя", license=FREE_NC + "Based on tiny-voca-ru (egnch, Apache-2.0)", frontend="ru", files=licensed(OWN, "ru-denis-nastya"),
+        voices=[["ru-nastya", "Русский, Настя (женский)", "female", 0], ["ru-denis", "Русский, Денис (мужской)", "male", 1]]),
     "ru-elena-soboleva": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=ELENA, language="ru", locale="ru-RU", name="Русский: Елена Соболева",
         license="GPL-3.0. Made from the recordings of the RHVoice voice created by Никита Харламов (Nikita Kharlamov), with his permission; based on tiny-voca-ru (egnch, Apache-2.0)",
         frontend="ru", files={**own(ELENA, "ru-elena-soboleva"), RAW + f"Smit-TV/TinyVocaAndroid/{ELENA}/voices/ru-elena-soboleva/LICENSE.txt": "LICENSE.txt"},

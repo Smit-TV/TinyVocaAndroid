@@ -9,11 +9,11 @@ samples.
 ## Features
 
 **Voices and languages**
-* 756 speakers in 45 languages (222 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
+* 753 speakers in 45 languages (223 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
   Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard, Saudi, Egyptian and Levantine), Portuguese
   (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
   Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam, Belarusian, Danish, Finnish, Bulgarian, Serbian,
-  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), and Kurdish (Sorani). Every voice has a sample you can listen to
+  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), and Kurdish (Sorani and Badini). Every voice has a sample you can listen to
   before you download it. Korean, Belarusian and the Japanese voices of pocket-voices need an up-to-date Android System WebView.
 * Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Chinese and so on) is read by its
   own voice, and you can choose which voice reads each one.
@@ -224,6 +224,9 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 * Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi and Manipuri are one model by RL10x, CC BY 4.0, trained on the Rasa recordings of AI4Bharat (CC BY 4.0).
 * Kurdish (Sorani): trained by this project from the Persian Tiny Voca (oddadmix, Apache-2.0) and the 62 minutes of the AsoSoft TTS Speech Corpus, whose
   description allows research and non-commercial use: the voice is free and not for sale.
+* Kurdish (Badini): trained by this project from the recordings of BadiniSpeechNLP/badini-asr-benchmark (Mohammadamini et al. 2026), CC BY-NC-ND 4.0, not for commercial use.
+* John and Anastasia (English), Денис and Настя (Russian): free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV; synthetic voices, not real people.
+  Based on tiny-voca (n4ze3m) and tiny-voca-ru (egnch), both Apache-2.0.
 * Polish: MikołAI is OpenMDW-1.1; the first słyszę głosy is CC BY-NC 4.0, not for commercial use; its version 2 is Apache-2.0.
 * The authors of the Uzbek, Greek, Urdu, Hindi, Telugu and MikołAI voices, of the second Persian voice and of the Indian languages model
   publish PyTorch weights; the ONNX copies are on this project's `voices` branch, with the samples of all voices.

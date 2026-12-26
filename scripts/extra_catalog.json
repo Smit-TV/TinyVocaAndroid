@@ -4025,35 +4025,109 @@
  },
  "ckb-tinyvoca": {
   "repo": "github.com/Smit-TV/TinyVocaAndroid",
-  "rev": "pending",
+  "rev": "0045cceaa8a40752acbd4f81868f670b3a1da415",
   "language": "ckb",
   "locale": "ckb-IQ",
-  "name": "کوردیی ناوەندی (سۆرانی): tiny-voca-ckb",
-  "license": "Free, non-commercial (recordings: AsoSoft TTS Speech Corpus)",
+  "name": "کوردیی ناوەندی (سۆرانی): AsoSoft",
+  "license": "Free, for research and non-commercial use only, with credit to AsoSoft (recordings: AsoSoft TTS Speech Corpus). Trained by Smit TV from tiny-voca-persian (oddadmix, Apache-2.0)",
   "frontend": "fork:ckb",
   "voices": [
    [
-    "ckb-F",
-    "کوردی، ژن",
+    "ckb-sab_sul",
+    "کوردی، sab_sul (ژن)",
     "female",
     0
    ]
   ],
   "files": [
    {
-    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/pending/voices/ckb-tinyvoca/model.onnx",
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ckb-tinyvoca/model.onnx",
     "dest": "model.onnx",
     "size": 21397399,
     "sha256": "6138f55f06344234a62f9b07503d4cb8e3badb7d1834610fd8ded28161e92c9c"
    },
    {
-    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/pending/voices/ckb-tinyvoca/model.json",
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ckb-tinyvoca/model.json",
     "dest": "model.json",
-    "size": 812,
-    "sha256": "b0e07d0315632fe9ea3e2392e74ee1da088b09084b517fbeaafdc0b87e3e307d"
+    "size": 819,
+    "sha256": "c3ba391154a16798ba637743bfc798df6be7168f7915922d4273ffa23c86493a"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ckb-tinyvoca/LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 451,
+    "sha256": "29f53ada81fc4a4720db0b98f8a2faeb09057b1412b800e0e5d3acf96dd7e9e7"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ckb-tinyvoca/LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
    }
   ],
-  "size": 21398211
+  "size": 21410027
+ },
+ "ku-badini": {
+  "repo": "github.com/Smit-TV/TinyVocaAndroid",
+  "rev": "0045cceaa8a40752acbd4f81868f670b3a1da415",
+  "language": "ku",
+  "locale": "ku-IQ",
+  "name": "کوردی (بادینی): BadiniSpeechNLP",
+  "license": "CC BY-NC-ND 4.0, not for commercial use (recordings: BadiniSpeechNLP/badini-asr-benchmark, Mohammadamini et al. 2026). Trained by Smit TV from tiny-voca-persian (oddadmix, Apache-2.0)",
+  "frontend": "fork:ku",
+  "voices": [
+   [
+    "ku-spk1_female",
+    "بادینی، spk1_female (ژن)",
+    "female",
+    0
+   ],
+   [
+    "ku-spk5_female",
+    "بادینی، spk5_female (ژن)",
+    "female",
+    1
+   ],
+   [
+    "ku-spk4_male",
+    "بادینی، spk4_male (مێر)",
+    "male",
+    2
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ku-badini/model.onnx",
+    "dest": "model.onnx",
+    "size": 21400946,
+    "sha256": "dda71d8123c51b44d873f92bb3b40b898d52cb7d75b778de93c7cf9f4dcc7038"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ku-badini/model.json",
+    "dest": "model.json",
+    "size": 855,
+    "sha256": "9124b237bcf63cc7ed4094e359b0af4bb6ca6de72a7a224cf5ba36698ce1ed23"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ku-badini/LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 911,
+    "sha256": "0d0fd4afb823485a9f510ffa24544a2ab7c78e6a410d59ac6044c3f0a24adab6"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ku-badini/LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ku-badini/LICENSE-CC-BY-NC-ND-4.0.txt",
+    "dest": "LICENSE-CC-BY-NC-ND-4.0.txt",
+    "size": 19127,
+    "sha256": "38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea"
+   }
+  ],
+  "size": 21433197
  },
  "el-tinyvoca": {
   "repo": "ComputationalLinguisticsPlatform/tiny-voca-gr",
@@ -10080,6 +10154,109 @@
    ]
   ],
   "size": 21398322
+ },
+ "en-john-anastasia": {
+  "repo": "github.com/Smit-TV/TinyVocaAndroid",
+  "rev": "0045cceaa8a40752acbd4f81868f670b3a1da415",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: John, Anastasia",
+  "license": "Free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV (synthetic voices, not real people). Based on tiny-voca (n4ze3m, Apache-2.0)",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-anastasia",
+    "English Anastasia (female)",
+    "female",
+    0
+   ],
+   [
+    "en-john",
+    "English John (male)",
+    "male",
+    1
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/en-john-anastasia/model.onnx",
+    "dest": "model.onnx",
+    "size": 21360635,
+    "sha256": "431338240d6e9071feed2852528fb72f4ab0102c756534ffc703574759b657e8"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/en-john-anastasia/model.json",
+    "dest": "model.json",
+    "size": 1053,
+    "sha256": "b79f24dfda9690abfb29939ea388feb6133e6ef16a26265022a9f34353ed4214"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/en-john-anastasia/LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 555,
+    "sha256": "c903425c36568f8d8abdf215cbbeda1e4e91a2ee57739601757eb244ece34785"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/en-john-anastasia/LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 21373601
+ },
+ "ru-denis-nastya": {
+  "repo": "github.com/Smit-TV/TinyVocaAndroid",
+  "rev": "0045cceaa8a40752acbd4f81868f670b3a1da415",
+  "language": "ru",
+  "locale": "ru-RU",
+  "name": "Русский: Денис, Настя",
+  "license": "Free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV (synthetic voices, not real people). Based on tiny-voca-ru (egnch, Apache-2.0)",
+  "frontend": "ru",
+  "voices": [
+   [
+    "ru-nastya",
+    "Русский, Настя (женский)",
+    "female",
+    0
+   ],
+   [
+    "ru-denis",
+    "Русский, Денис (мужской)",
+    "male",
+    1
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ru-denis-nastya/model.onnx",
+    "dest": "model.onnx",
+    "size": 21398935,
+    "sha256": "39785716ebe6db6d2dfe0bef0ae3c6697544d24abce0680d655664016f686887"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ru-denis-nastya/model.json",
+    "dest": "model.json",
+    "size": 792,
+    "sha256": "37f62e647255ba271d3a20b09928037a84e3bb3899c2860d03c711fdf86506c9"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ru-denis-nastya/LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 513,
+    "sha256": "531ac767afc19916c951a510383dec1bddb56b322a28069d1d70577aaa2f6a1a"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0045cceaa8a40752acbd4f81868f670b3a1da415/voices/ru-denis-nastya/LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 21411598
  },
  "ru-elena-soboleva": {
   "repo": "github.com/Smit-TV/TinyVocaAndroid",
