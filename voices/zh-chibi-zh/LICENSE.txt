@@ -1,0 +1,6 @@
+chibi-zh (Mandarin Chinese)
+
+Voice model: https://github.com/vorojar/chibi-zh at 051b5760, Apache-2.0. A designed voice.
+Based on chibi-tts by Simulacra, https://github.com/simulacra-inc/chibi-tts, Apache-2.0.
+Changed: converted from GGUF to ONNX.
+The text of the licence is in LICENSE-Apache-2.0.txt.

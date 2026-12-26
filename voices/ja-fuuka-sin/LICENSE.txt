@@ -1,0 +1,7 @@
+fuuka and sin (Japanese)
+
+Voice models: うちのこLIFE公式ボイス (Uchinoko LIFE Voice Models), https://github.com/uchinoko70/voice-park, release v1.6.0, Apache-2.0.
+Made with chibi-tts by Simulacra, https://github.com/simulacra-inc/chibi-tts, Apache-2.0.
+Changed: converted from GGUF to ONNX. The file also has the voices of the earlier releases.
+Designed voices of no real person, not for imitating anyone or deceiving people.
+The text of the licence is in LICENSE-Apache-2.0.txt.
