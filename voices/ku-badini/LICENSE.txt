@@ -1,0 +1,11 @@
+Badini Kurdish voices spk1_female, spk5_female and spk4_male for Tiny Voca Fast
+
+Made from the recordings of BadiniSpeechNLP/badini-asr-benchmark (https://huggingface.co/datasets/BadiniSpeechNLP/badini-asr-benchmark).
+The authors' paper gives their license as CC BY-NC-ND 4.0 (LICENSE-CC-BY-NC-ND-4.0.txt):
+Mohammadamini, Mohammed, Mohammed, Abdulazeez, Sadeeq, Salih, Melhum, Dheyab: "Exploring the reusability of Northern
+Kurdish resources for Badini speech recognition", 2026, https://aclanthology.org/2026.dialres-1.11/
+Free, for non-commercial use only, with credit to the authors.
+
+Changed: the recordings were used to train speech models. The authors have not reviewed or endorsed these voices.
+Trained by Smit TV; the model goes back to tiny-voca-persian (https://huggingface.co/oddadmix/tiny-voca-persian), Apache-2.0:
+that license is in LICENSE-Apache-2.0.txt and still applies to the original model.

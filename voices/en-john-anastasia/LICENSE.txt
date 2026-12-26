@@ -1,0 +1,9 @@
+John and Anastasia, English voices for Tiny Voca Fast
+
+Free license, for non-commercial use only.
+You may use, copy and share these voices free of charge. You may not sell them or use them commercially.
+
+Source: VoxCPM2 (OpenBMB, Apache-2.0), trained by Smit TV.
+The voices are synthetic: they were invented by VoxCPM2 and are not recordings of real people.
+The model was fine-tuned from tiny-voca by Muhammed Nazeem (https://huggingface.co/n4ze3m/tiny-voca), Apache-2.0:
+that license is in LICENSE-Apache-2.0.txt and still applies to the original model.
