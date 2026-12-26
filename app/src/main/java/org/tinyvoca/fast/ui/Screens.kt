@@ -744,9 +744,7 @@ private fun SystemSettings(model: MainViewModel) {
                 trailingContent = { Switch(checked = unrestricted, onCheckedChange = null) },
                 modifier = Modifier.toggleable(value = unrestricted, role = Role.Switch) {
                     val intent = if (!unrestricted) {
-                        @android.annotation.SuppressLint("BatteryLife")
-                        val i = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
-                        i
+                        org.tinyvoca.fast.Battery.question(context)
                     } else Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
                     try { context.startActivity(intent) } catch (e: ActivityNotFoundException) {
                         context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))

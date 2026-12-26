@@ -80,7 +80,7 @@ class GetSampleText : Activity() {
             "sd" to "नमस्कार! मुंहिंजो आवाज़ु हीअं बुधण में ईंदो आहे। बुधण लाइ महिरबानी।",
             "mni" to "ꯈꯨꯔꯨꯝꯖꯔꯤ! ꯑꯩꯒꯤ ꯈꯣꯟꯖꯦꯜ ꯑꯁꯨꯝꯅ ꯇꯥꯏ꯫ ꯇꯥꯕꯤꯕꯒꯤꯗꯃꯛ ꯊꯥꯒꯠꯆꯔꯤ꯫",
             "ckb" to "سڵاو! دەنگی من بەم شێوەیە دەبیسترێت. سوپاس بۆ گوێگرتن.",
-            "ku" to "Silav! Dengê min bi vî awayî tê bihîstin. Spas ji bo guhdarîkirinê.",
+            "ku" to "سلاڤ! دەنگێ من ب ڤی ڕەنگی دهێتە گوهلێبوون. سوپاس بۆ گوهدانێ.",
             "lg" to "Gyebale ko! Lino lye ddoboozi lyange. Webale okuwuliriza.",
         )
     }

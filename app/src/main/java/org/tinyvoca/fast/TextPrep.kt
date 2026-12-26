@@ -29,10 +29,10 @@ object TextPrep {
 
     /** Languages written in each script, most likely first. */
     val SCRIPT_LANGUAGES: Map<String, List<String>> = linkedMapOf(
-        "Latin" to listOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "vi", "pl", "cs", "da", "sv", "fi", "id", "sw", "lg", "uz", "mg", "ku"),
+        "Latin" to listOf("en", "fr", "es", "de", "it", "pt", "nl", "tr", "vi", "pl", "cs", "da", "sv", "fi", "id", "sw", "lg", "uz", "mg"),
         KAZAKH to listOf("kk"),
         "Cyrillic" to listOf("ru", "uk", "be", "bg", "sr", "mk", "kk", "ky", "mn"), "Greek" to listOf("el"), "Armenian" to listOf("hy"),
-        "Hebrew" to listOf("he"), "Arabic" to listOf("ar", "fa", "ur", "ckb"), "Syriac" to listOf("syr"), "Thaana" to listOf("dv"),
+        "Hebrew" to listOf("he"), "Arabic" to listOf("ar", "fa", "ur", "ckb", "ku"), "Syriac" to listOf("syr"), "Thaana" to listOf("dv"),
         "Devanagari" to listOf("hi", "mr", "ne", "sa", "sd"), "Bengali" to listOf("bn"), "Gurmukhi" to listOf("pa"), "Gujarati" to listOf("gu"),
         "Oriya" to listOf("or"), "Tamil" to listOf("ta"), "Telugu" to listOf("te"), "Kannada" to listOf("kn"), "Malayalam" to listOf("ml"),
         "Meetei Mayek" to listOf("mni"), "Sinhala" to listOf("si"), "Thai" to listOf("th"), "Lao" to listOf("lo"), "Tibetan" to listOf("bo"), "Myanmar" to listOf("my"),
@@ -93,6 +93,8 @@ object TextPrep {
     }
 
     private const val KAZAKH_LETTERS = "әғқңөұүһіӘҒҚҢӨҰҮҺІ"
+    /** The other languages written with "і": Belarusian and Ukrainian. */
+    val HAVE_I = setOf("be", "uk")
     /** Russian words that are not Kazakh ones too (as "он", "не", "да" and "от" are). */
     private val RUSSIAN_WORDS = ("и в на что это с я как по к из за для но вы мы они она его её был была было были есть так или " +
         "уже если только привет спасибо мне меня вас нас вам нам можно нет где когда при до под над чтобы").split(' ').toSet()
@@ -102,8 +104,10 @@ object TextPrep {
      * For each word, whether it is Kazakh. A sentence is Kazakh when more than a third of its Cyrillic words
      * have a letter Russian lacks; one that says neither (no such letters, nothing clearly Russian) goes with
      * `byDefault` or the sentence before it. In other sentences only the words with those letters are.
+     * `sharesI`: the other Cyrillic voice reads a language that has "і" too ([HAVE_I]), so "і" says nothing.
      */
-    fun kazakhWords(text: String, words: List<MatchResult>, byDefault: Boolean): BooleanArray {
+    fun kazakhWords(text: String, words: List<MatchResult>, byDefault: Boolean, sharesI: Boolean = false): BooleanArray {
+        fun marked(word: String) = word.any { it in KAZAKH_LETTERS && !(sharesI && it in "іІ") }
         val out = BooleanArray(words.size)
         var previous = byDefault
         var start = 0
@@ -113,7 +117,7 @@ object TextPrep {
                 '\n' in text.substring(words[i].range.last + 1, words[i + 1].range.first)
             if (!ends) continue
             val cyrillic = (start..i).filter { wordScript(words[it].value) == "Cyrillic" }
-            val marked = cyrillic.count { n -> words[n].value.any { it in KAZAKH_LETTERS } }
+            val marked = cyrillic.count { n -> marked(words[n].value) }
             val russian = cyrillic.any { n ->
                 val w = words[n].value.lowercase().trim { !it.isLetter() }
                 w in RUSSIAN_WORDS || RUSSIAN_ENDING.matches(w)
@@ -124,7 +128,7 @@ object TextPrep {
                 russian -> false
                 else -> byDefault || previous
             }
-            for (n in cyrillic) out[n] = whole || words[n].value.any { it in KAZAKH_LETTERS }
+            for (n in cyrillic) out[n] = whole || marked(words[n].value)
             previous = whole
             start = i + 1
         }
@@ -135,14 +139,15 @@ object TextPrep {
      * Mixed text as runs of one script each, as (script or null, text). Words without letters
      * (numbers, symbols) join the next word, so "2 раза" goes with the Russian and "page 2" with the
      * English; at the end of the text they join the run before them. `kazakh`: null leaves Kazakh in
-     * "Cyrillic"; otherwise it is told apart as [KAZAKH], and is what unclear text is taken for or not.
+     * "Cyrillic"; otherwise it is told apart as [KAZAKH], and is what unclear text is taken for or not
+     * (`sharesI`: see [kazakhWords]).
      */
-    fun splitByScript(text: String, kazakh: Boolean? = null, sameVoice: (String?, String?) -> Boolean): List<Pair<String?, String>> {
+    fun splitByScript(text: String, kazakh: Boolean? = null, sharesI: Boolean = false, sameVoice: (String?, String?) -> Boolean): List<Pair<String?, String>> {
         val runs = ArrayList<Pair<String?, StringBuilder>>()
         val pending = StringBuilder()
         var position = 0
         val words = WORD.findAll(text).toList()
-        val kazakhWords = if (kazakh != null) kazakhWords(text, words, kazakh) else null
+        val kazakhWords = if (kazakh != null) kazakhWords(text, words, kazakh, sharesI) else null
         for ((n, m) in words.withIndex()) {
             val before = text.substring(position, m.range.first)  // the spaces before the word
             position = m.range.last + 1
@@ -424,6 +429,8 @@ object TextPrep {
         }
         map
     }
+
+    fun forgetOthers(language: String) { names.keys.retainAll(setOf(language)) }
 
     private fun isEmojiPart(cp: Int): Boolean =
         cp == 0x200D || cp == 0xFE0F || cp == 0x20E3 || cp in 0x1F3FB..0x1F3FF || cp in 0xE0020..0xE007F

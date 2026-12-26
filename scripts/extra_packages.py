@@ -30,7 +30,6 @@ MIDNIGHT = "d9b48896439f5edf13d41cc2f0e574bd3cf6a6f7"  # small_tts with Serbian,
 ELENA = "a0f3906a44ea8f41cc5c2d28b41de2963a01e618"  # Елена Соболева, Russian
 PENDING = "pending"  # converted, but not uploaded: hf_packages.py and make_catalog.py know this word
 INDIC = RAW + f"Smit-TV/TinyVocaAndroid/{ASIA}/voices/indic-30m/"
-HOMAM = GH + "homam931/kurdish-asr-models/releases/download/Kurdish_TTS_v2/Homam-ckb-kmr-tts-v2-"
 VOCOS = "d249e253fab6c8b4e4496dfe634afdec7eda7be0"
 # Emma and Phoebe are in a repository of their own, with their samples (at EXTRA_SAMPLES).
 EXTRA_SAMPLES = "e2175e06bb8b175bdb50a6b713e2f92f68bab3c8"
@@ -391,23 +390,10 @@ PACKAGES = {
            ("or", "ଓଡ଼ିଆ", "ମହିଳା", 3),
            ("sd", "सिन्धी", "औरत", 9),
            ("mni", "ꯃꯤꯇꯩꯂꯣꯟ", "ꯅꯨꯄꯤ", 10),)},
-    # Kurdish, by models of another kind (VITS). Homam TTS is one model of 14 voices; those made from radio and television
-    # speakers who were not asked (its README, 4.4) are left out. It is large: four threads.
-    "homam-tts": dict(repo="github.com/homam931/kurdish-asr-models", rev="Kurdish_TTS_v2", hidden=True, language="ckb", locale="ckb-IQ", name="Homam TTS v2.1",
-        threads=4, rate=22050, license="CC-BY-SA-4.0 (Ayoob Nazi, Homam Kurdish Voice)", files={HOMAM + "clean.fp16.onnx": "model.onnx"}),
-    "ckb-homam-neural": dict(repo="github.com/homam931/kurdish-asr-models", rev="Kurdish_TTS_v2", requires=["homam-tts"], model="homam-tts", language="ckb", locale="ckb-IQ",
-        rate=22050, name="کوردیی ناوەندی (سۆرانی): Homam TTS v2.1", license="CC-BY-SA-4.0 (Ayoob Nazi, Homam Kurdish Voice)", frontend="fork:ckb",
-        files={HOMAM + "tokens.txt": "tokens.txt"}, voices=[["ckb-homam", "کوردی، هۆمام", "male", 0]]),
-    "ku-homam-neural": dict(repo="github.com/homam931/kurdish-asr-models", rev="Kurdish_TTS_v2", requires=["homam-tts"], model="homam-tts", language="ku", locale="ku-TR",
-        rate=22050, name="Kurmancî: Homam TTS v2.1, 5 deng", license="CC-BY-SA-4.0 (Ayoob Nazi, Homam Kurdish Voice)", frontend="fork:kmr",
-        files={HOMAM + "tokens.txt": "tokens.txt"},
-        voices=[["ku-hm-2", "Kurmancî, jin 2", "female", 2], ["ku-hm-3", "Kurmancî, jin 3", "female", 3], ["ku-hm-5", "Kurmancî, jin 5", "female", 5],
-                ["ku-hm-1", "Kurmancî, mêr 1", "male", 1], ["ku-hm-4", "Kurmancî, mêr 4", "male", 4]]),
-    "ku-piper-neural": dict(repo="atenax/kurmanci-tts-piper", language="ku", locale="ku-TR", rate=22050,
-        name="Kurmancî: kurmanci-tts-piper, 5 deng", license="MIT (recordings: Mozilla Common Voice, CC0)", frontend="fork:ku",
-        files={"model.onnx": "model.onnx", "model.onnx.json": "model.json"},  # the voices the author recommends, of 90
-        voices=[["ku-at-53", "Kurmancî, jin 53", "female", 53], ["ku-at-69", "Kurmancî, jin 69", "female", 69],
-                ["ku-at-54", "Kurmancî, mêr 54", "male", 54], ["ku-at-23", "Kurmancî, mêr 23", "male", 23], ["ku-at-25", "Kurmancî, mêr 25", "male", 25]]),
+    # Sorani, trained by this project from the Persian Tiny Voca (Apache-2.0) and AsoSoft's public recordings
+    "ckb-tinyvoca": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=PENDING, language="ckb", locale="ckb-IQ",
+        name="کوردیی ناوەندی (سۆرانی): tiny-voca-ckb", license="Free, non-commercial (recordings: AsoSoft TTS Speech Corpus)", frontend="fork:ckb",
+        files=own(PENDING, "ckb-tinyvoca"), voices=[["ckb-F", "کوردی، ژن", "female", 0]]),
     "el-tinyvoca": dict(repo="ComputationalLinguisticsPlatform/tiny-voca-gr", rev=CONVERTED, language="el", locale="el-GR",
         name="Ελληνικά: tiny-voca-gr", license="CC-BY-4.0", frontend="fork:el",
         files=own(CONVERTED, "el-tinyvoca"),

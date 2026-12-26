@@ -141,7 +141,7 @@ class Catalog(private val context: Context) {
             "ar_hd" to "ar-001", "es_mx" to "es-MX", "en_au" to "en-GB", "en_em" to "en-GB", "es_au" to "es-US", "pt_au" to "pt-BR", "zh_yq" to "zh-CN",
             "de_kf" to "de-DE", "fa_od" to "fa-IR", "uz_na" to "uz-UZ", "es_sm" to "es-ES", "fr_sm" to "fr-FR", "de_sm" to "de-DE", "ar_sm" to "ar-001", "zh_sm" to "zh-CN", "uz_ga" to "uz-UZ",
             "ta" to "ta-IN", "kn" to "kn-IN", "mr" to "mr-IN", "pa" to "pa-IN", "or" to "or-IN", "sd" to "sd-IN", "mni" to "mni-IN",
-            "ckb" to "ckb-IQ", "ku" to "ku-TR", "kmr" to "ku-TR",
+            "ckb" to "ckb-IQ", "ku" to "ku-IQ",
         )
 
         fun defaultLocale(language: String) = LOCALES[language] ?: language

@@ -4023,168 +4023,37 @@
   ],
   "size": 855
  },
- "homam-tts": {
-  "repo": "github.com/homam931/kurdish-asr-models",
-  "rev": "Kurdish_TTS_v2",
-  "hidden": true,
+ "ckb-tinyvoca": {
+  "repo": "github.com/Smit-TV/TinyVocaAndroid",
+  "rev": "pending",
   "language": "ckb",
   "locale": "ckb-IQ",
-  "name": "Homam TTS v2.1",
-  "threads": 4,
-  "rate": 22050,
-  "license": "CC-BY-SA-4.0 (Ayoob Nazi, Homam Kurdish Voice)",
-  "files": [
-   {
-    "src": "https://github.com/homam931/kurdish-asr-models/releases/download/Kurdish_TTS_v2/Homam-ckb-kmr-tts-v2-clean.fp16.onnx",
-    "dest": "model.onnx",
-    "size": 61545996,
-    "sha256": "bd5f13a7b81d5fe9dce784103410d7f5bce1c4f67c1be41ef244fc25b9927da3"
-   }
-  ],
-  "size": 61545996
- },
- "ckb-homam-neural": {
-  "repo": "github.com/homam931/kurdish-asr-models",
-  "rev": "Kurdish_TTS_v2",
-  "requires": [
-   "homam-tts"
-  ],
-  "model": "homam-tts",
-  "language": "ckb",
-  "locale": "ckb-IQ",
-  "rate": 22050,
-  "name": "کوردیی ناوەندی (سۆرانی): Homam TTS v2.1",
-  "license": "CC-BY-SA-4.0 (Ayoob Nazi, Homam Kurdish Voice)",
+  "name": "کوردیی ناوەندی (سۆرانی): tiny-voca-ckb",
+  "license": "Free, non-commercial (recordings: AsoSoft TTS Speech Corpus)",
   "frontend": "fork:ckb",
-  "files": [
-   {
-    "src": "https://github.com/homam931/kurdish-asr-models/releases/download/Kurdish_TTS_v2/Homam-ckb-kmr-tts-v2-tokens.txt",
-    "dest": "tokens.txt",
-    "size": 237,
-    "sha256": "7c11bbad75af6383f4a4beb4a439844e629a1e6a2753c47a072b5981848fa2da"
-   }
-  ],
   "voices": [
    [
-    "ckb-homam",
-    "کوردی، هۆمام",
-    "male",
+    "ckb-F",
+    "کوردی، ژن",
+    "female",
     0
    ]
   ],
-  "size": 237
- },
- "ku-homam-neural": {
-  "repo": "github.com/homam931/kurdish-asr-models",
-  "rev": "Kurdish_TTS_v2",
-  "requires": [
-   "homam-tts"
-  ],
-  "model": "homam-tts",
-  "language": "ku",
-  "locale": "ku-TR",
-  "rate": 22050,
-  "name": "Kurmancî: Homam TTS v2.1, 5 deng",
-  "license": "CC-BY-SA-4.0 (Ayoob Nazi, Homam Kurdish Voice)",
-  "frontend": "fork:kmr",
   "files": [
    {
-    "src": "https://github.com/homam931/kurdish-asr-models/releases/download/Kurdish_TTS_v2/Homam-ckb-kmr-tts-v2-tokens.txt",
-    "dest": "tokens.txt",
-    "size": 237,
-    "sha256": "7c11bbad75af6383f4a4beb4a439844e629a1e6a2753c47a072b5981848fa2da"
-   }
-  ],
-  "voices": [
-   [
-    "ku-hm-2",
-    "Kurmancî, jin 2",
-    "female",
-    2
-   ],
-   [
-    "ku-hm-3",
-    "Kurmancî, jin 3",
-    "female",
-    3
-   ],
-   [
-    "ku-hm-5",
-    "Kurmancî, jin 5",
-    "female",
-    5
-   ],
-   [
-    "ku-hm-1",
-    "Kurmancî, mêr 1",
-    "male",
-    1
-   ],
-   [
-    "ku-hm-4",
-    "Kurmancî, mêr 4",
-    "male",
-    4
-   ]
-  ],
-  "size": 237
- },
- "ku-piper-neural": {
-  "repo": "atenax/kurmanci-tts-piper",
-  "language": "ku",
-  "locale": "ku-TR",
-  "rate": 22050,
-  "name": "Kurmancî: kurmanci-tts-piper, 5 deng",
-  "license": "MIT (recordings: Mozilla Common Voice, CC0)",
-  "frontend": "fork:ku",
-  "files": [
-   {
-    "src": "model.onnx",
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/pending/voices/ckb-tinyvoca/model.onnx",
     "dest": "model.onnx",
-    "size": 77231312,
-    "sha256": "00fa60879b1491f3fbacded02e6ee72d1239d4eaf172e0b268e4a99d3512ea48"
+    "size": 21397399,
+    "sha256": "6138f55f06344234a62f9b07503d4cb8e3badb7d1834610fd8ded28161e92c9c"
    },
    {
-    "src": "model.onnx.json",
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/pending/voices/ckb-tinyvoca/model.json",
     "dest": "model.json",
-    "size": 20106,
-    "sha256": "ff60da4b6723a41062ff07eba6057c64f6be41de5f23c436a4c5e6b542474842"
+    "size": 812,
+    "sha256": "b0e07d0315632fe9ea3e2392e74ee1da088b09084b517fbeaafdc0b87e3e307d"
    }
   ],
-  "voices": [
-   [
-    "ku-at-53",
-    "Kurmancî, jin 53",
-    "female",
-    53
-   ],
-   [
-    "ku-at-69",
-    "Kurmancî, jin 69",
-    "female",
-    69
-   ],
-   [
-    "ku-at-54",
-    "Kurmancî, mêr 54",
-    "male",
-    54
-   ],
-   [
-    "ku-at-23",
-    "Kurmancî, mêr 23",
-    "male",
-    23
-   ],
-   [
-    "ku-at-25",
-    "Kurmancî, mêr 25",
-    "male",
-    25
-   ]
-  ],
-  "rev": "4ff84d94255afe7a0ba56541f54c090d6c78f219",
-  "size": 77251418
+  "size": 21398211
  },
  "el-tinyvoca": {
   "repo": "ComputationalLinguisticsPlatform/tiny-voca-gr",
@@ -9957,14 +9826,6 @@
   "name": "English (UK): aula-voice, Emma",
   "license": "Apache-2.0 (Lucas Ávila); learned from Kokoro-82M, Apache-2.0",
   "frontend": "fork:en_em",
-  "voices": [
-   [
-    "en-au-emma",
-    "English UK, aula Emma (female)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://github.com/lucasavila00/aula-voice/releases/download/v0.2.13/model.onnx",
@@ -9979,6 +9840,14 @@
     "sha256": "aafcc3885a3679c9c2de5530cca3af5407492bc77ef29b81e0ccf655097ce01a"
    }
   ],
+  "voices": [
+   [
+    "en-au-emma",
+    "English UK, aula Emma (female)",
+    "female",
+    0
+   ]
+  ],
   "size": 34579229
  },
  "en-aula-george": {
@@ -9992,14 +9861,6 @@
   "name": "English (UK): aula-voice, George",
   "license": "Apache-2.0 (Lucas Ávila); learned from Ming-3.0-tts, MIT (inclusionAI)",
   "frontend": "fork:en_au",
-  "voices": [
-   [
-    "en-au-george",
-    "English UK, aula George (male)",
-    "male",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c097d5f624c3ddc2235cc7ac93eaffce62ae744e/voices/en-aula-george/model.onnx",
@@ -10014,6 +9875,14 @@
     "sha256": "346da58248c3ac486271076da039880f4dff81f3af4b69e50cd6e92db3b20ad3"
    }
   ],
+  "voices": [
+   [
+    "en-au-george",
+    "English UK, aula George (male)",
+    "male",
+    0
+   ]
+  ],
   "size": 34586754
  },
  "es-aula": {
@@ -10024,14 +9893,6 @@
   "name": "Español (Latinoamérica): aula-voice, Dora",
   "license": "Apache-2.0 (Lucas Ávila); learned from Kokoro-82M, Apache-2.0",
   "frontend": "fork:es_au",
-  "voices": [
-   [
-    "es-au-dora",
-    "Español de Latinoamérica, Dora, mujer",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://github.com/lucasavila00/aula-voice/releases/download/v0.0.4-es-419/model.onnx",
@@ -10046,6 +9907,14 @@
     "sha256": "54036ce2ac67eed2452c33ac8fd21b497c337f9ef964c36076449bbf934f3018"
    }
   ],
+  "voices": [
+   [
+    "es-au-dora",
+    "Español de Latinoamérica, Dora, mujer",
+    "female",
+    0
+   ]
+  ],
   "size": 34583118
  },
  "pt-aula": {
@@ -10056,14 +9925,6 @@
   "name": "Português (Brasil): aula-voice, Dora",
   "license": "Apache-2.0 (Lucas Ávila); learned from Kokoro-82M, Apache-2.0",
   "frontend": "fork:pt_au",
-  "voices": [
-   [
-    "pt-au-dora",
-    "Português do Brasil, Dora (feminina)",
-    "female",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://github.com/lucasavila00/aula-voice/releases/download/v0.0.3-pt-br/model.onnx",
@@ -10077,6 +9938,14 @@
     "size": 2888,
     "sha256": "6b95cb79c0949f3ab9d3e810f0f4168100fd0a9b7733b7e168419cdae68d231b"
    }
+  ],
+  "voices": [
+   [
+    "pt-au-dora",
+    "Português do Brasil, Dora (feminina)",
+    "female",
+    0
+   ]
   ],
   "size": 34583117
  },

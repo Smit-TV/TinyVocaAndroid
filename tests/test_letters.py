@@ -4,6 +4,7 @@
 
 VOICES as in test_frontends.py; needs the same things. A language without its package is skipped."""
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -29,7 +30,7 @@ class Letters(unittest.TestCase):
         config = VOICES / package / "model.json"
         if not config.parent.exists():
             self.skipTest(package)
-        return api.encode("fork:" + language, str(config), text, {"kmr": "ku"}.get(language, language.split("_")[0]), False, True)
+        return api.encode("fork:" + language, str(config), text, language.split("_")[0], False, True)
 
     def test_arabic(self):
         read = lambda text: self.read("ar-tinyvoca", "ar", text)
@@ -125,9 +126,7 @@ class Letters(unittest.TestCase):
                                            ("or", "or-indic", "ଅଆଇଈଉଊଋଏଐଓଔକଖଗଘଚଛଜଝଟଠଡଢଣତଥଦଧନପଫବଭମଯରଲଶଷସହଳାିୀୁୂୃେୈୋୌ୍ଂଃଁ"),
                                            ("sd", "sd-indic", "अआइईउऊएऐओऔकखगॻघचछजॼझटठडॾढणतथदधनपफबॿभमयरलवशसहािीुूेैोौ्ंःँ"),
                                            ("mni", "mni-indic", "ꯀꯁꯂꯃꯄꯅꯆꯇꯈꯉꯊꯋꯌꯍꯎꯏꯐꯑꯒꯓꯔꯕꯖꯗꯘꯙꯚꯛꯜꯝꯞꯟꯠꯡꯢꯣꯤꯥꯦꯧꯨꯩꯪ꯭"),
-                                           ("ckb", "ckb-homam-neural", "ائبپتثجچحخدرڕزژسشصضعغفڤقکگلڵمنهوۆیێە"),
-                                           ("kmr", "ku-homam-neural", "abcçdeêfghiîjklmnopqrsştuûvwxyz"),
-                                           ("ku", "ku-piper-neural", "abcçdeêfghiîjklmnopqrsştuûvwxyz"),
+                                           ("ckb", "ckb-tinyvoca", "ائبپتثجچحخدرڕزژسشصضعغفڤقکگلڵمنهوۆیێە"),
                                            ("be", "be-tinyvoca", "абвгдеёжзійклмнопрстуўфхцчшыьэюя’")):
             with self.subTest(language):
                 heard = {}
@@ -139,16 +138,23 @@ class Letters(unittest.TestCase):
                 self.assertGreater(len(heard), 0.8 * len(letters))
 
     def test_kurdish(self):
-        for language, package, five in (("ckb", "ckb-homam-neural", ("5ەم", "پێنجەم")), ("kmr", "ku-homam-neural", ("5an", "pêncan")), ("ku", "ku-piper-neural", ("5an", "pêncan"))):
-            with self.subTest(package):
-                said = lambda text: self.read(package, language, text)
-                self.assertEqual(said(five[1]), said(five[0]))
-                self.assertEqual(said("0 1 2 3"), said("0123"))
-                self.assertEqual(said("150000"), said("150,000"))
-                self.assertEqual(said("15 0 4"), said("15:04"))
-        sorani = lambda text: self.read("ckb-homam-neural", "ckb", text)
+        sorani = lambda text: self.read("ckb-tinyvoca", "ckb", text)
+        self.assertEqual(sorani("پێنجەم"), sorani("5ەم"))
+        self.assertEqual(sorani("0 1 2 3"), sorani("0123"))
+        self.assertEqual(sorani("150000"), sorani("150,000"))
+        self.assertEqual(sorani("15 0 4"), sorani("15:04"))
+        started = time.time()
+        for row in ("ک" * 300, "و" * 200, "بی" * 150, "ستکپچجخ" * 20, "شگشاشبکشنیوبوتوبکەرۆشسدۆ", "راەێم"):  # no words: the converter's time doubles with each letter
+            self.assertGreater(len(sorani(row)[0][0]), 6, row)
+        self.assertLess(time.time() - started, 5)
         self.assertEqual(sorani("سەد و بیست و سێ"), sorani("١٢٣"))
         self.assertEqual(sorani("یەک ە ک"), sorani("يەك ە ك"))  # typed on an Arabic keyboard
+
+    def test_badini(self):
+        badini = lambda text: self.read("ku-badini", "ku", text)
+        for digits, words in {"463": "چارسەد و شێست و سێ", "2024": "دوو هزار و بیست و چار", "3%": "سێ ژ سەدێ", "10ێ": "دەهێ", "١٥": "پازدە", "0.8": "سفر پوینت هەشت"}.items():
+            self.assertEqual(badini(words), badini(digits), digits)
+        self.assertNotEqual(badini("5"), self.read("ckb-tinyvoca", "ckb", "1"))
 
     def test_danish(self):
         said = lambda text: self.read("da-tinyvoca", "da", text)

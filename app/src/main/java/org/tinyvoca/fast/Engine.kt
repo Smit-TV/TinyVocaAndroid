@@ -24,6 +24,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     private class Loaded(val session: OrtSession) {
         var users = 0
         var retired = false
+        @Volatile var used = android.os.SystemClock.elapsedRealtime()
     }
     private val sessions = LinkedHashMap<String, Loaded>(4, 0.75f, true)
 
@@ -46,6 +47,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     @Volatile var lastPackage = ""
         private set
     @Volatile private var begun = 0L
+    @Volatile private var firstReady = ""
 
     /** A phrase begins: what passes before [speak] is counted as the work of the text rules. */
     fun begin() { begun = System.nanoTime() }
@@ -79,7 +81,10 @@ class Engine(private val context: Context, private val store: VoiceStore) {
      * With `use` it is counted as in use, and stays open until the caller gives it back.
      */
     private fun session(p: VoicePackage, processor: Processor = processor(), use: Boolean = false, file: String = MODEL): Loaded {
-        fun ready(): Loaded? = synchronized(this) { sessions[key(p, processor) + part(file)]?.also { if (use) it.users++ } }
+        fun ready(): Loaded? = synchronized(this) { sessions[key(p, processor) + part(file)]?.also {
+            it.used = android.os.SystemClock.elapsedRealtime()
+            if (use) it.users++
+        } }
         ready()?.let { return it }
         synchronized(loading) {
             ready()?.let { return it }
@@ -202,6 +207,33 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         copies("").deleteRecursively()
     }
 
+    /**
+     * The phone is short of memory: forget the sound of phrases said before and what else can be made again, and close the
+     * models not used for `idle` ms. The voice that spoke last stays loaded, so that the next phrase does not wait.
+     */
+    fun freeMemory(idle: Long = IDLE) {
+        said.forget()
+        signs.clear()
+        Py.forgetRead()
+        val last = store.catalog.packages[lastPackage.ifEmpty { firstReady }]
+        last?.let { TextRules.forgetOthers(it.language) }
+        val keep = last?.let { setOf(it.id, modelOf(it).id) } ?: emptySet()
+        val now = android.os.SystemClock.elapsedRealtime()
+        val closed = synchronized(loading) {
+            synchronized(this) {
+                sessions.entries.filter { (key, loaded) -> key.substringBefore('|') !in keep && loaded.users == 0 && now - loaded.used > idle }
+                    .map { it.key }.onEach { retire(sessions.remove(it)) }
+            }
+        }
+        val ids = closed.map { it.substringBefore('|') }.toSet()
+        synchronized(warm) { warm.removeAll { key -> store.catalog.packages[key.substringBefore('|')]?.let { modelOf(it).id in ids } == true } }
+        val sandbox = JsFrontEnd.closeUnused(idle)
+        Logs.info("Memory is low: cached phrases forgotten, ${closed.size} unused models closed${if (sandbox) ", the JavaScript sandbox too" else ""}")
+    }
+
+    /** For the tests: the packages whose models are loaded. */
+    internal fun loadedPackages(): Set<String> = synchronized(this) { sessions.keys.map { it.substringBefore('|') }.toSet() }
+
     private fun configOf(p: VoicePackage): String? =
         File(store.dir(p.id), "model.json").takeIf { it.exists() }?.path
 
@@ -239,6 +271,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     fun preload(speaker: Speaker) {
         val p = store.catalog.packages[speaker.packageId] ?: return
         if (!store.isInstalled(p.id)) return
+        if (firstReady.isEmpty()) firstReady = p.id
         runCatching {
             session(modelOf(p))
             if (streams(p)) session(p, file = Streaming.DECODER)
@@ -668,6 +701,8 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         private const val ROW = 194          // numbers for a frame, from a voice that is made in parts
         private const val HOP = 256          // samples in a frame of every model
         private const val SPARE = 200_000_000L  // bytes the phone keeps free: no ready copy is made with less
+        /** how long a model is not used before it is closed when memory is low, in ms */
+        private const val IDLE = 60_000L
         private const val BIG = 120          // tokens: about 130 characters
         private const val MAX_FRAMES = 3000  // the longest speech a model makes at once: 32 s
         /** Stress mark: length of the first consonant, the vowel and the last consonant, then pitch and loudness. */

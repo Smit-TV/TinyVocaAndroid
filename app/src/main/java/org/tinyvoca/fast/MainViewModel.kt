@@ -397,7 +397,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val storageVersion: StateFlow<Int> = _storageVersion
 
     fun batteryUnrestricted(): Boolean =
-        (app.getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager).isIgnoringBatteryOptimizations(app.packageName)
+        Battery.unrestricted(app)
     fun setScriptVoice(script: String, id: String?) = viewModelScope.launch { app.settings.setScriptVoice(script, id) }
     fun addScript(script: String) = viewModelScope.launch { app.settings.addScript(script) }
     fun removeScript(script: String) = viewModelScope.launch { app.settings.removeScript(script) }

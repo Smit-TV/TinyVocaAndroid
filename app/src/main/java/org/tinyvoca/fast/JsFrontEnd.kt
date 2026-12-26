@@ -15,6 +15,7 @@ import java.util.concurrent.TimeUnit
 object JsFrontEnd {
     private const val TIMEOUT = 20L
     private var sandbox: JavaScriptSandbox? = null
+    private var used = 0L
     private val isolates = HashMap<String, JavaScriptIsolate>()
 
     /** Set by [Py] before any front end is used. */
@@ -42,6 +43,7 @@ object JsFrontEnd {
     @JvmStatic
     @Synchronized
     fun read(language: String, text: String): String {
+        used = android.os.SystemClock.elapsedRealtime()
         val call = "tvfRead(${JSONObject.quote(language)}, ${JSONObject.quote(text)})"
         return try {
             isolate(language).evaluateJavaScriptAsync(call).get(TIMEOUT, TimeUnit.SECONDS)
@@ -52,6 +54,11 @@ object JsFrontEnd {
             isolate(language).evaluateJavaScriptAsync(call).get(TIMEOUT, TimeUnit.SECONDS)
         }
     }
+
+    /** End the sandbox's process if nothing was read there for `idle` ms; it is started again when needed. */
+    @Synchronized
+    fun closeUnused(idle: Long): Boolean =
+        (sandbox != null && android.os.SystemClock.elapsedRealtime() - used > idle).also { if (it) close() }
 
     @Synchronized
     fun close() {

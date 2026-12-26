@@ -1,14 +1,9 @@
-"""Tiny Voca Fast for Android: Kurdish text for the front ends in ckb (Sorani), kmr and ku (Kurmanji): numbers, addresses and signs in
-words, and Kurmanji's Latin letters as the Arabic ones that the model of ckb and kmr reads. All of it is our own."""
+"""Tiny Voca Fast for Android: Kurdish text for the front ends in ckb (Sorani) and ku (Badini): numbers, addresses, signs and English words in Kurdish ones. All of it is our own."""
 import functools
 import re
 import unicodedata
 
 from tvf.frontends import espeakcli
-
-
-class NothingToPronounce(ValueError):
-    pass
 
 
 SORANI = dict(
@@ -20,15 +15,15 @@ SORANI = dict(
            "%": "لە سەدا", "#": "هاشتاگ", "+": "کۆ", "~": "تیلدە"},
     money={"$": "دۆلار", "€": "یۆرۆ", "£": "پاوەند"},
     units={"km": "کیلۆمەتر", "kg": "کیلۆگرام", "cm": "سانتیمەتر", "mm": "میلیمەتر"})
-KURMANJI = dict(
-    ones="sifir yek du sê çar pênc şeş heft heşt neh deh yanzdeh dwanzdeh sêzdeh çardeh panzdeh şanzdeh hevdeh hejdeh nozdeh".split(),
-    tens="- - bîst sî çil pêncî şêst heftê heştê nod".split(),
-    hundred="sed", sizes=((10 ** 9, "milyar"), (10 ** 6, "milyon"), (1000, "hezar")), join=" û ", glue="", point="xal", minus="kêm", percent="ji sedî",
-    percent_first=True,
-    signs={".": "xal", "/": "slaş", "@": "et", "-": "xêzik", "_": "binxêz", ":": "du xal", "?": "nîşana pirsê", "=": "wekhev", "&": "û",
-           "%": "ji sedî", "#": "haştag", "+": "zêde", "~": "tîlda"},
-    money={"$": "dolar", "€": "ewro", "£": "pawnd"},
-    units={"km": "kîlometre", "kg": "kîlogram", "cm": "santîmetre", "mm": "mîlîmetre"})
+BADINI = dict(  # as the texts of the Badini recordings write them
+    ones="سفر ئێک دوو سێ چار پێنج شەش حەفت هەشت نەه دەه یازدە دوازدە سێزدە چاردە پازدە شازدە هەڤدە هەژدە نۆزدە".split(),
+    tens="- - بیست سیه چل پێنجی شێست حەفتێ هەشتێ نۆت".split(),
+    hundred="سەد", sizes=((10 ** 9, "ملیار"), (10 ** 6, "ملیۆن"), (1000, "هزار")), join=" و ", glue="", point="پوینت", minus="سالب", percent="ژ سەدێ",
+    percent_first=False, hundreds_apart=False,
+    signs={".": "خال", "/": "سلاش", "@": "ئەت", "-": "داش", "_": "بن خێز", ":": "دوو خال", "?": "نیشانا پرسیارێ", "=": "یەکسانە", "&": "و",
+           "%": "ژ سەدێ", "#": "هاشتاگ", "+": "زێدە", "~": "تیلدە"},
+    money={"$": "دۆلار", "€": "یۆرۆ", "£": "پاوەند"},
+    units={"km": "کیلۆمەتر", "kg": "کیلۆگرام", "cm": "سانتیمەتر", "mm": "ملیمەتر"})
 
 _ADDRESS = re.compile(r"(?<![\w@.])(?:https?://\S+|www\.\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|[a-z][\w-]*(?:\.[\w-]+)*\.(?:krd|iq|tr|com|org|net|info|io|app|dev|tv|co|edu|gov)\b(?:/\S*)?)",
                       re.IGNORECASE | re.ASCII)
@@ -37,7 +32,7 @@ _PLAIN = {"ł": "l", "đ": "d", "ø": "o", "æ": "e", "œ": "o", "ß": "ss", "ı
 
 
 class Words:
-    """What is not a word, in words of one of the two languages."""
+    """What is not a word, in words."""
 
     def __init__(self, table, own):
         self._t, self._own, self.full = table, own, True
@@ -50,7 +45,7 @@ class Words:
                 parts.append(name if head == 1 and size == 1000 else f"{self.number(head)} {name}")
         head, n = divmod(n, 100)
         if head:
-            parts.append(t["hundred"] if head == 1 else f"{t['ones'][head]} {t['hundred']}")
+            parts.append(t["hundred"] if head == 1 else t["ones"][head] + (" " if t.get("hundreds_apart", True) else "") + t["hundred"])
         if n >= 20:
             parts.append(t["tens"][n // 10])
             n %= 10
@@ -91,7 +86,7 @@ class Words:
         text = re.sub(r"(?<=\d)[:/](?=\d)", " ", text)
         if self.full:
             text = re.sub(r"(\d)\s?(km|kg|cm|mm)(?![^\W_])", lambda m: f"{m.group(1)} {t['units'][m.group(2).lower()]} ", text, flags=re.IGNORECASE)
-        text = re.sub(rf"(?<![\d.,])%\s?({_NUMBER})|({_NUMBER})\s?%", lambda m: f" {t['percent']} {m.group(1) or m.group(2)} ", text)
+        text = re.sub(rf"(?<![\d.,])%\s?({_NUMBER})|({_NUMBER})\s?%", lambda m: " {} {} ".format(*((t["percent"], m.group(1) or m.group(2)) if t["percent_first"] else (m.group(1) or m.group(2), t["percent"]))), text)
         text = re.sub(r"(?<![\w.,)-])[-−](?=\d)", f"{t['minus']} ", text)
         text = re.sub(r"(?<![\d.,])(\d+(?:\.\d+){2,})(?![\d,])", lambda m: f" {t['point']} ".join(m.group().split(".")), text)
         text = re.sub(rf"(?<![\d.,]){_NUMBER}(?![\d]|[.,]\d)", lambda m: self._beside(m, self._amount(m.group())), text)
@@ -104,57 +99,6 @@ def plain_latin(c, keep=""):
     if c.isascii() or not c.isalpha() or c.lower() in keep or ord(c) > 0x24F and not 0x1E00 <= ord(c) <= 0x1EFF:
         return c
     return "".join(b for b in unicodedata.normalize("NFKD", c) if b.isascii()) or _PLAIN.get(c.lower(), "")
-
-
-# ---- the letters of the model: 1 is the space, 43 the blank between all of them (its published tokens.txt) ----
-
-SYMBOLS = " .،؟!:ئابتثجحخدرزسشصظعغفقلمنهوپچڕژڤکگڵۆیێە"
-_ID = {c: i for i, c in enumerate(SYMBOLS, 1)}
-_BLANK = 43
-_MARKS = {",": "،", "?": "؟", ";": "،", "؛": "،", "…": ".", "۔": ".", "–": "،", "—": "،", "\n": "."}
-_LETTERS = {"ي": "ی", "ى": "ی", "ك": "ک", "ة": "ە", "ھ": "ه", "ہ": "ه", "ض": "ز", "ذ": "ز", "ط": "ت", "أ": "ئە", "إ": "ئی", "آ": "ئا", "ؤ": "ۆ", "ٱ": "ا",
-            "ۊ": "وو", "ێ": "ێ", "ڎ": "د", "ۋ": "ڤ", "ڭ": "نگ"}
-
-
-def arabic_ids(text):
-    """The model's input for text in Kurdish's Arabic letters."""
-    text = re.sub("ه\u200c", "ە", unicodedata.normalize("NFC", text))
-    ids = []
-    for c in text:
-        for c in _LETTERS.get(c, _MARKS.get(c, " " if c.isspace() or c == "-" else c)):
-            i = _ID.get(c)
-            if i and not (i == 1 and (not ids or ids[-1] == 1)):
-                if 2 <= i <= 6 and ids and ids[-1] == 1:
-                    ids.pop()  # no space before a mark
-                ids.append(i)
-    while ids and ids[-1] == 1:
-        ids.pop()
-    if not any(i > 6 for i in ids):
-        raise NothingToPronounce(text)
-    out = [_BLANK]
-    for i in ids:
-        out += [i, _BLANK]
-    return out
-
-
-_HAWAR = {**dict(zip("abcçdfghjklmnopqrsştvwxyz", "ابجچدفگهژکلمنۆپقرسشتڤوخیز")), "e": "ە", "ê": "ێ", "i": "", "î": "ی", "u": "و", "û": "وو"}
-
-
-def _hawar_word(word):
-    word = word.lower()
-    if word == "û":
-        return "و"  # and
-    out = "ئ" if word[0] in "aeêiîouû" else ""
-    for i, c in enumerate(word):
-        out += "ڕ" if c == "r" and i == 0 else _HAWAR.get(c, "")
-        if c in "aeêîoûu" and word[i + 1:i + 2] and word[i + 1] in "aeêîoûu":
-            out += "ئ"  # two vowels
-    return out
-
-
-def hawar(text):
-    """Kurmanji's Latin letters as Arabic ones: the short i is not written there."""
-    return re.sub("[a-zçêîşû]+", lambda m: _hawar_word(m.group()), text, flags=re.IGNORECASE)
 
 
 _ENGLISH = {"aɪɚ": "ایەر", "aɪə": "ایە", "tʃ": "چ", "dʒ": "ج", "aɪ": "ای", "aʊ": "او", "ɔɪ": "ۆی", "eɪ": "ەی", "oʊ": "ۆ", "əʊ": "ۆ", "iː": "ی", "uː": "وو", "ɑː": "ا", "ɔː": "ۆ",

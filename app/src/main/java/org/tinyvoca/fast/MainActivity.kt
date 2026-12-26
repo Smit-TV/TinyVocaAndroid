@@ -18,6 +18,7 @@ open class MainActivity : ComponentActivity() {
         if (savedInstanceState == null && startOnSettings && model.stack.lastOrNull() != Screen.Settings) {
             model.open(Screen.Settings)
         }
+        if (savedInstanceState == null) Battery.ask(this)  // where Android did not let the speech service ask
         setContent {
             TinyVocaTheme { AppRoot(model, onExit = { finish() }) }
         }

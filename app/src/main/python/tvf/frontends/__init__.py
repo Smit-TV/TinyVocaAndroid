@@ -85,9 +85,8 @@ FORKS = {
 	"de_er": {},  # de_kf with Austrian sounds
 	"de_at": {},  # de_ap with the Austrian readings
 	"de_fr": {},  # Fraunhofer IEM's German voices: text as de_ap, readings of the package de-words
-	"ckb": {},  # Sorani, and Kurmanji by two models: through kurdish/
-	"kmr": {},
-	"ku": {},
+	"ckb": {},  # Sorani: numbers and signs by kurdish/, sounds by AsoSoft's converter
+	"ku": {},  # Badini, through ckb/
 	"ar_jt": {},
 	"bg": {},
 	**{language + "_ha": {} for language in ("bn", "gu", "hi", "ml")},  # four very small voices, through hansda/
@@ -114,7 +113,7 @@ FORKS = {
 }
 
 #: the folders whose adapter.py is what api.py uses
-ADAPTED = {"uz_ga", "sr", "es_sm", "fr_sm", "de_sm", "ar_sm", "zh_sm", "en_au", "en_em", "es_au", "pt_au", "ar_hd", "es_mx", "zh_yq", "es_la", "es_lt", "bn_sh", "zh_mx", "ar_hb", "bn_ha", "gu_ha", "hi_ha", "ml_ha", "bg", "fi", "ar_jt", "zh_fx", "zh_po", "ur_ro", "nl_dm", "arz", "ja_ga", "ja_ms", "ja_ch", "de_fr", "da", "es_al", "zh_so", "zh_wa", "zh_al", "ar_ab", "de_er", "tr_ze", "it_lc", "de_ap", "de_at", "ckb", "kmr", "ku", "de_kf", "fa_od", "uz_na", "tr_cl", "pt_bc", "pt_sf", "pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl", "bn", "sa", "ml", "be", "ta", "kn", "mr", "pa", "or", "sd", "mni"}
+ADAPTED = {"ku", "uz_ga", "sr", "es_sm", "fr_sm", "de_sm", "ar_sm", "zh_sm", "en_au", "en_em", "es_au", "pt_au", "ar_hd", "es_mx", "zh_yq", "es_la", "es_lt", "bn_sh", "zh_mx", "ar_hb", "bn_ha", "gu_ha", "hi_ha", "ml_ha", "bg", "fi", "ar_jt", "zh_fx", "zh_po", "ur_ro", "nl_dm", "arz", "ja_ga", "ja_ms", "ja_ch", "de_fr", "da", "es_al", "zh_so", "zh_wa", "zh_al", "ar_ab", "de_er", "tr_ze", "it_lc", "de_ap", "de_at", "ckb", "de_kf", "fa_od", "uz_na", "tr_cl", "pt_bc", "pt_sf", "pt_pt", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz", "el", "hi", "te", "pl", "bn", "sa", "ml", "be", "ta", "kn", "mr", "pa", "or", "sd", "mni"}
 
 
 def load(folder: str):

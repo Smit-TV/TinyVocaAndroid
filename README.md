@@ -13,7 +13,7 @@ samples.
   Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard, Saudi, Egyptian and Levantine), Portuguese
   (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
   Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam, Belarusian, Danish, Finnish, Bulgarian, Serbian,
-  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), and Kurdish (Sorani and Kurmanji). Every voice has a sample you can listen to
+  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), and Kurdish (Sorani). Every voice has a sample you can listen to
   before you download it. Korean, Belarusian and the Japanese voices of pocket-voices need an up-to-date Android System WebView.
 * Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Chinese and so on) is read by its
   own voice, and you can choose which voice reads each one.
@@ -222,8 +222,8 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 * Greek, Hindi and Kazakh are CC BY 4.0 (Kazakh: trained on KazakhTTS by ISSAI), and so are the German Kartoffel voices (Sebastian Bodza), the Austrian Erdapfel ones made from them (apptor), the Brazilian
   Portuguese ones of SemFence (Gustavo Toledo), and the French voice SW, made from the SIWIS corpus.
 * Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi and Manipuri are one model by RL10x, CC BY 4.0, trained on the Rasa recordings of AI4Bharat (CC BY 4.0).
-* Kurdish: Homam TTS v2.1 by Ayoob Nazi is CC BY-SA 4.0. The app offers its voice made from the author's own recordings and the five from Mozilla
-  Common Voice (CC0); those made from radio and television speakers, who were not asked, are left out. kurmanci-tts-piper by atenax is MIT.
+* Kurdish (Sorani): trained by this project from the Persian Tiny Voca (oddadmix, Apache-2.0) and the 62 minutes of the AsoSoft TTS Speech Corpus, whose
+  description allows research and non-commercial use: the voice is free and not for sale.
 * Polish: MikołAI is OpenMDW-1.1; the first słyszę głosy is CC BY-NC 4.0, not for commercial use; its version 2 is Apache-2.0.
 * The authors of the Uzbek, Greek, Urdu, Hindi, Telugu and MikołAI voices, of the second Persian voice and of the Indian languages model
   publish PyTorch weights; the ONNX copies are on this project's `voices` branch, with the samples of all voices.

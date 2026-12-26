@@ -26,6 +26,17 @@ class TextPrepTest {
     }
 
     @Test
+    fun belarusianIsNotTakenForKazakh() {
+        fun runs(text: String, kazakh: Boolean, sharesI: Boolean) = TextPrep.splitByScript(text, kazakh, sharesI) { a, b -> a == b }.map { it.first }
+        val kk = TextPrep.KAZAKH
+        for (text in listOf("Вітаю", "Мінск і Гродна. Сёння цёплы дзень, і ў парку ціха.")) assertEquals(text, listOf("Cyrillic"), runs(text, false, true))
+        assertEquals(listOf(kk), runs("Вітаю", false, false))  // with a Russian voice for the rest, as before
+        assertEquals(listOf(kk), runs("Кітап", true, false))  // a Kazakh main voice
+        assertEquals(listOf(kk), runs("Қайырлы күн, әлем!", false, true))
+        assertEquals(listOf("Cyrillic", kk), runs("Вітаю, сябры! Қайырлы күн, әлем!", false, true))
+    }
+
+    @Test
     fun sentencesKeepTheWholeText() {
         for (text in texts) for (symbols in listOf(SettingsState.DEFAULT_SYMBOLS, ".", ",", "")) {
             val pieces = TextPrep.splitSentences(text, symbols)

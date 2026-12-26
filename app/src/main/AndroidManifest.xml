@@ -49,6 +49,15 @@
                 android:resource="@xml/tts_engine" />
         </service>
 
+        <!-- Asks for unrestricted battery use when the speech service starts. -->
+        <activity
+            android:name=".BatteryQuestion"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <activity
             android:name=".CheckVoiceData"
             android:exported="true"

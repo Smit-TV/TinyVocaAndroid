@@ -66,6 +66,12 @@ object TextRules {
         }
     }
 
+    /** Memory is low: keep only the names for `language`; the others are read from the app again when needed. */
+    fun forgetOthers(language: String) {
+        synchronized(tables) { tables.keys.retainAll(setOf(language)) }
+        TextPrep.forgetOthers(language)
+    }
+
     private var listing: List<Pair<Char, Boolean>>? = null
 
     /** The symbols one can choose, and whether each is read with [SymbolLevel.SOME], which is what the choice begins with. */
@@ -118,7 +124,7 @@ object TextRules {
         "fa" to "شارپ", "ur" to "شارپ", "hi" to "शार्प", "gu" to "શાર્પ", "te" to "షార్ప్", "si" to "ෂාප්",
         "bn" to "শার্প", "sa" to "शार्प", "ml" to "ഷാർപ്പ്", "be" to "шарп", "bg" to "шарп", "sr" to "шарп",
         "ta" to "ஷார்ப்", "kn" to "ಶಾರ್ಪ್", "mr" to "शार्प", "pa" to "ਸ਼ਾਰਪ", "or" to "ସାର୍ପ୍", "sd" to "शार्प", "mni" to "ꯁꯥꯔꯞ",
-        "ckb" to "شارپ", "ku" to "şarp",
+        "ckb" to "شارپ", "ku" to "شارپ",
     )
 
     /** "C++" and "C#" as they are said, "C plus plus" and "C sharp": many front ends read both as "C". */
@@ -336,7 +342,7 @@ object TextRules {
         "ur" to "بڑا حرف", "fa" to "حرف بزرگ", "he" to "אות גדולה", "zh" to "大写", "ko" to "대문자", "ja" to "おおもじ", "si" to "ලොකු අකුර",
         "bn" to "বড় হাতের", "sa" to "बृहदक्षरम्", "ml" to "വലിയക്ഷരം", "be" to "вялікая",
         "ta" to "பெரிய எழுத்து", "kn" to "ದೊಡ್ಡ ಅಕ್ಷರ", "mr" to "मोठे अक्षर", "pa" to "ਵੱਡਾ ਅੱਖਰ", "or" to "ବଡ଼ ଅକ୍ଷର", "sd" to "वॾो अखरु", "mni" to "ꯑꯆꯧꯕ ꯃꯌꯦꯛ",
-        "ckb" to "پیتی گەورە", "ku" to "tîpa mezin",
+        "ckb" to "پیتی گەورە", "ku" to "پیتا مەزن",
     )
 
     fun capitalWord(language: String) = CAPITAL[language] ?: CAPITAL.getValue("en")

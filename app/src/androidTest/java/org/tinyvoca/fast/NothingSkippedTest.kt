@@ -314,6 +314,25 @@ class NothingSkippedTest {
         return pcm.toByteArray()
     }
 
+    /** When memory is low, voices not in use are closed, the one in use stays, and all of them read afterwards, also while memory is freed. */
+    @Test
+    fun speechGoesOnAfterMemoryIsFreed() {
+        val app = App.of(context)
+        val voices = app.speech.installedSpeakers().distinctBy { it.packageId }.filter { app.catalog.packages[it.packageId]?.model == null }.take(3)
+        assumeTrue("three voices are needed", voices.size == 3)
+        fun loud(v: Speaker) = assertTrue("${v.id} is not heard", heard(sample(v)).first > 0.01f)
+        voices.forEach { loud(it) }
+        val last = voices.last().packageId
+        app.engine.freeMemory()
+        assertTrue("a voice just used was closed: ${app.engine.loadedPackages()}", app.engine.loadedPackages().containsAll(voices.map { it.packageId }))
+        app.engine.freeMemory(idle = -1)
+        assertEquals(setOf(last), app.engine.loadedPackages())
+        voices.forEach { loud(it) }
+        var done = false
+        val freeing = thread { while (!done) { app.engine.freeMemory(idle = -1); Thread.sleep(20) } }
+        try { repeat(3) { voices.forEach { loud(it) } } } finally { done = true; freeing.join() }
+    }
+
     /** No voice is much quieter than the others by itself. */
     @Test
     fun voicesAreAboutEquallyLoud() {

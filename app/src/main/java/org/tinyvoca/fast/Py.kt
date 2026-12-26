@@ -67,8 +67,8 @@ object Py {
         override fun removeEldestEntry(eldest: Map.Entry<List<Any?>, List<Pair<LongArray, LongArray>>>) = size > 300
     }
 
-    /** A setting of the front ends has changed: the same text may be read in another way. */
-    private fun forgetRead() = synchronized(read) { read.clear() }
+    /** A setting of the front ends has changed (the same text may be read in another way), or memory is low. */
+    fun forgetRead() = synchronized(read) { read.clear() }
 
     /** The phrase was stopped while a front end worked on it. */
     class Stopped : RuntimeException()

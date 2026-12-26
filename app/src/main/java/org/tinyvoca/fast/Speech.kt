@@ -76,7 +76,9 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
             }
             // Kazakh shares its alphabet with Russian: told apart only when there is a Kazakh voice to read it.
             val kazakh = if (installed.any { language(it) == "kk" }) language(main) == "kk" else null
-            TextPrep.splitByScript(text, kazakh) { a, b -> pick(a) == pick(b) }.map { (script, chunk) -> pick(script) to chunk }
+            // "і" is a letter of Belarusian too: it means Kazakh only where the other Cyrillic text isn't read in Belarusian.
+            val sharesI = kazakh == false && language(pick("Cyrillic")) in TextPrep.HAVE_I
+            TextPrep.splitByScript(text, kazakh, sharesI) { a, b -> pick(a) == pick(b) }.map { (script, chunk) -> pick(script) to chunk }
         } else {
             listOf(main to text)
         }

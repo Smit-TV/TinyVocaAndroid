@@ -25,6 +25,7 @@ class TtsService : TextToSpeechService() {
     override fun onCreate() {
         super.onCreate()
         Logs.info("Speech service started")
+        Battery.ask(this)
         Thread({
             runCatching {
                 val voice = app.speech.defaultVoice(Locale.getDefault().language) ?: app.speech.installedSpeakers().firstOrNull()
@@ -40,6 +41,7 @@ class TtsService : TextToSpeechService() {
                         .distinctBy { it.packageId }.take(2)
                     // They take turns with the front ends of the voice that speaks: not while something is read.
                     for (other in others) {
+                        if (lowMemory()) break
                         while (SystemClock.elapsedRealtime() - lastSpoke < QUIET) Thread.sleep(200)
                         app.engine.preload(other)
                     }
@@ -152,10 +154,55 @@ class TtsService : TextToSpeechService() {
             }
             if (!heard && phrase.isStopped() && late()) report("Stopped before the first sound,")
             callback.done()
+            checkMemory()
         } catch (e: Exception) {
             Logs.problem("A phrase of ${text.length} characters failed with ${voice.packageId}", e)
             callback.error(TextToSpeech.ERROR_SYNTHESIS)
         }
+    }
+
+    /** Android calls this up to version 13; later ones say it only by [onTrimMemory], and only of an app nobody uses. */
+    @Deprecated("Deprecated in Java")
+    override fun onLowMemory() {
+        super.onLowMemory()
+        freeMemory()
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // not when only the app's window was closed (UI_HIDDEN)
+        if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_LOW || level == TRIM_MEMORY_RUNNING_CRITICAL) freeMemory()
+    }
+
+    private fun lowMemory(): Boolean = android.app.ActivityManager.MemoryInfo()
+        .also { (getSystemService(ACTIVITY_SERVICE) as android.app.ActivityManager).getMemoryInfo(it) }.lowMemory
+
+    private val cleaning = java.util.concurrent.atomic.AtomicBoolean()
+
+    /** In a thread of its own: it may wait for a model that is being loaded, and Android waits for the callbacks. */
+    private fun freeMemory(needed: () -> Boolean = { true }) {
+        if (!cleaning.compareAndSet(false, true)) return
+        Thread({
+            try {
+                if (needed()) app.engine.freeMemory()
+            } catch (e: Exception) {
+                Logs.problem("Could not free memory", e)
+            } finally {
+                cleaning.set(false)
+            }
+        }, "tvf-memory").apply { isDaemon = true }.start()
+    }
+
+    private var checked = 0L
+
+    /** Android 14 and later do not tell a service in use that memory is low: looked at after a phrase, once a minute. */
+    private fun checkMemory() {
+        if (android.os.Build.VERSION.SDK_INT < 34) return
+        val now = SystemClock.elapsedRealtime()
+        if (now - checked < CHECK) return
+        checked = now
+        freeMemory { lowMemory() }
     }
 
     override fun onDestroy() {
@@ -169,6 +216,8 @@ class TtsService : TextToSpeechService() {
 
         /** how long nothing is read before other voices are loaded */
         const val QUIET = 1500L
+
+        const val CHECK = 60_000L
     }
 }
 

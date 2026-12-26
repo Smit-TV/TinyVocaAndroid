@@ -460,7 +460,7 @@ def _fits(folder, text, fingerprint, module, data) -> bool:
     known = data.get("frontend_fingerprint") or (own.get("fingerprint") if isinstance(own, dict) else None)
     if known and known != fingerprint and known not in getattr(text, "ACCEPTED", ()):
         return False
-    if not known and folder not in ("sw", "vi", "ko", "ja", "ja_ms", "ml", "tr_cl", "pt_bc", "de_kf", "de_er", "ckb", "kmr", "ku", "zh_po", "en_au", "en_em", "es_au", "pt_au"):
+    if not known and folder not in ("sw", "vi", "ko", "ja", "ja_ms", "ml", "tr_cl", "pt_bc", "de_kf", "de_er", "zh_po", "en_au", "en_em", "es_au", "pt_au"):
         return False
     symbols = _symbols(data)
     return symbols is None or list(module.SYMBOLS) == symbols
@@ -808,7 +808,7 @@ def detect(config: str) -> str | None:
 
 
 FORK_LANGUAGES = {"uz_ga": "uz", "sr": "sr", "es_sm": "es", "fr_sm": "fr", "de_sm": "de", "ar_sm": "ar", "zh_sm": "zh", "en_au": "en", "en_em": "en", "es_au": "es", "pt_au": "pt", "ar_hd": "ar", "es_mx": "es", "zh_yq": "zh", "es_la": "es", "es_lt": "es", "bn_sh": "bn", "zh_mx": "zh", "ar_hb": "ar", "bn_ha": "bn", "gu_ha": "gu", "hi_ha": "hi", "ml_ha": "ml", "bg": "bg", "fi": "fi", "ar_jt": "ar", "zh_fx": "zh", "zh_po": "zh", "ur_ro": "ur", "nl_dm": "nl", "da": "da", "arz": "ar", "ja_ga": "ja", "ja_ms": "ja", "ja_ch": "ja", "ar_cs": "ar", "es_al": "es", "zh_so": "zh", "zh_wa": "zh", "zh_al": "zh",
-                  "ar_ab": "ar", "de_er": "de", "tr_ze": "tr", "it_lc": "it", "de_ap": "de", "de_at": "de", "de_fr": "de", "ckb": "ckb", "ku": "ku", "kmr": "ku", "fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
+                  "ar_ab": "ar", "de_er": "de", "tr_ze": "tr", "it_lc": "it", "de_ap": "de", "de_at": "de", "de_fr": "de", "ckb": "ckb", "ku": "ku", "fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
                   "ar_sa": "ar", "ar_lv": "ar", "es_mv": "es", "fr_ym": "fr", "tr_cl": "tr", "pt_br": "pt", "pt_bc": "pt", "pt_sf": "pt", "pt_pt": "pt", "de_kf": "de", "fa_od": "fa", "uz_na": "uz",
                   **{x: x for x in ("de", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz",
                                                                   "ur", "el", "hi", "te", "pl", "bn", "sa", "ml", "be", "ta", "kn", "mr", "pa", "or", "sd", "mni")}}
