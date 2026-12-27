@@ -1,0 +1,16 @@
+Xajja TTS (สัจจะ TTS), Thai
+
+Voice model: https://huggingface.co/Eggchad/xajja-tts at fc65fda9, Copyright 2026 Xajja TTS project, Apache-2.0.
+A synthetic voice, trained on speech made by VoxCPM2; no recordings of a real person were used.
+Changed: converted from the project's own format to ONNX; the room effect and the limiter are left out.
+The network is that of TinyVoca-Vi (https://github.com/datmt/tiny-voca-vi) and tiny-voca (https://github.com/n4ze3m/tiny-voca), both Apache-2.0.
+The text of the licence is in LICENSE-Apache-2.0.txt.
+
+List of words, words.txt.gz: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (without warranty; anyone may share and change it under
+the same licence, with this credit):
+  Word data of Xajja TTS (Xajja TTS project, 2026), adapted from Wiktionary (by its contributors) and FastThaiG2P. CC BY-SA 4.0,
+  https://creativecommons.org/licenses/by-sa/4.0/
+Changed: written as text, with every reading in full.
+  Wiktionary: https://en.wiktionary.org/ and https://th.wiktionary.org/; the page of a word names its authors under "View history".
+  FastThaiG2P 0.1.0, https://github.com/awslabs/FastThaiG2P, Apache-2.0: Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+  PyThaiNLP 5.4.1, https://github.com/PyThaiNLP/pythainlp: word frequencies of the Thai National Corpus, CC0 1.0.
