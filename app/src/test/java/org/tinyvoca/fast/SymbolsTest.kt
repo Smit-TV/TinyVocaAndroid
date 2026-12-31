@@ -175,6 +175,8 @@ class SymbolsTest {
     /** Vietnamese says "m²" and "5²", and nothing for the sign after another word. */
     @Test
     fun aRaisedNumberAfterAWordIsSaid() {
+        val russian = { with: String, _: String -> with == "5 м²" }
+        assertEquals("дом 2 50 м² 5 2", TextRules.smallNumbers("дом² 50 м² 5²", russian))
         val reads = { with: String, _: String -> with == "5²" }
         assertEquals("nhà 2 rộng 50 m² và 5²", TextRules.smallNumbers("nhà² rộng 50 m² và 5²", reads))
     }

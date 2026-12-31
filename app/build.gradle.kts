@@ -12,8 +12,8 @@ android {
         applicationId = "org.tinyvoca.fast"
         minSdk = 26
         targetSdk = 36
-        versionCode = 18
-        versionName = "1.7.0"
+        versionCode = 19
+        versionName = "1.8.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // -Pabi=arm64-v8a (phones) or -Pabi=x86_64 (the emulator); both by default
         ndk { abiFilters += (project.findProperty("abi") as String?)?.split(",") ?: listOf("arm64-v8a", "x86_64") }
@@ -83,6 +83,7 @@ dependencies {
 
     // Tests only: none of this is in the app
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")  // Android has its own; the one of the unit tests does nothing
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
 }

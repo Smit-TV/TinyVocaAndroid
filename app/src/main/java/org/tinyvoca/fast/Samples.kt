@@ -11,13 +11,14 @@ import java.security.MessageDigest
 /**
  * The voices' samples: recordings on the project's GitHub (assets/samples.json has the address, pinned to one
  * commit, each file's SHA-256, and under "elsewhere" the address for voices of another repository), downloaded
- * when first played and kept in the cache.
+ * when first played and kept in the cache. The published [VoiceList] has the same index for its voices.
  */
-class Samples(private val context: Context) {
-    private val index by lazy { context.assets.open("samples.json").use { JSONObject(it.reader().readText()) } }
+class Samples(private val context: Context, private val catalog: Catalog) {
+    private val builtIn by lazy { context.assets.open("samples.json").use { JSONObject(it.reader().readText()) } }
 
     /** The recording of a speaker; null when there is none (imported voices). Throws IOException without network. */
     fun file(speaker: String): File? {
+        val index = catalog.samples?.takeIf { it.getJSONObject("sha256").has(speaker) } ?: builtIn
         val hash = index.getJSONObject("sha256").optString(speaker).ifEmpty { return null }
         val folder = File(context.cacheDir, "samples").apply { mkdirs() }
         val file = File(folder, "$hash.ogg")

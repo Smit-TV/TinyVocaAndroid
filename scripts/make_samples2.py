@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "app/src/main/python"))
 sys.modules["onnxruntime"] = ort
 from tvf import api, js  # noqa: E402
 
+from chain import Chain  # noqa: E402  (beside this file, as the next)
 import js_in_node  # noqa: E402  (beside this file)
 js.run = js_in_node.run
 STRESS = {1: (1.15, 1, 1, 1.5, .3), 2: (.75, .45, .5, -.8, -.3), 3: (.65, .35, .35, -.8, -.6), 5: (.8, 1, 1, -.8, -.3)}  # as in Engine.kt
@@ -45,10 +46,8 @@ for pid, p in catalog.items():
     if "voices" not in p or (only and pid not in only):
         continue
     cfg = VOICES / pid / "model.json"
-    session = ort.InferenceSession(str(VOICES / pid / "model.onnx"), providers=["CPUExecutionProvider"])
+    session = Chain(VOICES / pid)
     names = {i.name for i in session.get_inputs()}
-    second = VOICES / pid / "vocoder.onnx"
-    vocoder = ort.InferenceSession(str(second), providers=["CPUExecutionProvider"]) if second.exists() else None
     speed = 1.2 if p["frontend"] == "vanya" else 1.0
     for vid, name, gender, index, *gain in p["voices"]:
         target = out / f"{vid}.wav"
@@ -68,10 +67,7 @@ for pid, p in catalog.items():
                 feed.update(phoneme_ids=feed["tokens"], tone_ids=feed["stress"] & 15, syl_pos=feed["stress"] >> 4 & 15, voice_id=feed["voice"],
                             stress=np.array([[stress_row(x) for x in stress]], np.float32), pause=one(1.0))
             elif "pitch_offset" in names: feed["pitch_offset"] = np.zeros((1, n), np.float32)
-            result = session.run(None, {k2: v for k2, v in feed.items() if k2 in names})
-            if vocoder:  # the first model gives the spectrogram and the pitch, by name
-                made = dict(zip((o.name for o in session.get_outputs()), result))
-                result = vocoder.run(None, {i.name: made[i.name] for i in vocoder.get_inputs()})
+            result = session.run(None, feed)
             wave_ = result[0].reshape(-1)
             if p["frontend"] == "fork:sw": wave_ = wave_[result[1][0][0] * 256:wave_.size - result[1][0][-1] * 256]
             w = fade(trim(wave_, 0.0 if k == 0 else 0.03))

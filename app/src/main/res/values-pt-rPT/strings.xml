@@ -17,6 +17,8 @@
     <string name="vocos">Som mais suave (Vocos)</string>
     <string name="vocos_note">Isto tem um custo: o telemóvel trabalha cerca de duas vezes mais com esta voz. Gasta mais bateria, e a fala pode começar um pouco mais tarde.</string>
     <string name="vocos_download">Uma única transferência de %1$s para todas as vozes.</string>
+    <string name="vocos_all_summary">O telemóvel trabalha cerca de duas vezes mais com cada voz. Gasta mais bateria, e a fala pode começar um pouco mais tarde. As vozes HD não precisam disso.</string>
+    <string name="vocos_all_on">Ativado para todas as vozes nas definições de som.</string>
     <string name="default_for_alphabet">Voz predefinida para este alfabeto: %1$s</string>
     <string name="voice_reset">Repor volume, tom, entoação e velocidade da fala</string>
     <string name="sample_failed">Não foi possível reproduzir a amostra: %1$s</string>
@@ -65,12 +67,7 @@
     <string name="clear_cache_summary">Ficheiros temporários: %1$s</string>
     <string name="clear_cache_text">Os ficheiros temporários são eliminados. As vozes e as definições mantêm-se.</string>
     <string name="remove_all_text">Todas as vozes instaladas e importadas são eliminadas do telemóvel. As definições mantêm-se. As vozes transferidas podem ser transferidas de novo; as importadas têm de ser importadas outra vez.</string>
-    <string name="pronunciation_intro">Cada língua lê com o seu dicionário integrado e adivinha as palavras que faltam. Um dicionário livre pode dizer essas palavras, ou todas, à sua maneira. As suas próprias palavras (Leitura do texto, Dicionário de pronúncia) têm sempre prioridade.</string>
-    <string name="pronunciation_use_off">Desativado: só o dicionário integrado</string>
-    <string name="pronunciation_fill">Para palavras que faltam no dicionário integrado</string>
-    <string name="pronunciation_fill_summary">Para palavras que faltam no dicionário integrado, em vez de as adivinhar</string>
     <string name="pronunciation_prefer">Antes do dicionário integrado</string>
-    <string name="pronunciation_prefer_summary">Para cada palavra que conhece, antes do dicionário integrado (os homógrafos mantêm as leituras integradas)</string>
     <string name="processor_cpu_summary">os modelos funcionam no processador principal, como antes</string>
     <string name="processor_xnnpack_summary">código de CPU otimizado; mais rápido em alguns telemóveis, noutros não</string>
     <string name="processor_npu_summary">através da API Neural Networks do Android: as partes que a NPU, o DSP ou a GPU do telemóvel aceitam funcionam aí, o resto na CPU. Uma voz que não consiga funcionar aí volta sozinha para a CPU.</string>
@@ -86,6 +83,18 @@
     <string name="logs_cleared">Registos limpos</string>
     <string name="logs_empty">Ainda não foi registado nada</string>
     <string name="math_reading">Leitura melhorada de matemática</string>
-    <string name="math_reading_summary">As vozes inglesas leem as fórmulas como se dizem: 7x como “seven x”, x^2 como “x squared”</string>
     <string name="filter_gender">Género: %1$s</string>
+    <string name="update_checking">A verificar atualizações…</string>
+    <string name="update_none">Tem a versão mais recente</string>
+    <string name="update_title">A versão %1$s está disponível</string>
+    <string name="update_text">Tem a versão %1$s. A nova está na página de versões no GitHub.</string>
+    <string name="dictionary_use">Usar como predefinido</string>
+    <string name="remove_dictionaries_text">Será removido do telemóvel. Pode ser transferido novamente mais tarde.</string>
+    <string name="remove_language_voices_text">Todas as vozes deste idioma são eliminadas do telemóvel. As transferidas podem ser transferidas novamente; as importadas têm de ser importadas de novo.</string>
+    <string name="settings_pronunciation_summary">Dicionários livres para transferir, por idioma</string>
+    <string name="no_internet">sem ligação à Internet</string>
+    <string name="dictionaries_enable">Ativar dicionários para esta língua</string>
+    <string name="dictionary_use_this">Usar este dicionário</string>
+    <string name="dictionary_not_used">Não utilizado</string>
+    <string name="dictionaries_off">Os dicionários estão desativados</string>
 </resources>

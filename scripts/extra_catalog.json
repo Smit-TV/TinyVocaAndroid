@@ -1538,6 +1538,485 @@
   ],
   "size": 59953551
  },
+ "de-kartoffel2-neural": {
+  "repo": "SebastianBodza/Kartoffel-TinyVoca-Nano",
+  "rev": "4e3b377dc0228210e5d05a4d775f3dd297d9fe18",
+  "language": "de",
+  "locale": "de-DE",
+  "name": "Deutsch: Kartoffel Nano 0.3.4, 74 Stimmen",
+  "license": "CC-BY-4.0 (Sebastian Bodza)",
+  "frontend": "fork:de_kf",
+  "voices": [
+   [
+    "de-kf2-f01",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f01",
+    "female",
+    0
+   ],
+   [
+    "de-kf2-f02",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f02",
+    "female",
+    1
+   ],
+   [
+    "de-kf2-f03",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f03",
+    "female",
+    2
+   ],
+   [
+    "de-kf2-f04",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f04",
+    "female",
+    3
+   ],
+   [
+    "de-kf2-f05",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f05",
+    "female",
+    4
+   ],
+   [
+    "de-kf2-f06",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f06",
+    "female",
+    5
+   ],
+   [
+    "de-kf2-f07",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f07",
+    "female",
+    6
+   ],
+   [
+    "de-kf2-f11",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f11",
+    "female",
+    7
+   ],
+   [
+    "de-kf2-f12",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f12",
+    "female",
+    8
+   ],
+   [
+    "de-kf2-f13",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f13",
+    "female",
+    9
+   ],
+   [
+    "de-kf2-f14",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f14",
+    "female",
+    10
+   ],
+   [
+    "de-kf2-f15",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f15",
+    "female",
+    11
+   ],
+   [
+    "de-kf2-f16",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f16",
+    "female",
+    12
+   ],
+   [
+    "de-kf2-f18",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f18",
+    "female",
+    13
+   ],
+   [
+    "de-kf2-f19",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f19",
+    "female",
+    14
+   ],
+   [
+    "de-kf2-f20",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f20",
+    "female",
+    15
+   ],
+   [
+    "de-kf2-f21",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f21",
+    "female",
+    16
+   ],
+   [
+    "de-kf2-f24",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f24",
+    "female",
+    17
+   ],
+   [
+    "de-kf2-f25",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f25",
+    "female",
+    18
+   ],
+   [
+    "de-kf2-f26",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f26",
+    "female",
+    19
+   ],
+   [
+    "de-kf2-f27",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f27",
+    "female",
+    20
+   ],
+   [
+    "de-kf2-f28",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f28",
+    "female",
+    21
+   ],
+   [
+    "de-kf2-f29",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f29",
+    "female",
+    22
+   ],
+   [
+    "de-kf2-f30",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f30",
+    "female",
+    23
+   ],
+   [
+    "de-kf2-f31",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f31",
+    "female",
+    24
+   ],
+   [
+    "de-kf2-f32",
+    "Deutsch, Kartoffel Nano 0.3.4, weiblich f32",
+    "female",
+    25
+   ],
+   [
+    "de-kf2-m02",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m02",
+    "male",
+    26
+   ],
+   [
+    "de-kf2-m03",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m03",
+    "male",
+    27
+   ],
+   [
+    "de-kf2-m04",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m04",
+    "male",
+    28
+   ],
+   [
+    "de-kf2-m06",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m06",
+    "male",
+    29
+   ],
+   [
+    "de-kf2-m07",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m07",
+    "male",
+    30
+   ],
+   [
+    "de-kf2-m08",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m08",
+    "male",
+    31
+   ],
+   [
+    "de-kf2-m09",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m09",
+    "male",
+    32
+   ],
+   [
+    "de-kf2-m10",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m10",
+    "male",
+    33
+   ],
+   [
+    "de-kf2-m11",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m11",
+    "male",
+    34
+   ],
+   [
+    "de-kf2-m12",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m12",
+    "male",
+    35
+   ],
+   [
+    "de-kf2-m13",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m13",
+    "male",
+    36
+   ],
+   [
+    "de-kf2-m14",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m14",
+    "male",
+    37
+   ],
+   [
+    "de-kf2-m15",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m15",
+    "male",
+    38
+   ],
+   [
+    "de-kf2-m16",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m16",
+    "male",
+    39
+   ],
+   [
+    "de-kf2-m17",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m17",
+    "male",
+    40
+   ],
+   [
+    "de-kf2-m20",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m20",
+    "male",
+    41
+   ],
+   [
+    "de-kf2-m21",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m21",
+    "male",
+    42
+   ],
+   [
+    "de-kf2-m22",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m22",
+    "male",
+    43
+   ],
+   [
+    "de-kf2-m24",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m24",
+    "male",
+    44
+   ],
+   [
+    "de-kf2-m25",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m25",
+    "male",
+    45
+   ],
+   [
+    "de-kf2-m26",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m26",
+    "male",
+    46
+   ],
+   [
+    "de-kf2-m27",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m27",
+    "male",
+    47
+   ],
+   [
+    "de-kf2-m29",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m29",
+    "male",
+    48
+   ],
+   [
+    "de-kf2-m30",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m30",
+    "male",
+    49
+   ],
+   [
+    "de-kf2-m32",
+    "Deutsch, Kartoffel Nano 0.3.4, männlich m32",
+    "male",
+    50
+   ],
+   [
+    "de-kf2-s01",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s01",
+    "unknown",
+    51
+   ],
+   [
+    "de-kf2-s02",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s02",
+    "unknown",
+    52
+   ],
+   [
+    "de-kf2-s03",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s03",
+    "unknown",
+    53
+   ],
+   [
+    "de-kf2-s04",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s04",
+    "unknown",
+    54
+   ],
+   [
+    "de-kf2-s05",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s05",
+    "unknown",
+    55
+   ],
+   [
+    "de-kf2-s06",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s06",
+    "unknown",
+    56
+   ],
+   [
+    "de-kf2-s07",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s07",
+    "unknown",
+    57
+   ],
+   [
+    "de-kf2-s08",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s08",
+    "unknown",
+    58
+   ],
+   [
+    "de-kf2-s09",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s09",
+    "unknown",
+    59
+   ],
+   [
+    "de-kf2-s10",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s10",
+    "unknown",
+    60
+   ],
+   [
+    "de-kf2-s11",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s11",
+    "unknown",
+    61
+   ],
+   [
+    "de-kf2-s12",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s12",
+    "unknown",
+    62
+   ],
+   [
+    "de-kf2-s13",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s13",
+    "unknown",
+    63
+   ],
+   [
+    "de-kf2-s14",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s14",
+    "unknown",
+    64
+   ],
+   [
+    "de-kf2-s15",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s15",
+    "unknown",
+    65
+   ],
+   [
+    "de-kf2-s16",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s16",
+    "unknown",
+    66
+   ],
+   [
+    "de-kf2-s17",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s17",
+    "unknown",
+    67
+   ],
+   [
+    "de-kf2-s18",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s18",
+    "unknown",
+    68
+   ],
+   [
+    "de-kf2-s19",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s19",
+    "unknown",
+    69
+   ],
+   [
+    "de-kf2-s20",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s20",
+    "unknown",
+    70
+   ],
+   [
+    "de-kf2-s21",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s21",
+    "unknown",
+    71
+   ],
+   [
+    "de-kf2-s22",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s22",
+    "unknown",
+    72
+   ],
+   [
+    "de-kf2-s23",
+    "Deutsch, Kartoffel Nano 0.3.4, Studio s23",
+    "unknown",
+    73
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/de-kartoffel2-neural.model.onnx",
+    "dest": "model.onnx",
+    "size": 19405502,
+    "sha256": "3a672a225f3d11ca4e88100a410dc86b5834be165872b6a438463c9f7e89bfde"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/de-kartoffel2-neural.vocoder.onnx",
+    "dest": "vocoder.onnx",
+    "size": 10958134,
+    "sha256": "cafd9de2635f8e0714b2fcd6eabe6300b16bec0b3839c775815c6c72f16c8cd3"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/de-kartoffel2-neural.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 395,
+    "sha256": "15979fcfcefcfbf623011b75243044de45f0b144b6e07a4e9432e9c88ec1fa73"
+   }
+  ],
+  "size": 30364031,
+  "requires": [
+   "de-kartoffel-neural"
+  ]
+ },
  "it-vocina": {
   "repo": "github.com/OfficinePixel/vocina",
   "rev": "v1.0",
@@ -3564,6 +4043,56 @@
   ],
   "size": 21404614
  },
+ "zh-song2": {
+  "repo": "songLucasXXX/tiny-voca-zh",
+  "rev": "06c0c2df69af2c5aa8d700e434c714669eb56212",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：tiny-voca-zh（songLucas，第2版）",
+  "license": "Apache-2.0 (songLucasXXX)",
+  "frontend": "fork:zh",
+  "voices": [
+   [
+    "zh-so2-F",
+    "中文，Lucas 2（女）",
+    "female",
+    0
+   ],
+   [
+    "zh-so2-M",
+    "中文，Lucas 2（男）",
+    "male",
+    1
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-song2.model.onnx",
+    "dest": "model.onnx",
+    "size": 21339067,
+    "sha256": "3dec2e5551ca4fb371cf9ff8634909d742ad9cf4f011cee7fb962fc7cb2ad9d1"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-song2.model.json",
+    "dest": "model.json",
+    "size": 744,
+    "sha256": "806cad37ec9e943e841f891e5d4a7d9372a5489535b59e00163371266af12dcd"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-song2.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 727,
+    "sha256": "3403a777c81e0d7afbed23c3515ac122a51450162e11c39a5e9d210fea121ec3"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-song2.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21351879
+ },
  "zh-xiao": {
   "repo": "github.com/xiaoliukuailiu/tiny-voca-zh",
   "rev": "e47505030ef7628f6f499e4855175f3e279f2002",
@@ -4236,6 +4765,59 @@
    ]
   ],
   "size": 21358363
+ },
+ "ur-tinyvoca2": {
+  "repo": "oddadmix/tiny-voca-urdu-v2",
+  "rev": "7ce3b2485ef0cd526f6695d87dcf7c18daebcd92",
+  "language": "ur",
+  "locale": "ur-PK",
+  "name": "اردو: tiny-voca-urdu-v2",
+  "license": "Apache-2.0 (oddadmix)",
+  "frontend": "fork:ur_v2",
+  "voices": [
+   [
+    "ur2-F",
+    "اردو، خاتون 2",
+    "female",
+    1
+   ],
+   [
+    "ur2-M",
+    "اردو، مرد 2",
+    "male",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ur-tinyvoca2.model.onnx",
+    "dest": "model.onnx",
+    "size": 21357091,
+    "sha256": "b034e893f2a0140e3d7716c0ef99461ea2e1fc635ce1367792dba9eab6bd96d6"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ur-tinyvoca2.model.json",
+    "dest": "model.json",
+    "size": 1009,
+    "sha256": "ccaa0815f76da0070c61f33272d527f4b5704a7ba23a9923cab4e8965cb18d2c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ur-tinyvoca2.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 455,
+    "sha256": "b542d80a20980b0b6614940c842ef666edc9099fc2cedfcc8c93fbc164bac460"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ur-tinyvoca2.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21369896,
+  "needs": {
+   "fork:ur_v2": 1
+  }
  },
  "hi-tinyvoca": {
   "repo": "RL10x/tiny-voca-hindi-5m",
@@ -6518,20 +7100,6 @@
   "name": "日本語: うちのこLIFE公式ボイス、fuukaとsin",
   "license": "Apache-2.0 (うちのこLIFE公式ボイス, Uchinoko LIFE Voice Models, https://github.com/uchinoko70/voice-park; chibi-tts by Simulacra). Designed voices of no real person, not for imitating anyone.",
   "frontend": "fork:ja_ch",
-  "voices": [
-   [
-    "ja-ch-fuuka",
-    "日本語、fuuka (女性)",
-    "female",
-    7
-   ],
-   [
-    "ja-ch-sin",
-    "日本語、sin (男性)",
-    "male",
-    8
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/ja-fuuka-sin/model.onnx",
@@ -6558,7 +7126,1218 @@
     "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
    }
   ],
+  "voices": [
+   [
+    "ja-ch-fuuka",
+    "日本語、fuuka (女性)",
+    "female",
+    7
+   ],
+   [
+    "ja-ch-sin",
+    "日本語、sin (男性)",
+    "male",
+    8
+   ]
+  ],
   "size": 21356678
+ },
+ "ja-mirai": {
+  "repo": "github.com/uchinoko70/voice-park",
+  "rev": "v1.7.1",
+  "requires": [
+   "ja-yomi"
+  ],
+  "language": "ja",
+  "locale": "ja-JP",
+  "name": "日本語: うちのこLIFE公式ボイス、mirai",
+  "license": "Apache-2.0 (うちのこLIFE公式ボイス, Uchinoko LIFE Voice Models, https://github.com/uchinoko70/voice-park; chibi-tts by Simulacra). A designed voice of no real person, not for imitating anyone.",
+  "frontend": "fork:ja_ch",
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-mirai.model.onnx",
+    "dest": "model.onnx",
+    "size": 21345660,
+    "sha256": "d567ca45c104662f668fdc0e4581552a0f2cc6484232184f044434750c89309d"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-mirai.model.json",
+    "dest": "model.json",
+    "size": 737,
+    "sha256": "1bddd95fce823d121c16a3ed87e6e8920923bb45a37ba6293b077b396dcc29d0"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-mirai.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2058,
+    "sha256": "41e9b425927923a4d26cc9aff4efd0487482685b595fcbba8c56a407596407f5"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-mirai.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "voices": [
+   [
+    "ja-ch-mirai",
+    "日本語、mirai (女性)",
+    "female",
+    9
+   ]
+  ],
+  "size": 21359796
+ },
+ "ja-shiori": {
+  "repo": "github.com/libratechw/shiori-for-chibi-tts",
+  "rev": "13193506d478abd51b7b313e4ce286e6dc603a6e",
+  "requires": [
+   "ja-yomi"
+  ],
+  "language": "ja",
+  "locale": "ja-JP",
+  "name": "日本語: しおり（Shiori）",
+  "license": "Apache-2.0 (libratechw; chibi-tts by Simulacra). A designed voice of no real person",
+  "frontend": "fork:ja_ch",
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-shiori.model.onnx",
+    "dest": "model.onnx",
+    "size": 21334880,
+    "sha256": "f4b9c6bb6b98a25bcc89376cedc6c372529cd18e0229a300e07a776ab29bb1c5"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-shiori.model.json",
+    "dest": "model.json",
+    "size": 679,
+    "sha256": "abb1457c9704ea6863a1cf7af34778198019b472b1a5d8633833319f64c4fafe"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-shiori.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 3734,
+    "sha256": "47eb3b34ca626c917ab432b6e041c0f781b101a3d444bf3ad809a822552ff221"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-shiori.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "voices": [
+   [
+    "ja-ch-shiori",
+    "日本語、しおり (女性)",
+    "female",
+    2
+   ]
+  ],
+  "size": 21350634
+ },
+ "ja-k2-3481": {
+  "repo": "uezo/maid-k2-3481-chibi-tts",
+  "rev": "2292b1cd5ee37b0d00de0b29c5b33f7c34a52d25",
+  "requires": [
+   "ja-yomi"
+  ],
+  "language": "ja",
+  "locale": "ja-JP",
+  "name": "日本語: AIメイド K2-3481",
+  "license": "Apache-2.0 (uezo; chibi-tts by Simulacra). A designed voice of no real person",
+  "frontend": "fork:ja_ch",
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-k2-3481.model.onnx",
+    "dest": "model.onnx",
+    "size": 21331800,
+    "sha256": "45498d27b97d62fb5bcd16a84aa936eb3b38aef22e1ef7decf6ea16a45b79dec"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-k2-3481.model.json",
+    "dest": "model.json",
+    "size": 668,
+    "sha256": "0d3e35ee7ceca5ebb3e6d148d9d72feb730ee218a1c71febe2eda487235e4a57"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-k2-3481.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2328,
+    "sha256": "21af6015124d9a39d392c5be3571bc5b7d5a7153ae733bb475e8775aed4e5f44"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ja-k2-3481.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "voices": [
+   [
+    "ja-ch-k2-3481",
+    "日本語、K2-3481 (女性)",
+    "female",
+    0
+   ]
+  ],
+  "size": 21346154
+ },
+ "en-k2-3481": {
+  "repo": "uezo/maid-k2-3481-tiny-voca",
+  "rev": "87afe045b02750fa9777017bde74c116b662bf03",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: AI Maid K2-3481",
+  "license": "Apache-2.0 (uezo; based on tiny-voca by n4ze3m). A designed voice of no real person",
+  "frontend": "en",
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-k2-3481.model.onnx",
+    "dest": "model.onnx",
+    "size": 18772668,
+    "sha256": "6000b4493fd70682dfcaa94b60e64617a5ddefa970acd4b3e1739c3bbff1265c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-k2-3481.model.json",
+    "dest": "model.json",
+    "size": 1330,
+    "sha256": "7fe0b68387a8fd1f5c99de69ddd19c074005a87579d20eb97aff499676527e61"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-k2-3481.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 3162,
+    "sha256": "73a755f719bd231293065639c4bf606452655c7ca1698b4941af50d13ebd3659"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-k2-3481.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "voices": [
+   [
+    "en-k2-3481",
+    "English K2-3481 (female)",
+    "female",
+    0
+   ]
+  ],
+  "size": 18788518
+ },
+ "zh-k2-3481": {
+  "repo": "uezo/maid-k2-3481-tiny-voca",
+  "rev": "87afe045b02750fa9777017bde74c116b662bf03",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：AI女仆 K2-3481",
+  "license": "Apache-2.0 (uezo; based on tiny-voca-zh by xiaoliukuailiu). A designed voice of no real person",
+  "frontend": "fork:zh_wa",
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-k2-3481.model.onnx",
+    "dest": "model.onnx",
+    "size": 18892837,
+    "sha256": "f7dedc62a996c67cad17d46c8a974a52d7d659096092ae2bc3af5a68b77b0ca8"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-k2-3481.model.json",
+    "dest": "model.json",
+    "size": 2940,
+    "sha256": "1d853d8580522bef53a5617b7e82c50dc4cc014816de4e8ac8504fba6e274d41"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-k2-3481.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 3162,
+    "sha256": "73a755f719bd231293065639c4bf606452655c7ca1698b4941af50d13ebd3659"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-k2-3481.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "voices": [
+   [
+    "zh-k2-3481",
+    "中文，K2-3481（女）",
+    "female",
+    0
+   ]
+  ],
+  "size": 18910297
+ },
+ "ml-jahnavi": {
+  "repo": "Aslamsdm/malayalam-tiny-voca",
+  "rev": "605904562cec6ed0b3df74af549a46e4f2fe6e6c",
+  "language": "ml",
+  "locale": "ml-IN",
+  "name": "മലയാളം: Jahnavi",
+  "license": "CC BY-SA 4.0 (AslamSDM; trained on synthetic speech by Tamal Hansda, from the Jahnavi voice of Maya Research; based on tiny-voca by n4ze3m)",
+  "frontend": "fork:ml_ja",
+  "voices": [
+   [
+    "ml-jahnavi",
+    "മലയാളം, Jahnavi (സ്ത്രീ)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ml-jahnavi.model.onnx",
+    "dest": "model.onnx",
+    "size": 21187857,
+    "sha256": "063f0c9f13d84edf55d847329dd7755b3ba14667c960bce9226ce5bb98c6590c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ml-jahnavi.model.json",
+    "dest": "model.json",
+    "size": 1368,
+    "sha256": "88373690699b295b7dbc9f639395c50ef06b38d068e4958874ee1361319e093f"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ml-jahnavi.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 955,
+    "sha256": "e64bad7cd5c2a7a2d9294a33bb684d5a1d33b784fff68e22ee2edd0cfa68196c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ml-jahnavi.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ml-jahnavi.LICENSE-CC-BY-SA-4.0.txt",
+    "dest": "LICENSE-CC-BY-SA-4.0.txt",
+    "size": 20138,
+    "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+   }
+  ],
+  "size": 21221659
+ },
+ "zh-mili": {
+  "repo": "kevinzhow/mili-tts",
+  "rev": "2ce03313c96a015a598147b599273d0158c1696f",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：Mili（つくよみちゃん）",
+  "license": "Tsukuyomi-chan Corpus Terms (voice: Rei Yumesaki, https://tyc.rei-yumesaki.net/); model by kevinzhow, Apache-2.0. Do not use the speech to attack or criticize people, to support or oppose politics, religions or ideologies, for strong content without an age restriction, or as voice material for others.",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-mili",
+    "中文，Mili（女）",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-mili.model.onnx",
+    "dest": "model.onnx",
+    "size": 21347988,
+    "sha256": "a3cbca8ac18dfdad894973172b4007f03d1b9b5693ed6c44f98c7004a41efb24"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-mili.model.json",
+    "dest": "model.json",
+    "size": 989,
+    "sha256": "2428df4ed34ebafdcc1a3e723c2ef58f0e494dcf7b7807e147c910f823b1c4fa"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-mili.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 4193,
+    "sha256": "3525417e329309ae8c44f9bd336d8c283c8ba6e4798eca42f242995403cde8c1"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-mili.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21364511
+ },
+ "zh-suqing": {
+  "repo": "kevinzhow/mili-tts",
+  "rev": "5e3e9c79d4d21f04d1265e3c804919a327c05246",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：mili-tts，苏晴",
+  "license": "Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-suqing",
+    "中文，苏晴 Suqing（女）",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing.model.onnx",
+    "dest": "model.onnx",
+    "size": 21347988,
+    "sha256": "12e3a772c9ae66a94eda7bc95e7045e24aafd84758af91c9712d8663cb2e9831"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing.model.json",
+    "dest": "model.json",
+    "size": 983,
+    "sha256": "0dbb3ee959e8832a1e8bec4ba58f4e8a0d20ff0e10a451dd9a019b8e2ad4deb2"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2169,
+    "sha256": "1631310c1f2c9a9b514ab49f04185f5943d5dbec210aa20aa8f3469457880657"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21362481
+ },
+ "zh-luchuan": {
+  "repo": "kevinzhow/mili-tts",
+  "rev": "5e3e9c79d4d21f04d1265e3c804919a327c05246",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：mili-tts，陆川",
+  "license": "Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-luchuan",
+    "中文，陆川 Luchuan（男）",
+    "male",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan.model.onnx",
+    "dest": "model.onnx",
+    "size": 21347988,
+    "sha256": "8c809c0590e24c14a08609c7c79774f3fc87961266e4cb33bcac87dec390ba7d"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan.model.json",
+    "dest": "model.json",
+    "size": 984,
+    "sha256": "129e5d73c9df01dd3a2c156d42782e64047b3ad111f0358aa8a9a90ea9c63e51"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2170,
+    "sha256": "73e85a6d59bddd05f56e7ed3d6010b1908a434d0dd5e019e5bb4eca39624c7e2"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21362483
+ },
+ "zh-linxi": {
+  "repo": "kevinzhow/mili-tts",
+  "rev": "5e3e9c79d4d21f04d1265e3c804919a327c05246",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：mili-tts，林溪",
+  "license": "Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-linxi",
+    "中文，林溪 Linxi（女）",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi.model.onnx",
+    "dest": "model.onnx",
+    "size": 21347988,
+    "sha256": "74aa8c269530ecfe5c58e55f51c94ebb82837f68bc2c55bde29f132456f87180"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi.model.json",
+    "dest": "model.json",
+    "size": 982,
+    "sha256": "43f63aad99aedd16c1fe61c5b4f866d0bbb520316ac275ddd0db3d943e644343"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2168,
+    "sha256": "05f603cf18e0a0aef81836190a40eb45b7cc4343766fb71995e59d221ef8ed41"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21362479
+ },
+ "zh-suqing2": {
+  "repo": "kevinzhow/mili-tts",
+  "rev": "30c8a1c4edf73c162a73a7a78aefc734019a85f3",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：mili-tts，苏晴（第2版）",
+  "license": "Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-suqing2",
+    "中文，苏晴 Suqing 2（女）",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing2.model.onnx",
+    "dest": "model.onnx",
+    "size": 21347988,
+    "sha256": "40799d63cfceddb643e731d20184ba7def4a3a402176bb95fbc3c00431ce2eb3"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing2.model.json",
+    "dest": "model.json",
+    "size": 796,
+    "sha256": "0d813b078f1075c7ca3d176619cf0552e1c8dc8cb61f18e77fdc91447de8a029"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing2.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2184,
+    "sha256": "a4fe5edacd6831cd2f0622d094a8f5d4d5632ede15a51d9b7f079ef11119af0d"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-suqing2.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21362309
+ },
+ "zh-luchuan2": {
+  "repo": "kevinzhow/mili-tts",
+  "rev": "30c8a1c4edf73c162a73a7a78aefc734019a85f3",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：mili-tts，陆川（第2版）",
+  "license": "Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-luchuan2",
+    "中文，陆川 Luchuan 2（男）",
+    "male",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan2.model.onnx",
+    "dest": "model.onnx",
+    "size": 21347988,
+    "sha256": "a5dfbadba8fc51e9eaec8a57253a4ee60c3a4a0f64df68f48b9cc0a84011ae97"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan2.model.json",
+    "dest": "model.json",
+    "size": 797,
+    "sha256": "b48e1104cdb14343cc61d8a1847dbdc0c0a7def84ba87df59a278f7b658caaee"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan2.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2185,
+    "sha256": "a757cf033ca5502c62e3aed21e02294a15468ef0dd68116ffefe16a7966de91e"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-luchuan2.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21362311
+ },
+ "zh-linxi2": {
+  "repo": "kevinzhow/mili-tts",
+  "rev": "30c8a1c4edf73c162a73a7a78aefc734019a85f3",
+  "language": "zh",
+  "locale": "zh-CN",
+  "name": "中文：mili-tts，林溪（第2版）",
+  "license": "Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-linxi2",
+    "中文，林溪 Linxi 2（女）",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi2.model.onnx",
+    "dest": "model.onnx",
+    "size": 21347988,
+    "sha256": "875b00b0f58bf43d0cde620feee0b23387e1adaa818a48424da7645086f2899a"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi2.model.json",
+    "dest": "model.json",
+    "size": 795,
+    "sha256": "2b190fbf5ecee4548a92d7bb1713c49f39e9d88845e14b7e661f569aaf2b09f7"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi2.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2183,
+    "sha256": "06bab4cc1fb371a90d5cfa27daf39dd19b7427b39acd0cda76b764cf13910bd4"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-linxi2.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21362307
+ },
+ "zh-tw-woman": {
+  "repo": "Jakevin/luroufan-tts",
+  "rev": "a555dd9e06f938a77873f555cffdbb71d2d78302",
+  "language": "zh",
+  "locale": "zh-TW",
+  "name": "中文（台灣）：luroufan-tts，女聲",
+  "license": "Apache-2.0 (Jakevin); recordings: Common Voice, CC0-1.0",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-tw-woman",
+    "中文（台灣），luroufan（女）",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-woman.model.onnx",
+    "dest": "model.onnx",
+    "size": 21342830,
+    "sha256": "0260f8c8d3ab7a060e397fd226b7aabebf4a198a8e0d6235b54557be3c019d98"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-woman.model.json",
+    "dest": "model.json",
+    "size": 803,
+    "sha256": "068969e715939088e057eae46643d8e6c25f57362ec2e2d4a4126476bdab67c1"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-woman.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 696,
+    "sha256": "605164895cfdfa89a74949537e6d7b303927103624cfe066c64471cb4443fdeb"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-woman.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21355670
+ },
+ "zh-tw-man": {
+  "repo": "Jakevin/luroufan-tts",
+  "rev": "a555dd9e06f938a77873f555cffdbb71d2d78302",
+  "language": "zh",
+  "locale": "zh-TW",
+  "name": "中文（台灣）：luroufan-tts，男聲",
+  "license": "Apache-2.0 (Jakevin); recordings: Common Voice, CC0-1.0",
+  "frontend": "fork:zh_mi",
+  "voices": [
+   [
+    "zh-tw-man",
+    "中文（台灣），luroufan（男）",
+    "male",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-man.model.onnx",
+    "dest": "model.onnx",
+    "size": 21343327,
+    "sha256": "0b1360bb7e085c28b1ffeb5bc106d75d2b49cfda94ff1e08c2cbbafff3176c5c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-man.model.json",
+    "dest": "model.json",
+    "size": 798,
+    "sha256": "038366e4f3ce8b2a6d331b7f7ded3d1404cc604b7a93efed30dd4ec47db95cba"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-man.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 741,
+    "sha256": "163ec7f2b769e20725a1b94ac4fe6843c0354dd1f964d003a29d87dcb40f8f10"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/zh-tw-man.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 21356207
+ },
+ "en-pico": {
+  "repo": "SebastianBodza/tiny-voca-pico",
+  "rev": "0cdef45260db22392ffc04f8e8e4f51ad56cdfac",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: tiny-voca-pico, faster (F2, M2)",
+  "license": "Apache-2.0 (Sebastian Bodza; based on tiny-voca by n4ze3m, Apache-2.0)",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-pico-F2",
+    "English F2 pico (female)",
+    "female",
+    0
+   ],
+   [
+    "en-pico-M2",
+    "English M2 pico (male)",
+    "male",
+    1
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico.model.onnx",
+    "dest": "model.onnx",
+    "size": 5743387,
+    "sha256": "860730521af1a6729443e6a4543c47890171e713c12475a0b2a52d2b0e1b0874"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico.config.json",
+    "dest": "config.json",
+    "size": 2306,
+    "sha256": "9fba491162560283eb5b2650750e99adc20300f662cb1a57e3eb358f38ce5f80"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 391,
+    "sha256": "7bc1aaac73c24c2db3a5198455bfa40adc96b71aca80745026dd78b53c711c47"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico.LICENSE",
+    "dest": "LICENSE",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 5757442,
+  "requires": [
+   "en-phonemizer"
+  ]
+ },
+ "en-pico2": {
+  "repo": "SebastianBodza/tiny-voca-pico",
+  "rev": "af3ca250b7df333be165d4da9eef2452eb689da5",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: tiny-voca-pico, version 2 (F2, M2)",
+  "license": "Apache-2.0 (Sebastian Bodza; based on tiny-voca by n4ze3m, Apache-2.0)",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-pico2-F2",
+    "English F2 pico 2 (female)",
+    "female",
+    0
+   ],
+   [
+    "en-pico2-M2",
+    "English M2 pico 2 (male)",
+    "male",
+    1
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico2.model.onnx",
+    "dest": "model.onnx",
+    "size": 5743387,
+    "sha256": "752d7fd29df4ee54514378292140e1b53e0d2deea476c2ed66519800deedec88"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico2.config.json",
+    "dest": "config.json",
+    "size": 2307,
+    "sha256": "fd210ea3791ca8fc7aaac8403d552fa699a744229b33e09a5ed14fbcd255219b"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico2.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 403,
+    "sha256": "351934d1124a3329ffc06cb1004765c59ed2d1405819f267e4541b9f7f8e41a9"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico2.LICENSE",
+    "dest": "LICENSE",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 5757455,
+  "requires": [
+   "en-phonemizer"
+  ]
+ },
+ "en-pico3": {
+  "repo": "SebastianBodza/tiny-voca-pico",
+  "rev": "dcd5fc05d7ddaf371c852f605ed3a83ef7455b1b",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: tiny-voca-pico, version 3 (F2, M2)",
+  "license": "Apache-2.0 (Sebastian Bodza; based on tiny-voca by n4ze3m, Apache-2.0)",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-pico3-F2",
+    "English F2 pico 3 (female)",
+    "female",
+    0
+   ],
+   [
+    "en-pico3-M2",
+    "English M2 pico 3 (male)",
+    "male",
+    1
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico3.model.onnx",
+    "dest": "model.onnx",
+    "size": 5613357,
+    "sha256": "944b8ebcde294926facb3ac71ecd6bf1e94ab9ebece3aff79e7981a0cfdf4e1c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico3.config.json",
+    "dest": "config.json",
+    "size": 2507,
+    "sha256": "c52b5e3b91c0a9c008de9b84f6eebce295fe6cedba51d53b39f332f68fa3efc3"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico3.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 403,
+    "sha256": "cf1d850aea3c6e6d15a81f8e563c43921f2c652ff5ef2a00918cd5f8e725554b"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-pico3.LICENSE",
+    "dest": "LICENSE",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 5627625,
+  "requires": [
+   "en-phonemizer"
+  ]
+ },
+ "en-narrator": {
+  "repo": "github.com/Smit-TV/TinyVocaResources",
+  "rev": "voices-1",
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: male narrator",
+  "license": "Free license, for non-commercial use only. Made by Smit TV with Tiny Voca Voice Creator; source: VoxCPM2",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-narrator",
+    "English narrator (male)",
+    "male",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-narrator.model.onnx",
+    "dest": "model.onnx",
+    "size": 21359099,
+    "sha256": "cfdfc2282d7b692af2f641996a44198fbb3e177d15ad6c9185eaaaae72559dd5"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-narrator.model.json",
+    "dest": "model.json",
+    "size": 972,
+    "sha256": "d46bc5d920e505a012f48cc12f846d961b088ce4a7ae1e3e4f9d4819e0a2ce05"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-narrator.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 384,
+    "sha256": "94b2d812d5433913749c4c05bfd16172ef40f8b8a6cb11f47e361ac22038a7ac"
+   }
+  ],
+  "size": 21360455,
+  "requires": [
+   "en-phonemizer"
+  ]
+ },
+ "ne-words": {
+  "repo": "github.com/NikitHamal/Sakhiya",
+  "rev": "6ac37e8",
+  "language": "ne",
+  "hidden": true,
+  "name": "नेपाली: Sakhiya, English words",
+  "license": "MIT (Nikit Hamal)",
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-words.english.lex",
+    "dest": "english.lex",
+    "size": 2013208,
+    "sha256": "2f65e94bfff1aff7c8e6898ab034265970345c4cf79767861c477a38a75338ce"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-words.LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 1215,
+    "sha256": "56c99d23299b81669c7d00a71692d7c00e6abbda5d696d7b18496a8674015614"
+   }
+  ],
+  "size": 2014423
+ },
+ "ne-sakhiya": {
+  "repo": "NikitHamal/sakhiya-laya",
+  "rev": "7f7c4b0b38d298c0b344ca2a76ad866152c85dfe",
+  "requires": [
+   "ne-words"
+  ],
+  "language": "ne",
+  "locale": "ne-NP",
+  "needs": {
+   "engine": 2
+  },
+  "name": "नेपाली: Sakhiya Laya",
+  "license": "Voice by Sakhiya (Nikit Hamal, https://github.com/NikitHamal/Sakhiya), Sakhiya Preview Model License 2.0: not for commercial use, not for training other voices, not for imitating real people. Say that the speech is synthetic where it could be taken for a person's",
+  "frontend": "fork:ne",
+  "voices": [
+   [
+    "ne-sakhiya",
+    "नेपाली, Sakhiya (महिला)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.model.onnx",
+    "dest": "model.onnx",
+    "size": 1922212,
+    "sha256": "844b07094ce88070d519ec3d86f6ff8dea05addf86c57c3998a9665392548b3d"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.model.json",
+    "dest": "model.json",
+    "size": 2446,
+    "sha256": "460261782218e12a1c2fcb1cbf125c38a38b56a95ead4a009f6d8b6698526f10"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.lengths.onnx",
+    "dest": "lengths.onnx",
+    "size": 25047,
+    "sha256": "c53fd8bf5806ec4317127596bb98734ec4f357062347ee160d19559798935464"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.decoder.onnx",
+    "dest": "decoder.onnx",
+    "size": 3174290,
+    "sha256": "1c2c2deba6bdfb41741cd783d1623f875d9e71d3e1d94e9bdc85067bc2521758"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.vocoder.onnx",
+    "dest": "vocoder.onnx",
+    "size": 2939375,
+    "sha256": "615faa8fb0289539b17a171e7ea3ccdcd74325033e5d293fe092488c206cd0e5"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2302,
+    "sha256": "5574bcbacd2c39d57308e6ab851e9702f5d2ba4eb3e346f43c50749bda38f349"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.LICENSE-MODELS.md",
+    "dest": "LICENSE-MODELS.md",
+    "size": 3212,
+    "sha256": "7222c217a4b597fb62f1eaf1eedb18e79f0625764ead56d4c2c5665b6696f401"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya.LICENSE-TINY-VOCA.txt",
+    "dest": "LICENSE-TINY-VOCA.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 8080242
+ },
+ "ne-sakhiya-v2": {
+  "repo": "NikitHamal/sakhiya-laya-v2",
+  "rev": "4ebfc1e77c515d9fb02a584b781a9699bdf9d09d",
+  "requires": [
+   "ne-words"
+  ],
+  "language": "ne",
+  "locale": "ne-NP",
+  "needs": {
+   "engine": 2
+  },
+  "name": "नेपाली: Sakhiya Laya v2",
+  "license": "Voice by Sakhiya (Nikit Hamal, https://github.com/NikitHamal/Sakhiya), Sakhiya Preview Model License 2.0: not for commercial use, not for training other voices, not for imitating real people. Say that the speech is synthetic where it could be taken for a person's",
+  "frontend": "fork:ne",
+  "voices": [
+   [
+    "ne-sakhiya-v2",
+    "नेपाली, Sakhiya v2 (महिला)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.model.onnx",
+    "dest": "model.onnx",
+    "size": 2033327,
+    "sha256": "ddbc68aa6540e6b9418e8828a80d4d78a1bb3a50f4daf59a5bf66045345e29e7"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.model.json",
+    "dest": "model.json",
+    "size": 3064,
+    "sha256": "1820f8edea9c83481b58a2e4644bcd9eac6867b8022c2aeb6ec4e14624543443"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.lengths.onnx",
+    "dest": "lengths.onnx",
+    "size": 25047,
+    "sha256": "f36723368b8ef864ef00e94e6c5bbfb6fd137d37099a7fd748e62a439099e42a"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.decoder.onnx",
+    "dest": "decoder.onnx",
+    "size": 3154949,
+    "sha256": "4652246fa5fbc151204ce7e3edc3bbeb2c7e3ff5b7c504b7daee8891ccff60c4"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.vocoder.onnx",
+    "dest": "vocoder.onnx",
+    "size": 5054127,
+    "sha256": "9cdfeb6836165f7df369c9ee3742210f8e66d2339fa0863f1132448c53809c5c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2305,
+    "sha256": "c0c72348028e6e4777bda466a9caf0e029174338997ca8aa1aa43da0bc097557"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.LICENSE-MODELS.md",
+    "dest": "LICENSE-MODELS.md",
+    "size": 3212,
+    "sha256": "7222c217a4b597fb62f1eaf1eedb18e79f0625764ead56d4c2c5665b6696f401"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-v2.LICENSE-TINY-VOCA.txt",
+    "dest": "LICENSE-TINY-VOCA.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 10287389
+ },
+ "ne-sakhiya-bi": {
+  "repo": "NikitHamal/sakhiya-laya-bi",
+  "rev": "f7e59dd2a4b1c0fc4c55a6b00ff082c064cde2c5",
+  "requires": [
+   "ne-words"
+  ],
+  "language": "ne",
+  "locale": "ne-NP",
+  "needs": {
+   "engine": 2
+  },
+  "name": "नेपाली: Sakhiya Laya Bilingual",
+  "license": "Voice by Sakhiya (Nikit Hamal, https://github.com/NikitHamal/Sakhiya), Sakhiya Preview Model License 2.0: not for commercial use, not for training other voices, not for imitating real people. Say that the speech is synthetic where it could be taken for a person's",
+  "frontend": "fork:ne_bi",
+  "voices": [
+   [
+    "ne-sakhiya-bi",
+    "नेपाली र English, Sakhiya (महिला)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.model.onnx",
+    "dest": "model.onnx",
+    "size": 2040239,
+    "sha256": "6f4b570a203317b72a86c85bbe348ca5835b6e5802202e18c9b2c4e531bac5ba"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.model.json",
+    "dest": "model.json",
+    "size": 3697,
+    "sha256": "e7d8f921c1cfd8805807c08f56975520edfc302c5decda7429dae2b1f66eb7e0"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.lengths.onnx",
+    "dest": "lengths.onnx",
+    "size": 25265,
+    "sha256": "3227eff67b90b2f6e9c9de966cc8ef9f97d928373ac1bb354950cabd0a367d5c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.decoder.onnx",
+    "dest": "decoder.onnx",
+    "size": 3154830,
+    "sha256": "a1ac4aab3298126293344bf2776cb27233a55e1fcbee3c90551c62643ea4e02e"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.vocoder.onnx",
+    "dest": "vocoder.onnx",
+    "size": 5054127,
+    "sha256": "9cdfeb6836165f7df369c9ee3742210f8e66d2339fa0863f1132448c53809c5c"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2305,
+    "sha256": "d94649b80f51d37fba007075c060aa8b4af0693af31384864c59eee5db0783d6"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.LICENSE-MODELS.md",
+    "dest": "LICENSE-MODELS.md",
+    "size": 3212,
+    "sha256": "7222c217a4b597fb62f1eaf1eedb18e79f0625764ead56d4c2c5665b6696f401"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/ne-sakhiya-bi.LICENSE-TINY-VOCA.txt",
+    "dest": "LICENSE-TINY-VOCA.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 10295033
+ },
+ "en-sakhiya": {
+  "repo": "NikitHamal/sakhiya-laya-en",
+  "rev": "906fecfdc1231591c161a0c09ef2fe3c6658df6b",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "language": "en",
+  "locale": "en-US",
+  "needs": {
+   "engine": 2
+  },
+  "name": "English: Sakhiya Laya EN",
+  "license": "Voice by Sakhiya (Nikit Hamal, https://github.com/NikitHamal/Sakhiya), Sakhiya Preview Model License 2.0: not for commercial use, not for training other voices, not for imitating real people. Say that the speech is synthetic where it could be taken for a person's",
+  "frontend": "en",
+  "voices": [
+   [
+    "en-sakhiya",
+    "English Sakhiya (female)",
+    "female",
+    0
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.model.onnx",
+    "dest": "model.onnx",
+    "size": 2039087,
+    "sha256": "fa5775f40785448ffe4d4eb6aac357be0250a299cec2698e997ec2d176416634"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.model.json",
+    "dest": "model.json",
+    "size": 3488,
+    "sha256": "5aebde4258d1ad3ef730174c6b44130f06dd346919faa5970519e94581d58ff4"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.lengths.onnx",
+    "dest": "lengths.onnx",
+    "size": 25079,
+    "sha256": "c7c4fe35b3c613402d6ae4772732bc8847c0222c1a1b4642c78731cde0e96bd4"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.decoder.onnx",
+    "dest": "decoder.onnx",
+    "size": 3144598,
+    "sha256": "0df750bca9527a8e25fb6e2c4528926f1906c37d054b8ff1dfadce9cf2a54057"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.vocoder.onnx",
+    "dest": "vocoder.onnx",
+    "size": 5054127,
+    "sha256": "34e604c1e85fe83c32286528b7e3cccbf1bf1265aeae4da5b18a4554ce52bc2e"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 2305,
+    "sha256": "a702598eed986f3b6cf3fd30fafd717b6d13844961d18b8037939c9c4468e6e9"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.LICENSE-MODELS.md",
+    "dest": "LICENSE-MODELS.md",
+    "size": 3212,
+    "sha256": "7222c217a4b597fb62f1eaf1eedb18e79f0625764ead56d4c2c5665b6696f401"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/en-sakhiya.LICENSE-TINY-VOCA.txt",
+    "dest": "LICENSE-TINY-VOCA.txt",
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "size": 10283254
  },
  "id-tinyvoca": {
   "repo": "kudaliar/tiny-voca-id",
@@ -6610,6 +8389,216 @@
   ],
   "size": 7127104
  },
+ "th-xajja": {
+  "repo": "Eggchad/xajja-tts",
+  "rev": "0c8d62566ffdbf1c8124aba6d55b4e5c641e7193",
+  "language": "th",
+  "locale": "th-TH",
+  "name": "ไทย: Xajja TTS (สัจจะ)",
+  "license": "Apache-2.0 (Xajja TTS project; synthetic voice). List of words: CC BY-SA 4.0 (Wiktionary contributors, FastThaiG2P, Xajja TTS)",
+  "frontend": "fork:th",
+  "files": [
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0c8d62566ffdbf1c8124aba6d55b4e5c641e7193/voices/th-xajja/model.onnx",
+    "dest": "model.onnx",
+    "size": 3260831,
+    "sha256": "0378ab8867b71c90bb1f790c3001ab9a8c3ac671d549cb6b10a4465110170246"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0c8d62566ffdbf1c8124aba6d55b4e5c641e7193/voices/th-xajja/model.json",
+    "dest": "model.json",
+    "size": 914,
+    "sha256": "b1fdfb6a83af2a9f957572a3962ebb8a1c4ba07af74c1258a1fe6ca1c4c7b6f7"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0c8d62566ffdbf1c8124aba6d55b4e5c641e7193/voices/th-xajja/LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 1355,
+    "sha256": "dcbbe59575b260e592b5714e60974f3a1573c52c6a17048c5578763d1edd1266"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0c8d62566ffdbf1c8124aba6d55b4e5c641e7193/voices/th-xajja/LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/0c8d62566ffdbf1c8124aba6d55b4e5c641e7193/voices/th-xajja/words.txt.gz",
+    "dest": "words.txt.gz",
+    "size": 669311,
+    "sha256": "07967f614b0662372185c5b1032b09b12d52e14df6c3e749ba51be2ed2e09f48"
+   }
+  ],
+  "voices": [
+   [
+    "th-xajja",
+    "ไทย, Xajja (ชาย)",
+    "male",
+    0
+   ]
+  ],
+  "size": 3943768
+ },
+ "th-words": {
+  "repo": "Eggchad/xajja-tts",
+  "rev": "0c8d62566ffdbf1c8124aba6d55b4e5c641e7193",
+  "language": "th",
+  "locale": "th-TH",
+  "name": "ไทย: words of Xajja",
+  "license": "CC BY-SA 4.0 (Wiktionary contributors, FastThaiG2P, Xajja TTS)",
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-xajja.words.txt.gz",
+    "dest": "words.txt.gz",
+    "size": 669311,
+    "sha256": "07967f614b0662372185c5b1032b09b12d52e14df6c3e749ba51be2ed2e09f48"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-xajja.LICENSE.txt",
+    "dest": "LICENSE.txt",
+    "size": 1355,
+    "sha256": "dcbbe59575b260e592b5714e60974f3a1573c52c6a17048c5578763d1edd1266"
+   }
+  ],
+  "size": 670666,
+  "hidden": true
+ },
+ "th-kangwan": {
+  "repo": "Eggchad/xajja-1-kangwan",
+  "rev": "037882617a9e752359da253fa9acf103b3942e8d",
+  "language": "th",
+  "locale": "th-TH",
+  "name": "ไทย: Xajja 1 Kangwan (กังวาน)",
+  "license": "Apache-2.0 (Eggchad; synthetic voice, learned from VoxCPM2)",
+  "frontend": "fork:th",
+  "voices": [
+   [
+    "th-kangwan",
+    "ไทย, Kangwan (ชาย)",
+    "male",
+    0
+   ],
+   [
+    "th-kangwan-sad",
+    "ไทย, Kangwan, เศร้า (ชาย)",
+    "male",
+    1
+   ],
+   [
+    "th-kangwan-excited",
+    "ไทย, Kangwan, ตื่นเต้น (ชาย)",
+    "male",
+    2
+   ],
+   [
+    "th-kangwan-scolding",
+    "ไทย, Kangwan, ดุ (ชาย)",
+    "male",
+    3
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-kangwan.model.onnx",
+    "dest": "model.onnx",
+    "size": 19749927,
+    "sha256": "596764231c3b8786a0bfd587806d41d74c39694095ee5f474f1bf8992c827304"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-kangwan.model.json",
+    "dest": "model.json",
+    "size": 992,
+    "sha256": "acb4d123b6490566a23a9259480b41778a543a4934bdb680b3a2d88db0460632"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-kangwan.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 648,
+    "sha256": "092feeda2c00142dafcf2cdd945bec0c8477135821a06cd89abf79842331d26e"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-kangwan.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 19762908,
+  "requires": [
+   "th-words"
+  ],
+  "needs": {
+   "fork:th": 2
+  }
+ },
+ "th-anu": {
+  "repo": "Eggchad/xajja-1-anu",
+  "rev": "c5198a8becf30f9ce4f07875f70055354109bbd7",
+  "language": "th",
+  "locale": "th-TH",
+  "name": "ไทย: Xajja 1 Anu (อณู)",
+  "license": "Apache-2.0 (Eggchad; synthetic voice, learned from VoxCPM2)",
+  "frontend": "fork:th",
+  "voices": [
+   [
+    "th-anu",
+    "ไทย, Anu (ชาย)",
+    "male",
+    0
+   ],
+   [
+    "th-anu-sad",
+    "ไทย, Anu, เศร้า (ชาย)",
+    "male",
+    1
+   ],
+   [
+    "th-anu-excited",
+    "ไทย, Anu, ตื่นเต้น (ชาย)",
+    "male",
+    2
+   ],
+   [
+    "th-anu-scolding",
+    "ไทย, Anu, ดุ (ชาย)",
+    "male",
+    3
+   ]
+  ],
+  "files": [
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-anu.model.onnx",
+    "dest": "model.onnx",
+    "size": 1309040,
+    "sha256": "f08e9e569cb849857267559e3b99eb27556796f60433f001dcf4e9a0eecddabb"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-anu.model.json",
+    "dest": "model.json",
+    "size": 992,
+    "sha256": "acb4d123b6490566a23a9259480b41778a543a4934bdb680b3a2d88db0460632"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-anu.NOTICE.txt",
+    "dest": "NOTICE.txt",
+    "size": 645,
+    "sha256": "6cfdcf81500c3017d3ed87526b49dba0f008f2f814c374fa122dcbabb2da54aa"
+   },
+   {
+    "src": "https://github.com/Smit-TV/TinyVocaResources/releases/download/voices-1/th-anu.LICENSE-Apache-2.0.txt",
+    "dest": "LICENSE-Apache-2.0.txt",
+    "size": 11341,
+    "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+   }
+  ],
+  "size": 1322018,
+  "requires": [
+   "th-words"
+  ],
+  "needs": {
+   "fork:th": 2
+  }
+ },
  "zh-chibi-zh": {
   "repo": "github.com/vorojar/chibi-zh",
   "rev": "c06b0524fc7e42ce7603d4da1c31662b016e0aaf",
@@ -6618,14 +8607,6 @@
   "name": "中文：chibi-zh",
   "license": "Apache-2.0 (vorojar; chibi-tts by Simulacra)",
   "frontend": "fork:zh_cz",
-  "voices": [
-   [
-    "zh-chibi-design",
-    "中文，chibi-zh（男）",
-    "male",
-    0
-   ]
-  ],
   "files": [
    {
     "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaAndroid/c06b0524fc7e42ce7603d4da1c31662b016e0aaf/voices/zh-chibi-zh/model.onnx",
@@ -6651,6 +8632,14 @@
     "size": 11341,
     "sha256": "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
    }
+  ],
+  "voices": [
+   [
+    "zh-chibi-design",
+    "中文，chibi-zh（男）",
+    "male",
+    0
+   ]
   ],
   "size": 18485536
  },
@@ -10301,6 +12290,41 @@
    ]
   ],
   "size": 21398322
+ },
+ "en-ada": {
+  "repo": "abishek-aiml/ada-tts-english-4.5m",
+  "rev": "54cf27ca172048f34ea69c177cee9bdcc6af8311",
+  "requires": [
+   "en-phonemizer"
+  ],
+  "language": "en",
+  "locale": "en-US",
+  "name": "English: Ada",
+  "license": "Apache-2.0 (abishek-aiml); a designed voice, learned from Qwen3-TTS",
+  "frontend": "en",
+  "files": [
+   {
+    "src": "model.onnx",
+    "dest": "model.onnx",
+    "size": 21363707,
+    "sha256": "e67bc6551b1189d7044d009174fe1388128f08d575ea31680b701ed9b69d3e6b"
+   },
+   {
+    "src": "config.json",
+    "dest": "model.json",
+    "size": 924,
+    "sha256": "063bbf7ea957192a4a34cc8c8583537b06614b79e6968ace6c3b0f5f9543b111"
+   }
+  ],
+  "voices": [
+   [
+    "en-ada",
+    "English Ada (female)",
+    "female",
+    0
+   ]
+  ],
+  "size": 21364631
  },
  "en-john-anastasia": {
   "repo": "github.com/Smit-TV/TinyVocaAndroid",

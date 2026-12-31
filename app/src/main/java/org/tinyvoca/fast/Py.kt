@@ -129,9 +129,9 @@ object Py {
         }
     }
 
-    /** English `text` with its formulas in words. */
+    /** `text` with its formulas in the words of the language. */
     @Synchronized
-    fun formulas(context: Context, text: String): String = api(context).callAttr("say_formulas", text).toString()
+    fun formulas(context: Context, text: String, language: String): String = api(context).callAttr("say_formulas", text, language).toString()
 
     /** The extra pronunciation dictionaries, as JSON ([Dictionaries.apply]). */
     @Synchronized

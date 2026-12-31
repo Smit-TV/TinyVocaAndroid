@@ -28,7 +28,7 @@ class TtsService : TextToSpeechService() {
         Battery.ask(this)
         Thread({
             runCatching {
-                val voice = app.speech.defaultVoice(Locale.getDefault().language) ?: app.speech.installedSpeakers().firstOrNull()
+                val voice = app.speech.defaultVoice(Locale.getDefault().language) ?: app.speech.standIn()
                 voice?.let { app.speech.reader(it) }?.let {
                     app.engine.preload(it)
                     app.speech.warmUp(it)
@@ -36,9 +36,14 @@ class TtsService : TextToSpeechService() {
                 // With automatic language switching, the voices of the other alphabets are needed soon too
                 // (the engine keeps three models loaded).
                 if (app.settings.current.autoSwitch) {
-                    val others = (listOf("Latin", "Cyrillic", KAZAKH) + app.settings.current.extraScripts)
-                        .mapNotNull { app.speech.voiceForScript(it) }.filter { it.packageId != voice?.packageId }
+                    val s = app.settings.current
+                    val installed = app.speech.installedSpeakers()
+                    // those chosen for letters, emoji, symbols and languages are waited for while one types: beside the two others
+                    val own = (s.letterVoices.values + s.emojiVoice + s.symbolsVoice).mapNotNull { id -> installed.firstOrNull { it.id == id } }.plus(app.speech.detectedVoices())
                         .distinctBy { it.packageId }.take(2)
+                    val others = ((listOf(s.numbersScript, "Latin", "Cyrillic", KAZAKH) + s.extraScripts)
+                        .mapNotNull { app.speech.voiceForScript(it) }.distinctBy { it.packageId }.filter { it.packageId != voice?.packageId }.take(2) + own)
+                        .filter { it.packageId != voice?.packageId }.distinctBy { it.packageId }
                     // They take turns with the front ends of the voice that speaks: not while something is read.
                     for (other in others) {
                         if (lowMemory()) break
@@ -54,11 +59,13 @@ class TtsService : TextToSpeechService() {
 
     private fun matches(lang: String?): List<Speaker> {
         if (lang.isNullOrEmpty()) return emptyList()
-        return app.speech.installedSpeakers().filter {
-            val l = locale(it)
-            lang.equals(l.language, true) || runCatching { lang.equals(l.isO3Language, true) }.getOrDefault(false)
-        }
+        val installed = app.speech.installedSpeakers()
+        return installed.filter { isLanguage(lang, locale(it)) }
+            .ifEmpty { if (listOfNotNull(phoneLocales(this).firstOrNull(), Locale.getDefault()).any { isLanguage(lang, it) }) listOfNotNull(app.speech.standIn(installed)) else emptyList() }
     }
+
+    private fun isLanguage(lang: String, l: Locale) =
+        lang.equals(l.language, true) || runCatching { lang.equals(l.isO3Language, true) }.getOrDefault(false)
 
     override fun onIsLanguageAvailable(lang: String?, country: String?, variant: String?): Int {
         val voices = matches(lang)
@@ -115,7 +122,7 @@ class TtsService : TextToSpeechService() {
         val voice = installed.firstOrNull { it.id == request.voiceName }
             ?: matches(request.language).firstOrNull()?.let { speech.defaultVoice(speech.language(it), installed, request.country) }
             ?: speech.defaultVoice(Locale.getDefault().language, installed)
-            ?: installed.firstOrNull()
+            ?: speech.standIn(installed)
         if (voice == null) {
             Logs.problem("Asked to speak, but no voice is installed")
             callback.error(TextToSpeech.ERROR_NOT_INSTALLED_YET)

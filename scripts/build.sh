@@ -109,7 +109,7 @@ if ! diff -q build/audit.txt scripts/audit_reviewed.txt >/dev/null; then
 	echo "front-end code has lines that were not reviewed:"; diff scripts/audit_reviewed.txt build/audit.txt | head -40; exit 1
 fi
 
-# Pronunciation dictionaries (assets/dictionaries): rebuilt only with DICTIONARIES=1 (downloads ~1 GB once, into build/)
+# Pronunciation dictionaries (published in TinyVocaResources): rebuilt only with DICTIONARIES=1 (downloads ~1 GB once, into build/)
 if [ "${DICTIONARIES:-}" = 1 ]; then python3 scripts/make_dictionaries.py; fi
 
 # Samples: one sentence per speaker, spoken by the add-on's engine (needs the add-on and a Python with

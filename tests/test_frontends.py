@@ -56,6 +56,12 @@ https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123
     "id": """Rapat tgl. 24-12-2026 pukul 15.04 WIB, dgn. Dr. Budi di Jl. Merdeka No. 5|Harganya Rp45.500, Rp1.234.567,50 atau $100|50%, 5 km, 100 km/jam, -5 °C, 21 kg, 5 m²
 https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99.99.2026, 25:70, 15:04|KTP, TV, PT, hmm, C++, x86_64, AT&T, ok, np, kk
 anak-anak, ke-3, dan/atau, nyanyi, bunga, syarat, khusus, Jum'at|WhatsApp dan WiFi, Müller, Łódź, café|What is the time, please?""",
+    "ne": """बैठक २०८३/०९/१३ गते 15:04 बजे छ, डा. शर्मा आउनुहुन्छ।|मूल्य रु. 1,234,567 वा $100|50%, 5 km, 100 km/h, -5 °C, 21 kg, ५-३ जना
+https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99/99/2083, 25:70, १२३|TV, EU, hmm, C++, x86_64, AT&T, ok, np, kk, xt
+क्षमा, ज्ञान, ऋतु, दुःख, स्त्री, चाँद, गर्‍यो, उज्ज्वल|मलाई WhatsApp update गर्नु छ।|What is the time, please?|Müller, Łódź, café""",
+    "th": """นัดประชุมวันที่ 24/12/2567 เวลา 15.04 น. กับ ดร. สมชาย ที่ อ. เมือง จ. เชียงใหม่|ราคา 1,234,567 บาท ฿45.50 หรือ $100|50%, 5 กม., 100 กม./ชม., -5 °C, 21 kg, 5-3 คน
+https://www.example.com/a_b?c=d&e=f, user@example.com|1234567890, 12.5, -5, 0123, 10/3, 1.5.3, 99/99/2567, 25:70, 15:04, ๑๒๓|กทม. ส.ส. TV, EU, hmm, C++, x86_64, AT&T, ok, np, kk
+เด็กๆ เล่นสนุกมากๆ ฯลฯ โควิด-19 ปี 2563-2567|ชรอุ่ม ไป ่มา ๆ ก|WhatsApp และ WiFi, Müller, Łódź, café|What is the time, please?""",
     "sr": """Др Петровић, ул. Кнеза Милоша бр. 15, живи ту од 24. децембра 2026. године|Састанак је 24.12.2026. у 15:04, тј. на 5. спрату|Кошта 1.234,50 дин, 45 € или $100, -5 °C, 100 km/h, 21 kg, 50%
 https://www.example.com/a_b?c=d&e=f, user@example.com|SMS, TV, EU, xt, kk, C++, x86_64, WiFi 6|1234567890, 12.5, 0123, 1.5.3|Đorđe, Ljubiša i Njegoš jedu džem u Čačku; injekcija, nadživeti, prst, krv, vrt|хм, псст, итд. и сл.|Zürich, Łódź, façade""",
     "fi": """Kokous on 24.12.2026 klo 15.04, ks. nro 5, esim. Mannerheimintie 12|Se maksaa 45,50 €, 1 234 567 euroa tai 1,5 milj. euroa|50 %, 5 km, 100 km/h, -5 °C, 21 kg, 5 m²

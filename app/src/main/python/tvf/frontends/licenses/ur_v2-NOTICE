@@ -1,0 +1,7 @@
+Urdu reader (ur_v2/), from tiny-voca-urdu-v2 by oddadmix
+https://huggingface.co/oddadmix/tiny-voca-urdu-v2 at 7ce3b248, code/tiny_voca. Apache License 2.0 (see Apache-2.0.txt).
+Changed: eSpeak NG is called through tvf/frontends/espeakcli.py, and the cache of readings is bounded (text.py).
+
+Lists of words (ur_words.txt, ur_runons.txt), made by the same author, unchanged: numbers of words counted in
+  FineWeb2, https://huggingface.co/datasets/HuggingFaceFW/fineweb-2, Open Data Commons Attribution License (ODC-By) 1.0
+  Urdu Wikipedia, by its contributors, CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/

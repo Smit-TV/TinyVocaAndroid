@@ -34,6 +34,73 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
         return null
     }
 
+    @Volatile private var detector: Detector? = null
+
+    /** The language detector, when it is turned on and here. */
+    private fun detector(): Detector? {
+        val s = settings.current
+        if (!s.autoSwitch || !s.detectLanguages || !store.isInstalled(Detector.PACKAGE.id)) return null
+        detector?.let { return it }
+        return runCatching { Detector.load(store.dir(Detector.PACKAGE.id)) }.onFailure { Logs.problem("The language detector cannot be read", it) }.getOrNull()?.also { detector = it }
+    }
+
+    /** Who reads a language when it is detected: the voice chosen for it, else that of its alphabet, if it speaks the language, else the first one. Null: nobody. */
+    fun voiceForLanguage(language: String, installed: List<Speaker> = installedSpeakers()): Speaker? {
+        val s = settings.current
+        val voices = installed.filter { language(it) == language }
+        // Kazakh may have its place among the alphabets: that is where its voice is chosen then
+        val chosen = s.languageVoices[language].takeIf { language != "kk" || TextPrep.KAZAKH !in s.extraScripts }
+        if (chosen == SettingsState.NOT_READ) return null
+        voices.firstOrNull { it.id == chosen }?.let { return it }
+        return TextPrep.scriptsOfLanguage(language).firstNotNullOfOrNull { script -> voices.firstOrNull { it.id == s.scriptVoices[script] } } ?: usable(voices).firstOrNull()
+    }
+
+    /** The languages with an installed voice that share their alphabet with another one of those, by alphabet: those that [Detector] can tell apart. */
+    fun sharedLanguages(installed: List<Speaker> = installedSpeakers()): Map<String, List<String>> {
+        val here = installed.map { language(it) }.distinct()
+        return DETECTED_SCRIPTS.associateWith { script -> here.filter { it in TextPrep.SCRIPT_LANGUAGES.getValue(script) && Detector.LANGUAGES.contains(it) } }
+            .filterValues { it.size > 1 }
+    }
+
+    /** The voices that read the languages told apart, for them to be loaded before they are needed. */
+    fun detectedVoices(): List<Speaker> {
+        if (detector() == null) return emptyList()
+        val installed = installedSpeakers()
+        return sharedLanguages(installed).values.flatten().distinct().mapNotNull { voiceForLanguage(it, installed) }
+    }
+
+    /** `runs` with the parts in another language of the same alphabet given to the voice of that language. What is not surely in another one stays as it is. */
+    private fun byLanguage(runs: List<Pair<Speaker, String>>, installed: List<Speaker>): List<Pair<Speaker, String>> {
+        val detector = detector() ?: return runs
+        val shared = sharedLanguages(installed)
+        val voices = HashMap<String, Speaker?>()
+        class Chunk(val speaker: Speaker, val text: String, val script: String?) {
+            val usual = language(speaker)
+            val languages = shared[script].orEmpty().filter { l -> l == usual || voices.getOrPut(l) { voiceForLanguage(l, installed) } != null }
+            val parts = if (languages.size > 1 && usual in languages) TextPrep.sentences(text) else emptyList()
+            val plain = parts.map { TextPrep.only(it, script!!) }
+            val found = plain.map { p -> if (p.length < 2) null else detector.language(p, languages, settings.current.detectWords, settings.current.detectTexts) }
+        }
+        val chunks = runs.map { (speaker, text) -> Chunk(speaker, text, TextPrep.mostLettersIn(text)) }
+        val out = ArrayList<Pair<Speaker, String>>()
+        for (c in chunks) {
+            if (c.parts.isEmpty()) { out += c.speaker to c.text; continue }
+            // "OK." among German sentences: what is not sure goes with most of the text, unless it looks more like the usual language
+            val most = chunks.filter { it.script == c.script }.flatMap { k -> k.found.zip(k.plain).filter { it.first != null } }
+                .groupBy({ it.first!! }, { it.second.length }).maxByOrNull { it.value.sum() }?.key?.takeIf { it in c.languages && it != c.usual }
+            val spoken = ArrayList<String>()
+            for (i in c.parts.indices) spoken +=
+                if (c.plain[i].length < 2) spoken.lastOrNull() ?: c.found.firstOrNull { it != null } ?: c.usual  // "z." of "z. B."
+                else c.found[i] ?: most?.takeIf { m -> detector.likelihood(c.plain[i], listOf(m, c.usual)).let { it.getValue(m) > it.getValue(c.usual) } } ?: c.usual
+            var from = 0
+            for (i in c.parts.indices) if (i == c.parts.lastIndex || spoken[i + 1] != spoken[i]) {
+                out += (if (spoken[i] == c.usual) c.speaker else voices.getValue(spoken[i])!!) to c.parts.subList(from, i + 1).joinToString("").trim()
+                from = i + 1
+            }
+        }
+        return out.filter { it.second.isNotEmpty() }
+    }
+
     private fun inCountry(s: Speaker, country: String): Boolean {
         val l = java.util.Locale.forLanguageTag(locale(s))
         return country.equals(l.country, true) || runCatching { country.equals(l.isO3Country, true) }.getOrDefault(false)
@@ -56,6 +123,13 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
     }
 
     /**
+     * Who speaks for the language of the phone when no voice of it is installed: a screen reader that hears "not supported" drops the
+     * engine, and the phone is silent. The voice that reads the alphabet of the language, else any.
+     */
+    fun standIn(installed: List<Speaker> = installedSpeakers(), language: String = java.util.Locale.getDefault().language): Speaker? =
+        TextPrep.scriptOfLanguage(currentCode(language))?.let { voiceForScript(it, usable(installed)) } ?: usable(installed).firstOrNull() ?: installed.firstOrNull()
+
+    /**
      * The voice that reads for `voice`: a voice chosen in the settings for a script wins over the one the app asked for.
      * Android always passes a fixed voice (the one picked when the app connected), even for that script.
      */
@@ -76,17 +150,61 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
         // Japanese is written in kana and Chinese characters together: where there is kana, its voice reads both.
         // Without a Japanese voice the characters go to the Chinese one, and only the kana are left out.
         val japanese = if (language(main) == "ja") main else if (text.any { TextPrep.scriptOf(it.code) == "Kana" }) voiceForScript("Kana", installed) else null
+        // With the languages told apart, the words with letters of Kazakh go to the voice that also gets the other Kazakh text, or to none.
+        val detected = detector() != null
+        val kazakhVoice = if (detected && language(main) != "kk") voiceForLanguage("kk", all) else null
         fun pick(script: String?): Speaker = when {
+            script == TextPrep.KAZAKH && kazakhVoice != null -> kazakhVoice
             script == "Han" && japanese != null -> japanese
             script == null || script == mainScript -> main
             else -> chosen(script) ?: (if (bilingual && script == "Latin") main else voiceForScript(script, installed)) ?: main
         }
         // Kazakh shares its alphabet with Russian: told apart only when there is a Kazakh voice to read it.
-        val kazakh = if (installed.any { language(it) == "kk" }) language(main) == "kk" else null
+        val kazakh = if (language(main) == "kk") true else if (if (detected) kazakhVoice != null else installed.any { language(it) == "kk" }) false else null
         // "і" is a letter of Belarusian too: it means Kazakh only where the other Cyrillic text isn't read in Belarusian.
         val sharesI = kazakh == false && language(pick("Cyrillic")) in TextPrep.HAVE_I
-        return TextPrep.splitByScript(text, kazakh, sharesI) { a, b -> pick(a) == pick(b) }.map { (script, chunk) -> pick(script) to chunk }
+        var runs = TextPrep.splitByScript(text, kazakh, sharesI) { a, b -> pick(a) == pick(b) }.map { (script, chunk) -> pick(script) to chunk }
+        if (exactly) return runs
+        fun byId(id: String) = all.firstOrNull { it.id == id }
+        TextPrep.loneLetter(text)?.let { script ->
+            val kazakhLetter = script == "Cyrillic" && (mainScript == TextPrep.KAZAKH || TextPrep.isKazakhLetter(text))
+            (s.letterVoices[TextPrep.KAZAKH].takeIf { kazakhLetter } ?: s.letterVoices[script])?.let(::byId)?.let { return listOf(it to text.trim()) }
+        }
+        runs = byLanguage(runs, all)
+        val numbers = s.numbersScript.takeIf { it.isNotEmpty() }?.let { if (it == mainScript) main else voiceForScript(it, installed) }
+        val symbols = byId(s.symbolsVoice)
+        val emoji = byId(s.emojiVoice).takeIf { s.readEmoji }
+        var parts = runs.map { Part(it.first, it.second) }
+        if (emoji != null || symbols != null) {
+            val table = TextPrep.emojiNames(context, language(main))
+            // a sign of the keyboard, though it has a name among the emoji too
+            fun sign(c: Char) = TextRules.isNamed(context, c, language(main))
+            if (symbols != null) {
+                val level = SymbolLevel.of(s.symbolLevel)
+                val chosenSigns = TextRules.chosen(context, s)
+                parts = parts.flatMap { part ->
+                    TextPrep.cutSymbols(part.text) { c -> level != SymbolLevel.VOICE && TextRules.isSaid(context, c, language(symbols), level, chosenSigns) }
+                        .map { (cut, piece) -> if (cut && TextPrep.cutEmoji(piece, table, ::sign).none { it.first }) Part(symbols, piece, true) else Part(part.speaker, piece) }
+                }
+            }
+            if (emoji != null) parts = parts.flatMap { part ->
+                if (part.done) listOf(part) else TextPrep.cutEmoji(part.text, table, ::sign).map { (cut, piece) -> if (cut) Part(emoji, piece, true) else Part(part.speaker, piece) }
+            }
+        }
+        if (numbers != null) parts = parts.flatMap { part ->
+            if (part.done || part.speaker == numbers) listOf(part)
+            else TextPrep.cutNumbers(part.text).map { (isNumber, piece) -> if (isNumber) Part(numbers, piece) else Part(part.speaker, piece) }
+        }
+        val out = ArrayList<Pair<Speaker, String>>()
+        for (part in parts) {
+            val last = out.lastOrNull()
+            if (last?.first == part.speaker) out[out.lastIndex] = last.first to "${last.second} ${part.text}" else out += part.speaker to part.text
+        }
+        return out
     }
+
+    /** `done`: emoji or symbols, which are not cut any further. */
+    private class Part(val speaker: Speaker, val text: String, val done: Boolean = false)
 
     /**
      * Speak the text with `voice` (or the language's default); audio goes to `onAudio` piece by piece.
@@ -104,7 +222,8 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
         val single = text.trim().length == 1
         val level = SymbolLevel.of(s.symbolLevel)
         val capitals = CapitalMode.of(s.capitals)
-        for ((speaker, written) in runs) {
+        for ((n, run) in runs.withIndex()) {
+            val (speaker, written) = run
             // The user's dictionary may have words for it; what is still in another alphabet is left out.
             val known = TextRules.words(written, s.dictionary, false)
             val own = TextPrep.ownText(known, TextPrep.scriptOfLanguage(language(speaker)))
@@ -137,7 +256,11 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                 (if (s.splitSentences) TextPrep.splitSentences(clean, s.splitSymbols).let { if (first) TextPrep.splitFirstClause(it) else it }
                     .let { if (lang == "ar") TextPrep.splitArabic(it, first) else if (first) TextPrep.splitLongStart(it) else it }
                     else TextPrep.splitLines(clean)).map { it to false }
-            }.filter { it.first.isNotBlank() }
+            }.filter { it.first.isNotBlank() }.let { all ->
+                // "встреча в" of "встреча в 10:30", whose number another voice reads: the front end must not take "в" for a letter
+                if (lang == "ru" && all.isNotEmpty() && TextPrep.goesOn(written, runs.getOrNull(n - 1)?.second, runs.getOrNull(n + 1)?.second))
+                    all.dropLast(1) + all.last().let { (piece, character) -> piece + TextPrep.GOES_ON to character } else all
+            }
             val capitalPitch = if (single && capitals == CapitalMode.PITCH && TextRules.isCapitalLetter(chunk))
                 1f + s.capitalPitch / 100f else 1f
             for ((piece, character) in pieces) {
@@ -148,7 +271,7 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
                     val own = s.voice(who.id)
                     val itsRate = rate * own.rate / 100f
                     val options = Engine.Options(itsRate, pitch * own.pitch / 100f * (if (character) capitalPitch else 1f), volume * own.volume / 100f,
-                        whole = !s.splitSentences, firstPiece = first, characterMode = character, speedMethod = Speedup.Method.of(s.speedMethod), vocos = own.vocos, inflection = own.inflection / 100f)
+                        whole = !s.splitSentences, firstPiece = first, characterMode = character, speedMethod = Speedup.Method.of(s.speedMethod), vocos = s.usesVocos(who.id), inflection = own.inflection / 100f)
                     engine.speak(readable(what, who), who, options, cancelled, interrupt, onMore = onAudio) { pcm ->
                         heard = true
                         // a short pause between pieces, as between sentences
@@ -186,6 +309,7 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
             val script = TextPrep.scriptOfLanguage(lang)
             TextPrep.splitByScript("Aa Яя 1") { _, _ -> true }
             TextPrep.emojiNames(context, lang)
+            detector()?.run("a")
             val level = SymbolLevel.of(settings.current.symbolLevel)
             TextRules.symbols(context, engine.formulas("2 + 2 = 4 (5%)", voice), lang, level, TextRules.chosen(context, settings.current)) { with, without -> engine.reads(with, without, voice) }
             if (script != "Latin") Transliteration.into("A", script)
@@ -202,5 +326,10 @@ class Speech(private val context: Context, private val store: VoiceStore, privat
         val foreign = TextPrep.foreignWords(text, script)
         if (foreign.isEmpty()) return text
         return TextPrep.replaceWords(text, engine.unread(foreign, speaker)) { Transliteration.into(it, script) }
+    }
+
+    private companion object {
+        /** Not Chinese characters and kana: which voice reads them is settled by the kana ([runs]). */
+        val DETECTED_SCRIPTS = listOf("Latin", "Cyrillic", "Arabic", "Devanagari")
     }
 }

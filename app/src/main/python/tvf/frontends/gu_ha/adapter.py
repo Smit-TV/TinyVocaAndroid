@@ -19,4 +19,5 @@ def frontend_fingerprint():
 
 
 def phonemize(text):
+    text = text.replace("\u0abc", "")  # eSpeak would say the name of the dot
     return _reader.phonemize(hansda.plain_signs(expand_numbers(expand_abbreviations(hansda.before(text, _SIGNS, "માઇનસ"))), _SIGNS))

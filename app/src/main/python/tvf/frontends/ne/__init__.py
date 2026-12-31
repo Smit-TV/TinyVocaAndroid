@@ -1,0 +1,1 @@
+"""Nepali: see adapter.py."""

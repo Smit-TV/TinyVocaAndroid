@@ -4,6 +4,14 @@ package org.tinyvoca.fast.ui
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import org.tinyvoca.fast.PronunciationDictionary
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.combinedClickable
+import androidx.lifecycle.compose.LifecycleStartEffect
+import org.tinyvoca.fast.Logs
+import org.tinyvoca.fast.Update
+import android.content.Context
 import android.net.Uri
 import android.provider.Settings
 import android.text.format.Formatter
@@ -122,20 +130,27 @@ fun AppRoot(model: MainViewModel, onExit: () -> Unit) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) model.import(uri)
     }
-    when (val screen = model.stack.last()) {
-        Screen.Languages -> LanguagesScreen(model, snackbar, onImport = {
-            picker.launch(arrayOf("application/zip", "application/x-zip-compressed"))
-        })
-        is Screen.Voices -> VoicesScreen(model, snackbar, screen.locale)
-        Screen.Search -> SearchScreen(model, snackbar)
-        is Screen.Voice -> VoiceScreen(model, snackbar, screen.packageId)
-        Screen.Settings -> SettingsScreen(model, snackbar)
-        is Screen.SettingsPage -> SettingsPageScreen(model, snackbar, screen.group)
-        Screen.Dictionary -> DictionaryScreen(model, snackbar)
-        Screen.Symbols -> SymbolsScreen(model, snackbar)
-        Screen.About -> AboutScreen(model)
-        Screen.Logs -> LogsScreen(model, snackbar)
+    // over the keyboard: the messages at the bottom too
+    androidx.compose.foundation.layout.Box(Modifier.imePadding()) {
+        when (val screen = model.stack.last()) {
+            Screen.Languages -> LanguagesScreen(model, snackbar, onImport = {
+                picker.launch(arrayOf("application/zip", "application/x-zip-compressed"))
+            })
+            is Screen.Voices -> VoicesScreen(model, snackbar, screen.locale)
+            Screen.Search -> SearchScreen(model, snackbar)
+            is Screen.Voice -> VoiceScreen(model, snackbar, screen.packageId)
+            Screen.Settings -> SettingsScreen(model, snackbar)
+            is Screen.SettingsPage -> SettingsPageScreen(model, snackbar, screen.group)
+            Screen.Dictionary -> DictionaryScreen(model, snackbar)
+            Screen.Dictionaries -> DictionariesScreen(model, snackbar)
+            is Screen.LanguageDictionaries -> LanguageDictionariesScreen(model, snackbar, screen.language)
+            Screen.Symbols -> SymbolsScreen(model, snackbar)
+            Screen.About -> AboutScreen(model, snackbar)
+            Screen.Logs -> LogsScreen(model, snackbar)
+        }
     }
+    val update by model.update.collectAsStateWithLifecycle()
+    update?.let { UpdateDialog(model, it) }
     if (importing) {
         AlertDialog(
             onDismissRequest = {},
@@ -149,6 +164,31 @@ fun AppRoot(model: MainViewModel, onExit: () -> Unit) {
                 }
             },
         )
+    }
+}
+
+@Composable
+private fun UpdateDialog(model: MainViewModel, update: Update) {
+    val context = LocalContext.current
+    AlertDialog(
+        onDismissRequest = { model.closeUpdate(later = true) },
+        title = { Text(stringResource(R.string.update_title, update.version)) },
+        text = { Text(stringResource(R.string.update_text, BuildConfig.VERSION_NAME)) },
+        confirmButton = {
+            TextButton(onClick = {
+                model.closeUpdate(later = false)
+                context.browse(update.page)
+            }) { Text(stringResource(R.string.update_open)) }
+        },
+        dismissButton = { TextButton(onClick = { model.closeUpdate(later = true) }) { Text(stringResource(R.string.update_later)) } },
+    )
+}
+
+private fun Context.browse(url: String) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    } catch (e: ActivityNotFoundException) {
+        Logs.problem("No app opens web pages", e)
     }
 }
 
@@ -171,6 +211,11 @@ private fun LanguagesScreen(model: MainViewModel, snackbar: SnackbarHostState, o
     val version by model.catalogVersion.collectAsStateWithLifecycle()
     val installed by model.installed.collectAsStateWithLifecycle()
     var menu by remember { mutableStateOf(false) }
+    var removing by remember { mutableStateOf<Pair<String, List<VoicePackage>>?>(null) }
+    LifecycleStartEffect(Unit) {
+        model.checkForUpdates(asked = false)
+        onStopOrDispose {}
+    }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -199,7 +244,7 @@ private fun LanguagesScreen(model: MainViewModel, snackbar: SnackbarHostState, o
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        val languages = remember(version) { model.languages() }
+        val languages = remember(version, installed) { model.languages(installed) }
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
             items(languages, key = { it.first }) { (locale, name) ->
                 val voices = remember(version, locale) { model.packages(locale) }
@@ -211,10 +256,15 @@ private fun LanguagesScreen(model: MainViewModel, snackbar: SnackbarHostState, o
                         Text(pluralStringResource(R.plurals.installed_count, speakers, here.sumOf { it.speakers.size }, speakers) + ", " +
                             pluralStringResource(R.plurals.packages, here.size, here.size))
                     },
-                    modifier = Modifier.clickable(role = Role.Button) { model.open(Screen.Voices(locale)) },
+                    modifier = Modifier.combinedClickable(role = Role.Button, onLongClickLabel = stringResource(R.string.remove_all_voices),
+                        onLongClick = { if (here.isEmpty()) model.say(R.string.no_voices_installed) else removing = name to here }) { model.open(Screen.Voices(locale)) },
                 )
             }
         }
+    }
+    removing?.let { (name, voices) ->
+        ConfirmDialog(stringResource(R.string.remove_language_voices, name), stringResource(R.string.remove_language_voices_text),
+            stringResource(R.string.remove_all), onDismiss = { removing = null }) { model.uninstall(voices, name) }
     }
 }
 
@@ -223,37 +273,54 @@ private fun LanguagesScreen(model: MainViewModel, snackbar: SnackbarHostState, o
 @Composable
 private fun VoicesScreen(model: MainViewModel, snackbar: SnackbarHostState, locale: String) {
     val version by model.catalogVersion.collectAsStateWithLifecycle()
+    val installed by model.installed.collectAsStateWithLifecycle()
+    val s by model.settings.collectAsStateWithLifecycle()
+    val (here, others) = remember(version, locale, installed) { model.packages(locale).partition { it.id in installed } }
+    val scripts = remember(version, locale) { model.packages(locale).firstOrNull()?.let { TextPrep.scriptsOfLanguage(it.language) }.orEmpty() }
+    val lists = listOf(stringResource(R.string.installed_voices) to here, stringResource(R.string.available_voices) to others)
     Scaffold(
         topBar = { TopAppBar(title = { Title(Catalog.displayName(locale)) }, navigationIcon = { BackButton(model) }) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        VoiceList(model, remember(version, locale) { model.packages(locale) }, Modifier.fillMaxSize().padding(padding))
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            // stays in its place while the list below scrolls; it scrolls itself where large letters would leave the list no room
+            Column(Modifier.heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.4f).verticalScroll(rememberScrollState())) {
+                for (script in scripts) DefaultVoiceRow(model, s, installed, script)
+            }
+            HorizontalDivider()
+            VoiceList(model, lists, Modifier.fillMaxWidth().weight(1f))
+        }
     }
 }
 
-/** Voice packages with their buttons, and the questions these ask. */
+/** Voice packages with their buttons, and the questions these ask: one or more lists, each under its heading. */
 @Composable
-private fun VoiceList(model: MainViewModel, packages: List<VoicePackage>, modifier: Modifier) {
+private fun VoiceList(model: MainViewModel, lists: List<Pair<String?, List<VoicePackage>>>, modifier: Modifier) {
     val installed by model.installed.collectAsStateWithLifecycle()
     val downloads by model.downloads.collectAsStateWithLifecycle()
     val playing by model.playing.collectAsStateWithLifecycle()
     var license by remember { mutableStateOf<VoicePackage?>(null) }
     var removing by remember { mutableStateOf<VoicePackage?>(null) }
     LazyColumn(modifier) {
-        items(packages, key = { it.id }) { p ->
-            VoiceItem(
-                p = p,
-                installed = p.id in installed,
-                progress = downloads[p.id],
-                playing = playing == p.id,
-                size = model.downloadSize(p),
-                onOpen = { model.open(Screen.Voice(p.id)) },
-                onPlay = { model.playSample(p) },
-                onInstall = { if (p.license.isNotBlank()) license = p else model.install(p) },
-                onCancel = { model.cancel(p) },
-                onUninstall = { removing = p },
-            )
-            HorizontalDivider()
+        for ((title, packages) in lists) if (packages.isNotEmpty()) {
+            if (title != null) item(key = "title $title") {
+                Text(title, Modifier.fillMaxWidth().semantics { heading() }.padding(horizontal = 16.dp, vertical = 12.dp), style = MaterialTheme.typography.titleLarge)
+            }
+            items(packages, key = { it.id }) { p ->
+                VoiceItem(
+                    p = p,
+                    installed = p.id in installed,
+                    progress = downloads[p.id],
+                    playing = playing == p.id,
+                    size = model.downloadSize(p),
+                    onOpen = { model.open(Screen.Voice(p.id)) },
+                    onPlay = { model.playSample(p) },
+                    onInstall = { if (p.license.isNotBlank()) license = p else model.install(p) },
+                    onCancel = { model.cancel(p.id) },
+                    onUninstall = { removing = p },
+                )
+                HorizontalDivider()
+            }
         }
     }
     removing?.let { p ->
@@ -279,6 +346,36 @@ private fun VoiceList(model: MainViewModel, packages: List<VoicePackage>, modifi
     }
 }
 
+/** "Default voice for this alphabet: Cyrillic", and the voice: a popup menu of the installed voices for that alphabet. */
+@Composable
+private fun DefaultVoiceRow(model: MainViewModel, s: SettingsState, installed: Set<String>, script: String) {
+    val voices = remember(script, installed) { model.voicesForScript(script) }
+    val chosen = voices.firstOrNull { it.id == s.scriptVoices[script] }
+    val taken = remember(script, installed, s.scriptVoices, s.onlyAssigned) { model.voiceOfScript(script) }
+    val none = stringResource(if (s.onlyAssigned) R.string.not_assigned else R.string.automatic)
+    var open by remember { mutableStateOf(false) }
+    Box {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.default_for_alphabet, scriptName(LocalContext.current, script))) },
+            supportingContent = { Text(when {
+                voices.isEmpty() -> stringResource(R.string.no_voice_for_script)
+                chosen != null -> chosen.name
+                taken != null -> "$none: ${taken.name}"
+                else -> none
+            }) },
+            modifier = Modifier.clickable(enabled = voices.isNotEmpty(), role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (v in listOf(null) + voices) DropdownMenuItem(
+                text = { Text(v?.name ?: none) },
+                leadingIcon = if (v == chosen) { { Icon(Icons.Filled.Check, contentDescription = null) } } else null,
+                onClick = { open = false; if (v == null) model.setScriptVoice(script, null) else model.setDefaultVoice(v, script, true) },
+                modifier = Modifier.semantics { if (v == chosen) selected = true },
+            )
+        }
+    }
+}
+
 // ---- search ----
 
 @Composable
@@ -286,7 +383,7 @@ private fun SearchScreen(model: MainViewModel, snackbar: SnackbarHostState) {
     val version by model.catalogVersion.collectAsStateWithLifecycle()
     val installed by model.installed.collectAsStateWithLifecycle()
     val search = remember(version) { VoiceSearch(model.app.catalog.packages.values) }
-    val languages = remember(version) { model.languages() }
+    val languages = remember(version, installed) { model.languages(installed) }
     val filter = model.filter
     val found = remember(search, filter, if (filter.installed) installed else null) { search.find(filter, installed) }
     val edit = remember { FocusRequester() }
@@ -298,7 +395,7 @@ private fun SearchScreen(model: MainViewModel, snackbar: SnackbarHostState) {
         topBar = { TopAppBar(title = { Title(stringResource(R.string.search)) }, navigationIcon = { BackButton(model) }) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).imePadding()) {
+        Column(Modifier.fillMaxSize().padding(padding)) {
             OutlinedTextField(
                 value = filter.query,
                 onValueChange = { model.filter = model.filter.copy(query = it) },
@@ -336,7 +433,7 @@ private fun SearchScreen(model: MainViewModel, snackbar: SnackbarHostState) {
             // said again when the results change
             Text(stringResource(R.string.search_found, found.sumOf { it.second }, found.size),
                 Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { liveRegion = LiveRegionMode.Polite })
-            key(filter) { VoiceList(model, remember(found) { found.map { it.first } }, Modifier.fillMaxSize()) }  // new results are shown from the first
+            key(filter) { VoiceList(model, remember(found) { listOf(null to found.map { it.first }) }, Modifier.fillMaxSize()) }  // new results are shown from the first
         }
     }
 }
@@ -394,7 +491,9 @@ private fun VoiceItem(
                     contentDescription = stringResource(if (playing) R.string.stop_sample else R.string.play_sample, p.name))
             }
             when {
-                progress != null -> OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+                progress != null -> OutlinedButton(onClick = onCancel, modifier = Modifier.semantics {
+                    contentDescription = "${context.getString(R.string.cancel)}: ${p.name}"
+                }) { Text(stringResource(R.string.cancel)) }
                 installed -> OutlinedButton(onClick = onUninstall, modifier = Modifier.semantics {
                     contentDescription = context.getString(R.string.uninstall_named, p.name)
                 }) {
@@ -455,8 +554,9 @@ private fun VoiceScreen(model: MainViewModel, snackbar: SnackbarHostState, packa
             val vocos = model.app.catalog.packages[org.tinyvoca.fast.Engine.VOCOS]
             if (vocos != null && p.takesVocos) {
                 val progress = downloads[vocos.id]
-                val on = own.vocos && (vocos.id in installed || progress != null)
-                val note = stringResource(R.string.vocos_note) + if (vocos.id in installed) "" else " " +
+                val on = s.usesVocos(speaker.id) && (vocos.id in installed || progress != null)
+                val free = here && !s.vocosForAll
+                val note = stringResource(if (s.vocosForAll) R.string.vocos_all_on else R.string.vocos_note) + if (vocos.id in installed) "" else " " +
                     stringResource(R.string.vocos_download, Formatter.formatShortFileSize(context, vocos.size))
                 ListItem(
                     headlineContent = { Text(stringResource(R.string.vocos)) },
@@ -466,8 +566,8 @@ private fun VoiceScreen(model: MainViewModel, snackbar: SnackbarHostState, packa
                             if (progress != null) Text(stringResource(R.string.downloading_percent, (progress * 100).toInt()))
                         }
                     },
-                    leadingContent = { androidx.compose.material3.Checkbox(checked = on, onCheckedChange = null, enabled = here) },
-                    modifier = Modifier.toggleable(value = on, enabled = here, role = Role.Checkbox) { model.setVocos(speaker, it) },
+                    leadingContent = { androidx.compose.material3.Checkbox(checked = on, onCheckedChange = null, enabled = free) },
+                    modifier = Modifier.toggleable(value = on, enabled = free, role = Role.Checkbox) { model.setVocos(speaker, it) },
                 )
             }
             if (script != null) {
@@ -525,6 +625,28 @@ private fun PercentSlider(title: String, percent: Int, range: IntRange, onChange
     }
 }
 
+/** Steps of [org.tinyvoca.fast.Detector.SURENESS]: 50, 55 to 95 and 99 percent. */
+@Composable
+private fun SurenessSlider(title: String, percent: Int, enabled: Boolean, onChange: (Int) -> Unit) {
+    val steps = org.tinyvoca.fast.Detector.SURENESS
+    val locale = LocalContext.current.resources.configuration.locales[0]
+    var value by remember(percent) { mutableStateOf(steps.indices.minBy { kotlin.math.abs(steps[it] - percent) }.toFloat()) }
+    val now = steps[value.roundToInt()]
+    val text = remember(now, locale) { java.text.NumberFormat.getPercentInstance(locale).format(now / 100.0) }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        // the slider says both itself
+        Row(Modifier.clearAndSetSemantics {}) {
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        androidx.compose.material3.Slider(
+            value = value, onValueChange = { value = it }, onValueChangeFinished = { onChange(steps[value.roundToInt()]) }, enabled = enabled,
+            valueRange = 0f..steps.lastIndex.toFloat(), steps = steps.size - 2,
+            modifier = Modifier.semantics { contentDescription = title; stateDescription = text },
+        )
+    }
+}
+
 // ---- settings ----
 
 @Composable
@@ -537,16 +659,16 @@ private fun SettingsScreen(model: MainViewModel, snackbar: SnackbarHostState) {
             val groups = listOf(
                 Triple(SettingsGroup.VOICES, R.string.settings_voices, R.string.settings_voices_summary),
                 Triple(SettingsGroup.READING, R.string.settings_reading, R.string.settings_reading_summary),
-                Triple(SettingsGroup.PRONUNCIATION, R.string.settings_pronunciation, R.string.settings_pronunciation_summary),
+                Triple(null, R.string.settings_pronunciation, R.string.settings_pronunciation_summary),
                 Triple(SettingsGroup.SOUND, R.string.settings_sound, R.string.settings_sound_summary),
                 Triple(SettingsGroup.SPEED, R.string.settings_speed, R.string.settings_speed_summary),
                 Triple(SettingsGroup.SYSTEM, R.string.settings_system, R.string.settings_system_summary),
             )
-            items(groups, key = { it.first }) { (group, title, summary) ->
+            items(groups, key = { it.first ?: "dictionaries" }) { (group, title, summary) ->
                 ListItem(
                     headlineContent = { Text(stringResource(title)) },
                     supportingContent = { Text(stringResource(summary)) },
-                    modifier = Modifier.clickable(role = Role.Button) { model.open(Screen.SettingsPage(group)) },
+                    modifier = Modifier.clickable(role = Role.Button) { model.open(if (group == null) Screen.Dictionaries else Screen.SettingsPage(group)) },
                 )
             }
         }
@@ -557,7 +679,6 @@ private fun SettingsScreen(model: MainViewModel, snackbar: SnackbarHostState) {
 private fun SettingsPageScreen(model: MainViewModel, snackbar: SnackbarHostState, group: SettingsGroup) {
     val title = stringResource(when (group) {
         SettingsGroup.VOICES -> R.string.settings_voices; SettingsGroup.READING -> R.string.settings_reading
-        SettingsGroup.PRONUNCIATION -> R.string.settings_pronunciation
         SettingsGroup.SOUND -> R.string.settings_sound
         SettingsGroup.SPEED -> R.string.settings_speed; SettingsGroup.SYSTEM -> R.string.settings_system
     })
@@ -569,7 +690,6 @@ private fun SettingsPageScreen(model: MainViewModel, snackbar: SnackbarHostState
             when (group) {
                 SettingsGroup.VOICES -> VoicesSettings(model)
                 SettingsGroup.READING -> ReadingSettings(model)
-                SettingsGroup.PRONUNCIATION -> PronunciationSettings(model)
                 SettingsGroup.SOUND -> SoundSettings(model)
                 SettingsGroup.SPEED -> SpeedSettings(model)
                 SettingsGroup.SYSTEM -> SystemSettings(model)
@@ -580,6 +700,8 @@ private fun SettingsPageScreen(model: MainViewModel, snackbar: SnackbarHostState
 
 @Composable
 private fun VoicesSettings(model: MainViewModel) {
+    val context = LocalContext.current
+    val downloads by model.downloads.collectAsStateWithLifecycle()
     val s by model.settings.collectAsStateWithLifecycle()
     val installed by model.installed.collectAsStateWithLifecycle()
     LazyColumn(Modifier.fillMaxSize()) {
@@ -595,7 +717,45 @@ private fun VoicesSettings(model: MainViewModel) {
         }
         val scripts = listOf("Cyrillic", "Latin") + s.extraScripts
         items(scripts, key = { "script-$it" }) { script ->
-            key(installed) { ScriptVoiceRow(model, s, script, removable = script in s.extraScripts) }
+            key(installed) {
+                Column {
+                    ScriptVoiceRow(model, s, script, removable = script in s.extraScripts)
+                    val voices = model.voicesForScript(script)
+                    if (voices.isNotEmpty()) PartVoiceRow(stringResource(R.string.letters_voice, scriptName(LocalContext.current, script)),
+                        stringResource(R.string.letters_voice_same), s, voices, s.letterVoices[script].orEmpty()) { model.setLetterVoice(script, it) }
+                }
+            }
+        }
+        item { NumbersVoiceRow(model, s, scripts) }
+        item {
+            key(installed) {
+                Column {
+                    val voices = model.installedSpeakers()
+                    val same = stringResource(R.string.numbers_voice_same)
+                    PartVoiceRow(stringResource(R.string.emoji_voice), same, s, voices, s.emojiVoice) { model.setEmojiVoice(it) }
+                    PartVoiceRow(stringResource(R.string.signs_voice), same, s, voices, s.symbolsVoice) { model.setSymbolsVoice(it) }
+                }
+            }
+        }
+        item {
+            key(installed) {
+                Column {
+                    val detector = org.tinyvoca.fast.Detector.PACKAGE
+                    val progress = downloads[detector.id]
+                    val on = s.detectLanguages && (detector.id in installed || progress != null)
+                    val note = stringResource(R.string.detect_languages_summary) + (if (detector.id in installed) "" else " " +
+                        stringResource(R.string.vocos_download, Formatter.formatShortFileSize(context, detector.size))) +
+                        (if (progress != null) " " + stringResource(R.string.downloading_percent, (progress * 100).toInt()) else "")
+                    SwitchRow(stringResource(R.string.detect_languages), note, on, enabled = s.autoSwitch) { model.setDetectLanguages(it) }
+                    if (on) {
+                        SurenessSlider(stringResource(R.string.detect_words), s.detectWords, s.autoSwitch) { model.setDetectWords(it) }
+                        SurenessSlider(stringResource(R.string.detect_texts), s.detectTexts, s.autoSwitch) { model.setDetectTexts(it) }
+                        Text(stringResource(R.string.detect_sure_summary), Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (on) for (language in remember(s, installed) { model.detectedLanguages() }) LanguageVoiceRow(model, s, language)
+                }
+            }
         }
         item { AddScriptRow(enabled = s.autoSwitch, available = TextPrep.SCRIPTS - scripts.toSet()) { model.addScript(it) } }
     }
@@ -840,7 +1000,16 @@ private fun SoundSettings(model: MainViewModel) {
     val context = LocalContext.current
     val preset = org.tinyvoca.fast.Equalizer.Preset.of(s.eqPreset)
     val gains = org.tinyvoca.fast.Equalizer.gains(s)
+    val downloads by model.downloads.collectAsStateWithLifecycle()
+    val installed by model.installed.collectAsStateWithLifecycle()
     LazyColumn(Modifier.fillMaxSize()) {
+        model.app.catalog.packages[org.tinyvoca.fast.Engine.VOCOS]?.let { vocos -> item {
+            val progress = downloads[vocos.id]
+            val note = stringResource(R.string.vocos_all_summary) + (if (vocos.id in installed) "" else " " +
+                stringResource(R.string.vocos_download, Formatter.formatShortFileSize(context, vocos.size))) +
+                (if (progress != null) " " + stringResource(R.string.downloading_percent, (progress * 100).toInt()) else "")
+            SwitchRow(stringResource(R.string.vocos_all), note, s.vocosForAll && (vocos.id in installed || progress != null)) { model.setVocosForAll(it) }
+        } }
         item {
             SwitchRow(stringResource(R.string.equalizer), stringResource(if (s.eqEnabled) R.string.equalizer_on else R.string.equalizer_off),
                 s.eqEnabled) { model.setEqEnabled(it) }
@@ -888,67 +1057,202 @@ private fun SoundSettings(model: MainViewModel) {
     }
 }
 
-// ---- extra pronunciation dictionaries (English, Russian) ----
+// ---- extra pronunciation dictionaries ----
+
+/** An edit field in a fixed place above a list that it narrows down, with a button that goes to it. */
+@Composable
+private fun SearchField(value: String, label: Int, onChange: (String) -> Unit) {
+    val edit = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { edit.requestFocus(); keyboard?.show() }) { Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search)) }
+        OutlinedTextField(
+            value = value, onValueChange = onChange, label = { Text(stringResource(label)) }, singleLine = true,
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+            trailingIcon = if (value.isEmpty()) null else {
+                {
+                    IconButton(onClick = { onChange(""); edit.requestFocus() }) {
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_clear))
+                    }
+                }
+            },
+            modifier = Modifier.weight(1f).focusRequester(edit),
+        )
+    }
+}
 
 @Composable
-private fun PronunciationSettings(model: MainViewModel) {
+private fun DictionariesScreen(model: MainViewModel, snackbar: SnackbarHostState) {
     val s by model.settings.collectAsStateWithLifecycle()
+    val version by model.catalogVersion.collectAsStateWithLifecycle()
+    val installed by model.installedDictionaries.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    LazyColumn(Modifier.fillMaxSize()) {
-        item {
-            Text(stringResource(R.string.pronunciation_intro), Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        for (language in org.tinyvoca.fast.Dictionaries.LANGUAGES) {
-            val options = model.dictionaries(language)
-            if (options.isEmpty()) continue
-            val choice = s.dictionaryChoice(language)
-            val chosen = model.chosenDictionary(language, choice) ?: continue
-            val languageName = Catalog.displayName(language)
-            item(key = "head-$language") {
-                HorizontalDivider()
-                Text(languageName, Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp).semantics { heading() },
-                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-            }
-            item(key = "on-$language") {
-                SwitchRow(stringResource(R.string.pronunciation_use, languageName),
-                    stringResource(if (choice.enabled) R.string.pronunciation_use_on else R.string.pronunciation_use_off),
-                    choice.enabled) { model.setDictionaryChoice(language, choice.copy(enabled = it, id = chosen.id)) }
-            }
-            item(key = "which-$language") {
-                ChoiceRow(stringResource(R.string.pronunciation_dictionary), chosen, options, { it.displayName(context) },
-                    summary = chosen.displayName(context) + " · " +
-                        pluralStringResource(R.plurals.pronunciation_entries, chosen.entries, java.text.NumberFormat.getIntegerInstance().format(chosen.entries)) + " · " +
-                        Formatter.formatShortFileSize(context, chosen.size),
-                    enabled = choice.enabled,
-                ) { model.setDictionaryChoice(language, choice.copy(id = it.id)) }
-            }
-            item(key = "prefer-$language") {
-                ChoiceRow(stringResource(R.string.pronunciation_priority), choice.prefer, listOf(false, true),
-                    { stringResource(if (it) R.string.pronunciation_prefer else R.string.pronunciation_fill) },
-                    summary = stringResource(if (choice.prefer) R.string.pronunciation_prefer_summary else R.string.pronunciation_fill_summary),
-                    enabled = choice.enabled,
-                ) { model.setDictionaryChoice(language, choice.copy(prefer = it, id = chosen.id)) }
-            }
-            item(key = "source-$language") {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    Text(stringResource(R.string.pronunciation_source, chosen.author, chosen.license),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (chosen.url.isNotEmpty()) {
-                        Text(
-                            buildAnnotatedString {
-                                withLink(LinkAnnotation.Url(chosen.url, TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary,
-                                    textDecoration = TextDecoration.Underline)))) { append(chosen.url) }
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+    var menu by remember { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var removing by remember { mutableStateOf<Pair<String?, List<PronunciationDictionary>>?>(null) }  // the language, null: all
+    val languages = remember(version, installed) { model.dictionaryLanguages(installed) }
+    val found = remember(languages, query) { languages.filter { (locale, name) -> VoiceSearch.languageMatches(query, locale, name) } }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Title(stringResource(R.string.settings_pronunciation)) },
+                navigationIcon = { BackButton(model) },
+                actions = {
+                    Box {
+                        IconButton(onClick = { menu = true }) { Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.more_options)) }
+                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.remove_all_dictionaries)) }, onClick = {
+                                menu = false
+                                val here = model.app.dictionaries.all().filter { it.id in installed }
+                                if (here.isEmpty()) model.say(R.string.no_dictionaries_installed) else removing = null to here
+                            })
+                        }
                     }
-                    TextButton(onClick = { model.tryOut(context.getString(if (language == "ru") R.string.pronunciation_sample_ru
-                        else R.string.pronunciation_sample_en), language) }) { Text(stringResource(R.string.dictionary_test)) }
+                },
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            SearchField(query, R.string.search_language) { query = it }
+            LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+                items(found, key = { it.first }) { (locale, name) ->
+                    val language = locale.substringBefore('-')
+                    val all = remember(version, installed, language) { model.dictionaries(language) }
+                    val here = all.filter { it.id in installed }
+                    val default = remember(all, installed, s.dictionaries) { model.defaultDictionary(language, s) }
+                    ListItem(
+                        headlineContent = { Text(name) },
+                        supportingContent = {
+                            Text(stringResource(R.string.dictionaries_installed, here.size, all.size) + "\n" +
+                                if (!s.dictionaryChoice(language).enabled) stringResource(R.string.dictionaries_off)
+                                else stringResource(R.string.dictionary_default_is, default?.displayName(context) ?: stringResource(R.string.dictionary_built_in)))
+                        },
+                        modifier = Modifier.combinedClickable(role = Role.Button, onLongClickLabel = stringResource(R.string.remove_all_dictionaries),
+                            onLongClick = { if (here.isEmpty()) model.say(R.string.no_dictionaries_installed) else removing = name to here }) {
+                            model.open(Screen.LanguageDictionaries(language))
+                        },
+                    )
                 }
             }
         }
     }
+    removing?.let { (name, which) ->
+        ConfirmDialog(if (name == null) stringResource(R.string.remove_all_dictionaries_confirm) else stringResource(R.string.remove_language_dictionaries, name),
+            stringResource(R.string.remove_dictionaries_text), stringResource(R.string.remove_all), onDismiss = { removing = null }) { model.removeDictionaries(which) }
+    }
+}
+
+@Composable
+private fun LanguageDictionariesScreen(model: MainViewModel, snackbar: SnackbarHostState, language: String) {
+    val s by model.settings.collectAsStateWithLifecycle()
+    val version by model.catalogVersion.collectAsStateWithLifecycle()
+    val installed by model.installedDictionaries.collectAsStateWithLifecycle()
+    val downloads by model.downloads.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var query by rememberSaveable { mutableStateOf("") }
+    var about by remember { mutableStateOf<Pair<PronunciationDictionary, Boolean>?>(null) }  // true: it is to be installed
+    var removing by remember { mutableStateOf<PronunciationDictionary?>(null) }
+    val all = remember(version, installed, language) { model.dictionaries(language) }
+    val default = remember(all, installed, s.dictionaries) { model.defaultDictionary(language, s) }
+    Scaffold(
+        topBar = { TopAppBar(title = { Title(Catalog.displayName(Catalog.defaultLocale(language))) }, navigationIcon = { BackButton(model) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            SearchField(query, R.string.search_dictionaries) { query = it }
+            val choice = s.dictionaryChoice(language)
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.dictionaries_enable)) },
+                trailingContent = { Switch(checked = choice.enabled, onCheckedChange = null) },
+                modifier = Modifier.toggleable(value = choice.enabled, role = Role.Switch) { model.setDictionaryChoice(language, choice.copy(enabled = it)) },
+            )
+            HorizontalDivider()
+            LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+                items(all.filter { query.isBlank() || it.name.contains(query.trim(), true) || it.nameRu.contains(query.trim(), true) }, key = { it.id }) { d ->
+                    val name = d.displayName(context)
+                    val here = d.id in installed
+                    val progress = downloads["dictionary ${d.id}"]
+                    val status = when {
+                        progress != null -> stringResource(R.string.downloading_percent, (progress * 100).toInt())
+                        here -> stringResource(R.string.installed)
+                        else -> stringResource(R.string.not_installed)
+                    }
+                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f).heightIn(min = 48.dp).clickable(role = Role.Button) { about = d to false }
+                            .semantics(mergeDescendants = true) { stateDescription = status }, verticalArrangement = Arrangement.Center) {
+                            Text(name, style = MaterialTheme.typography.titleMedium)
+                            val use = when {
+                                here && d.id in choice.off -> R.string.dictionary_not_used
+                                d.id == default?.id -> R.string.dictionary_default
+                                else -> null
+                            }
+                            if (use != null) Text(stringResource(use), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        when {
+                            progress != null -> OutlinedButton(onClick = { model.cancel("dictionary ${d.id}") }, modifier = Modifier.semantics {
+                                contentDescription = "${context.getString(R.string.cancel)}: $name"
+                            }) { Text(stringResource(R.string.cancel)) }
+                            here -> OutlinedButton(onClick = { removing = d }, modifier = Modifier.semantics {
+                                contentDescription = context.getString(R.string.uninstall_named, name)
+                            }) { Text(stringResource(R.string.uninstall)) }
+                            else -> Button(onClick = { about = d to true }, modifier = Modifier.semantics {
+                                contentDescription = context.getString(R.string.install_named, name)
+                            }) { Text(stringResource(R.string.install)) }
+                        }
+                    }
+                    HorizontalDivider()
+                }
+            }
+        }
+    }
+    removing?.let { d ->
+        ConfirmDialog(stringResource(R.string.uninstall_confirm_title, d.displayName(context)), stringResource(R.string.remove_dictionaries_text),
+            stringResource(R.string.uninstall), onDismiss = { removing = null }) { model.removeDictionaries(listOf(d)) }
+    }
+    about?.let { (d, install) -> AboutDictionary(model, s, d, install, d.id in installed, d.id == default?.id) { about = null } }
+}
+
+/** What a dictionary is; for an installed one also whether it is used, and when. */
+@Composable
+private fun AboutDictionary(model: MainViewModel, s: SettingsState, d: PronunciationDictionary, install: Boolean, installed: Boolean, default: Boolean, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val choice = s.dictionaryChoice(d.language)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(d.displayName(context)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(pluralStringResource(R.plurals.pronunciation_entries, d.entries, java.text.NumberFormat.getIntegerInstance().format(d.entries)) + ", " +
+                    Formatter.formatShortFileSize(context, d.size), style = MaterialTheme.typography.bodyLarge)
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.pronunciation_source, d.author, d.license), style = MaterialTheme.typography.bodyMedium)
+                if (d.url.isNotEmpty()) Text(
+                    buildAnnotatedString {
+                        withLink(LinkAnnotation.Url(d.url, TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary,
+                            textDecoration = TextDecoration.Underline)))) { append(d.url) }
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (installed) CheckRow(stringResource(R.string.dictionary_use_this), d.id !in choice.off) { on ->
+                    model.setDictionaryChoice(d.language, choice.copy(off = if (on) choice.off - d.id else choice.off + d.id))
+                }
+                // the other kinds hold only what the built-in reading gets wrong, and are always used first
+                if (installed && default && d.kind.isEmpty()) {
+                    CheckRow(stringResource(R.string.pronunciation_prefer), choice.prefer) { model.setDictionaryChoice(d.language, choice.copy(prefer = it, id = d.id)) }
+                }
+            }
+        },
+        confirmButton = {
+            when {
+                install && !installed -> TextButton(onClick = { onDismiss(); model.installDictionary(d) }) { Text(stringResource(R.string.accept_install)) }
+                installed && !default -> TextButton(onClick = { onDismiss(); model.setDictionaryChoice(d.language, choice.copy(id = d.id, off = choice.off - d.id)) }) { Text(stringResource(R.string.dictionary_use)) }
+                else -> TextButton(onClick = onDismiss) { Text(stringResource(R.string.back)) }
+            }
+        },
+        dismissButton = if (!installed && !install || installed && default) null else { { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } } },
+    )
 }
 
 // ---- pronunciation dictionary ----
@@ -1088,12 +1392,12 @@ private fun CheckRow(title: String, checked: Boolean, onChange: (Boolean) -> Uni
 }
 
 @Composable
-private fun SwitchRow(title: String, summary: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(title: String, summary: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     ListItem(
         headlineContent = { Text(title) },
         supportingContent = { Text(summary) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
-        modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
+        trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
+        modifier = Modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
     )
 }
 
@@ -1125,6 +1429,75 @@ private fun ScriptVoiceRow(model: MainViewModel, s: SettingsState, script: Strin
             for (v in voices) {
                 DropdownMenuItem(text = { Text(v.name) }, onClick = { open = false; model.setScriptVoice(script, v.id) })
             }
+        }
+    }
+}
+
+/** "Voice for numbers: Depends on voice" — or the voice of one of the alphabets above. */
+@Composable
+private fun NumbersVoiceRow(model: MainViewModel, s: SettingsState, scripts: List<String>) {
+    val context = LocalContext.current
+    var open by remember { mutableStateOf(false) }
+    val same = stringResource(R.string.numbers_voice_same)
+    val current = s.numbersScript
+    Box {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.numbers_voice)) },
+            supportingContent = {
+                Text(when {
+                    current.isEmpty() -> same
+                    model.voicesForScript(current).isEmpty() -> scriptName(context, current) + ". " + stringResource(R.string.no_voice_for_script)
+                    else -> scriptName(context, current)
+                })
+            },
+            modifier = Modifier.clickable(enabled = s.autoSwitch, role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(same) }, onClick = { open = false; model.setNumbersScript("") })
+            for (script in scripts) {
+                DropdownMenuItem(text = { Text(scriptName(context, script)) }, onClick = { open = false; model.setNumbersScript(script) })
+            }
+        }
+    }
+}
+
+/** "Voice for emoji: Depends on voice", or one of `voices`: who reads one kind of thing in every text. */
+@Composable
+private fun PartVoiceRow(title: String, same: String, s: SettingsState, voices: List<org.tinyvoca.fast.Speaker>, current: String, onChoose: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        ListItem(
+            headlineContent = { Text(title) },
+            supportingContent = { Text(voices.firstOrNull { it.id == current }?.name ?: same) },
+            modifier = Modifier.clickable(enabled = s.autoSwitch, role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(same) }, onClick = { open = false; onChoose("") })
+            for (v in voices) DropdownMenuItem(text = { Text(v.name) }, onClick = { open = false; onChoose(v.id) })
+        }
+    }
+}
+
+/** "German voice: Automatic": who reads a language that shares its alphabet with others, when it is detected. */
+@Composable
+private fun LanguageVoiceRow(model: MainViewModel, s: SettingsState, language: String) {
+    val ui = LocalContext.current.resources.configuration.locales[0]
+    val name = java.util.Locale.forLanguageTag(language).getDisplayLanguage(ui).replaceFirstChar { it.titlecase(ui) }
+    var open by remember { mutableStateOf(false) }
+    val voices = model.installedSpeakers().filter { model.app.speech.language(it) == language }
+    val automatic = stringResource(if (s.onlyAssigned) R.string.not_assigned else R.string.automatic)
+    val never = stringResource(R.string.language_not_read)
+    val chosen = s.languageVoices[language]
+    Box {
+        ListItem(
+            headlineContent = { Text(stringResource(R.string.language_voice, name)) },
+            supportingContent = { Text(if (chosen == SettingsState.NOT_READ) never else voices.firstOrNull { it.id == chosen }?.name ?: automatic) },
+            modifier = Modifier.clickable(enabled = s.autoSwitch, role = Role.DropdownList) { open = true },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(automatic) }, onClick = { open = false; model.setLanguageVoice(language, "") })
+            DropdownMenuItem(text = { Text(never) }, onClick = { open = false; model.setLanguageVoice(language, SettingsState.NOT_READ) })
+            for (v in voices) DropdownMenuItem(text = { Text(v.name) }, onClick = { open = false; model.setLanguageVoice(language, v.id) })
         }
     }
 }
@@ -1225,8 +1598,9 @@ private fun LogsScreen(model: MainViewModel, snackbar: SnackbarHostState) {
 }
 
 @Composable
-private fun AboutScreen(model: MainViewModel) {
+private fun AboutScreen(model: MainViewModel, snackbar: SnackbarHostState) {
     val context = LocalContext.current
+    val checking by model.checking.collectAsStateWithLifecycle()
     Scaffold(
         topBar = {
             TopAppBar(
@@ -1242,18 +1616,25 @@ private fun AboutScreen(model: MainViewModel) {
                 },
             )
         },
+        snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() })
             Text(stringResource(R.string.version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyLarge)
-            for ((name, url) in listOf(stringResource(R.string.app_name) to "https://github.com/Smit-TV/TinyVocaAndroid",
-                "tiny-voca" to "https://github.com/n4ze3m/tiny-voca")) {
+            // stays enabled while it checks, or a screen reader would lose its place
+            Button(onClick = { model.checkForUpdates(asked = true) }) {
+                Text(stringResource(if (checking) R.string.update_checking else R.string.update_check))
+            }
+            for ((name, url) in listOf(stringResource(R.string.telegram_link) to "https://t.me/smit_tv_official",
+                stringResource(R.string.github_link, stringResource(R.string.app_name)) to "https://github.com/Smit-TV/TinyVocaAndroid",
+                stringResource(R.string.github_link, "tiny-voca") to "https://github.com/n4ze3m/tiny-voca",
+                "Voice by Sakhiya" to "https://github.com/NikitHamal/Sakhiya")) {  // in these words: the licence of its voices asks for it
                 Text(
                     buildAnnotatedString {
                         withLink(LinkAnnotation.Url(url, TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary,
                             textDecoration = TextDecoration.Underline)))) {
-                            append(stringResource(R.string.github_link, name))
+                            append(name)
                         }
                     },
                     style = MaterialTheme.typography.bodyLarge,

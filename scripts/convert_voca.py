@@ -44,6 +44,7 @@ reference.load_state_dict(state["model"], strict=True)
 reference.eval()
 
 sys.path.insert(0, upstream)
+__import__("os").environ.pop("TINY_VOCA_FRONTEND", None)  # the newer tiny-voca refuses a name it does not know
 text, base, export = (importlib.import_module(f"tiny_voca.{name}") for name in ("text", "model", "export"))
 for module in (text, base, export):
     for name in ("SYMBOLS", "SYMBOL_TO_ID", "PHONE_IDS", "VOWELS"):

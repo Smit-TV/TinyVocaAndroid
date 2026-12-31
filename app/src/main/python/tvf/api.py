@@ -14,7 +14,7 @@ import threading
 import unicodedata
 from pathlib import Path
 
-from . import formulas, lexicon
+from . import formulas, lexicon, math_words, respell
 
 MAX_TOKENS = 500  # the models take 512 tokens with the start and end tokens; keep a margin
 _SENTENCE = re.compile(r"(?<=[.!?…؟।॥۔])\s+|(?<=[。！？])\s*(?=[^\s。！？”’」』）)])")
@@ -24,8 +24,9 @@ _lock = threading.Lock()
 _frontends: dict[str, object] = {}
 _dictionary: Path | None = None
 _voices: Path | None = None  # the installed packages (for the Arabic diacritizer)
-# Settings > Pronunciation dictionaries: language -> (path of the .tvd file, prefer it to the built-in one)
-_dictionary_choice: dict[str, tuple[str, bool]] = {}
+# Settings > Pronunciation dictionaries: language -> [(path of the .tvd file, kind, prefer it to the built-in one)], the default one first
+_dictionary_choice: dict[str, list[tuple[str, str, bool]]] = {}
+_spellers: dict[str, respell.Speller] = {}
 _open_dictionaries: dict[str, lexicon.Dictionary] = {}
 
 RUSSIAN_LETTER_NAMES = {
@@ -137,10 +138,51 @@ def _say_numbers(normalizer) -> None:
     normalizer._number = amount
 
 
+#: "Rooms115", "115rooms": a word and a number of three digits or more with no space between, not a code (B737, SHA256, x1000)
+_JOINED = re.compile(r"(?<![\w'’./:@-])(?:([^\W\d_]{2,})(\d{3,}(?:,\d{3})*)|(\d{3,})([^\W\d_]{4,}))(?![\w@:/-]|[.,]\w)")
+_FUNCTIONS = frozenset("sin cos tan log lg ln exp sha md aes rsa utf win".split())
+
+
+#: "720p60": lines and frames of a video, not pence
+_VIDEO = re.compile(r"\b(\d{3,4}[pi])(?=\d{2,3}\b)")
+_ANY_SCHEME = re.compile(r"(?<![^\W_])([A-Za-z]{2,10})://(\S?)")
+
+
+def _schemes(text: str) -> str:
+    """dizione knows only "http://" and "https://" in small letters and with an address after them. "Https://a.com",
+    "ftp://a.com" and "https://" alone lost their signs, and the first also its points."""
+    def spoken(match):
+        scheme, after = match[1].lower(), match[2]
+        if scheme in ("http", "https") and after not in ("", "<", ">", '"', "'"):
+            return f"{scheme}://{after}"
+        return f"{match[1]} colon slash slash {after}"
+    return _VIDEO.sub(r"\1 ", _ANY_SCHEME.sub(spoken, text))
+
+
+#: also with the signs already in words, "https colon slash slash", as the levels of the symbols write them
+_QUOTED_ADDRESS = re.compile(r"""(?<=\w )["“”„«»]((?:https?|ftps?|www)\b[^\n"“”„«»]{0,200}|[A-Za-z]{2,10}://[^\s"“”„«»]*"""
+                             r"""|[\w.+-]*\w[.@]\w[^\s"“”„«»]*)["“”„«»](?![^\s.,;:!?)])""")
+
+
+def _apart(text: str, is_word=None) -> str:
+    """The number is then an amount, as with a space; dizione reads the digits of a code one by one."""
+    def space(match):
+        word = match[1] or match[4]
+        known = is_word is not None and word.lower() not in _FUNCTIONS and is_word(word.lower())
+        if word.isupper() or not (known or len(word) > 3):
+            return match[0]
+        return f"{match[1]} {match[2]}" if match[1] else f"{match[3]} {match[4]}"
+    return _JOINED.sub(space, text)
+
+
 def _say_formulas(normalizer) -> None:
     """dizione reads "7x" as "seven times" and leaves most signs of a formula out (tvf/formulas.py)."""
     from dizione.normalize import _END, _SPELL
+    if "rewrite" in vars(normalizer):  # done already
+        return
     formulas.install(normalizer, lambda letter: f"{_SPELL}{letter.upper()}{_END}")
+    rewrite = normalizer.rewrite
+    normalizer.rewrite = lambda text: rewrite(_apart(_schemes(text), normalizer.is_word))
 
 
 #: a sound held on, in either alphabet: "brrrr", "тссс"
@@ -198,6 +240,8 @@ def _name_letters(phonemizer) -> None:
 
     phonemizer.guess = spelled_or_guessed
 
+    # not the plural of "http" ("http's") and "ftp"
+    phonemizer.normalizer.chat.update((name, f"*{name.upper()}") for name in ("https", "ftps"))
     phonemizer.normalizer.chat["kk"] = "*KK"  # the letters (Kazakh is "kk" too), not "okay"
     _chats.append((phonemizer.normalizer, dict(phonemizer.normalizer.chat)))
     _chat_as_set()
@@ -275,7 +319,8 @@ class _Russian:
         self._nothing, self._finish, self._normalize, self._phonemize, self._split = (
             NothingToPronounce, ensure_terminal_punctuation, normalize, phonemize, split)
         import sys
-        _russian_abbreviations(sys.modules["tiny_voca_ru.frontend.normalize"])
+        self._rules = sys.modules["tiny_voca_ru.frontend.normalize"]
+        _russian_abbreviations(self._rules)
         self._stress = lexicon.russian_stress()
         self.use_dictionary(*_extra("ru"))
 
@@ -291,13 +336,19 @@ class _Russian:
         lexicon.use_russian(self._stress, dictionary, prefer)
 
     def sentences(self, text):
+        from . import russian_written
         out = []
-        for raw in self._split(self._finish(text)):
+        goes_on = text.rstrip().endswith(russian_written.GOES_ON)
+        text = russian_written.beside_digits(russian_written.tidy(text.replace(russian_written.GOES_ON, ""), _expand_abbreviations))
+        if not _expand_abbreviations:
+            text = russian_written.written(text, self._rules.romans)
+        parts = self._split(self._finish(text))
+        for n, raw in enumerate(parts, 1):
             try:
                 normalized = self._normalize(_NO_VOWELS_LATIN.sub(self._latin_letters, raw))
             except Exception:
                 normalized = raw
-            out.extend(self._split(_NO_VOWELS.sub(_russian_letters, normalized)))
+            out.extend(self._split(russian_written.lone_letters(_NO_VOWELS.sub(_russian_letters, normalized), goes_on and n == len(parts))))
         return [s for s in out if s.strip()]
 
     def encode(self, sentence):
@@ -369,10 +420,28 @@ class _Vanya:
             _name_letters(_english_backend()[0])
         self._nothing, self._phonemize, self._utterances, self.shorter = (
             NothingToPronounce, phonemize, utterances, shorter)
+        import sys
+        from tiny_voca_ru.frontend import normalize, split_sentences as split
+        self._normalize, self._split = normalize, split
+        _russian_abbreviations(sys.modules["tiny_voca_ru.frontend.normalize"])
 
     def sentences(self, text):
+        from . import russian_written
+        text = russian_written.tidy(text, _expand_abbreviations)
+        if not _expand_abbreviations:
+            text = russian_written.written(text)
         # "+" before a letter marks its stress here; before a number it is a word
-        return self._utterances(re.sub(r"\+(?=\d)", "плюс ", text))
+        text = re.sub(r"\+(?=\d)", "плюс ", text)
+        if re.search(r"\d", text) and not re.search("[A-Za-z]", text):
+            # this front end reads "5-й" as "пять и краткое" and "5 000" as "пять ноль ноль ноль"; that of tiny-voca-ru knows them
+            text = " ".join(self._numbers(part) if re.search(r"\d", part) else part for part in self._split(text))
+        return self._utterances(text)
+
+    def _numbers(self, text):
+        try:
+            return self._normalize(text)
+        except Exception:
+            return text
 
     def encode(self, sentence):
         try:
@@ -400,12 +469,18 @@ class _Fork:
         self.letters = getattr(text, "LETTERS", {})
         self._spell = getattr(text, "spell", None)
         self._in_full = getattr(text, "in_full", None)
-        if folder == "ur":
+        self._sentences = getattr(text, "sentences", None)
+        self.most = getattr(text, "MOST", MAX_TOKENS)
+        if hasattr(text, "shorter"):
+            self.shorter = text.shorter
+        if folder in ("ur", "ur_v2"):
             from . import arabic
             self.letters = arabic.URDU
         self._phonemize = module.phonemize
         self._nothing = text.NothingToPronounce
-        self._finish = _finish_english if FORK_LANGUAGES[folder] == "en" else _finish
+        self._finish = _finish_english if FORK_LANGUAGES[folder] == "en" else str.strip if folder == "th" else _finish
+        if data.get("spoken"):  # the voice learned other spellings of some words
+            self._finish = lambda s: text.spoken(s.strip())
         if folder in ("ar", "ar_sa", "ar_lv", "ar_cs"):
             # The diacritizer's models come with the ar-diacritizer package (never downloaded by CATT itself).
             from catt_tashkeel import CATTEncoderDecoder
@@ -428,6 +503,8 @@ class _Fork:
             self._spell = arabic.speller(text)
 
     def sentences(self, text):
+        if self._sentences:
+            return self._sentences(text)
         # Belarusian: "г. Мінск" in full first, or its stop would end a sentence
         return split_sentences(self._in_full(text) if self._in_full else text)
 
@@ -460,7 +537,7 @@ def _fits(folder, text, fingerprint, module, data) -> bool:
     known = data.get("frontend_fingerprint") or (own.get("fingerprint") if isinstance(own, dict) else None)
     if known and known != fingerprint and known not in getattr(text, "ACCEPTED", ()):
         return False
-    if not known and folder not in ("sw", "vi", "ko", "ja", "ja_ms", "ml", "tr_cl", "pt_bc", "de_kf", "de_er", "zh_po", "en_au", "en_em", "es_au", "pt_au"):
+    if not known and folder not in ("ne", "ne_bi", "sw", "vi", "ko", "ja", "ja_ms", "ml", "tr_cl", "pt_bc", "de_kf", "de_er", "zh_po", "en_au", "en_em", "es_au", "pt_au"):
         return False
     symbols = _symbols(data)
     return symbols is None or list(module.SYMBOLS) == symbols
@@ -481,15 +558,29 @@ def set_dictionary(directory: str) -> None:
 
 
 def _extra(language: str):
-    """(the extra dictionary chosen for `language` or None, prefer it)."""
-    choice = _dictionary_choice.get(language)
+    """(the extra dictionaries chosen for `language` with pronunciations for its front end, as one, or None; prefer them)."""
+    choice = [(path, prefer) for path, kind, prefer in _dictionary_choice.get(language, ()) if not kind]
     if not choice:
         return None, False
-    path, prefer = choice
+    found = [_opened(path) for path, _ in choice]
+    return found[0] if len(found) == 1 else lexicon.Several(found), choice[0][1]
+
+
+def _opened(path: str) -> lexicon.Dictionary:
     dictionary = _open_dictionaries.get(path)
     if dictionary is None:
         dictionary = _open_dictionaries[path] = lexicon.Dictionary(path)
-    return dictionary, prefer
+    return dictionary
+
+
+def _respelled(text: str, language: str, kind: str) -> str:
+    """`text` with the words that the respelling dictionaries of the language have (respell.py)."""
+    if not any(how == "respell" for _, how, _ in _dictionary_choice.get(language, ())):
+        return text
+    speller = _spellers.get(language)
+    if speller is None:
+        speller = _spellers[language] = respell.Speller([_opened(path) for path, how, _ in _dictionary_choice[language] if how == "respell"])
+    return speller.spell(text, kind.removeprefix("fork:"))
 
 
 def set_abbreviations(expand: bool) -> None:
@@ -516,10 +607,9 @@ def set_abbreviations(expand: bool) -> None:
 
 
 def _russian_abbreviations(module) -> None:
-    """tiny-voca-ru runs its passes by name: "as written" swaps its abbreviation pass for none."""
-    if not hasattr(module, "_tvf_abbreviations"):
-        module._tvf_abbreviations = module.abbreviations
-    module.abbreviations = module._tvf_abbreviations if _expand_abbreviations else (lambda text: text)
+    """tiny-voca-ru runs its passes by name, with tables of its own: "as written" swaps those for abbreviations."""
+    from . import russian_written
+    russian_written.install(module, _expand_abbreviations)
 
 
 def set_formulas(on: bool) -> None:
@@ -528,21 +618,45 @@ def set_formulas(on: bool) -> None:
         formulas.on = bool(on)
 
 
-def say_formulas(text: str) -> str:
-    return formulas.said(text)
+def say_formulas(text: str, language: str = "en") -> str:
+    say = formulas.said if language == "en" else lambda line: math_words.said(line, language)
+    # "x =" and "+ y", whose numbers are read by another voice: a formula only with a number in their place
+    power = _POWER.search(text) if language in _TO_THE_POWER else None
+    if power:
+        squared, words = _TO_THE_POWER[language]
+        return say(text[:power.start(1)] + "^2").rstrip().removesuffix(squared).rstrip() + " " + words
+    first, last = _SIGN_FIRST.match(text), _SIGN_LAST.search(text)
+    if not first and not last:
+        return say(text)
+    if last:
+        text = text.rstrip()
+        text = f"{text[:-1].rstrip()} {text[-1]}"
+    said = say(("1 " if first else "") + text.strip() + (" 1" if last else "")).strip()
+    if first and not said.startswith("1 ") or last and not said.endswith(" 1"):
+        return say(text)
+    return said[2 if first else 0:len(said) - 2 if last else None].strip()
+
+
+_TERM = r"(?<![^\W_])[A-Za-zхуХУ][²³⁴ⁿ)]*"
+_POWER = re.compile(_TERM + r"(\^)\s*$")
+_TO_THE_POWER = {"en": ("squared", "to the power of"), "ru": ("в квадрате", "в степени")}
+_SIGN_FIRST = re.compile(r"\s*(?:[+−*/=<>≤≥≠≈×÷]|-(?=\s*[xyzхуn]))\s*[(]*[A-Za-zхуХУ](?![^\W\d_])")
+_SIGN_LAST = re.compile(_TERM + r"\s*(?:[+−*/=<>≤≥≠≈×÷]|(?<=[a-zху²³⁴ⁿ)])-|(?<=\s)-)\s*$")
 
 
 def set_dictionaries(choices: str) -> None:
-    """The extra pronunciation dictionaries, as JSON: {"en": {"path": ..., "prefer": false}, "ru": ...};
-    a language left out (or the setting off) reads with its built-in dictionary only."""
+    """The extra pronunciation dictionaries, as JSON: {"en": [{"path": ..., "kind": "", "prefer": false}, ...], "ru": ...}, the
+    default one of a language first, the others for the words it lacks; a language left out (or the setting off) reads with its built-in dictionary only."""
     global _dictionary_choice
     data = json.loads(choices)
-    wanted = {lang: (str(c["path"]), bool(c.get("prefer"))) for lang, c in data.items() if c and c.get("path")}
+    wanted = {lang: [(str(c["path"]), str(c.get("kind") or ""), bool(c.get("prefer"))) for c in of] for lang, of in data.items() if of}
     with _lock:
         if wanted == _dictionary_choice:
             return
         _dictionary_choice = wanted
-        for path in [p for p in _open_dictionaries if p not in {c[0] for c in wanted.values()}]:
+        _spellers.clear()
+        used = {c[0] for of in wanted.values() for c in of}
+        for path in [p for p in _open_dictionaries if p not in used]:
             _open_dictionaries.pop(path).close()
         for key, language in (("en", "en"), ("ru", "ru"), ("ru-voca", "ru"), ("ru-small", "ru")):
             frontend = _frontends.get(key)
@@ -586,7 +700,7 @@ def sentences(kind: str, config: str | None, text: str) -> list[str]:
 
 
 #: the digits a language's front end knows besides 0-9; those of other scripts are left out by most front ends
-_OWN_DIGITS = {"ar": "٠۰", "fa": "٠۰", "ur": "٠۰", "hi": "०", "gu": "૦", "te": "౦", "bn": "০", "ml": "൦"}
+_OWN_DIGITS = {"ar": "٠۰", "fa": "٠۰", "ur": "٠۰", "hi": "०", "gu": "૦", "te": "౦", "bn": "০", "ml": "൦", "ne": "०"}
 #: the longest number a front end has words for; a longer one gives no sound at all
 _LONGEST_NUMBER = {"tr": 15, "ur": 13}
 
@@ -612,21 +726,55 @@ def encode(kind: str, config: str | None, text: str, language: str, whole: bool,
     if kind == "en" and _own_sounds(config):
         from . import pocket
         units = [pocket.convert(*unit) for unit in units]
+    if kind == "en" and _swallows(config):
+        stripped = text.strip().rstrip(".")
+        units = [_in_company(*unit, len(stripped) == 1 and stripped.isalpha()) for unit in units]
     return units
+
+
+@functools.lru_cache(maxsize=None)
+def _swallows(config: str | None) -> bool:
+    """Is it the English voice of Sakhiya, which swallows the beginning of what it says?"""
+    return bool(config) and json.loads(Path(config).read_text(encoding="utf-8")).get("arch") == "sakhiya-laya-en"
+
+
+@functools.lru_cache(maxsize=None)
+def _company(words: str) -> tuple:
+    with _lock:
+        ids, stress = _frontend("en", None).encode(words)
+    return tuple(ids[1:-1]), tuple(level + 4 for level in stress[1:-1])
+
+
+def _in_company(ids, stress, letter: bool) -> list:
+    """The same with words before it that are made and cut away, as the author's program does it. See frontends/ne/adapter.py for the marks."""
+    space, stop, last = 3, 6, 16
+    few = ids.count(space) < 2
+    before, levels = _company("the letter." if letter else "the word." if few else "the word,")
+    end = ([stop], [4]) if few and not 5 <= ids[-2] <= last else ([], [])
+    return [[ids[0], *before, *ids[1:-1], *end[0], ids[-1]], [0, *levels, *(level + 8 * letter for level in stress[1:-1]), *end[1], 0]]
 
 
 def _encode(kind, config, text, language, whole, character_mode) -> list:
     with _lock:
         frontend = _frontend(kind, config)
         text = _plain_digits(text, language)
-        stripped = text.strip()
+        goes_on = text.rstrip().endswith("\u2060")
+        if not (language == "ru" and isinstance(frontend, _Russian)):  # only its lone letters need to know that another voice goes on
+            text = text.replace("\u2060", "")
+        stripped = text.replace("\u2060", "").strip()
+        # 'the "https://" part': some voices stop before the quoted address, as if a new sentence began there
+        text = _QUOTED_ADDRESS.sub(r"\1", text)
+        if len(stripped) > 1 and not character_mode:
+            text = _respelled(text, language, kind)
         if language != "en":  # user_name: read as two words; most front ends leave the whole word out
             text = re.sub(r"_+", " ", text)
+            if language not in ("zh", "ja", "th"):  # written without spaces
+                text = _apart(text)
         # "С." and "б)" too, as pieces of their own: the bare consonant is a click that nobody hears
         alone = stripped.rstrip(".)").lower()
         if language == "ru":
             text = text.translate(_RUSSIAN_NEAREST)
-            text = RUSSIAN_LETTER_NAMES.get(alone, text)
+            text = text if goes_on else RUSSIAN_LETTER_NAMES.get(alone, text)
         if kind == "kk" and alone in frontend._kazakh.LETTER_NAMES:
             return [list(frontend.spell_letter(alone))]
         if (len(stripped) == 1 or language == "ar" and len(alone) == 1) and isinstance(frontend, _Fork):
@@ -723,10 +871,12 @@ def _fitting(frontend, text: str) -> list:
         if not units:
             raise
         return units
-    if len(ids) <= MAX_TOKENS:
+    if len(ids) <= getattr(frontend, "most", MAX_TOKENS):
         return [[ids, stress]]
-    out = []
-    for part in getattr(frontend, "shorter", _halves)(text) or _halves(text):
+    out, parts = [], frontend.shorter(text) if hasattr(frontend, "shorter") else None
+    if not parts and len(ids) <= MAX_TOKENS:
+        return [[ids, stress]]
+    for part in parts or _halves(text):
         out.extend(_fitting(frontend, part))
     return out
 
@@ -770,14 +920,14 @@ def unread(kind: str, config: str | None, words: list, language: str) -> list:
         frontend = _frontend(kind, config)
         out = []
         for word in words:
-            word = str(word)
+            word = _respelled(asked := str(word), language, kind)
             try:
                 ids, _ = frontend.encode(word.translate(_RUSSIAN_NEAREST) if language == "ru" else word)
                 silent = not any(ids[1:-1])
             except Exception:
                 silent = True
             if silent:
-                out.append(word)
+                out.append(asked)
         return out
 
 
@@ -788,6 +938,13 @@ def detect(config: str) -> str | None:
     data = json.loads(Path(config).read_text(encoding="utf-8"))
     if data.get("frontend") == "dizione":
         return "en"
+    if str(data.get("arch", "")).startswith("sakhiya-laya"):  # these name no front end, and two of them have 61 symbols too
+        from . import frontends
+        symbols = list(data.get("symbols", []))
+        if data["arch"] == "sakhiya-laya-en":  # not _swallows: every zip is unpacked to the same place
+            from dizione.symbols import SYMBOLS
+            return "en" if symbols == list(SYMBOLS) else None
+        return next(("fork:" + folder for folder in ("ne", "ne_bi") if list(frontends.load(folder).SYMBOLS) == symbols), None)
     if data.get("frontend") == "voca-ru-text":
         from .voca_ru import SYMBOLS
         return "ru" if list(data.get("symbols", [])) == list(SYMBOLS) else None
@@ -812,7 +969,7 @@ def detect(config: str) -> str | None:
     return None
 
 
-FORK_LANGUAGES = {"id": "id", "zh_cz": "zh", "uz_ga": "uz", "sr": "sr", "es_sm": "es", "fr_sm": "fr", "de_sm": "de", "ar_sm": "ar", "zh_sm": "zh", "en_au": "en", "en_em": "en", "es_au": "es", "pt_au": "pt", "ar_hd": "ar", "es_mx": "es", "zh_yq": "zh", "es_la": "es", "es_lt": "es", "bn_sh": "bn", "zh_mx": "zh", "ar_hb": "ar", "bn_ha": "bn", "gu_ha": "gu", "hi_ha": "hi", "ml_ha": "ml", "bg": "bg", "fi": "fi", "ar_jt": "ar", "zh_fx": "zh", "zh_po": "zh", "ur_ro": "ur", "nl_dm": "nl", "da": "da", "arz": "ar", "ja_ga": "ja", "ja_ms": "ja", "ja_ch": "ja", "ar_cs": "ar", "es_al": "es", "zh_so": "zh", "zh_wa": "zh", "zh_al": "zh",
+FORK_LANGUAGES = {"ne": "ne", "ne_bi": "ne", "zh_mi": "zh", "ml_ja": "ml", "id": "id", "th": "th", "zh_cz": "zh", "uz_ga": "uz", "sr": "sr", "es_sm": "es", "fr_sm": "fr", "de_sm": "de", "ar_sm": "ar", "zh_sm": "zh", "en_au": "en", "en_em": "en", "es_au": "es", "pt_au": "pt", "ar_hd": "ar", "es_mx": "es", "zh_yq": "zh", "es_la": "es", "es_lt": "es", "bn_sh": "bn", "zh_mx": "zh", "ar_hb": "ar", "bn_ha": "bn", "gu_ha": "gu", "hi_ha": "hi", "ml_ha": "ml", "bg": "bg", "fi": "fi", "ar_jt": "ar", "zh_fx": "zh", "zh_po": "zh", "ur_ro": "ur", "ur_v2": "ur", "nl_dm": "nl", "da": "da", "arz": "ar", "ja_ga": "ja", "ja_ms": "ja", "ja_ch": "ja", "ar_cs": "ar", "es_al": "es", "zh_so": "zh", "zh_wa": "zh", "zh_al": "zh",
                   "ar_ab": "ar", "de_er": "de", "tr_ze": "tr", "it_lc": "it", "de_ap": "de", "de_at": "de", "de_fr": "de", "ckb": "ckb", "ku": "ku", "fr": "fr", "es": "es", "nl": "nl", "tr": "tr", "si": "si", "lg": "lg", "ar": "ar",
                   "ar_sa": "ar", "ar_lv": "ar", "es_mv": "es", "fr_ym": "fr", "tr_cl": "tr", "pt_br": "pt", "pt_bc": "pt", "pt_sf": "pt", "pt_pt": "pt", "de_kf": "de", "fa_od": "fa", "uz_na": "uz",
                   **{x: x for x in ("de", "it", "gu", "mg", "he", "zh", "sw", "fa", "vi", "ko", "ja", "uz",

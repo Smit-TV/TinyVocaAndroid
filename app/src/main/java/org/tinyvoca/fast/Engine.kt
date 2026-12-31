@@ -91,8 +91,8 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             ready()?.let { return it }
             val on = if (hasFailed(p, processor)) Processor.CPU else processor
             // Models are 12-50 MB each; keep the last six used: three voices, as many as [TtsService] preloads, when all of
-            // them are made in parts and have two.
-            synchronized(this) { while (sessions.size >= 6) retire(sessions.remove(sessions.keys.first())) }
+            // them are made in parts and have two. The four parts of a [chained] voice are small and count as two.
+            synchronized(this) { while (weight(sessions.keys) + (if (chained(p)) 1 else 2) > 12) retire(sessions.remove(sessions.keys.first())) }
             val path = File(store.dir(p.id), file).path
             val start = android.os.SystemClock.elapsedRealtime()
             val s = try {
@@ -149,10 +149,18 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     private fun part(file: String) = if (file == MODEL) "" else "|$file"
 
     /** Is the sound of this voice made in parts? See [Streaming]. */
-    private fun streams(p: VoicePackage) = p.files.any { it.dest == Streaming.DECODER }
+    private fun streams(p: VoicePackage) = !chained(p) && p.files.any { it.dest == Streaming.DECODER }
 
     /** Is its sound made by a second model, out of all that the first one gave? */
     private fun vocodes(p: VoicePackage) = p.files.any { it.dest == VOCODER }
+
+    /** Is its sound made by the four models of [CHAIN], one after the other? */
+    private fun chained(p: VoicePackage) = p.chained
+
+    /** What these sessions count, in halves of a model. */
+    private fun weight(keys: Collection<String>) = keys.sumOf { key ->
+        (if (store.catalog.packages[key.substringBefore('|')]?.let(::chained) == true) 1 else 2).toInt()
+    }
 
     /** The package that makes the sound of `p` smoother. Null: it is not there, or the voice (an HD one) has it inside. */
     private fun vocosFor(p: VoicePackage): VoicePackage? =
@@ -219,7 +227,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val last = store.catalog.packages[lastPackage.ifEmpty { firstReady }]
         last?.let { TextRules.forgetOthers(it.language) }
         val settings = App.of(context).settings.current
-        val keep = last?.let { p -> setOfNotNull(p.id, modelOf(p).id, VOCOS.takeIf { p.speakers.any { settings.voice(it.id).vocos } }) } ?: emptySet()
+        val keep = last?.let { p -> setOfNotNull(p.id, modelOf(p).id, VOCOS.takeIf { p.speakers.any { settings.usesVocos(it.id) } }) } ?: emptySet()
         val now = android.os.SystemClock.elapsedRealtime()
         val closed = synchronized(loading) {
             synchronized(this) {
@@ -244,17 +252,18 @@ class Engine(private val context: Context, private val store: VoiceStore) {
     /** Those of `words` that the voice's front end has no sounds for. */
     fun unread(words: List<String>, speaker: Speaker): Set<String> {
         val p = store.catalog.packages[speaker.packageId] ?: return emptySet()
+        App.of(context).let { it.dictionaries.apply(it.settings.current) }  // a dictionary can have a spelling for them
         return Py.unread(context, kindOf(p), configOf(p), words, p.language)
     }
 
     /**
-     * `text` with its formulas in words, for the English voices. Before anything else is done to the text: signs named by
+     * `text` with its formulas in the words of the voice's language (tvf/formulas.py, tvf/math_words.py). Before anything else is done to the text: signs named by
      * the symbols setting ("caret") would no longer make a formula, and the "!" of "5! = 120" would end a sentence.
      */
     fun formulas(text: String, speaker: Speaker): String {
         val p = store.catalog.packages[speaker.packageId] ?: return text
-        if (p.language != "en" || !App.of(context).settings.current.mathReading || text.all { it.isLetter() || it in " .,'’?" }) return text
-        return runCatching { Py.formulas(context, text) }.getOrDefault(text)
+        if (!App.of(context).settings.current.mathReading || text.all { it.isLetter() && it !in '\u0370'..'\u03ff' && it !in "\u00b5\u2126" || it in " .,'’?" }) return text
+        return runCatching { Py.formulas(context, text, p.language) }.getOrDefault(text)
     }
 
     private val signs = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
@@ -277,10 +286,10 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         runCatching {
             session(modelOf(p))
             if (streams(p)) session(p, file = Streaming.DECODER)
-            if (vocodes(p)) session(p, file = VOCODER)
+            if (chained(p)) CHAIN.forEach { session(p, file = it) } else if (vocodes(p)) session(p, file = VOCODER)
             Py.load(context, kindOf(p), configOf(p))
             warmUp(p, speaker)
-            if (App.of(context).settings.current.voice(speaker.id).vocos) vocosFor(p)?.let {
+            if (App.of(context).settings.current.usesVocos(speaker.id)) vocosFor(p)?.let {
                 session(it)
                 if (warm.add("${it.id}|${processor().id}")) improve(it, FloatArray(40 * HOP), 0, 40, 1f, null)
             }
@@ -300,11 +309,9 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val t0 = System.nanoTime()
         val kind = kindOf(p)
         Py.setFormulas(context, App.of(context).settings.current.mathReading)
-        if (p.language == "en" || kind == "ru") {
-            val current = App.of(context).settings.current
-            Dictionaries.apply(context, current)
-            Py.setAbbreviations(context, current.expandAbbreviations)
-        }
+        val current = App.of(context).settings.current
+        App.of(context).dictionaries.apply(current)
+        if (p.language == "en" || kind == "ru") Py.setAbbreviations(context, current.expandAbbreviations)
         val text = GetSampleText.SAMPLES[p.language]?.substringBefore(' ')?.trimEnd(',', '.', '!', '?') ?: "Hello"
         val units = Py.encode(context, kind, configOf(p), "$text.", p.language, false, false)
         units.firstOrNull()?.let { (ids, stress) ->
@@ -335,11 +342,9 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         val kind = kindOf(p)
         val vanya = kind == "vanya"
         Py.setFormulas(context, App.of(context).settings.current.mathReading)
-        if (p.language == "en" || kind == "ru") {
-            val current = App.of(context).settings.current
-            Dictionaries.apply(context, current)
-            Py.setAbbreviations(context, current.expandAbbreviations)
-        }
+        val current = App.of(context).settings.current
+        App.of(context).dictionaries.apply(current)
+        if (p.language == "en" || kind == "ru") Py.setAbbreviations(context, current.expandAbbreviations)
         val t0 = System.nanoTime()
         val rules = if (begun == 0L) 0 else (t0 - begun) / 1_000_000
         begun = 0L
@@ -478,8 +483,8 @@ class Engine(private val context: Context, private val store: VoiceStore) {
             }
         }
 
-    /** Run a model that makes sound out of what another one gave. */
-    private fun second(p: VoicePackage, file: String, block: (OrtSession) -> FloatArray): FloatArray {
+    /** Run a model that goes on with what another one gave. */
+    private fun <T> second(p: VoicePackage, file: String, block: (OrtSession) -> T): T {
         fun on(processor: Processor) = withSession(p, processor, file, block)
         val processor = processor()
         if (processor == Processor.CPU) return on(processor)
@@ -627,6 +632,39 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         }
     }
 
+    /**
+     * The Sakhiya voices: four models, of which each takes by name what it needs from the input and from all before it.
+     * The stress marks say too what is made and cut away (frontends/ne/adapter.py).
+     */
+    private fun runChain(p: VoicePackage, s: OrtSession, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
+                         pitch: Float, inflection: Float, stopper: Stopper?): FloatArray {
+        val n = ids.size.toLong()
+        val feed = LinkedHashMap<String, OnnxTensor>()
+        val results = ArrayList<OrtSession.Result>()
+        try {
+            feed["tokens"] = longs(ids, 1, n)
+            feed["stress"] = longs(LongArray(stress.size) { stress[it] and 3 }, 1, n)
+            feed["marks"] = longs(LongArray(stress.size) { stress[it] shr 2 }, 1, n)
+            feed["voice"] = longs(longArrayOf(voice.toLong()), 1)
+            feed["speed"] = floats(floatArrayOf(speed), 1)
+            feed["pitch_shift"] = floats(floatArrayOf(pitch), 1)
+            feed["pitch_range"] = floats(floatArrayOf(inflection))  // one number, without a dimension
+            val made = HashMap<String, OnnxTensor>(feed)
+            fun step(model: OrtSession): OrtSession.Result {
+                val result = runModel(model, made.filterKeys { it in model.inputNames }, stopper)
+                results += result
+                for ((name, value) in result) made[name] = value as OnnxTensor
+                return result
+            }
+            step(s)
+            for (file in CHAIN) second(p, file) { step(it) }
+            return audioOf(results.last())
+        } finally {
+            results.forEach { it.close() }
+            feed.values.forEach { it.close() }
+        }
+    }
+
     private fun audioOf(result: OrtSession.Result): FloatArray {
         val buffer = (result.get(0) as OnnxTensor).floatBuffer
         return FloatArray(buffer.remaining()).also { buffer.get(it) }
@@ -634,6 +672,7 @@ class Engine(private val context: Context, private val store: VoiceStore) {
 
     private fun runStandard(p: VoicePackage, s: OrtSession, ids: LongArray, stress: LongArray, voice: Int, speed: Float,
                             pitch: Float, inflection: Float, noise: FloatArray?, stopper: Stopper?, mark: IntArray? = null): FloatArray {
+        if (chained(p)) return runChain(p, s, ids, stress, voice, speed, pitch, inflection, stopper)
         val names = s.inputNames
         if (("pitch_shift" !in names && "pitch_offset" !in names || p.frontend == "fork:fi") && abs(pitch) > 0.005f) {
             // The neural Arabic and German voices always speak at their own pitch: made slower or faster, and played that much faster or slower.
@@ -701,6 +740,8 @@ class Engine(private val context: Context, private val store: VoiceStore) {
         const val VOCOS = "vocos"
         private const val MODEL = "model.onnx"
         private const val VOCODER = "vocoder.onnx"
+        /** What follows [MODEL] in a voice that has four. */
+        val CHAIN = listOf(VoicePackage.LENGTHS, Streaming.DECODER, VOCODER)
         private const val ROW = 194          // numbers for a frame, from a voice that is made in parts
         private const val HOP = 256          // samples in a frame of every model
         private const val SPARE = 200_000_000L  // bytes the phone keeps free: no ready copy is made with less

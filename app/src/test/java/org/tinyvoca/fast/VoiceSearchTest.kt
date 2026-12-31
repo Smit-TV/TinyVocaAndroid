@@ -1,6 +1,8 @@
 package org.tinyvoca.fast
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Locale
 
@@ -52,5 +54,11 @@ class VoiceSearchTest {
         assertEquals(2, count(VoiceFilter("polish")))
         assertEquals(1, count(VoiceFilter("polish", gender = "male")))
         assertEquals(0, count(VoiceFilter("nothing")))
+    }
+
+    @Test fun languagesAreFoundByAnyOfTheirNames() {
+        fun found(query: String) = VoiceSearch.languageMatches(query, "ru-RU", "Russisch (Russland)")
+        for (query in listOf("", " ", "russ", "Russian", "русс", "ru", "russland russ", "Росс")) assertTrue(query, found(query))
+        for (query in listOf("french", "ussian", "russian french")) assertFalse(query, found(query))
     }
 }

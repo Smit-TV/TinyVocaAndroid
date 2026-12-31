@@ -32,6 +32,7 @@ exec, no files written. Its fingerprint, where the model has one, is checked aga
 | kk | this project's `voices` branch (CC BY 4.0, trained on ISSAI KazakhTTS) | written here (tvf/kazakh.py) | Apache-2.0 |
 | uz | Inomjonov/tiny-voca-uzbek-navoiy (converted) | the model repo | Apache-2.0 |
 | ur | oddadmix/tiny-voca-urdu (converted) | code/ of the model repo | Apache-2.0 |
+| ur_v2 | oddadmix/tiny-voca-urdu-v2 at 7ce3b248 (converted) | code/tiny_voca of the model repo: text.py (eSpeak NG through ../espeakcli.py, a bounded cache), ur_normalize.py, ur_spacing.py, ur_lexicon.py and its word lists unchanged | Apache-2.0; ur_words.txt and ur_runons.txt: counts from FineWeb2 (ODC-By) and Urdu Wikipedia (CC BY-SA), licenses/ur_v2-NOTICE |
 | el | ComputationalLinguisticsPlatform/tiny-voca-gr (converted) | the model repo | Apache-2.0 code, CC BY 4.0 weights |
 | hi | RL10x/tiny-voca-hindi-5m (converted) | hindi_text/ and text.py of the model repo | Apache-2.0 code, CC BY 4.0 weights |
 | te | JaiJaya/telugu-tiny-voca (converted) | the author's GitHub repo | Apache-2.0 |
@@ -86,7 +87,12 @@ exec, no files written. Its fingerprint, where the model has one, is checked aga
 | uz_ga | islomov/gapi-uz-gapiring-nano-v1 | written here: its symbols are the letters; words by uz_na | front end ours; weights CC BY 4.0 |
 | ja_ch also reads for | github.com/limura/NovelSpeaker-VoiceCatalog, 59 voices; tecra-H/chibi-tts-female-professor-c (converted) | nothing new | Apache-2.0; CC BY 4.0 |
 | id | kudaliar/tiny-voca-id at 337fd301 | text.py is frontend_id.py of the model repo, tokenisasi.py is that of github.com/0xNoramiya/tiny-voca-id at 265d89e5, both unchanged; adapter.py written here | Apache-2.0; notice in licenses/id-NOTICE |
+| th | Eggchad/xajja-tts at fc65fda9 (converted with scripts/convert_xajja.py) | normal.py, syllables.py and latin.py are its reader code/tinyfront (Rust) in Python, compared with the original on its 59,345 words and 118,000 made-up texts; adapter.py written here. spoken.py is js/manner.mjs of Eggchad/xajja-1-kangwan at 03788261 in Python, for the voices Kangwan and Anu, compared with the original on 60,001 texts. The list of words comes with the voice, or as the package th-words | Apache-2.0; list of words CC BY-SA 4.0; notice in licenses/th-NOTICE |
 | zh_cz | github.com/vorojar/chibi-zh at 051b5760 (converted with scripts/convert_chibi.py and the project's own list of symbols) | written here: its symbols by zh_yq | Apache-2.0 |
+| ml_ja | github.com/AslamSDM/malayalam-tiny-voca at 60590456 of its model page (converted with the author's export program; its input "formant" is fixed by scripts/fixed_input.py) | written here after malayalam.py of the project: eSpeak NG, word by word, through hansda; phones.json is the author's list of the sounds the voice has learned. Same symbols as the author's program on 407 texts | program Apache-2.0; weights CC BY-SA 4.0 |
+| zh_mi | kevinzhow/mili-tts at 2ce03313 | written here: the text is read by zh_yq, and its sounds are written with this model's symbols; the project's own reader (Rust) is not used | program Apache-2.0; weights: Tsukuyomi-chan Corpus Terms |
+| chinese_words.py | written here | words that pypinyin reads wrongly, for all Chinese front ends | ours |
+| ne, ne_bi | github.com/NikitHamal/Sakhiya at 6ac37e8, the NVDA add-on's folder sakhiya/text | reader.py is its __init__.py, the other files are its own with small changes; the list of English words comes with the voices; adapter.py written here. The parts lengths.onnx and vocoder.onnx of the voices are made by scripts/make_sakhiya_sound.py after docs/tts.js and docs/laya_sf.js (MIT) | reader GPL-2.0-or-later, text in licenses/ne-LICENSE; the rest MIT, licenses/ne-MIT.txt; weights: Sakhiya Preview Model License 2.0, not for commercial use, the files unchanged |
 | ../voca_ru.py | SuhEugene/voca-ru | written here after the description of the model: eSpeak NG's sounds, stress by the app's Russian front end | front end ours; weights Apache-2.0, for personal and research use |
 
 `adapter.py` in a folder is ours: it gives the published code the functions api.py calls. Left out as

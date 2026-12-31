@@ -1,0 +1,22 @@
+Thai reader (th/) and list of words (package th-xajja)
+
+Xajja TTS, Copyright 2026 Xajja TTS project, https://huggingface.co/Eggchad/xajja-tts at fc65fda9
+Code and voice: Apache License 2.0 (see Apache-2.0.txt).
+Changed: the text reader, code/tinyfront, is written anew in Python (normal.py, syllables.py, latin.py); numbers of up to 18 digits are read as
+amounts; what it refuses is read in parts (adapter.py). The voice is an ONNX model; the room effect and the limiter are left out.
+
+Spoken spellings (spoken.py): Xajja 1 by Eggchad, https://huggingface.co/Eggchad/xajja-1-kangwan at 03788261, js/manner.mjs, Apache License 2.0.
+Changed: written anew in Python.
+
+List of words (words.txt.gz, downloaded with the voice): CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Word data of Xajja TTS (Xajja TTS project, 2026), adapted from Wiktionary (by its contributors) and FastThaiG2P.
+  CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Changed: written as text, with every reading in full.
+
+Work of others in it
+  FastThaiG2P 0.1.0, https://github.com/awslabs/FastThaiG2P (Apache License 2.0)
+    Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+  PyThaiNLP 5.4.1, https://github.com/PyThaiNLP/pythainlp: word frequencies of the Thai National Corpus (CC0 1.0), and the rules for Thai character
+    clusters of pythainlp/tokenize/tcc.py (Apache License 2.0; Copyright 2016-2026 PyThaiNLP Project)
+  TinyVoca-Vi, https://github.com/datmt/tiny-voca-vi, and tiny-voca, https://github.com/n4ze3m/tiny-voca (Apache License 2.0): the network
+  Letter-to-sound rules for English: Elovitz, Johnson, McHugh and Shore, NRL Report 7948, 1976 (public domain)

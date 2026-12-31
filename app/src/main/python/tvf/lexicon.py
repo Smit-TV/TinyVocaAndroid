@@ -1,7 +1,7 @@
-"""Extra pronunciation dictionaries for English and Russian (Settings > Pronunciation dictionaries).
+"""Extra pronunciation dictionaries (Settings > Pronunciation dictionaries); those that respell words are read by respell.py.
 
 The dictionaries are open-source word lists converted at build time by scripts/make_dictionaries.py
-into one file each (.tvd), shipped in the APK and copied to the app's files by the Kotlin side. They
+into one file each (.tvd), published in github.com/Smit-TV/TinyVocaResources and downloaded by the Kotlin side. They
 are data only: words and pronunciations, never code.
 
 A .tvd file is sorted "word<TAB>pronunciation" lines cut into blocks of a few hundred lines, each
@@ -77,6 +77,19 @@ class Dictionary:
 
     def close(self) -> None:
         self._file.close()
+
+
+class Several:
+    """Dictionaries as one: a word is that of the first that has it."""
+
+    def __init__(self, dictionaries):
+        self._all = list(dictionaries)
+
+    def get(self, word: str) -> str | None:
+        return next((found for found in (d.get(word) for d in self._all) if found is not None), None)
+
+    def __contains__(self, word: str) -> bool:
+        return self.get(word) is not None
 
 
 # ---- English (dizione) ----------------------------------------------------------------------------

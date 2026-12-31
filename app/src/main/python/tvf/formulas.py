@@ -6,6 +6,8 @@ from __future__ import annotations
 import math
 import re
 
+from . import greek
+
 #: Settings > Reading text > Improved math reading
 on = True
 
@@ -126,7 +128,7 @@ def _operators(line: str) -> str:
             return match.group(0)
         left, right, _, after = found
         if figure(left) and figure(right):  # "1/2" is a half, "10 / 2 = 5" a division, "1 / 5" a page
-            return " divided by " if match.group(1) and formula else match.group(0)
+            return f" {_PUT}divided by " if match.group(1) and formula else match.group(0)
         if {left.lower(), right.lower()} <= {"y", "n"} or re.match(r"-?\w+-[a-z]", after):  # yes or no; "x/y-resolution"
             return match.group(0)
         return OVER if formula else match.group(0)
@@ -163,6 +165,7 @@ def said(text: str) -> str:
     """`text` with its mathematics in words, or as dizione reads them right."""
     if not re.search(r"[^A-Za-z\s.,'’\"?:;]", text) or "://" in text:
         return text
+    text, named = greek.hide(text, "en")
     text = "".join(_each_equation(line) for line in text.splitlines(keepends=True))
     text = _TIMES.sub(r"\1 times ", text)
     if not _ABOUT_MATH.search(text):
@@ -191,7 +194,7 @@ def said(text: str) -> str:
     text = re.sub(r"(?<![\w'’])a(?=\s+" + _PUT + r")|(?<=" + _PUT + r"minus )a(?![\w'’])|(?<=" + _PUT + r"over )a(?![\w'’])|(?<=" + _PUT + r"plus )a(?![\w'’])|(?<=" + _PUT + r"equals )a(?![\w'’])|"
                   r"(?<=" + _PUT + r"times )a(?![\w'’])", "\ue0f2", text).replace(_PUT, "")
     text = _UNKNOWN.sub(r"\1 x", text)
-    return text
+    return named(text) if named else text
 
 
 def install(normalizer, letter) -> None:

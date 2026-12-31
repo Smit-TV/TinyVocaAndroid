@@ -4,22 +4,25 @@ An offline neural text-to-speech engine for Android, built on the small
 [tiny-voca](https://github.com/n4ze3m/tiny-voca) voice models and their community forks. It works as
 a system TTS engine, so screen readers such as TalkBack and any app that speaks can use it. It runs
 entirely on the phone: text never leaves the device, and the network is used only to download voices and their
-samples.
+samples, and to look on this repository's page for a newer version and new voices.
 
 ## Features
 
 **Voices and languages**
-* 760 speakers in 46 languages (226 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
+* 874 speakers in 48 languages (256 voice packages), downloaded from Hugging Face and GitHub from inside the app: English,
   Russian, French, Spanish, Dutch, Turkish, Sinhala, Luganda, Arabic (Modern Standard, Saudi, Egyptian and Levantine), Portuguese
   (Brazil and Portugal), German, Italian, Gujarati, Hebrew, Chinese, Malagasy, Swahili, Persian, Vietnamese,
   Korean, Japanese, Uzbek, Greek, Polish, Urdu, Hindi, Telugu, Kazakh, Bengali, Sanskrit, Malayalam, Belarusian, Danish, Finnish, Bulgarian, Serbian,
-  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), Kurdish (Sorani and Badini), and Indonesian. Every voice has a sample you can listen to
+  Tamil, Kannada, Marathi, Punjabi, Odia, Sindhi (in Devanagari), Manipuri (in Meetei Mayek), Kurdish (Sorani and Badini), Indonesian, Thai, and Nepali. Every voice has a sample you can listen to
   before you download it. Korean, Belarusian and the Japanese voices of pocket-voices need an up-to-date Android System WebView.
 * Automatic language switching: each writing system (Latin, Cyrillic, Arabic, Chinese and so on) is read by its
   own voice, and you can choose which voice reads each one.
+* A voice of their own for numbers, for emoji, for symbols, and for single letters of each alphabet.
+* Languages with the same alphabet told apart (Russian and Kazakh, English and German), each read by its own voice. Off by default. How sure the app has to be is set apart for single words and longer text. It uses the model of
+  [MediaPipe's language detector](https://huggingface.co/litert-community/MediaPipe-LanguageDetector) (Google, Apache-2.0; one download of 315 KB) without its library, so nothing is sent to Google.
 * Use only voices I assigned: a setting that keeps every other installed voice from being chosen automatically.
 * Tap a voice in the list to give it its own volume, pitch, inflection (how much the pitch moves, for the voices that can change it) and speech rate, or to make it the default voice of its alphabet.
-* Smoother sound for any ordinary voice with [Vocos](https://github.com/gemelo-ai/vocos), a switch in its settings. It is one 19 MB download for all voices, and
+* Smoother sound for any ordinary voice with [Vocos](https://github.com/gemelo-ai/vocos), a switch in its settings, or one switch for all voices in the sound settings. It is one 19 MB download for all voices, and
   costs battery and a little time before speech. The HD voices have it already.
 * Search voices by name or language, and filter them by language with region, gender and what is installed.
 * Import your own tiny-voca voice as a zip (`model.onnx` + `model.json`).
@@ -31,13 +34,16 @@ samples.
 * Capital letters when moving by character: raise the pitch, say "capital", or nothing.
 * Emoji read by their names (CLDR) or skipped.
 * Repeated symbols and emoji counted: five backslashes in a row are "5 backslash"; can be turned off.
-* English formulas read as they are said (7x, x^2, 3x - 5 = 10); can be turned off.
+* Formulas read as they are said (7x, x^2, 3x - 5 = 10), in the language of the voice; can be turned off.
 * Common abbreviations (max, e.g., т.е., и т.д.) read in full or as written.
 * Your own pronunciation dictionary: replacements with "match case" and "whole word only". They also
   apply to single characters, such as keys read aloud while typing.
-* Open-source pronunciation dictionaries for English and Russian, each of which can be turned on or off
-  (see [Licenses](#licenses)). A dictionary can fill in only the words the built-in dictionary lacks,
-  or override it.
+* New voices appear without a new version of the app: it reads a list published on this repository's `voices` branch (`voices.json`, made by
+  `scripts/publish_list.py`; data only, every file with its SHA-256). A voice that needs newer code than the app has is not shown.
+* "Check for updates" in About, and the same check when the main screen opens (at most once an hour). Nothing is installed by itself.
+* Pronunciation dictionaries for 33 languages, downloaded and removed one by one in Settings: words of the language that its
+  voices would say wrong, and English words and names as the voices of another language should say them (see [Licenses](#licenses)). One of them can be the default of
+  its language; the others fill in the words it lacks.
 
 **Speed and sound**
 * Speech up to 6x. Speed-up methods: Sonic (the default), Rubber Band (faster or finer engine), a smooth WSOLA
@@ -53,7 +59,7 @@ samples.
 **Logs:** More options, Logs shows what the engine did and what went wrong, and shares it as a text file. The logs stay on
 the phone until you share them, and never hold the text that was read.
 
-**Interface:** Jetpack Compose, translated into 36 languages besides English, designed to be used with a screen reader.
+**Interface:** Jetpack Compose, translated into 38 languages besides English, designed to be used with a screen reader.
 
 ## How it works
 
@@ -67,7 +73,7 @@ the phone until you share them, and never hold the text that was read.
 | Phonemes for Egyptian Arabic | oddadmix's fork of eSpeak NG (`libespeak-arz.so`); its data comes with the voice |
 | Speed-up | Rubber Band 4.0.0 and Sonic, in `libtvfspeed.so` (source: `native/speed/speed.cpp`) |
 | Voice list, pinned to a revision with a SHA-256 for every file | `app/src/main/assets/catalog.json` |
-| Pronunciation dictionaries (data only) | `app/src/main/assets/dictionaries` |
+| List of the pronunciation dictionaries; the files are in [TinyVocaResources](https://github.com/Smit-TV/TinyVocaResources) | `app/src/main/assets/dictionaries/index.json` |
 | Language front ends published with community models | `app/src/main/python/tvf/frontends` (sources in `SOURCES.md` there) |
 
 ## Security
@@ -151,18 +157,20 @@ Optional steps:
 Adding a voice:
 * Define it in `scripts/extra_packages.py`.
 * Run `scripts/hf_packages.py` to pin its revision and file hashes into `extra_catalog.json`.
+* Copy its files to a release of TinyVocaResources and run `scripts/use_resources.py`, which points the catalog there when the SHA-256 is equal.
 * Run `scripts/voice_gains.py` (its start says how) so that the voice is about as loud as the others.
 * Run `scripts/build.sh`.
 
 ### Tests
 
-No part of a text may be skipped. Three sets of tests see to it:
+No part of a text may be skipped. These tests see to it:
 
 * `./gradlew testDebugUnitTest`: cutting a text into alphabets and sentences keeps all of it, quiet speech is raised, and with
   "all symbols" every sign is said, in every language and wherever it stands.
 * `python3 tests/test_frontends.py VOICES [package ...]`: in every language, every word of the app's own texts and of
   some hard cases gives sounds, and a word that cannot be read does not take its sentence along. `VOICES` is a folder of
   unpacked voice packages; the start of the file says what else is needed.
+* `python3 tests/test_math_words.py VOICES`: formulas and Greek letters are said in the words of each language.
 * On a phone or emulator with voices installed (at least four packages for all of the tests):
 
   ```
@@ -175,6 +183,7 @@ No part of a text may be skipped. Three sets of tests see to it:
   Through Android's text-to-speech, a phrase that interrupts another is read; loading voices does not disturb one that is
   speaking; every installed voice says short phrases loud enough to hear, is about as loud as the others, keeps its own volume, pitch, inflection and rate, reads very slow speech to the end, has sounds for words in Latin letters, and leaves out alphabets without a voice.
   (`connectedAndroidTest` would remove the app and its voices afterwards.)
+  `RealUseTest` interrupts phrases at random while voices are added and removed; `DownloadTest` cancels a stuck download.
   `StreamingOnPhoneTest` needs a voice that is made in parts (a zip with `model.onnx`, `decoder.onnx` and `model.json`) as
   `files/streaming*.zip` of the app (one or more), and is skipped without it.
   `SpeedOnPhoneTest` downloads an English and a Russian voice if they are not there, and writes to the log how long they
@@ -211,7 +220,7 @@ end), so the app as distributed (the APK) is covered by the **GNU GPL, version 3
 | CATT Arabic diacritizer (abjadai/catt) | Apache-2.0 |
 
 **Language front ends** (`app/src/main/python/tvf/frontends`, `app/src/main/assets/js`): Apache-2.0, except
-Sinhala (GPL-3.0), Belarusian (LGPL-3.0, BelVoice and BelG2P), the Chinese word splitter (jieba, MIT), and two data tables: Portuguese spelling (MPL-1.1) and
+Sinhala (GPL-3.0), Nepali (GPL-2.0-or-later, Nikit Hamal), Belarusian (LGPL-3.0, BelVoice and BelG2P), the Chinese word splitter (jieba, MIT), and two data tables: Portuguese spelling (MPL-1.1) and
 Italian pronunciations from Wiktionary (CC BY-SA 4.0). The front end of the seven Indian languages is CC BY 4.0 (RL10x), with rules of Epitran and
 number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in that folder.
 
@@ -228,6 +237,19 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 * Kurdish (Badini): trained by this project from the recordings of BadiniSpeechNLP/badini-asr-benchmark (Mohammadamini et al. 2026), CC BY-NC-ND 4.0, not for commercial use.
 * John and Anastasia (English), Денис and Настя (Russian): free license, for non-commercial use only. Source: VoxCPM2, trained by Smit TV; synthetic voices, not real people.
   Based on tiny-voca (n4ze3m) and tiny-voca-ru (egnch), both Apache-2.0.
+* Thai (Xajja TTS by the Xajja TTS project, https://huggingface.co/Eggchad/xajja-tts), a synthetic voice, is Apache-2.0; its list of words, adapted from
+  Wiktionary (by its contributors) and FastThaiG2P, is CC BY-SA 4.0. The Thai voices Kangwan and Anu (Xajja 1 by Eggchad, https://huggingface.co/Eggchad/xajja-1-kangwan
+  and https://huggingface.co/Eggchad/xajja-1-anu), synthetic too, are Apache-2.0 and use the same list of words.
+* **Voice by Sakhiya** (https://github.com/NikitHamal/Sakhiya): the three Nepali voices and the English voice Sakhiya, by Nikit Hamal, Sakhiya Preview Model License 2.0: not for
+  commercial use, not for training other voices, not for imitating real people. The author's model files are downloaded unchanged; two small parts without trained weights
+  (`scripts/make_sakhiya_sound.py`) join them. The licence is downloaded with the voices.
+* Mili (Chinese, by kevinzhow) speaks with the voice of Tsukuyomi-chan (Rei Yumesaki, https://tyc.rei-yumesaki.net/): free character material under the Tsukuyomi-chan Corpus Terms. Its speech
+  must not be used to attack or criticize people, to support or oppose politics, religions or ideologies, for strong content without an age restriction, or as voice material for others.
+* Jahnavi (Malayalam, by AslamSDM) is CC BY-SA 4.0, trained on synthetic speech by Tamal Hansda (CC BY-SA 4.0) from a voice of Maya Research.
+* Suqing, Linxi and Luchuan (Chinese, by kevinzhow, https://huggingface.co/kevinzhow/mili-tts), synthetic voices, are Apache-2.0, and so is tiny-voca-pico (English, by Sebastian Bodza, https://huggingface.co/SebastianBodza/tiny-voca-pico).
+* The two voices of Taiwan (Chinese, luroufan-tts by Jakevin, https://huggingface.co/Jakevin/luroufan-tts) are Apache-2.0; the recordings are from Common Voice 25, CC0-1.0.
+* The English male narrator was made by Smit TV with Tiny Voca Voice Creator from speech of VoxCPM2; it is free, for non-commercial use only.
+* K2-3481 (English, Chinese and Japanese, by uezo), Mirai (Uchinoko LIFE) and Shiori (libratechw), designed voices of no real person, are Apache-2.0.
 * Indonesian (tiny-voca-id by kudaliar and contributors, https://github.com/0xNoramiya/tiny-voca-id), four synthetic voices, is Apache-2.0.
 * Polish: MikołAI is OpenMDW-1.1; the first słyszę głosy is CC BY-NC 4.0, not for commercial use; its version 2 is Apache-2.0.
 * The authors of the Uzbek, Greek, Urdu, Hindi, Telugu and MikołAI voices, of the second Persian voice and of the Indian languages model
@@ -276,7 +298,7 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 * Emma and Phoebe have no license granted and are for personal use only: they were fine-tuned on synthetic speech from
   Microsoft's voices (not affiliated with Microsoft). They are in [tinyvoca-extra-voices](https://github.com/Smit-TV/tinyvoca-extra-voices).
 
-**Pronunciation dictionaries** (`app/src/main/assets/dictionaries`, attribution in `NOTICE.txt`)
+**Pronunciation dictionaries** (in [TinyVocaResources](https://github.com/Smit-TV/TinyVocaResources), attribution in its `dictionaries/NOTICE.txt`)
 
 | Dictionary | License |
 |---|---|
@@ -285,6 +307,9 @@ number words of indic-numtowords (both MIT). See `SOURCES.md` and `licenses/` in
 | Russian: RUAccent | MIT |
 | Russian: Wiktionary (via kaikki.org) | CC BY-SA 4.0 |
 | Russian: OpenRussian | CC BY-SA 4.0 |
+| 23 other languages: English words, English names and brands (made from the CMU Pronouncing Dictionary and wordfreq) | CC BY-SA 4.0 |
+| 17 languages: words of the language itself (made from Wiktionary, Montreal Forced Aligner, VoxCommunis, ipa-dict and Google's lexicons) | CC BY-SA 4.0 |
+| Chinese: words with characters of several readings (made from phrase-pinyin-data and ipa-dict) | CC BY 3.0 |
 
 ## Credits
 

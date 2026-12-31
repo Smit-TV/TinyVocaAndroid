@@ -13,7 +13,8 @@
    "sha256": "4c3c03b03f155554b5bddad597186ea8f69eea3341338721e8875970771a2b12",
    "sources": {
     "mfa-english_us_arpa.dict": "46a65feb1bcb0c77a60ca4ff86be5d5889d352054e2985547f8c575e12ae10a9"
-   }
+   },
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/f72ae0d8d4c17ea4a5a60085bd4fb16bed7bd08c/dictionaries/en-mfa.tvd"
   },
   "en-britfone": {
    "language": "en",
@@ -27,7 +28,8 @@
    "sha256": "0ce3a0d8ac6f56d44bef8f4cfbb08e94942600d3a70a89c27dad5b4a95bb412d",
    "sources": {
     "britfone.main.3.0.1.csv": "59f197e98520856d1cc88e380beb54e4314d8712efc4d588b6778819c502d920"
-   }
+   },
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/f72ae0d8d4c17ea4a5a60085bd4fb16bed7bd08c/dictionaries/en-britfone.tvd"
   },
   "ru-ruaccent": {
    "language": "ru",
@@ -41,7 +43,8 @@
    "sha256": "aae18b4a25b6f1cd98a9ff97ba8e5ebb74eb36db225636785d48d1cd679c47d7",
    "sources": {
     "ruaccent-accents.json.gz": "aa460ebba90de00fbbf3d41d121961f605b98667e45efb7920f127473b15515e"
-   }
+   },
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/f72ae0d8d4c17ea4a5a60085bd4fb16bed7bd08c/dictionaries/ru-ruaccent.tvd"
   },
   "ru-wiktionary": {
    "language": "ru",
@@ -55,7 +58,8 @@
    "sha256": "1cf80e1d05e0db826f5ee0f9d5e6873fb9d271b5ad4e3267da49d2cf3903aec6",
    "sources": {
     "kaikki-ru.jsonl": "9078947aa21ed33ccfe9ada814fa70605c282a26bc0b7d60e388865da17984b7"
-   }
+   },
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/f72ae0d8d4c17ea4a5a60085bd4fb16bed7bd08c/dictionaries/ru-wiktionary.tvd"
   },
   "ru-openrussian": {
    "language": "ru",
@@ -72,7 +76,1032 @@
     "openrussian-adjectives.csv": "89ab5d10dcd2f21f6b485de704aef372f32251468e3aa96f18b21e259f26b80a",
     "openrussian-verbs.csv": "8659de6799b949fb35f080b08088fb7d347ed300490954ebb380a31642646e1d",
     "openrussian-others.csv": "9f22a16b17fc9a564298112168b667fced11aafb254ccebf5b7544fc37cdaa92"
-   }
+   },
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/f72ae0d8d4c17ea4a5a60085bd4fb16bed7bd08c/dictionaries/ru-openrussian.tvd"
+  },
+  "ar-english-names-2": {
+   "language": "ar",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5303,
+   "size": 45575,
+   "sha256": "7fd9c3e17f33bf1dd776e28a4be436cd183d81c0c9fd3e6263207fc0c255eb50",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ar-english-names-2.tvd"
+  },
+  "ar-english-words-2": {
+   "language": "ar",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 8670,
+   "size": 63466,
+   "sha256": "00e073b8beb3262c8c3f0c48dde34f5bfeed11e46ee526d829ece7de957bc2e1",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ar-english-words-2.tvd"
+  },
+  "be-english-names": {
+   "language": "be",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5476,
+   "size": 44052,
+   "sha256": "eb695c1c3d9dd3ce8217504dfe88c6cc504d18481e257203bfa3ae29e2c2965f",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/be-english-names.tvd"
+  },
+  "be-english-words": {
+   "language": "be",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 9000,
+   "size": 61626,
+   "sha256": "d4bf1e5991841851b83767aac53225a727b4190138854b8af473ff2b44776797",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/be-english-words.tvd"
+  },
+  "el-english-names": {
+   "language": "el",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5266,
+   "size": 45249,
+   "sha256": "a2c221c4fe6d0e37e0a999a20232111c50c86e0db2dbb7f3419578fe1d96552f",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/el-english-names.tvd"
+  },
+  "el-english-words": {
+   "language": "el",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 20085,
+   "size": 146211,
+   "sha256": "93e6f1ba0d3af20e43fa0b7a23dd28c36602ead935f4340ec69e033bd94f5440",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/el-english-words.tvd"
+  },
+  "es-english-names": {
+   "language": "es",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 234,
+   "size": 2002,
+   "sha256": "d03f3eed814dab38d8503ac749f53f434e127d6788817d8707fa6db0b21188f6",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/es-english-names.tvd"
+  },
+  "es-english-words": {
+   "language": "es",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 1954,
+   "size": 12592,
+   "sha256": "c096c5a824e759836070e60c8342769b0e3f538772eb1152284291e232f62078",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/es-english-words.tvd"
+  },
+  "fa-english-names": {
+   "language": "fa",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 4445,
+   "size": 37141,
+   "sha256": "f1b4cce755e49937130a93f813fe8c01b88b91de9b569987f0adfa78c21243cf",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/fa-english-names.tvd"
+  },
+  "fa-english-words": {
+   "language": "fa",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 7874,
+   "size": 56227,
+   "sha256": "6c1e587d518e1ca7232c259067f799a8d7006ef741b63988bd79b3853a3b038c",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/fa-english-words.tvd"
+  },
+  "fi-english-names": {
+   "language": "fi",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 273,
+   "size": 2363,
+   "sha256": "51cacb20393f4d26bf06892902cb16e4499db48f40cf9cfa45fb3a0bf7aa091e",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/fi-english-names.tvd"
+  },
+  "fi-english-words": {
+   "language": "fi",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 2511,
+   "size": 15452,
+   "sha256": "4c1492b32bb6c8368567a5257e946351ee008c34af22243bd69c6190e83e8f1e",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/fi-english-words.tvd"
+  },
+  "gu-english-names": {
+   "language": "gu",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5449,
+   "size": 47804,
+   "sha256": "5f56e3f8ee5b75688fa0078b57ff58d990a61bdcc1e6c767bd72ce8755127ab3",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/gu-english-names.tvd"
+  },
+  "gu-english-words": {
+   "language": "gu",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 20946,
+   "size": 155836,
+   "sha256": "95661c45cde03871a5d063f643bfd4304cc1384acdddcbfe6d04e37569c82362",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/gu-english-words.tvd"
+  },
+  "he-english-names": {
+   "language": "he",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5292,
+   "size": 46025,
+   "sha256": "4242ad8e19805a39712bfd5017f3d176d1e08b2dff86b6c57a52fd92f2dbd549",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/he-english-names.tvd"
+  },
+  "he-english-words": {
+   "language": "he",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 8492,
+   "size": 64317,
+   "sha256": "2dd90cb7e9045a8a7d915fb2b40319c63b0e71eed367afb59b91a7cff7e6f139",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/he-english-words.tvd"
+  },
+  "hi-english-names": {
+   "language": "hi",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5388,
+   "size": 47932,
+   "sha256": "c61e207414cdcbb7c165d126192f32bd59c0713eb2ec98cabda31036571811d4",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/hi-english-names.tvd"
+  },
+  "hi-english-words": {
+   "language": "hi",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 19250,
+   "size": 148559,
+   "sha256": "f746fe381838e24002a135ddf730a4995dd8981b85e95710d7bb063853d28fae",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/hi-english-words.tvd"
+  },
+  "id-english-names": {
+   "language": "id",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 434,
+   "size": 3533,
+   "sha256": "2c7d3455ba94778fab2454fb3c9d84287f6603951bbe00676dd41445d9188316",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/id-english-names.tvd"
+  },
+  "id-english-words": {
+   "language": "id",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 4189,
+   "size": 26855,
+   "sha256": "71db2ce93f701db9f09348ca015fb7e6d124bfcc292cb7f6fc34386cbe873c23",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/id-english-words.tvd"
+  },
+  "it-english-names": {
+   "language": "it",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 251,
+   "size": 2226,
+   "sha256": "de8aeb896b5ddca675e6bb8c81871bdbacecaae9409b9d17cf8a31d7a556cdf4",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/it-english-names.tvd"
+  },
+  "it-english-words": {
+   "language": "it",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 2395,
+   "size": 15683,
+   "sha256": "07e28fcdea1de7ef4f6b8b2d9139895edc5c5b3ef96f1f33cd48a5f7cc03d776",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/it-english-words.tvd"
+  },
+  "ja-english-names": {
+   "language": "ja",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 4325,
+   "size": 38303,
+   "sha256": "8568815f356328f0d5695807491db1e2545dabc8a1e2331c381ed45c9d69e63f",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ja-english-names.tvd"
+  },
+  "ja-english-words": {
+   "language": "ja",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 19098,
+   "size": 143943,
+   "sha256": "943645ea9c114849bf36ed57983d38cefe6e388a0b41bd7c3df39be4ca503c39",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ja-english-words.tvd"
+  },
+  "kk-english-names": {
+   "language": "kk",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 2743,
+   "size": 23399,
+   "sha256": "274998807b0bf7d77af1d222596aab29025b54076b20a3706f27814f6fab75bb",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/kk-english-names.tvd"
+  },
+  "kk-english-words": {
+   "language": "kk",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 12137,
+   "size": 87752,
+   "sha256": "2cc3726030a020704c7c9ae02567e75a7aab860af94493517cd9c52998ef8576",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/kk-english-words.tvd"
+  },
+  "ko-english-names": {
+   "language": "ko",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5268,
+   "size": 45012,
+   "sha256": "0fc27428c048267a7d78f0160b4b22dcc75ad13d165a801a18de8b19927053d6",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ko-english-names.tvd"
+  },
+  "ko-english-words": {
+   "language": "ko",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 19800,
+   "size": 144378,
+   "sha256": "a8690218e8e410220110998c38ad45e48d25ce2d894e93265a22d4ea7bf46963",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ko-english-words.tvd"
+  },
+  "lg-english-names": {
+   "language": "lg",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 1602,
+   "size": 12737,
+   "sha256": "81ec1763bb92648c370b63ed6c303f874ccca855b127b4117b74c416185a1360",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/lg-english-names.tvd"
+  },
+  "lg-english-words": {
+   "language": "lg",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 12385,
+   "size": 75362,
+   "sha256": "68834fea3ea6c1eecc69d3ff93d891bdd2920d32dffbf27f54621c97ff1088c9",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/lg-english-words.tvd"
+  },
+  "pl-english-names": {
+   "language": "pl",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 1452,
+   "size": 11888,
+   "sha256": "c56c5931621376e2998e16a78e08498aa388df88bb981140851fc290703d28b0",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/pl-english-names.tvd"
+  },
+  "pl-english-words": {
+   "language": "pl",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 13401,
+   "size": 80813,
+   "sha256": "4f773ac1881f2c7c5cb2030794321226c2ce247573dbd3da17fcddbf84dbb986",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/pl-english-words.tvd"
+  },
+  "pt-english-names": {
+   "language": "pt",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 798,
+   "size": 7423,
+   "sha256": "64fa5cfd289af11a3231f70483b4e1e3a5f38a12751b45d9149601bdbce013f3",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/pt-english-names.tvd"
+  },
+  "pt-english-words": {
+   "language": "pt",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 9584,
+   "size": 64162,
+   "sha256": "b0cd75406a8ef2b4bc9b445c3c9c6502c44dd0957e548e8ae04fc5a5277bde94",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/pt-english-words.tvd"
+  },
+  "sa-english-names": {
+   "language": "sa",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 4872,
+   "size": 43548,
+   "sha256": "aeb632437c36824b53bcb884156bd59d89ddbb7f52f8f324b194f15adc507b1e",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/sa-english-names.tvd"
+  },
+  "sa-english-words": {
+   "language": "sa",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 17873,
+   "size": 137721,
+   "sha256": "2f99152f71ccdcf4ec3f83be813132b766389878222c35ca133f429ccfa5c268",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/sa-english-words.tvd"
+  },
+  "sr-english-names": {
+   "language": "sr",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 2163,
+   "size": 20100,
+   "sha256": "fd6f2f9e77964e720519da4536723b21749a3ba863b59ba0fade9fecb21019f8",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/sr-english-names.tvd"
+  },
+  "sr-english-words": {
+   "language": "sr",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 12938,
+   "size": 93554,
+   "sha256": "b35e2c61cf1b75c24e9ce0f6a37fb7b425e7f99fa6767629f4c6ef085e7194ab",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/sr-english-words.tvd"
+  },
+  "sw-english-names": {
+   "language": "sw",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 1202,
+   "size": 9270,
+   "sha256": "9f35d16e948d55451f32acd24e32ce1c31eaff14913fb726ebd1ba3e525c2a58",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/sw-english-names.tvd"
+  },
+  "sw-english-words": {
+   "language": "sw",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 11444,
+   "size": 67298,
+   "sha256": "fa8e0996ed15a383cf5303d60c1f6f39910c2d9a21ff6c7d07ffeac32544821e",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/sw-english-words.tvd"
+  },
+  "ur-english-names": {
+   "language": "ur",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5089,
+   "size": 43126,
+   "sha256": "3123ef3a743ef7b1b2c64f4dd0abbb39aa4b53c76c4fafa451c705fd61a9daa1",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ur-english-names.tvd"
+  },
+  "ur-english-words": {
+   "language": "ur",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 19038,
+   "size": 138264,
+   "sha256": "e59692ad1324b88883aa094d8344bb03a888ce4d70c97ffbca053f12f747fd18",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/ur-english-words.tvd"
+  },
+  "uz-english-names": {
+   "language": "uz",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 1392,
+   "size": 10825,
+   "sha256": "bdf17be4e794396d7f90cc782a7b563a5205aaabc82f1d2e3d9dde320dcff8ce",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/uz-english-names.tvd"
+  },
+  "uz-english-words": {
+   "language": "uz",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 11798,
+   "size": 70197,
+   "sha256": "59581a13a918d4167152210f559cf5c50d95f5cce3bfa0da8beab6f4ac4481ef",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/uz-english-words.tvd"
+  },
+  "zh-english-names": {
+   "language": "zh",
+   "name": "English names and brands",
+   "name_ru": "Английские имена и названия",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 5385,
+   "size": 46773,
+   "sha256": "e8fa491954425c00d417e514f52f6a046a38c8f54db80545a64809a56c2dfc11",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/zh-english-names.tvd"
+  },
+  "zh-english-words": {
+   "language": "zh",
+   "name": "English words",
+   "name_ru": "Английские слова",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from the CMU Pronouncing Dictionary, Wiktionary and wordfreq",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 20989,
+   "size": 152946,
+   "sha256": "b3abfd2cfd727287ace5ed12f61a119d987e0c870e6d03161ecf050ca86eee64",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/6b9b61bc6bb3dcdb48aba90b9a318c406fb615bf/dictionaries/zh-english-words.tvd"
+  },
+  "bn-native-words": {
+   "language": "bn",
+   "name": "Bangla words",
+   "name_ru": "Слова бенгальского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Google language resources and Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 1090,
+   "size": 10803,
+   "sha256": "840f97c9ab154f6dcc68e23235c18fb9764a774c25abed5d34a1db80b8058168",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/bn-native-words.tvd"
+  },
+  "de-native-words": {
+   "language": "de",
+   "name": "German words",
+   "name_ru": "Слова немецкого языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Montreal Forced Aligner and Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 30,
+   "size": 314,
+   "sha256": "58752ac12365184e4af51c35e38c82e91c90f749bd28b897a17461a400d8a435",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/de-native-words.tvd"
+  },
+  "el-native-words": {
+   "language": "el",
+   "name": "Greek words",
+   "name_ru": "Слова греческого языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary and VoxCommunis",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 24,
+   "size": 312,
+   "sha256": "33e3b4dd40628ff27fa4c903778c17f1764a5b4817e89bb9f28c8dc2c87fd7e6",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/el-native-words.tvd"
+  },
+  "es-native-words": {
+   "language": "es",
+   "name": "Spanish words",
+   "name_ru": "Слова испанского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Montreal Forced Aligner and Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 87,
+   "size": 714,
+   "sha256": "d1be636aeedfd47a22174b4566530bdeb31cd2d666ebbb8de77923c963ecaf11",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/es-native-words.tvd"
+  },
+  "fa-native-words": {
+   "language": "fa",
+   "name": "Persian words",
+   "name_ru": "Слова персидского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary and ipa-dict",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 84,
+   "size": 824,
+   "sha256": "b24ba1d2a67da19eb8b843c4af627130afae174036b9dd8bd2c98a05e6e87a6e",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/fa-native-words.tvd"
+  },
+  "fr-native-words": {
+   "language": "fr",
+   "name": "French words",
+   "name_ru": "Слова французского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Montreal Forced Aligner, Wiktionary and ipa-dict",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 507,
+   "size": 3962,
+   "sha256": "3dd5907371f6d99a342bb6df451c4560c1f3c2349d961692d3ebb01a0e083396",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/fr-native-words.tvd"
+  },
+  "gu-native-words": {
+   "language": "gu",
+   "name": "Gujarati words",
+   "name_ru": "Слова гуджарати",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 48,
+   "size": 704,
+   "sha256": "dd96a7df6196bac486feabc5b07606c5bb17a01e3daf6bee1eed52fd641e742d",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/gu-native-words.tvd"
+  },
+  "hi-native-words": {
+   "language": "hi",
+   "name": "Hindi words",
+   "name_ru": "Слова хинди",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary and VoxCommunis",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 682,
+   "size": 7185,
+   "sha256": "7660884bd3a716563b6194297ef915b1b21dd30a50ca57ce26329d9a6e57bdc3",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/hi-native-words.tvd"
+  },
+  "it-native-words": {
+   "language": "it",
+   "name": "Italian words",
+   "name_ru": "Слова итальянского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary and VoxCommunis",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 45,
+   "size": 467,
+   "sha256": "2e0d5335ec3365b35a90026fcb420bdf34a495e43cf23697ab32199f1af554d1",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/it-native-words.tvd"
+  },
+  "mr-native-words": {
+   "language": "mr",
+   "name": "Marathi words",
+   "name_ru": "Слова маратхи",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 59,
+   "size": 818,
+   "sha256": "6d1daf77f3d3b1c7b3fa4d017a031fe0f622e5536c1e108dce6da7ada4cc1dd4",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/mr-native-words.tvd"
+  },
+  "nl-native-words": {
+   "language": "nl",
+   "name": "Dutch words",
+   "name_ru": "Слова нидерландского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary and ipa-dict",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 742,
+   "size": 6796,
+   "sha256": "41d65718c0315768bdcd634a88b897c3a7060f513306b74546f7e25c1ff2130f",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/nl-native-words.tvd"
+  },
+  "or-native-words": {
+   "language": "or",
+   "name": "Odia words",
+   "name_ru": "Слова ория",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from ipa-dict",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 31,
+   "size": 428,
+   "sha256": "1bb6c011e2300796b4d1fae710f11f8afd00617ed97d01ed6f9150e60f80be4a",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/or-native-words.tvd"
+  },
+  "pl-native-words": {
+   "language": "pl",
+   "name": "Polish words",
+   "name_ru": "Слова польского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Montreal Forced Aligner and Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 142,
+   "size": 1140,
+   "sha256": "9d8aa37dfc419e65d15267b7238a578937a8a19103795378a990348ad91d6378",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/pl-native-words.tvd"
+  },
+  "pt-native-words": {
+   "language": "pt",
+   "name": "Portuguese words",
+   "name_ru": "Слова португальского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Montreal Forced Aligner and Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 101,
+   "size": 952,
+   "sha256": "f0017ebcd111e25f4ce278f7a90688edb0a5fbe270802f57681aa836d02bc4de",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/pt-native-words.tvd"
+  },
+  "si-native-words": {
+   "language": "si",
+   "name": "Sinhala words",
+   "name_ru": "Слова сингальского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Google language resources and Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 116,
+   "size": 1237,
+   "sha256": "79cde5f6fac28f48af6ffeb9c2a1668c3618a5ef86c8fa2f3ba9c4a92bd4a965",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/si-native-words.tvd"
+  },
+  "ta-native-words": {
+   "language": "ta",
+   "name": "Tamil words",
+   "name_ru": "Слова тамильского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Montreal Forced Aligner and Wiktionary",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 39,
+   "size": 560,
+   "sha256": "377050519db8d69864d4003fce36166450868aca5dd7dc35ca24a94ae27dd8ba",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/ta-native-words.tvd"
+  },
+  "ur-native-words": {
+   "language": "ur",
+   "name": "Urdu words",
+   "name_ru": "Слова урду",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY-SA 4.0",
+   "author": "Made from Wiktionary and VoxCommunis",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 114,
+   "size": 1183,
+   "sha256": "6fffedf72a94ac71a497dc3aa3ac609562c71bc8f6420cc5900b9c190804d301",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/ur-native-words.tvd"
+  },
+  "zh-native-words": {
+   "language": "zh",
+   "name": "Chinese words",
+   "name_ru": "Слова китайского языка",
+   "kind": "respell",
+   "needs": {
+    "respell": 1
+   },
+   "license": "CC BY 3.0",
+   "author": "Made from phrase-pinyin-data and ipa-dict",
+   "url": "https://github.com/Smit-TV/TinyVocaResources/blob/main/dictionaries/NOTICE.txt",
+   "entries": 146,
+   "size": 2061,
+   "sha256": "58ff31a1ea2e6b9f7a60864b862f3396dfb280a9d486c23943712caf7336e387",
+   "src": "https://raw.githubusercontent.com/Smit-TV/TinyVocaResources/aca0c28b76195f47077e2086cd2913175cac9e7d/dictionaries/zh-native-words.tvd"
   }
  }
 }

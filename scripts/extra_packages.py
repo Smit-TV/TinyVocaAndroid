@@ -20,7 +20,7 @@ DANISH = "bf1775ddeaedfebe72dca3b76fcb6a933caa2d72"
 JAPANESE = "e6486a64b5cd7a94c23c75809b4b87db7639867e"
 FRAUNHOFER = "4476d3c435a91d2666610c39c51b219aa39fbe43"
 EGYPTIAN = "842cdd9cb96311a6ddcc93eb8f4a49320e154f22"
-SAMPLES_COMMIT = "c06b0524fc7e42ce7603d4da1c31662b016e0aaf"
+SAMPLES_COMMIT = "2d9bcf2f6b768b05b25f1a8fedc15d003ba152fe"
 FREE = "f9dc76b154ba21995c29373bab054f3cfe2a2bea"  # the voices of December 2026: Bulgarian, Finnish, more of the languages that were there
 MORE = "aec6a62401ca7c3883dfc94a8aae34a14cf3f97f"
 NEWEST = "713934bd6886e75a251a9b7b1d846003dde5304f"  # MX1, chibi-cn-tts and more Japanese voices
@@ -30,6 +30,9 @@ MIDNIGHT = "d9b48896439f5edf13d41cc2f0e574bd3cf6a6f7"  # small_tts with Serbian,
 ELENA = "a0f3906a44ea8f41cc5c2d28b41de2963a01e618"  # Елена Соболева, Russian
 OWN = "0045cceaa8a40752acbd4f81868f670b3a1da415"  # John, Anastasia, Денис, Настя and the Kurdish voices: trained by this project
 SEVEN = "c06b0524fc7e42ce7603d4da1c31662b016e0aaf"  # fuuka and sin, chibi-zh
+THAI = "0c8d62566ffdbf1c8124aba6d55b4e5c641e7193"  # Xajja TTS
+RESOURCES = GH + "Smit-TV/TinyVocaResources/releases/download/voices-1/"  # where all voices are now (use_resources.py)
+NOTICES = ("NOTICE.txt", "LICENSE-Apache-2.0.txt")
 PENDING = "pending"  # converted, but not uploaded: hf_packages.py and make_catalog.py know this word
 INDIC = RAW + f"Smit-TV/TinyVocaAndroid/{ASIA}/voices/indic-30m/"
 VOCOS = "d249e253fab6c8b4e4496dfe634afdec7eda7be0"
@@ -73,6 +76,20 @@ SMALL = {
     "es": ("Español", "es-ES", "fork:es_sm", [], "mujer", "hombre", "f1 f2 f3 f4 f5 f6 m1 m2 m3 m4", 56),
     "ru": ("Русский", "ru-RU", "ru", [], "женский", "мужской", "f1 f2 f3 f4 f5 f6 f7 m1 m2 m3 m4 m5 m6 m7", 66),
     "ar": ("العربية", "ar-001", "fork:ar_sm", ["ar-diacritizer"], "امرأة", "رجل", "ClArTTS-m f1 f2 f3 f4 f5 f6 f7", 80)}
+
+
+CHAIN = ("lengths.onnx", "decoder.onnx", "vocoder.onnx", "NOTICE.txt", "LICENSE-MODELS.md", "LICENSE-TINY-VOCA.txt")
+SAKHIYA = ("Voice by Sakhiya (Nikit Hamal, https://github.com/NikitHamal/Sakhiya), Sakhiya Preview Model License 2.0: not for commercial use, not for training other voices, "
+           "not for imitating real people. Say that the speech is synthetic where it could be taken for a person's")
+
+
+MILI2 = "30c8a1c4edf73c162a73a7a78aefc734019a85f3"  # their version 0.2.0
+MILI = "5e3e9c79d4d21f04d1265e3c804919a327c05246"  # Suqing, Luchuan and Linxi
+
+
+def resources(voice, *names, model=("model.onnx", "model.json")):
+    """Files of a release of TinyVocaResources, where new voices go directly."""
+    return {f"{RESOURCES}{voice}.{n}": n for n in (*model, *names)}
 
 
 def small(language):
@@ -594,12 +611,107 @@ PACKAGES = {
         name="日本語: うちのこLIFE公式ボイス、fuukaとsin", license="Apache-2.0 (うちのこLIFE公式ボイス, Uchinoko LIFE Voice Models, https://github.com/uchinoko70/voice-park; chibi-tts by Simulacra). "
         "Designed voices of no real person, not for imitating anyone.", frontend="fork:ja_ch", files=licensed(SEVEN, "ja-fuuka-sin"),
         voices=[["ja-ch-fuuka", "日本語、fuuka (女性)", "female", 7], ["ja-ch-sin", "日本語、sin (男性)", "male", 8]]),
+    # 28 December 2026. The two K2-3481 models of tiny-voca took their noise from outside: scripts/inner_noise.py
+    "ja-mirai": dict(repo="github.com/uchinoko70/voice-park", rev="v1.7.1", requires=["ja-yomi"], language="ja", locale="ja-JP",
+        name="日本語: うちのこLIFE公式ボイス、mirai", license="Apache-2.0 (うちのこLIFE公式ボイス, Uchinoko LIFE Voice Models, https://github.com/uchinoko70/voice-park; chibi-tts by Simulacra). "
+        "A designed voice of no real person, not for imitating anyone.", frontend="fork:ja_ch", files=resources("ja-mirai", *NOTICES),
+        voices=[["ja-ch-mirai", "日本語、mirai (女性)", "female", 9]]),
+    "ja-shiori": dict(repo="github.com/libratechw/shiori-for-chibi-tts", rev="13193506d478abd51b7b313e4ce286e6dc603a6e", requires=["ja-yomi"], language="ja", locale="ja-JP",
+        name="日本語: しおり（Shiori）", license="Apache-2.0 (libratechw; chibi-tts by Simulacra). A designed voice of no real person", frontend="fork:ja_ch",
+        files=resources("ja-shiori", *NOTICES), voices=[["ja-ch-shiori", "日本語、しおり (女性)", "female", 2]]),
+    "ja-k2-3481": dict(repo="uezo/maid-k2-3481-chibi-tts", rev="2292b1cd5ee37b0d00de0b29c5b33f7c34a52d25", requires=["ja-yomi"], language="ja", locale="ja-JP",
+        name="日本語: AIメイド K2-3481", license="Apache-2.0 (uezo; chibi-tts by Simulacra). A designed voice of no real person", frontend="fork:ja_ch",
+        files=resources("ja-k2-3481", *NOTICES), voices=[["ja-ch-k2-3481", "日本語、K2-3481 (女性)", "female", 0]]),
+    "en-k2-3481": dict(repo="uezo/maid-k2-3481-tiny-voca", rev="87afe045b02750fa9777017bde74c116b662bf03", requires=["en-phonemizer"], language="en", locale="en-US",
+        name="English: AI Maid K2-3481", license="Apache-2.0 (uezo; based on tiny-voca by n4ze3m). A designed voice of no real person", frontend="en",
+        files=resources("en-k2-3481", *NOTICES), voices=[["en-k2-3481", "English K2-3481 (female)", "female", 0]]),
+    "zh-k2-3481": dict(repo="uezo/maid-k2-3481-tiny-voca", rev="87afe045b02750fa9777017bde74c116b662bf03", language="zh", locale="zh-CN",
+        name="中文：AI女仆 K2-3481", license="Apache-2.0 (uezo; based on tiny-voca-zh by xiaoliukuailiu). A designed voice of no real person", frontend="fork:zh_wa",
+        files=resources("zh-k2-3481", *NOTICES), voices=[["zh-k2-3481", "中文，K2-3481（女）", "female", 0]]),
+    # new front ends: older versions of the app and of the add-on do not show these voices
+    # its seventh input, "formant", stays at 1: scripts/fixed_input.py
+    "ml-jahnavi": dict(repo="Aslamsdm/malayalam-tiny-voca", rev="605904562cec6ed0b3df74af549a46e4f2fe6e6c", language="ml", locale="ml-IN", name="മലയാളം: Jahnavi",
+        license="CC BY-SA 4.0 (AslamSDM; trained on synthetic speech by Tamal Hansda, from the Jahnavi voice of Maya Research; based on tiny-voca by n4ze3m)", frontend="fork:ml_ja",
+        files=resources("ml-jahnavi", *NOTICES, "LICENSE-CC-BY-SA-4.0.txt"), voices=[["ml-jahnavi", "മലയാളം, Jahnavi (സ്ത്രീ)", "female", 0]]),
+    "zh-mili": dict(repo="kevinzhow/mili-tts", rev="2ce03313c96a015a598147b599273d0158c1696f", language="zh", locale="zh-CN", name="中文：Mili（つくよみちゃん）",
+        license="Tsukuyomi-chan Corpus Terms (voice: Rei Yumesaki, https://tyc.rei-yumesaki.net/); model by kevinzhow, Apache-2.0. Do not use the speech to attack or criticize people, "
+        "to support or oppose politics, religions or ideologies, for strong content without an age restriction, or as voice material for others.", frontend="fork:zh_mi",
+        files=resources("zh-mili", *NOTICES), voices=[["zh-mili", "中文，Mili（女）", "female", 0]]),
+    "zh-suqing": dict(repo="kevinzhow/mili-tts", rev=MILI, language="zh", locale="zh-CN", name="中文：mili-tts，苏晴",
+        license="Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)", frontend="fork:zh_mi",
+        files=resources("zh-suqing", *NOTICES), voices=[["zh-suqing", "中文，苏晴 Suqing（女）", "female", 0]]),
+    "zh-luchuan": dict(repo="kevinzhow/mili-tts", rev=MILI, language="zh", locale="zh-CN", name="中文：mili-tts，陆川",
+        license="Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)", frontend="fork:zh_mi",
+        files=resources("zh-luchuan", *NOTICES), voices=[["zh-luchuan", "中文，陆川 Luchuan（男）", "male", 0]]),
+    "zh-linxi": dict(repo="kevinzhow/mili-tts", rev=MILI, language="zh", locale="zh-CN", name="中文：mili-tts，林溪",
+        license="Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)", frontend="fork:zh_mi",
+        files=resources("zh-linxi", *NOTICES), voices=[["zh-linxi", "中文，林溪 Linxi（女）", "female", 0]]),
+    "en-pico": dict(repo="SebastianBodza/tiny-voca-pico", rev="0cdef45260db22392ffc04f8e8e4f51ad56cdfac", requires=["en-phonemizer"], language="en", locale="en-US",
+        name="English: tiny-voca-pico, faster (F2, M2)", license="Apache-2.0 (Sebastian Bodza; based on tiny-voca by n4ze3m, Apache-2.0)", frontend="en",
+        files=resources("en-pico", "NOTICE.txt", "LICENSE", model=("model.onnx", "config.json")),
+        voices=[["en-pico-F2", "English F2 pico (female)", "female", 0], ["en-pico-M2", "English M2 pico (male)", "male", 1]]),
+    # better versions of the voices above: new ids, because the files of an id never change
+    **{f"zh-{i}2": dict(repo="kevinzhow/mili-tts", rev=MILI2, language="zh", locale="zh-CN", name=f"中文：mili-tts，{name}（第2版）",
+        license="Apache-2.0 (kevinzhow); learned from Qwen3-TTS, Apache-2.0 (a synthetic voice)", frontend="fork:zh_mi",
+        files=resources(f"zh-{i}2", *NOTICES), voices=[[f"zh-{i}2", f"中文，{name} {i.title()} 2（{'女' if g == 'female' else '男'}）", g, 0]])
+       for i, name, g in (("suqing", "苏晴", "female"), ("luchuan", "陆川", "male"), ("linxi", "林溪", "female"))},
+    "en-pico2": dict(repo="SebastianBodza/tiny-voca-pico", rev="af3ca250b7df333be165d4da9eef2452eb689da5", requires=["en-phonemizer"], language="en", locale="en-US",
+        name="English: tiny-voca-pico, version 2 (F2, M2)", license="Apache-2.0 (Sebastian Bodza; based on tiny-voca by n4ze3m, Apache-2.0)", frontend="en",
+        files=resources("en-pico2", "NOTICE.txt", "LICENSE", model=("model.onnx", "config.json")),
+        voices=[["en-pico2-F2", "English F2 pico 2 (female)", "female", 0], ["en-pico2-M2", "English M2 pico 2 (male)", "male", 1]]),
+    "en-pico3": dict(repo="SebastianBodza/tiny-voca-pico", rev="dcd5fc05d7ddaf371c852f605ed3a83ef7455b1b", requires=["en-phonemizer"], language="en", locale="en-US",
+        name="English: tiny-voca-pico, version 3 (F2, M2)", license="Apache-2.0 (Sebastian Bodza; based on tiny-voca by n4ze3m, Apache-2.0)", frontend="en",
+        files=resources("en-pico3", "NOTICE.txt", "LICENSE", model=("model.onnx", "config.json")),
+        voices=[["en-pico3-F2", "English F2 pico 3 (female)", "female", 0], ["en-pico3-M2", "English M2 pico 3 (male)", "male", 1]]),
+    "zh-song2": dict(repo="songLucasXXX/tiny-voca-zh", rev="06c0c2df69af2c5aa8d700e434c714669eb56212", language="zh", locale="zh-CN",
+        name="中文：tiny-voca-zh（songLucas，第2版）", license="Apache-2.0 (songLucasXXX)", frontend="fork:zh", files=resources("zh-song2", *NOTICES),
+        voices=[["zh-so2-F", "中文，Lucas 2（女）", "female", 0], ["zh-so2-M", "中文，Lucas 2（男）", "male", 1]]),
+    "ur-tinyvoca2": dict(repo="oddadmix/tiny-voca-urdu-v2", rev="7ce3b2485ef0cd526f6695d87dcf7c18daebcd92", language="ur", locale="ur-PK",
+        name="اردو: tiny-voca-urdu-v2", license="Apache-2.0 (oddadmix)", frontend="fork:ur_v2", needs={"fork:ur_v2": 1}, files=resources("ur-tinyvoca2", *NOTICES),
+        voices=[["ur2-F", "اردو، خاتون 2", "female", 1], ["ur2-M", "اردو، مرد 2", "male", 0]]),
+    # its words are those of de-kartoffel-neural, where the front end looks for them
+    "de-kartoffel2-neural": dict(repo="SebastianBodza/Kartoffel-TinyVoca-Nano", rev="4e3b377dc0228210e5d05a4d775f3dd297d9fe18", requires=["de-kartoffel-neural"], language="de", locale="de-DE",
+        name="Deutsch: Kartoffel Nano 0.3.4, 74 Stimmen", license="CC-BY-4.0 (Sebastian Bodza)", frontend="fork:de_kf",
+        files=resources("de-kartoffel2-neural", "NOTICE.txt", model=("model.onnx", "vocoder.onnx")),
+        voices=[[f"de-kf2-{v}", f"Deutsch, Kartoffel Nano 0.3.4, {dict(f='weiblich', m='männlich', s='Studio')[v[0]]} {v}", dict(f="female", m="male", s="unknown")[v[0]], i]
+                for i, v in enumerate(KARTOFFEL)]),
+    **{f"zh-tw-{i}": dict(repo="Jakevin/luroufan-tts", rev="a555dd9e06f938a77873f555cffdbb71d2d78302", language="zh", locale="zh-TW", name=f"中文（台灣）：luroufan-tts，{name}",
+        license="Apache-2.0 (Jakevin); recordings: Common Voice, CC0-1.0", frontend="fork:zh_mi",
+        files=resources(f"zh-tw-{i}", *NOTICES), voices=[[f"zh-tw-{i}", f"中文（台灣），luroufan（{name[0]}）", g, 0]])
+       for i, name, g in (("woman", "女聲", "female"), ("man", "男聲", "male"))},
+    # the list of words of th-xajja by itself, for the later Thai voices
+    "th-words": dict(repo="Eggchad/xajja-tts", rev=THAI, hidden=True, language="th", locale="th-TH", name="ไทย: words of Xajja",
+        license="CC BY-SA 4.0 (Wiktionary contributors, FastThaiG2P, Xajja TTS)",
+        files={f"{RESOURCES}th-xajja.{n}": n for n in ("words.txt.gz", "LICENSE.txt")}),
+    **{f"th-{i}": dict(repo=f"Eggchad/xajja-1-{i}", rev=rev, requires=["th-words"], language="th", locale="th-TH", name=f"ไทย: Xajja 1 {i.title()} ({name})", needs={"fork:th": 2},
+        license="Apache-2.0 (Eggchad; synthetic voice, learned from VoxCPM2)", frontend="fork:th", files=resources(f"th-{i}", *NOTICES),
+        voices=[[f"th-{i}{end}", f"ไทย, {i.title()}{', ' + feeling if feeling else ''} (ชาย)", "male", k] for k, (end, feeling) in enumerate((("", ""), ("-sad", "เศร้า"), ("-excited", "ตื่นเต้น"), ("-scolding", "ดุ")))])
+       for i, name, rev in (("kangwan", "กังวาน", "037882617a9e752359da253fa9acf103b3942e8d"), ("anu", "อณู", "c5198a8becf30f9ce4f07875f70055354109bbd7"))},
+    "en-narrator": dict(repo="github.com/Smit-TV/TinyVocaResources", rev="voices-1", requires=["en-phonemizer"], language="en", locale="en-US",
+        name="English: male narrator", license="Free license, for non-commercial use only. Made by Smit TV with Tiny Voca Voice Creator; source: VoxCPM2", frontend="en",
+        files=resources("en-narrator", "NOTICE.txt"), voices=[["en-narrator", "English narrator (male)", "male", 0]]),
+    # The Sakhiya voices: the author's files as they are (their licence wants that), joined by two small files of our own: scripts/make_sakhiya_sound.py
+    "ne-words": dict(repo="github.com/NikitHamal/Sakhiya", rev="6ac37e8", language="ne", hidden=True, name="नेपाली: Sakhiya, English words",
+        license="MIT (Nikit Hamal)", files=resources("ne-words", "english.lex", "LICENSE.txt", model=())),
+    "ne-sakhiya": dict(repo="NikitHamal/sakhiya-laya", rev="7f7c4b0b38d298c0b344ca2a76ad866152c85dfe", requires=["ne-words"], language="ne", locale="ne-NP", needs={"engine": 2}, name="नेपाली: Sakhiya Laya",
+        license=SAKHIYA, frontend="fork:ne", files=resources("ne-sakhiya", *CHAIN), voices=[["ne-sakhiya", "नेपाली, Sakhiya (महिला)", "female", 0]]),
+    "ne-sakhiya-v2": dict(repo="NikitHamal/sakhiya-laya-v2", rev="4ebfc1e77c515d9fb02a584b781a9699bdf9d09d", requires=["ne-words"], language="ne", locale="ne-NP", needs={"engine": 2}, name="नेपाली: Sakhiya Laya v2",
+        license=SAKHIYA, frontend="fork:ne", files=resources("ne-sakhiya-v2", *CHAIN), voices=[["ne-sakhiya-v2", "नेपाली, Sakhiya v2 (महिला)", "female", 0]]),
+    "ne-sakhiya-bi": dict(repo="NikitHamal/sakhiya-laya-bi", rev="f7e59dd2a4b1c0fc4c55a6b00ff082c064cde2c5", requires=["ne-words"], language="ne", locale="ne-NP", needs={"engine": 2}, name="नेपाली: Sakhiya Laya Bilingual",
+        license=SAKHIYA, frontend="fork:ne_bi", files=resources("ne-sakhiya-bi", *CHAIN), voices=[["ne-sakhiya-bi", "नेपाली र English, Sakhiya (महिला)", "female", 0]]),
+    "en-sakhiya": dict(repo="NikitHamal/sakhiya-laya-en", rev="906fecfdc1231591c161a0c09ef2fe3c6658df6b", requires=["en-phonemizer"], language="en", locale="en-US", needs={"engine": 2}, name="English: Sakhiya Laya EN",
+        license=SAKHIYA, frontend="en", files=resources("en-sakhiya", *CHAIN), voices=[["en-sakhiya", "English Sakhiya (female)", "female", 0]]),
     # Indonesian: the author's own 4-bit model, which is as fast as the other one and half its size
     "id-tinyvoca": dict(repo="kudaliar/tiny-voca-id", rev="337fd3010c18eec705265ad768805a0e9db6f19f", language="id", locale="id-ID",
         name="Bahasa Indonesia: tiny-voca-id", license="Apache-2.0 (the tiny-voca-id contributors; synthetic voices)", frontend="fork:id",
         files={"model-q4.onnx": "model.onnx", "model.json": "model.json"},
         voices=[["id-PR1", "Bahasa Indonesia, PR1 (perempuan)", "female", 0], ["id-LK1", "Bahasa Indonesia, LK1 (laki-laki)", "male", 1],
                 ["id-AP1", "Bahasa Indonesia, AP1 (anak perempuan)", "female", 2], ["id-AL1", "Bahasa Indonesia, AL1 (anak laki-laki)", "male", 3]]),
+    # Thai; converted by scripts/convert_xajja.py, with its list of words
+    "th-xajja": dict(repo="Eggchad/xajja-tts", rev=THAI, language="th", locale="th-TH", name="ไทย: Xajja TTS (สัจจะ)",
+        license="Apache-2.0 (Xajja TTS project; synthetic voice). List of words: CC BY-SA 4.0 (Wiktionary contributors, FastThaiG2P, Xajja TTS)", frontend="fork:th",
+        files=licensed(THAI, "th-xajja", "words.txt.gz"),
+        voices=[["th-xajja", "ไทย, Xajja (ชาย)", "male", 0]]),
     # chibi-zh; converted by scripts/convert_chibi.py
     "zh-chibi-zh": dict(repo="github.com/vorojar/chibi-zh", rev=SEVEN, language="zh", locale="zh-CN", name="中文：chibi-zh",
         license="Apache-2.0 (vorojar; chibi-tts by Simulacra)", frontend="fork:zh_cz", files=licensed(SEVEN, "zh-chibi-zh"),
@@ -677,6 +789,10 @@ PACKAGES = {
         name="Vocos", license="MIT (charactr/vocos-mel-24khz)", files={RAW + f"Smit-TV/TinyVocaAndroid/{VOCOS}/voices/vocos/model.onnx": "model.onnx"}),
     "en-emma": extra("en-emma", "en", "English: Emma", "English Emma (female)", "Emma"),
     "ru-emma": extra("ru-emma", "ru", "Русский: Emma", "Русский, Emma (женский)", "Emma"),
+    "en-ada": dict(repo="abishek-aiml/ada-tts-english-4.5m", rev="54cf27ca172048f34ea69c177cee9bdcc6af8311", requires=["en-phonemizer"], language="en", locale="en-US",
+        name="English: Ada", license="Apache-2.0 (abishek-aiml); a designed voice, learned from Qwen3-TTS", frontend="en",
+        files={"model.onnx": "model.onnx", "config.json": "model.json"},
+        voices=[["en-ada", "English Ada (female)", "female", 0]]),  # its other three styles are hardly different, as its author says
     "en-john-anastasia": dict(repo="github.com/Smit-TV/TinyVocaAndroid", rev=OWN, requires=["en-phonemizer"], language="en", locale="en-US",
         name="English: John, Anastasia", license=FREE_NC + "Based on tiny-voca (n4ze3m, Apache-2.0)", frontend="en", files=licensed(OWN, "en-john-anastasia"),
         voices=[["en-anastasia", "English Anastasia (female)", "female", 0], ["en-john", "English John (male)", "male", 1]]),

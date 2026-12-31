@@ -22,7 +22,7 @@ _NEAREST = {"əʊ": "oː", "oʊ": "oː", "eɪ": "eː", "ɔɪ": "ɔ j", "aɪ": "a
             "ɑː": "aː", "ɑ": "aː", "ɔː": "oː", "ɔ": "oː", "ʌ": "ə", "ɐ": "ʌ", "ʊ": "u", "ɚ": "ə ɾ", "ɜː": "ə ɾ", "ɜ": "ə", "ɹ": "ɾ", "ʔ": "", "ᵻ": "ɪ", "ɪ": "i", "a": "aː",
             "iə": "i ə", "ɒ": "ɔ", "n̩": "ə n", "əl": "ə l", "aɪə": "aː j ə", "aɪɚ": "aː j ə ɾ", "ɑːɹ": "aː ɾ", "ɔːɹ": "oː ɾ", "oːɹ": "oː ɾ", "ɪɹ": "i ɾ", "ɛɹ": "eː ɾ",
             "ʊɹ": "u ɾ", "tʃ": "c", "dʒ": "ɟ", "t": "ʈ", "d": "ɖ", "f": "pʰ", "ʃ": "s", "g": "ɡ", "tʰ": "t", "iː": "i", "uː": "u", "eː": "e", "e": "eː", "oː": "o", "o": "oː",
-            "ɾ": "r", "ʌ̃": "ʌ", "x": "kʰ", "kʰ": "k", "pʰ": "p", "u": "uː", "i": "iː", "ə": "ʌ", "h": "", "l̩": "l"}
+            "ɾ": "r", "ʌ̃": "ʌ", "x": "kʰ", "kʰ": "k", "pʰ": "p", "u": "uː", "i": "iː", "ə": "ʌ", "h": "", "l̩": "l", "q": "k", "ɣ": "ɡ", "χ": "kʰ"}
 
 
 class NothingToPronounce(ValueError):
@@ -55,8 +55,11 @@ def plain_signs(text, signs):
     return "".join(f" {signs[c]} " if c in signs and c in "@&%#+=/_~<>*" else c for c in text)
 
 
+_STRESS = {"ˈ": 1, "ˌ": 2}
+
+
 class Reader:
-    """`word`: a word -> its sounds, or None where it has none."""
+    """`word`: a word -> its sounds, with a stress mark before the stressed ones where the voice knows stress, or None where it has none."""
 
     def __init__(self, symbols, word):
         self.symbols = tuple(symbols)
@@ -64,13 +67,16 @@ class Reader:
         self.word = functools.lru_cache(maxsize=4096)(word)
 
     def phonemize(self, text):
-        ids, word = [1], ""
+        ids, word, stress = [1], "", {}
 
         def said():
-            sounds = [self.ids[s] for s in self.word(word) or () if s in self.ids]
+            sounds = [(self.ids[s.lstrip("ˈˌ")], _STRESS.get(s[:1])) for s in self.word(word) or () if s.lstrip("ˈˌ") in self.ids]
             if sounds and ids[-1] >= _FIRST_SOUND:
                 ids.append(3)
-            ids.extend(sounds)
+            for sound, level in sounds:
+                if level:
+                    stress[len(ids)] = level
+                ids.append(sound)
 
         text = unicodedata.normalize("NFC", re.sub("[\u200b\u200e\u200f\u2060\ufeff]", "", text)).replace("...", "…")
         for i, c in enumerate(text + " "):
@@ -89,11 +95,12 @@ class Reader:
         if not any(i >= _FIRST_SOUND for i in ids):
             raise NothingToPronounce(text)
         ids.append(2)
-        return SimpleNamespace(ids=ids, stress=[0] * len(ids))
+        return SimpleNamespace(ids=ids, stress=[stress.get(i, 0) for i in range(len(ids))])
 
 
-def espeak_reader(language, symbols, change=lambda word, sounds: sounds):
-    known = frozenset(symbols[_FIRST_SOUND:])
+def espeak_reader(language, symbols, change=lambda word, sounds: sounds, known=None, stressed=False):
+    """`known`: the sounds the voice has learned, where the table has others too."""
+    known = frozenset(known or symbols[_FIRST_SOUND:])
 
     def nearest(sound, depth=0):
         if sound in known:
@@ -105,8 +112,14 @@ def espeak_reader(language, symbols, change=lambda word, sounds: sounds):
             return nearest(plain, depth + 1)
         return [n for c in plain for n in nearest(c, depth + 1)] if len(plain) > 1 and depth < 5 else []
 
+    def with_stress(sound):
+        mark = next((c for c in sound if c in _STRESS), "")
+        return [("" if i else mark) + n for i, n in enumerate(nearest(re.sub("[ˈˌ]", "", sound)))]
+
     def word(written):
         spoken = _LANGUAGE.sub("", espeakcli.ipa(written, language)).replace(" ", "_").split("_")
+        if stressed:
+            return [n for s in spoken for n in with_stress(re.sub("[\u200c\u200d]", "", unicodedata.normalize("NFC", s)))]
         sounds = [s for s in (unicodedata.normalize("NFC", s).strip("ˈˌ") for s in spoken) if s]
         sounds = change(written, sounds)
         return [n for s in sounds for n in nearest(s)]

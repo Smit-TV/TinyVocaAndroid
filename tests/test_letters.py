@@ -3,7 +3,9 @@
     TVF_ESPEAK_LIB=/path/to/libespeak-ng.so python3 tests/test_letters.py VOICES
 
 VOICES as in test_frontends.py; needs the same things. A language without its package is skipped."""
+import json
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
@@ -191,6 +193,28 @@ class Letters(unittest.TestCase):
         self.assertEqual("s u _", sounds("す"))  # not a whisper
         self.assertTrue(sounds("行きます").endswith("s U _"))
 
+    def test_https(self):
+        """Not "http" with a plural "s"."""
+        readers = {"en": lambda text: api.encode("en", None, text, "en", False, False), "en_em": lambda text: self.read("en-aula-emma", "en_em", text)}
+        for name, said in readers.items():
+            for text in ("https", "a https link", "https colon", "ftps"):
+                with self.subTest(name, text=text):
+                    self.assertEqual(said(text.replace("https", "HTTPS").replace("ftps", "FTPS")), said(text))
+            self.assertNotEqual(said("HTTP"), said("https"))
+
+    def test_schemes(self):
+        """In capitals, alone, or not of the web: the signs of an address are still read."""
+        readers = {"en": lambda text: api.encode("en", None, text, "en", False, False), "en_em": lambda text: self.read("en-aula-emma", "en_em", text)}
+        for name, said in readers.items():
+            for text, same in {"Https://example.com/page": "https://example.com/page", "HTTPS://example.com": "https://example.com",
+                               "open https:// now": "open https colon slash slash now", "ftp://example.com": "ftp colon slash slash example.com",
+                               "720p60": "720p 60",
+                               # some voices stopped before the quoted address, as if a sentence had ended
+                               'the "https://" part': "the https:// part", 'the "https colon slash slash " part': "the https colon slash slash part",
+                               'open "example.com", please': "open example.com, please"}.items():
+                with self.subTest(name, text=text):
+                    self.assertEqual(said(same), said(text))
+
     def test_indonesian(self):
         said = lambda text: self.read("id-tinyvoca", "id", text)
         for written, read in {"5": "lima", "21": "dua puluh satu", "150.000": "seratus lima puluh ribu", "2000000": "dua juta"}.items():
@@ -201,6 +225,67 @@ class Letters(unittest.TestCase):
         letters = "abcdefghijklmnopqrstuvwxyz"
         self.assertEqual(len(letters), len({str(said(x)) for x in letters}))
         self.assertEqual(said("m"), said("M"))
+
+    def test_nepali(self):
+        letters = "अआइईउऊऋएऐओऔकखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह"
+        for package, folder in (("ne-sakhiya", "ne"), ("ne-sakhiya-v2", "ne"), ("ne-sakhiya-bi", "ne_bi")):
+            with self.subTest(package):
+                said = lambda text: self.read(package, folder, text)
+                symbols = json.loads((VOICES / package / "model.json").read_text(encoding="utf-8"))["symbols"]
+                heard = lambda text: [symbols[i] for ids, stress in said(text) for i, level in zip(ids[1:-1], stress[1:-1]) if not level & 4 and symbols[i] not in ".,|?!;"]
+                self.assertEqual(heard("पाँच"), heard("5"))
+                self.assertEqual(heard("5"), heard("५"))
+                self.assertNotEqual(said("5"), said("-5"))
+                names = {x: str(heard(x)) for x in letters}
+                same = [x for x in letters if list(names.values()).count(names[x]) > 1]
+                self.assertLessEqual(len(same), 14, same)  # letters that sound alike in the language
+                self.assertEqual(26, len({str(heard(x)) for x in "abcdefghijklmnopqrstuvwxyz"}))
+                for text in ("5", "हो", "क", "a"):  # what is made and cut away stands at the ends only, and never is all there is
+                    for ids, stress in said(text):
+                        cut = "".join("x" if level & 4 else "." for level in stress[1:-1])
+                        self.assertRegex(cut, r"^x*\.+x*$", text)
+
+    def test_front_end_of_a_zip(self):
+        """What the app finds out from model.json when a voice is imported."""
+        packages = json.loads((Path(__file__).parent.parent / "app/src/main/assets/catalog.json").read_text(encoding="utf-8"))["packages"]
+        for package in ("ne-sakhiya", "ne-sakhiya-v2", "ne-sakhiya-bi", "en-sakhiya", "ml-jahnavi", "zh-mili", "ru-tinyvoca", "en-k2-3481", "id-tinyvoca"):
+            with self.subTest(package):
+                with tempfile.TemporaryDirectory() as folder:
+                    (Path(folder) / "model.json").write_bytes((VOICES / package / "model.json").read_bytes())
+                    self.assertEqual(packages[package]["frontend"], api.detect(str(Path(folder) / "model.json")))
+
+    def test_sakhiya_english(self):
+        config = str(VOICES / "en-sakhiya/model.json")
+        for text in ("a", "B.", "yes", "Open the menu, please.", "5"):
+            plain, cut = api.encode("en", None, text, "en", True), api.encode("en", config, text, "en", True)
+            for (ids, stress), (more, levels) in zip(plain, cut, strict=True):
+                kept = [(i, level & 3) for i, level in zip(more[1:-1], levels[1:-1]) if not level & 4]
+                self.assertEqual(list(zip(ids[1:-1], stress[1:-1])), kept, text)
+
+    def test_thai(self):
+        config = str(VOICES / "th-xajja/model.json")
+        said = lambda text: self.read("th-xajja", "th", text)
+        for written, read in {"5": "ห้า", "21": "ยี่สิบเอ็ด", "2000000": "สองล้าน", "๑๒": "สิบสอง", "กม.": "กิโลเมตร", "15:04": "สิบห้านาฬิกาสี่นาที", "50%": "ห้าสิบเปอร์เซ็นต์",
+                              "2-3": "สองถึงสาม", "A/B": "เอทับบี", "มากๆ": "มากมาก"}.items():
+            sounds = lambda text: [i for u in said(text) for i in u[0] if i > 11]
+            self.assertEqual(sounds(read), sounds(written), written)
+        self.assertNotEqual(said("5"), said("-5"))
+        self.assertGreater(len(said("1234567890123")[0][0]), len(said("หนึ่งล้านล้าน")[0][0]))
+        for letters in ("abcdefghijklmnopqrstuvwxyz", "กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮะัาำิีึืุูเแโไ็่้๊๋์ๆฯ"):
+            self.assertEqual(len(letters), len({str(said(x)) for x in letters}), letters)
+        self.assertEqual(said("m"), said("M"))
+        # what its author's program refuses is read too, and a stop after an abbreviation ends nothing
+        self.assertEqual(1, len(api.encode("fork:th", config, "ดร. สมชาย อยู่ที่ จ. เชียงใหม่", "th", False)))
+        self.assertEqual(sounds("ราคา 5 ขีด 3 คน"), sounds("ราคา 5-3 คน"))
+        long = "วันนี้อากาศดีมากฉันจะไปเดินเล่นที่สวนสาธารณะกับเพื่อนๆแล้วเราจะกินข้าวด้วยกัน" * 8
+        units = said(long)
+        self.assertLessEqual(max(len(u[0]) for u in units), 150)
+        self.assertEqual([i for u in units for i in u[0] if i > 11], [i for i in said(long[:len(long) // 8])[0][0] if i > 11] * 8)
+        try:
+            api.set_abbreviations(False)
+            self.assertNotEqual(said("ดร. สมชาย"), said("ด็อกเตอร์ สมชาย"))
+        finally:
+            api.set_abbreviations(True)
 
     def test_serbian(self):
         from tvf.frontends.small import SYMBOLS
@@ -268,9 +353,10 @@ class Letters(unittest.TestCase):
 
     def test_small_indian_voices(self):
         for code, letters, five, digits in (("bn", "অআইঈউঊঋএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ", "পাঁচ", "৫"), ("gu", "અઆઇઈઉઊએઐઓઔકખગઘચછજઝટઠડઢણતથદધનપફબભમયરલવશસહળ", "પાંચ", "૫"),
-                                            ("hi", "अआइईउऊएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशसह", "पाँच", "५"), ("ml", "അആഇഈഉഊഎഏഐഒഓഔകഖഗഘങചഛജഝഞടഠഡഢണതഥദധനപഫബഭമയരലവശഷസഹളഴറ", "അഞ്ച്", "൫")):
+                                            ("hi", "अआइईउऊएऐओऔकखगघचछजझटठडढणतथदधनपफबभमयरलवशसह", "पाँच", "५"), ("ml", "അആഇഈഉഊഎഏഐഒഓഔകഖഗഘങചഛജഝഞടഠഡഢണതഥദധനപഫബഭമയരലവശഷസഹളഴറ", "അഞ്ച്", "൫"),
+                                            ("ml_ja", "അആഇഈഉഊഎഏഐഒഓഔകഖഗഘങചഛജഝഞടഠഡഢണതഥദധനപഫബഭമയരലവശഷസഹളഴറ", "അഞ്ച്", "൫")):
             with self.subTest(language=code):
-                said = lambda text: self.read(f"{code}-hansda", f"{code}_ha", text)
+                said = lambda text: self.read("ml-jahnavi", code, text) if code == "ml_ja" else self.read(f"{code}-hansda", f"{code}_ha", text)
                 self.assertEqual(said(five), said("5"))
                 self.assertEqual(said("5"), said(digits))
                 self.assertNotEqual(said("5"), said("-5"))
@@ -348,6 +434,109 @@ class Letters(unittest.TestCase):
                 self.assertNotEqual(said("5"), said("-5"))
                 self.assertEqual(said("hello"), said("hello Привет"))  # another alphabet is left out
 
+
+
+class RussianAsWritten(unittest.TestCase):
+    """Abbreviations "as written": letters, not the words they stand for; signs keep their words."""
+
+    def tearDown(self):
+        api.set_abbreviations(True)
+
+    def said(self, text):
+        return " | ".join(api._frontend("ru", None).sentences(text)).replace("+", "")
+
+    def test_as_written(self):
+        api.set_abbreviations(False)
+        for text, wanted in {
+            "5г.": "пять гэ.", "5 г": "пять гэ.", "5 кг": "пять ка гэ.", "10 км/ч": "десять ка эм че.", "5 руб.": "пять руб.",
+            "5 тыс.": "пять тыс.", "2026 г.": "две тысячи двадцать шесть гэ.", "XX в.": "двадцатый вэ.", "5 мин": "пять мин.",
+            "кг": "ка гэ.", "г.": "гэ.", "стр. 5": "эс тэ эр пять.", "5 м²": "пять эм в квадрате.", "5 с половиной": "пять с половиной.",
+            "5%": "пять процентов.", "20 °C": "двадцать градусов Цельсия.", "5-й": "пятый.",
+            "дом 5б": "дом пять бэ.", "кабинет б12": "кабинет бэ двенадцать.", "а1": "а один.", "в 5 с другом": "в пять с другом.",
+        }.items():
+            with self.subTest(text):
+                self.assertEqual(self.said(text), wanted)
+
+    @unittest.skipUnless((VOICES / "ru-vanya-f1/model.json").exists(), "no ru-vanya-f1")
+    def test_numbers_of_tiny_vanya(self):
+        """Its own front end reads "5-й" as "пять и краткое" and "5 000" as "пять ноль ноль ноль"."""
+        config = str(VOICES / "ru-vanya-f1/model.json")
+        read = lambda text: [ids for ids, _ in api.encode("vanya", config, text, "ru", False, False)]
+        for text, words in {"5-й дом": "пятый дом", "5 000 руб.": "пять тысяч рублей", "5 кг": "пять килограммов", "№5": "номер пять", "50 м²": "пятьдесят квадратных метров"}.items():
+            with self.subTest(text):
+                self.assertEqual(read(words), read(text))
+
+    def test_spellings_that_were_taken_apart(self):
+        for text, wanted, written in (
+            ("5 000,00 руб.", "пять тысяч рублей ноль копеек.", "пять тысяч руб."), ("12 500,50 руб.", "двенадцать тысяч пятьсот рублей пятьдесят копеек.", None),
+            ("$1,234.00", "тысяча двести тридцать четыре доллара ноль центов.", None), ("7 000,00 рублей", "семь тысяч рублей.", "семь тысяч рублей."),
+            ("№5", "номер пять.", "номер пять."), ("1ый", "первый.", "первый."), ("21ая", "двадцать первая.", None), ("5й", "пятый.", None), ("8ми", "восьми.", None),
+            ("50 м²", "пятьдесят квадратных метров.", "пятьдесят эм в квадрате."), ("50 м2", "пятьдесят квадратных метров.", None), ("м²", "квадратных метров.", "эм в квадрате."),
+            ("цена за м²", "цена за квадратный метр.", None), ("встреча в\u2060", "встреча в.", "встреча в."), ("к\u2060", "к.", "к."), ("буква в", "буква вэ.", "буква вэ."),
+        ):
+            for expand, said in ((True, wanted), (False, written)):
+                if said:
+                    with self.subTest(text, expand=expand):
+                        api.set_abbreviations(expand)
+                        self.assertEqual(self.said(text), said)
+
+    def test_words_stay_whole(self):
+        """A stress mark after the first letter ("д+ом") must not cut it off."""
+        words = "дом год метров литров тонн город рублей долларов человек"
+        for on in (True, False):
+            api.set_abbreviations(on)
+            self.assertEqual(self.said(words), words + ".")
+
+    def test_beside_a_number_of_another_voice(self):
+        """What is left of "5-й", "x = 5" and "5 Ω" when the number is read by the voice for numbers."""
+        for text, wanted in {"-й": "и краткое.", "-го мая": "го мая.", "x =": "икс равно.", "x-": "икс минус.", "- x": "минус икс.", "- а вот": "— а вот.",
+                             "х^": "икс в степени.", "\u2126": "ом.", "\u03a9": "омега.", "\u03bcm": "микро эм."}.items():
+            with self.subTest(text):
+                self.assertEqual(self.said(api.say_formulas(text, "ru")), wanted)
+        for text, wanted in {"x =": "x equals", "x - ": "x minus", "x^": "x to the power of", "\u03bcm": "micro meters", "\u2126": "ohms", "th": "th", "a -": "a -"}.items():
+            with self.subTest(text):
+                self.assertEqual(" ".join(api.say_formulas(text, "en").split()), wanted)
+
+    def test_expanded_again(self):
+        api.set_abbreviations(False)
+        self.said("5г.")
+        api.set_abbreviations(True)
+        self.assertEqual(self.said("5г."), "пять граммов.")
+        self.assertEqual(self.said("ул. Ленина, д. 5"), "улица Ленина, дом пять.")
+
+
+class ChineseWords(unittest.TestCase):
+    def test_sounds_that_depend_on_the_word(self):
+        from tvf import frontends
+        text = frontends.load("zh_mi")
+        def read(said):
+            phones = text.phonemize(said)
+            return "".join(text.SYMBOLS[i] + (f"{tone} " if tone else "") for i, tone in zip(phones.ids, phones.stress) if not text.SYMBOLS[i].startswith(("<", "#")))
+        for said, sounds in {"长时间": "chang2 shir2 jian1", "校长": "xiao4 zhang3", "检察长": "jian3 cha2 zhang3", "很多长辈": "hen3 duo1 zhang3 bei4", "两只猫": "liang3 zhir1 mao1",
+                             "青藏": "qing1 zang4", "他认真地工作": "ta1 ren4 zhen1 de5 gong1 zuo4", "这块地很大": "zhe4 kuai4 di4 hen3 da4"}.items():
+            self.assertEqual(sounds, read(said).strip(), said)
+
+class JoinedNumbers(unittest.TestCase):
+    def test_a_word_and_a_number_without_a_space(self):
+        """"Rooms115" is not a code: its number is an amount, as in "Rooms 115"."""
+        for joined, apart in {"Rooms115": "Rooms 115", "The number of trees is1547": "The number of trees is 1547", "115rooms": "115 rooms", "Комната115": "Комната 115"}.items():
+            self.assertEqual(apart, api._apart(joined, lambda word: word == "is"), joined)
+        for code in ["B737", "SHA256", "sha256", "mp3", "x1000", "https://a.org/page1234", "file1234.txt", "page100-200", "Room12", "sin360", "user_1234", "is1547"]:
+            self.assertEqual(code, api._apart(code, lambda word: word == "sin"), code)
+
+    def test_heard(self):
+        api.set_dictionary(str(VOICES / "en-phonemizer/phonemizer"))
+        read = lambda text: api.encode("en", None, text, "en", False, False)
+        self.assertEqual(read("Rooms 115"), read("Rooms115"))
+        self.assertEqual(read("is 1547"), read("is1547"))
+        self.assertNotEqual(read("B 737"), read("Bank737"))
+
+
+class ThaiSpellings(unittest.TestCase):
+    def test_words_as_they_are_spoken(self):
+        from tvf.frontends.th.spoken import spoken
+        for text, said in {"เขาไปไหม": "เค้าไปมั้ย", "ฉันชอบผ้าไหม": "ชั้นชอบผ้าไหม", "ดิฉันขึ้นภูเขา": "ดิฉันขึ้นภูเขา"}.items():
+            self.assertEqual(said, spoken(text), text)
 
 if __name__ == "__main__":
     unittest.main()

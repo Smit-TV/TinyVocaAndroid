@@ -1,6 +1,7 @@
 package org.tinyvoca.fast
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -159,5 +160,105 @@ class TextPrepTest {
         assertEquals(2, cut.size)
         assertTrue(cut[0], "555 01 02 03" in cut[0] || "555 01 02 03" in cut[1])
         assertTrue(!cut[0].last().isDigit() && !cut[1].first().isDigit())
+    }
+
+    @Test fun formulasStayWithTheTextAroundThem() {
+        fun runs(text: String) = TextPrep.splitByScript(text) { a, b -> a == b }.map { it.second }
+        for (text in listOf("Решите 2x + 3 = 7", "Пусть x = 5, тогда y² = 9", "Формула (a+b)^2 = c", "x - 3 = 0 это уравнение")) assertEquals(listOf(text), runs(text))
+        assertEquals(listOf("Открой", "file x", "сейчас"), runs("Открой file x сейчас"))
+        assertEquals(listOf("Витамин", "C", "полезен"), runs("Витамин C полезен"))
+        assertEquals(listOf("x + 5 = 10"), runs("x + 5 = 10"))
+        assertEquals(2, runs("Привет, solve 2x = 6").size)
+    }
+
+    /** A single Greek letter is a sign, and a unit with one stays whole; Greek words and a letter alone are Greek. */
+    @Test
+    fun greekSignsGoWithTheWordsAround() {
+        fun runs(text: String) = TextPrep.splitByScript(text) { a, b -> a == b }
+        assertEquals(listOf("Cyrillic" to "Резистор 10 kΩ и 3 MΩ"), runs("Резистор 10 kΩ и 3 MΩ"))
+        assertEquals(listOf("Cyrillic" to "Длина 5 μm."), runs("Длина 5 μm."))
+        assertEquals(listOf("Cyrillic" to "угол α"), runs("угол α"))
+        assertEquals(listOf("Latin" to "TNF-α rose"), runs("TNF-α rose"))
+        assertEquals(listOf("Greek" to "η", "Latin" to "Example", "Greek" to "είναι"), runs("η Example είναι"))
+        assertEquals(listOf("Greek" to "α"), runs("α"))
+    }
+
+    /** What a voice for numbers gets; words with digits, formulas with letters and units stay in the text. */
+    @Test
+    fun numbersAreCutOut() {
+        fun numbers(text: String) = TextPrep.cutNumbers(text).also { cut ->
+            assertEquals(text.filter { !it.isWhitespace() }, cut.joinToString("") { it.second }.filter { !it.isWhitespace() })
+        }.filter { it.first }.map { it.second }
+        assertEquals(listOf(false to "Страница", true to "5", false to "из", true to "10."), TextPrep.cutNumbers("Страница 5 из 10."))
+        assertEquals(listOf(true to "15:04"), TextPrep.cutNumbers("15:04"))
+        assertEquals(listOf("8 700 123 45 67"), numbers("Телефон 8 700 123 45 67 занят"))
+        assertEquals(listOf("2 + 2 = 4"), numbers("Пример 2 + 2 = 4 верный"))
+        assertEquals(listOf("25%", "50 %"), numbers("Скидка 25% или 50 % сегодня"))
+        assertEquals(listOf("(3,5)"), numbers("оценка (3,5) хорошая"))
+        // a hyphen used as a dash is no formula
+        assertEquals(listOf("5"), numbers("Глава - 5"))
+        assertEquals(listOf("5"), numbers("5 - это число"))
+        assertEquals(listOf("10"), numbers("Итого = 10"))
+        // a number inside a word is cut out of it
+        assertEquals(listOf(false to "а", true to "1"), TextPrep.cutNumbers("а1"))
+        assertEquals(listOf(true to "5", false to "г."), TextPrep.cutNumbers("5г."))
+        assertEquals(listOf(false to "дом", true to "12", false to "а, корпус", true to "3."), TextPrep.cutNumbers("дом 12а, корпус 3."))
+        assertEquals(listOf(false to "Ту-", true to "154"), TextPrep.cutNumbers("Ту-154"))
+        assertEquals(listOf("3"), numbers("MP3"))
+        assertEquals(listOf("2"), numbers("H2O"))
+        assertEquals(listOf("52"), numbers("B-52"))
+        assertEquals(listOf("1.2.3"), numbers("v1.2.3"))
+        assertEquals(listOf("5"), numbers("пункт 5 - а дальше"))
+        assertEquals(listOf("1", "2"), numbers("а1 - а2"))
+        assertEquals(listOf("2", "10"), numbers("за 2ч и 10-летний"))
+        // every number: endings, formulas and units too
+        assertEquals(listOf(true to "5", false to "-й этаж"), TextPrep.cutNumbers("5-й этаж"))
+        assertEquals(listOf(false to "the", true to "10", false to "th"), TextPrep.cutNumbers("the 10th"))
+        assertEquals(listOf(false to "x =", true to "5"), TextPrep.cutNumbers("x = 5"))
+        assertEquals(listOf(false to "x-", true to "5"), TextPrep.cutNumbers("x-5"))
+        assertEquals(listOf(true to "2", false to "х +", true to "3 = 7"), TextPrep.cutNumbers("2х + 3 = 7"))
+        assertEquals(listOf(true to "5 + 2", false to "x² =", true to "9"), TextPrep.cutNumbers("5 + 2x² = 9"))
+        assertEquals(listOf(false to "sin(x) =", true to "1"), TextPrep.cutNumbers("sin(x) = 1"))
+        assertEquals(listOf(false to "сила", true to "5", false to "\u2126"), TextPrep.cutNumbers("сила 5 \u03a9"))
+        assertEquals(listOf(true to "5", false to "k\u2126"), TextPrep.cutNumbers("5k\u2126"))
+        assertEquals(listOf(true to "10", false to "\u03bcm"), TextPrep.cutNumbers("10 \u03bcm"))
+        for (text in listOf("без цифр", "5\ufe0f\u20e3", "15\ufe0f\u20e3")) assertEquals(text, emptyList<String>(), numbers(text))
+    }
+
+    /** "в", "с" and "к" before what another voice reads are words; after a number they may be units. */
+    @Test
+    fun prepositionsBeforeAnotherVoice() {
+        for ((piece, before, after) in listOf(Triple("встреча в", null, "10:30"), Triple("к", null, "5"), Triple("работа с ", "9", "Windows")))
+            assertTrue(piece, TextPrep.goesOn(piece, before, after))
+        for ((piece, before, after) in listOf(Triple("с", "5", "10"), Triple("буква в", null, null), Triple("дом б", null, "5"), Triple("рукав", null, "5")))
+            assertFalse(piece, TextPrep.goesOn(piece, before, after))
+    }
+
+    /** "Voice for emoji": every emoji is cut out, whole, with the signs beside it; a digit and a keyboard's sign are none. */
+    @Test
+    fun emojiAreCutOut() {
+        val table = listOf("👍", "👍🏽", "😀", "❤", "1⃣", "👨‍👩‍👧", "★", "©").associateWith { "name" }
+        fun cut(text: String) = TextPrep.cutEmoji(text, table) { it in "★©" }
+        for (whole in listOf("👍", "👍🏽", "❤️", "1️⃣", "👨‍👩‍👧", "😀 👍!", "(😀)")) assertEquals(whole, listOf(true to whole), cut(whole))
+        for (none in listOf("Hello, world!", "5 #1 *", "★", "Page 1", "漢字、かな", "привет")) assertEquals(none, listOf(false to none), cut(none))
+        assertEquals(listOf(false to "Good", true to "👍.", false to "See you", true to "😀"), cut("Good 👍. See you 😀"))
+        assertEquals(listOf(true to "😀,", false to "smile"), cut("😀, smile"))
+    }
+
+    /** "Voice for symbols": the signs that are said by name around words; those of numbers, addresses and words stay. */
+    @Test
+    fun symbolsAreCutOut() {
+        fun cut(text: String, said: String = ",.!()&*-") = TextPrep.cutSymbols(text) { it in said }
+        for (whole in listOf("★", "$", "...", "!!!")) assertEquals(whole, listOf(true to whole), cut(whole, ""))
+        for (none in listOf("5%", "3.5", "C++", "#tag", "and/or", "https://a.org/b.", "me@a.org", "5 - 2", "don't", "👍", "Hello world")) assertEquals(none, listOf(false to none), cut(none))
+        assertEquals(listOf(false to "Hello", true to ",", false to "world", true to "!"), cut("Hello, world!"))
+        assertEquals(listOf(true to "(", false to "salt", true to "&", false to "pepper", true to ")"), cut("(salt & pepper)"))
+        assertEquals("not said", listOf(false to "Hello, world!"), cut("Hello, world!", ""))
+    }
+
+    @Test
+    fun loneLetters() {
+        for ((text, script) in listOf("a" to "Latin", " Ж " to "Cyrillic", "بَ" to "Arabic", "あ" to "Kana", "漢" to "Han", "ab" to null, "5" to null, "," to null, "" to null))
+            assertEquals(text, script, TextPrep.loneLetter(text))
     }
 }

@@ -45,6 +45,8 @@ class GetSampleText : Activity() {
             "sr" to "Здраво! Овако звучи мој глас. Хвала што слушате.",
             "fi" to "Hei! Tältä ääneni kuulostaa. Kiitos, että kuuntelit.",
             "da" to "Hej! Sådan lyder min stemme. Tak, fordi du lyttede.",
+            "ne" to "नमस्ते! मेरो आवाज यस्तो छ। सुन्नुभएकोमा धन्यवाद।",
+            "th" to "สวัสดีครับ นี่คือเสียงของผม ขอบคุณที่รับฟัง",
             "id" to "Halo! Beginilah suara saya terdengar. Terima kasih sudah mendengarkan.",
             "nl" to "Hallo! Zo klinkt mijn stem. Bedankt voor het luisteren.",
             "tr" to "Merhaba! Sesim böyle duyuluyor. Dinlediğiniz için teşekkürler.",

@@ -320,14 +320,14 @@ tiny_voca_ru/frontend/omograph.py:230: [network] downloaded = hf_hub_download(
 tiny_voca_ru/frontend/omograph.py:241: [files] dst.parent.mkdir(parents=True, exist_ok=True)
 tiny_voca_ru/frontend/stress.py:501: [network, import huggingface_hub] from huggingface_hub import hf_hub_download
 tiny_voca_ru/frontend/stress.py:508: [network] hf_hub_download(
-tvf/api.py:417: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
-tvf/frontends/__init__.py:133: [environment] saved = {name: os.environ.get(name) for name in env}
-tvf/frontends/__init__.py:134: [environment] os.environ.update(env)
-tvf/frontends/__init__.py:136: [code] module = importlib.import_module(package + (".adapter" if folder in ADAPTED else ".text"))
-tvf/frontends/__init__.py:140: [environment] os.environ.pop(name, None)
-tvf/frontends/__init__.py:142: [environment] os.environ[name] = value
-tvf/frontends/__init__.py:144: [programs] if hasattr(text, "subprocess"):
-tvf/frontends/__init__.py:145: [programs] text.subprocess = espeakcli.subprocess
+tvf/api.py:492: [code] numbers = importlib.import_module(text.__package__ + ".numbers")
+tvf/frontends/__init__.py:142: [environment] saved = {name: os.environ.get(name) for name in env}
+tvf/frontends/__init__.py:143: [environment] os.environ.update(env)
+tvf/frontends/__init__.py:145: [code] module = importlib.import_module(package + (".adapter" if folder in ADAPTED else ".text"))
+tvf/frontends/__init__.py:149: [environment] os.environ.pop(name, None)
+tvf/frontends/__init__.py:151: [environment] os.environ[name] = value
+tvf/frontends/__init__.py:153: [programs] if hasattr(text, "subprocess"):
+tvf/frontends/__init__.py:154: [programs] text.subprocess = espeakcli.subprocess
 tvf/frontends/__init__.py:6: [programs] importing, and points the module's `subprocess` and `shutil` at espeakcli, which answers the same
 tvf/frontends/ar/text.py:92: [environment] path = os.environ.get("TINY_VOCA_DIACRITIZED")
 tvf/frontends/ar_ab/text.py:1688: [import jiwer] from jiwer import cer, wer

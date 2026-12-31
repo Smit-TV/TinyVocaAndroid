@@ -34,12 +34,15 @@ sealed interface Screen {
     /** A group of settings: [SettingsGroup] */
     data class SettingsPage(val group: SettingsGroup) : Screen
     data object Dictionary : Screen
+    data object Dictionaries : Screen
+    /** The pronunciation dictionaries of a language. */
+    data class LanguageDictionaries(val language: String) : Screen
     data object Symbols : Screen
     data object About : Screen
     data object Logs : Screen
 }
 
-enum class SettingsGroup { VOICES, READING, PRONUNCIATION, SOUND, SPEED, SYSTEM }
+enum class SettingsGroup { VOICES, READING, SOUND, SPEED, SYSTEM }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     val app = App.of(application)
@@ -90,59 +93,76 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return true
     }
 
-    /** (locale, display name) of every language with a voice, sorted by name. */
-    fun languages(): List<Pair<String, String>> =
-        app.catalog.packages.values.filter { !it.hidden }.map { it.locale }.distinct()
-            .map { it to Catalog.displayName(it) }.sortedBy { it.second }
+    /** (locale, display name) of every language with a voice: those of the phone first, then those with an installed voice. */
+    fun languages(installed: Set<String>): List<Pair<String, String>> {
+        val packages = app.catalog.packages.values.filter { !it.hidden }
+        return Catalog.ordered(packages.map { it.locale }.distinct().map { it to Catalog.displayName(it) }, phoneLocales(app),
+            packages.filter { it.id in installed }.map { it.locale }.toSet())
+    }
 
     fun packages(locale: String): List<VoicePackage> =
         app.catalog.packages.values.filter { !it.hidden && it.locale == locale }
 
     fun downloadSize(p: VoicePackage): Long = app.store.downloadSize(p.id).takeIf { it > 0 } ?: p.size
 
-    fun install(p: VoicePackage) {
-        if (jobs.containsKey(p.id)) return
-        _downloads.update { it + (p.id to 0f) }
+    fun install(p: VoicePackage) = load(p.id, p.name) { progress, cancelled -> app.store.install(p.id, progress, cancelled) }
+
+    /** Downloads what is called `id` in [downloads], and says how that ended. */
+    private fun load(id: String, name: String, what: suspend (progress: (Long, Long) -> Unit, cancelled: () -> Boolean) -> Unit) {
+        if (jobs.containsKey(id)) return
+        _downloads.update { it + (id to 0f) }
         // several downloads run at once, and one may be started again before the cancelled one has ended
         val job = viewModelScope.launch(Dispatchers.IO, kotlinx.coroutines.CoroutineStart.LAZY) {
             try {
-                app.store.install(p.id, { done, total ->
-                    if (isActive) _downloads.update { it + (p.id to if (total > 0) done.toFloat() / total else 0f) }
+                what({ done, total ->
+                    if (isActive) _downloads.update { it + (id to if (total > 0) done.toFloat() / total else 0f) }
                 }, { !isActive })
-                Logs.info("Installed ${p.id}")
-                _messages.tryEmit(string(R.string.installed_message, p.name))
+                Logs.info("Installed $id")
+                _messages.tryEmit(string(R.string.installed_message, name))
             } catch (e: CancellationException) {
                 // cancelled by the user
             } catch (e: Exception) {
-                Logs.problem("Could not install ${p.id}", e, message = true)
-                _messages.tryEmit(string(R.string.install_failed, p.name, e.message ?: e.javaClass.simpleName))
+                Logs.problem("Could not install $id", e, message = true)
+                _messages.tryEmit(string(R.string.install_failed, name, reason(e)))
             } finally {
-                jobs.remove(p.id, coroutineContext[Job])
-                if (!jobs.containsKey(p.id)) _downloads.update { it - p.id }
+                jobs.remove(id, coroutineContext[Job])
+                if (!jobs.containsKey(id)) _downloads.update { it - id }
             }
         }
-        jobs[p.id] = job
+        jobs[id] = job
         job.start()
     }
 
-    private val samples = Samples(app)
+    private val samples = Samples(app, app.catalog)
 
-    fun cancel(p: VoicePackage) {
-        jobs.remove(p.id)?.cancel()
-        _downloads.update { it - p.id }
+    fun cancel(id: String) {
+        jobs.remove(id)?.cancel()
+        _downloads.update { it - id }
     }
 
-    fun uninstall(p: VoicePackage) {
+    fun uninstall(p: VoicePackage) = uninstall(listOf(p), p.name)
+
+    /** `name`: of the voice, or of the language whose voices these are. */
+    fun uninstall(voices: List<VoicePackage>, name: String) {
         viewModelScope.launch(Dispatchers.IO) {
             stopSample()
-            val used = app.store.required(p.id)
-            app.engine.close(p.id)
-            app.store.remove(p.id)
-            used.filterNot { app.store.isInstalled(it) }.forEach { app.engine.close(it) }  // a model that languages share
-            if (p.imported) _catalogVersion.value++
-            _messages.tryEmit(string(R.string.removed_message, p.name))
+            for (p in voices) {
+                val used = app.store.required(p.id)
+                app.engine.close(p.id)
+                app.store.remove(p.id)
+                used.filterNot { app.store.isInstalled(it) }.forEach { app.engine.close(it) }  // a model that languages share
+            }
+            _catalogVersion.value++
+            _messages.tryEmit(string(R.string.removed_message, name))
         }
     }
+
+    /** Why something failed, for the user; the log has the whole of it. */
+    private fun reason(e: Exception): String = if (generateSequence<Throwable>(e) { it.cause }.take(8).any { it is java.net.UnknownHostException
+            || it is java.net.SocketException || it is java.net.SocketTimeoutException || it is javax.net.ssl.SSLException && it !is javax.net.ssl.SSLHandshakeException })
+        string(R.string.no_internet) else e.message ?: e.javaClass.simpleName
+
+    fun say(message: Int) { _messages.tryEmit(string(message)) }
 
     /** Play each speaker's sample in turn: the published recording, or for imported voices and without network, spoken now. */
     fun playSample(p: VoicePackage) {
@@ -164,7 +184,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _messages.tryEmit(string(R.string.sample_failed, e.message ?: ""))
+                _messages.tryEmit(string(R.string.sample_failed, reason(e)))
             } finally {
                 if (_playing.value == p.id) _playing.value = null
             }
@@ -241,12 +261,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 app.engine.close(p.id)  // a voice of this name may be loaded already: the new one is to be heard
                 _catalogVersion.value++
                 if (p.requires.any { !app.store.isInstalled(it) }) {
-                    app.store.install(p.id, { _, _ -> }, { false })  // the English dictionary
+                    // the English dictionary; without it the voice could not speak, and nothing would offer to complete it
+                    try { app.store.install(p.id, { _, _ -> }, { false }) } catch (e: Exception) {
+                        app.store.remove(p.id)
+                        _catalogVersion.value++
+                        throw e
+                    }
                 }
                 _messages.tryEmit(string(R.string.imported_message, p.name, Catalog.displayName(p.locale)))
             } catch (e: Exception) {
                 Logs.problem("Could not import a voice", e)
-                _messages.tryEmit(string(R.string.import_failed, e.message ?: e.javaClass.simpleName))
+                _messages.tryEmit(string(R.string.import_failed, reason(e)))
             } finally {
                 _importing.value = false
             }
@@ -275,8 +300,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** Vocos for one voice; the first time it is downloaded. */
     fun setVocos(speaker: Speaker, on: Boolean) {
         changeVoice(speaker) { it.copy(vocos = on) }
+        loadVocos(on)
+    }
+    /** Vocos for every voice that takes it; what was set for single voices is kept for when this is off again. */
+    fun setVocosForAll(on: Boolean) {
+        viewModelScope.launch { app.settings.setVocosForAll(on) }
+        loadVocos(on)
+    }
+    private fun loadVocos(on: Boolean) {
         val p = app.catalog.packages[Engine.VOCOS] ?: return
-        if (on && !app.store.isInstalled(p.id)) install(p) else if (!on) cancel(p)
+        if (on && !app.store.isInstalled(p.id)) install(p) else if (!on) cancel(p.id)
     }
 
     /** Say an example with this very voice and its settings. */
@@ -286,10 +319,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         playJob = viewModelScope.launch { speakText(text, speaker, exactly = true) }
     }
 
+    /** The voice the app takes for an alphabet, chosen or not. */
+    fun voiceOfScript(script: String): Speaker? = app.speech.voiceForScript(script)
+
     fun speakerName(id: String?): String? = app.catalog.speaker(id)?.name
 
     fun setAutoSwitch(on: Boolean) = viewModelScope.launch { app.settings.setAutoSwitch(on) }
     fun setOnlyAssigned(on: Boolean) = viewModelScope.launch { app.settings.setOnlyAssigned(on) }
+    fun setNumbersScript(script: String) = viewModelScope.launch { app.settings.setNumbersScript(script) }
+    fun setEmojiVoice(id: String) = viewModelScope.launch { app.settings.setEmojiVoice(id) }
+    fun setSymbolsVoice(id: String) = viewModelScope.launch { app.settings.setSymbolsVoice(id) }
+    fun setLetterVoice(script: String, id: String) = viewModelScope.launch { app.settings.setLetterVoice(script, id) }
+    /** The detector is downloaded the first time. */
+    fun setDetectLanguages(on: Boolean) {
+        viewModelScope.launch { app.settings.setDetectLanguages(on) }
+        val p = Detector.PACKAGE
+        if (on && !app.store.isInstalled(p.id)) install(p) else if (!on) cancel(p.id)
+    }
+    fun setDetectWords(percent: Int) = viewModelScope.launch { app.settings.setDetectWords(percent) }
+    fun setDetectTexts(percent: Int) = viewModelScope.launch { app.settings.setDetectTexts(percent) }
+    fun setLanguageVoice(language: String, id: String) = viewModelScope.launch { app.settings.setLanguageVoice(language, id) }
+    /** The languages to choose a voice for: those that share an alphabet, without the ones the voices of the alphabets speak. */
+    fun detectedLanguages(): List<String> = app.speech.sharedLanguages().flatMap { (script, languages) ->
+        val usual = app.speech.voiceForScript(script)?.let { app.speech.language(it) }
+        languages.filter { it != usual && !(it == "kk" && TextPrep.KAZAKH in app.settings.current.extraScripts) }
+    }
+    fun languageVoice(language: String): Speaker? = app.speech.voiceForLanguage(language)
+    fun installedSpeakers(): List<Speaker> = app.speech.installedSpeakers()
     fun setReadEmoji(on: Boolean) = viewModelScope.launch { app.settings.setReadEmoji(on) }
     fun setCountRepeats(on: Boolean) = viewModelScope.launch { app.settings.setCountRepeats(on) }
     fun setMathReading(on: Boolean) = viewModelScope.launch { app.settings.setMathReading(on) }
@@ -323,11 +379,40 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         app.settings.setEqPreset(Equalizer.Preset.CUSTOM.id)
     }
     fun setProcessor(id: String) = viewModelScope.launch { app.settings.setProcessor(id) }
-    fun dictionaries(language: String) = Dictionaries.forLanguage(app, language)
-    fun chosenDictionary(language: String, choice: DictionaryChoice) = Dictionaries.chosen(app, language, choice)
-    fun setDictionaryChoice(language: String, choice: DictionaryChoice) = viewModelScope.launch(Dispatchers.IO) {
-        app.settings.setDictionaryChoice(language, choice)
-        Dictionaries.prune(app, app.settings.state.value.copy(dictionaries = app.settings.current.dictionaries + (language to choice)))
+
+    // ---- pronunciation dictionaries ----
+
+    val installedDictionaries: StateFlow<Set<String>> = app.dictionaries.installed
+
+    /** Languages with a dictionary: (locale, name), in the order of the voices' languages. */
+    fun dictionaryLanguages(installed: Set<String>): List<Pair<String, String>> {
+        val all = app.dictionaries.all()
+        return Catalog.ordered(all.map { Catalog.defaultLocale(it.language) }.distinct().map { it to Catalog.displayName(it) }, phoneLocales(app),
+            all.filter { it.id in installed }.map { Catalog.defaultLocale(it.language) }.toSet())
+    }
+
+    fun dictionaries(language: String) = app.dictionaries.forLanguage(language)
+    /** The one that is used first when the dictionaries of the language are enabled; null: none is. */
+    fun defaultDictionary(language: String, s: SettingsState) = app.dictionaries.used(language, s.dictionaryChoice(language)).firstOrNull()
+    fun setDictionaryChoice(language: String, choice: DictionaryChoice) = viewModelScope.launch(Dispatchers.IO) { app.settings.setDictionaryChoice(language, choice) }
+
+    fun installDictionary(d: PronunciationDictionary) = load("dictionary ${d.id}", d.displayName(app)) { progress, cancelled ->
+        val choice = app.settings.current.dictionaryChoice(d.language)
+        val first = app.dictionaries.used(d.language, choice).firstOrNull()  // it stays the default one
+        app.dictionaries.install(d, progress, cancelled)
+        app.settings.setDictionaryChoice(d.language, choice.copy(id = first?.id ?: d.id, off = choice.off - d.id))
+    }
+
+    fun removeDictionaries(which: List<PronunciationDictionary>) = viewModelScope.launch(Dispatchers.IO) {
+        which.forEach { cancel("dictionary ${it.id}") }
+        app.dictionaries.remove(which.map { it.id })
+        for (language in which.map { it.language }.distinct()) {
+            // another one that is installed takes the place of a default that is gone
+            val choice = app.settings.current.dictionaryChoice(language)
+            val left = choice.copy(off = choice.off - which.map { it.id }.toSet())
+            app.settings.setDictionaryChoice(language, app.dictionaries.used(language, left).firstOrNull()?.let { left.copy(id = it.id) } ?: left.copy(id = "", prefer = false))
+        }
+        _messages.tryEmit(if (which.size == 1) string(R.string.removed_message, which[0].displayName(app)) else string(R.string.dictionaries_removed))
     }
 
     /** Say a short example with the current settings (capital pitch, symbols…). */
@@ -337,6 +422,61 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _messages.tryEmit(string(R.string.no_voices_installed)); return
         }
         playJob = viewModelScope.launch { speakText(text, speaker) }
+    }
+
+    // ---- updates ----
+
+    /** A newer version, while the user is asked about it. */
+    private val _update = MutableStateFlow<Update?>(null)
+    val update: StateFlow<Update?> = _update
+    private val _checking = MutableStateFlow(false)
+    val checking: StateFlow<Boolean> = _checking
+    private var checked = 0L
+
+    /**
+     * Looks for new voices in the published list and for a newer app. [asked]: by the button, which always gets an answer. The main
+     * screen checks too, at most once an hour, and speaks up only about something new.
+     */
+    fun checkForUpdates(asked: Boolean) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (_checking.value || !asked && checked != 0L && now - checked < 60 * 60 * 1000) return
+        _checking.value = true
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val voices = try { updateVoices() } catch (e: java.io.IOException) {
+                    if (e !is java.net.UnknownHostException) Logs.problem("Could not read the voice list", e, message = true)
+                    0  // the app's own version is looked for all the same
+                }
+                if (voices > 0) _messages.tryEmit(string(R.string.new_voices, voices))
+                val found = Updates.find()
+                checked = now
+                if (found == null) { if (asked && voices == 0) _messages.tryEmit(string(R.string.update_none)) }
+                else if (asked || !Updates.putOff(app, found.version)) _update.value = found
+            } catch (e: java.io.IOException) {  // no network: tried again when the main screen opens next
+                if (asked) {
+                    Logs.problem("Could not check for updates", e, message = true)
+                    _messages.tryEmit(string(R.string.update_failed, reason(e)))
+                }
+            } finally {
+                _checking.value = false
+            }
+        }
+    }
+
+    /** How many speakers the published list has added. */
+    private fun updateVoices(): Int {
+        val (text, tag) = VoiceList.download(Updates.listTag(app).takeIf { app.catalog.hasPublished }) ?: return 0
+        val added = app.catalog.accept(text)
+        Updates.setListTag(app, tag)
+        app.store.refresh()
+        _catalogVersion.update { it + 1 }
+        Logs.info("The voice list was read, $added new speakers")
+        return added
+    }
+
+    fun closeUpdate(later: Boolean) {
+        _update.value?.let { if (later) Updates.later(app, it.version) }
+        _update.value = null
     }
 
     // ---- logs ----

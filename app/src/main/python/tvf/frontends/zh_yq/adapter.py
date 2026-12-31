@@ -40,6 +40,17 @@ class _Words:
         return out
 
 
+_NOT_AFTER_ADVERB = tuple("的是有在很也都太真又被里上下面")  # what follows 地 where it is the ground: "工厂的地很大"
+
+
+def _particles(words):
+    """地 by itself after a word of two characters or more, before a verb, makes an adverb of it (长时间地工作): de, not di."""
+    for (before, _), (word, sounds), (after, _) in zip(words, words[1:], words[2:]):
+        if word == "地" and len(before) > 1 and not after.startswith(_NOT_AFTER_ADVERB):
+            sounds[0] = "de5"
+    return words
+
+
 _reader = None
 
 
@@ -49,15 +60,29 @@ def _read(said):
         import pypinyin
         _reader = object.__new__(text.MandarinFrontend)
         _reader._jieba, _reader._pypinyin, _reader._g2pw = _Words, pypinyin, None
+        _reader._clause_pinyin = lambda clause, **_: _particles(text.MandarinFrontend._clause_pinyin(_reader, clause))
     return _reader.read(said)
 
 
-def phonemize(sentence):
+def in_characters(sentence):
+    """Numbers, signs and Latin letters as simplified characters."""
     try:
         said = frontends.load("zh").in_characters(sentence).replace(" ", "")
-        said = frontends.load("zh_al").tranditional_to_simplified(said)
-        reading = _read(said)
-    except (text.NothingToRead, frontends.load("zh").NothingToPronounce) as error:
+    except frontends.load("zh").NothingToPronounce as error:
         raise NothingToPronounce(sentence) from error
-    _, ids, tones = text.model_input(reading.symbols, reading.pitch)
+    return frontends.load("zh_al").tranditional_to_simplified(said)
+
+
+def read(said):
+    """[(symbol, tone)] of text in characters."""
+    try:
+        reading = _read(said)
+    except text.NothingToRead as error:
+        raise NothingToPronounce(said) from error
+    return list(zip(reading.symbols, reading.pitch))
+
+
+def phonemize(sentence):
+    symbols, pitch = zip(*read(in_characters(sentence)))
+    _, ids, tones = text.model_input(symbols, pitch)
     return SimpleNamespace(ids=ids, stress=tones)

@@ -124,7 +124,7 @@ object TextRules {
         "fa" to "شارپ", "ur" to "شارپ", "hi" to "शार्प", "gu" to "શાર્પ", "te" to "షార్ప్", "si" to "ෂාප්",
         "bn" to "শার্প", "sa" to "शार्प", "ml" to "ഷാർപ്പ്", "be" to "шарп", "bg" to "шарп", "sr" to "шарп",
         "ta" to "ஷார்ப்", "kn" to "ಶಾರ್ಪ್", "mr" to "शार्प", "pa" to "ਸ਼ਾਰਪ", "or" to "ସାର୍ପ୍", "sd" to "शार्प", "mni" to "ꯁꯥꯔꯞ",
-        "ckb" to "شارپ", "ku" to "شارپ", "id" to "syarp",
+        "ckb" to "شارپ", "ku" to "شارپ", "id" to "syarp", "th" to "ชาร์ป", "ne" to "सार्प",
     )
 
     /** "C++" and "C#" as they are said, "C plus plus" and "C sharp": many front ends read both as "C". */
@@ -202,6 +202,13 @@ object TextRules {
         return find(t[0], table(context, language), any = true)?.name
     }
 
+    /** Has the sign a name in the tables of the app, not only the one of Unicode? */
+    fun isNamed(context: Context, c: Char, language: String): Boolean = find(c, table(context, language), any = false) != null
+
+    /** Is the sign said by name in the middle of a text? */
+    fun isSaid(context: Context, c: Char, language: String, level: SymbolLevel, chosen: ChosenSymbols?): Boolean =
+        saidName(c, level, table(context, language), chosen) { _, _ -> false } != null
+
     /**
      * Speak, drop or keep the symbols of `text` as `level` says. `reads`: does the front end itself say the sign in
      * the first text (such as "5%"), so that it says more than the second one ("5")?
@@ -258,6 +265,8 @@ object TextRules {
         val word = if (raised) text.substring(0, i).takeLastWhile { it.isLetter() } else ""
         val said = word.isEmpty() || word.lowercase() in SQUARED || reads("$word$c", word)
         if (said && if (raised || before?.isDigit() == true) reads("5$c", "5") else reads("$c", "")) return "$c"
+        // Russian knows "50 м²", though not "5²"
+        if (word.lowercase() in SQUARED && reads("5 $word$c", "5 $word")) return "$c"
         val plain = java.text.Normalizer.normalize(c.toString(), java.text.Normalizer.Form.NFKC).replace('\u2044', '/')
         // the digits of one exponent (10¹²) stay together, and the word after it apart (H₂O)
         return (if (before != null && isSmallNumber(before)) "" else " ") + plain +
@@ -338,7 +347,7 @@ object TextRules {
         "en" to "capital", "ru" to "заглавная", "fr" to "majuscule", "es" to "mayúscula", "nl" to "hoofdletter", "da" to "stort", "bg" to "главна", "sr" to "велико", "fi" to "iso",
         "tr" to "büyük", "ar" to "حرف كبير", "uk" to "велика", "de" to "groß", "kk" to "бас әріп",
         "pt" to "maiúscula", "it" to "maiuscola", "mg" to "renisoratra", "vi" to "hoa", "sw" to "herufi kubwa", "lg" to "nnukuta nnene",
-        "uz" to "bosh harf", "id" to "huruf besar", "el" to "κεφαλαίο", "pl" to "wielkie", "hi" to "बड़ा अक्षर", "gu" to "મોટો અક્ષર", "te" to "పెద్ద అక్షరం",
+        "uz" to "bosh harf", "id" to "huruf besar", "th" to "ตัวพิมพ์ใหญ่", "ne" to "ठूलो अक्षर", "el" to "κεφαλαίο", "pl" to "wielkie", "hi" to "बड़ा अक्षर", "gu" to "મોટો અક્ષર", "te" to "పెద్ద అక్షరం",
         "ur" to "بڑا حرف", "fa" to "حرف بزرگ", "he" to "אות גדולה", "zh" to "大写", "ko" to "대문자", "ja" to "おおもじ", "si" to "ලොකු අකුර",
         "bn" to "বড় হাতের", "sa" to "बृहदक्षरम्", "ml" to "വലിയക്ഷരം", "be" to "вялікая",
         "ta" to "பெரிய எழுத்து", "kn" to "ದೊಡ್ಡ ಅಕ್ಷರ", "mr" to "मोठे अक्षर", "pa" to "ਵੱਡਾ ਅੱਖਰ", "or" to "ବଡ଼ ଅକ୍ଷର", "sd" to "वॾो अखरु", "mni" to "ꯑꯆꯧꯕ ꯃꯌꯦꯛ",

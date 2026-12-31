@@ -45,6 +45,13 @@ class VoiceSearch(packages: Collection<VoicePackage>, ui: Locale = Locale.getDef
             return SPACES.replace(String(CharArray(bare.length) { ALIKE[bare[it]] ?: bare[it] }), " ").trim()
         }
 
+        /** Does every word of the query begin a word of the text, or of the names of the language? */
+        fun languageMatches(query: String, locale: String, name: String): Boolean {
+            val l = Locale.forLanguageTag(locale)
+            val text = plain("$name $locale ${l.getDisplayName(Locale.ENGLISH)} ${l.getDisplayName(l)}")
+            return plain(query).split(' ').all { it.isEmpty() || begins(text, it) }
+        }
+
         /** Chinese and Japanese have no spaces: there a word may be found anywhere. */
         private fun begins(text: String, word: String): Boolean {
             val anywhere = word[0].code in 0x3040..0x30ff || Character.isIdeographic(word.codePointAt(0))

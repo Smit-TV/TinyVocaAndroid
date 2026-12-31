@@ -11,6 +11,7 @@ class App : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val catalog by lazy { Catalog(this) }
     val store by lazy { VoiceStore(this, catalog) }
+    val dictionaries by lazy { Dictionaries(this, catalog, store) }
     val engine by lazy { Engine(this, store) }
     val settings by lazy { Settings(this, scope) }
     val speech by lazy { Speech(this, store, engine, settings) }

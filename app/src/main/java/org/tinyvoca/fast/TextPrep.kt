@@ -45,6 +45,9 @@ object TextPrep {
     fun scriptOfLanguage(language: String): String? =
         SCRIPT_LANGUAGES.entries.firstOrNull { language in it.value }?.key
 
+    /** All the alphabets a language is written in: Japanese has kana and Chinese characters. */
+    fun scriptsOfLanguage(language: String): List<String> = SCRIPT_LANGUAGES.filterValues { language in it }.keys.toList()
+
     fun scriptOf(codePoint: Int): String? {
         if (!Character.isLetter(codePoint)) return null
         var lo = 0
@@ -59,6 +62,37 @@ object TextPrep {
             }
         }
         return null
+    }
+
+    /** The alphabet most of the letters of `text` belong to. */
+    fun mostLettersIn(text: String): String? =
+        text.codePoints().toArray().toList().mapNotNull { scriptOf(it) }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
+
+    /** The words of `text` that are written in `script`, with single spaces between them. */
+    fun only(text: String, script: String): String = buildString {
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            val mark = Character.getType(cp).let { it == Character.NON_SPACING_MARK.toInt() || it == Character.COMBINING_SPACING_MARK.toInt() } || cp == 0x200c
+            if (scriptOf(cp) == script || (mark || cp == '\''.code || cp == '’'.code) && isNotEmpty() && last() != ' ') appendCodePoint(cp)
+            else if (isNotEmpty() && last() != ' ') append(' ')
+            i += Character.charCount(cp)
+        }
+    }.trim()
+
+    private val SENTENCE_END = Regex("(?<=[.!?…؟।]['\"»”)]{0,2})\\s+|\\s*\\n\\s*")
+
+    /** `text` cut after its sentences and lines, nothing left out. A piece without letters ("1.") goes with the one after it, at the end with the one before. */
+    fun sentences(text: String): List<String> {
+        val out = ArrayList<String>()
+        var from = 0
+        for (end in SENTENCE_END.findAll(text).map { it.range.last + 1 } + text.length) {
+            if (end < text.length && text.substring(from, end).none { it.isLetter() }) continue
+            val piece = text.substring(from, end)
+            if (piece.none { it.isLetter() } && out.isNotEmpty()) out[out.lastIndex] += piece else if (piece.isNotEmpty()) out += piece
+            from = end
+        }
+        return out
     }
 
     private fun wordScript(word: String): String? {
@@ -135,6 +169,27 @@ object TextPrep {
         return out
     }
 
+    private val TERM = Regex("[(|√-]*(?:(?:sin|cos|tan|log|ln)\\(?)?\\d*[A-Za-z]?[)|]*(?:[-+−*/^=<>≤≥≠×÷·²³⁴ⁿ]+[(√-]*\\d*[A-Za-z]?[)|²³⁴ⁿ]*)*[.,;:?!]*")
+    private val SIGN = Regex("[-+−*/=<>≤≥≠≈×÷]")
+
+    /**
+     * The words that are parts of a formula ("2x", "=", "y"), by number: in a text of another alphabet its Latin letters are read by the voice
+     * of that text, or the formula would be torn between two voices. None where there are Latin words too: then the formula is theirs.
+     */
+    private fun unknowns(words: List<MatchResult>): Set<Int> {
+        val scripts = words.filter { !TERM.matches(it.value) }.mapNotNull { wordScript(it.value) }
+        if (scripts.isEmpty() || "Latin" in scripts) return emptySet()
+        fun sign(n: Int) = words.getOrNull(n)?.value?.let { SIGN.matches(it) } == true
+        return words.indices.filter { n ->
+            val w = words[n].value
+            wordScript(w) == "Latin" && TERM.matches(w) && (sign(n - 1) || sign(n + 1) || w.any { SIGN.matches(it.toString()) || it in "²³⁴ⁿ√" })
+        }.toSet()
+    }
+
+    private val GREEK_WORD = Regex("[\\u0370-\\u03ff\\u1f00-\\u1fff]{2}")
+    /** "kΩ", "5μm": the Greek letter and the Latin ones are one unit, for one voice. */
+    private val GREEK_UNIT = Regex("""\p{P}*[\d.,]*(?:[kKMm\u03bc\u00b5]?[\u03a9\u2126]|[\u03bc\u00b5][A-Za-z]{1,3}[\u00b2\u00b3]?)\p{P}*""")
+
     /**
      * Mixed text as runs of one script each, as (script or null, text). Words without letters
      * (numbers, symbols) join the next word, so "2 раза" goes with the Russian and "page 2" with the
@@ -148,11 +203,16 @@ object TextPrep {
         var position = 0
         val words = WORD.findAll(text).toList()
         val kazakhWords = if (kazakh != null) kazakhWords(text, words, kazakh, sharesI) else null
+        val unknowns = unknowns(words)
+        // In a text of other letters a single Greek one is a sign ("угол α", "TNF-α") for the voice of the words around it.
+        val greekSigns = !GREEK_WORD.containsMatchIn(text) && text.codePoints().anyMatch { c -> scriptOf(c).let { it != null && it != "Greek" } }
         for ((n, m) in words.withIndex()) {
             val before = text.substring(position, m.range.first)  // the spaces before the word
             position = m.range.last + 1
             // A word that mixes alphabets ("aа", "Wi-Фи") is split where the alphabet changes.
-            for ((i, part) in scriptParts(m.value).withIndex()) {
+            val parts = if (n in unknowns || GREEK_UNIT.matches(m.value)) listOf(null to m.value)
+                else scriptParts(m.value).map { if (greekSigns && it.first == "Greek") null to it.second else it }
+            for ((i, part) in parts.withIndex()) {
                 val piece = if (i == 0) before + part.second else part.second
                 val script = if (part.first == "Cyrillic" && kazakhWords?.get(n) == true) KAZAKH else part.first
                 if (script == null) {
@@ -170,6 +230,73 @@ object TextPrep {
             if (runs.isNotEmpty()) runs.last().second.append(pending) else runs += null to StringBuilder(pending)
         }
         return runs.map { it.first to it.second.toString().trim() }.filter { it.second.isNotEmpty() }
+    }
+
+    /** Said to the Russian front ends at the end of a piece (tvf/russian_written.py): a preposition stands there, and another voice goes on. */
+    const val GOES_ON = "\u2060"
+    private val PREPOSITION = Regex("(?:^|[^\\p{L}\\p{Nd}])[вскВСК]$")
+
+    /** Does `piece` end in a preposition of what the next voice reads? Not in "5 с", where the number before it is read by another voice too. */
+    fun goesOn(piece: String, before: String?, after: String?): Boolean {
+        val text = piece.trim()
+        return !after.isNullOrBlank() && PREPOSITION.containsMatchIn(text) && !(text.length == 1 && before?.any { it.isDigit() } == true)
+    }
+
+    /** "15:04", "+7", "25%", "(3,5)": digits and signs, no letters; not a digit that is drawn as an emoji. */
+    private fun isNumber(word: String) = word.any { it.isDigit() } && word.none { it.isLetter() || it.isSurrogate() || it == '\u20e3' || it == '\ufe0f' }
+    /** The number in "а1", "5г.", "v1.2.3"; not a digit that is drawn as an emoji. */
+    private val INNER_NUMBER = Regex("(?:^[^\\p{L}\\p{Nd}]+)?\\p{Nd}++(?:[.,:]\\p{Nd}++)*+(?![\\ufe0f\\u20e3])(?:[%‰°€$£¥₽₸]|\\P{L}*$)?")
+    private val AFTER_NUMBER = Regex("[%‰°€$£¥₽₸]\\p{P}*")
+
+    /**
+     * `text` cut into (is it numbers, piece), for a voice of its own that reads the numbers. Numbers beside each other stay together
+     * ("8 700 123", "2 + 2 = 4"), and a number in a word ("а1", "5-й", "10th", "2x", "5г.") is cut out of it: this voice reads every
+     * number; who wants "5-й" as one word leaves the numbers to the voice of the text. Only an emoji of a digit is left.
+     */
+    fun cutNumbers(text: String): List<Pair<Boolean, String>> {
+        val words = WORD.findAll(text).toList()
+        fun word(n: Int) = words.getOrNull(n)?.value
+        fun sign(n: Int) = word(n)?.let { SIGN.matches(it) } == true
+        val out = ArrayList<Pair<Boolean, String>>()
+        var from = 0
+        fun add(numbers: Boolean, to: Int) {
+            text.substring(from, to).trim().let { if (it.isNotEmpty()) out += numbers to it }
+            from = to
+        }
+        var n = 0
+        while (n < words.size) {
+            val w = words[n].value
+            if (!isNumber(w)) {
+                for (m in INNER_NUMBER.findAll(w)) {
+                    add(false, words[n].range.first + m.range.first)
+                    add(true, words[n].range.first + m.range.last + 1)
+                }
+                n++
+                continue
+            }
+            var last = n
+            while (true) last = when {
+                word(last + 1)?.let { isNumber(it) || AFTER_NUMBER.matches(it) } == true -> last + 1
+                sign(last + 1) && word(last + 2)?.let { isNumber(it) } == true -> last + 2
+                else -> break
+            }
+            add(false, if (n == 0) 0 else words[n - 1].range.last + 1)
+            add(true, words[last].range.last + 1)
+            n = last + 1
+        }
+        add(false, text.length)
+        // "5 + 2x": the sign between two numbers is theirs
+        n = 1
+        while (n < out.size - 1) {
+            if (out[n - 1].first && !out[n].first && out[n + 1].first && SIGN.matches(out[n].second)) {
+                out[n - 1] = true to "${out[n - 1].second} ${out[n].second} ${out[n + 1].second}"
+                out.removeAt(n); out.removeAt(n)
+            } else n++
+        }
+        // "5" and "Ω": the letter by itself would be "omega", the sign of the unit (U+2126) is "ohm"
+        for (k in 1 until out.size) if (out[k - 1].first && GREEK_UNIT.matches(out[k].second.substringBefore(' ')))
+            out[k] = false to out[k].second.replaceFirst('\u03a9', '\u2126')
+        return out
     }
 
     /**
@@ -447,6 +574,97 @@ object TextPrep {
         if (text.none { it.isSurrogate() || it.code in 0x2300..0x23FF || it.code in 0x2600..0x2BFF || it.code == 0xFE0F || it.code == 0x20E3 }) return text
         return emoji(text, emojiNames(context, language), read, keepSigns, repeats)
     }
+
+    /** Where the emoji that begins at `i` ends, with its skin tone and the like; `i` if none of `table` does. */
+    private fun emojiEnd(text: String, i: Int, table: Map<String, String>): Int {
+        val first = text.codePointAt(i)
+        if (first < 0x2000 && first != '#'.code && first != '*'.code && first !in '0'.code..'9'.code) return i
+        var end = minOf(text.length, i + 28)
+        while (end > i) {
+            if (table.containsKey(text.substring(i, end).replace("\ufe0f", ""))) {
+                if (first < 0x2000 && end - i == 1) return i  // "5" and "#" are emoji only with their frame
+                while (end < text.length && isEmojiPart(text.codePointAt(end))) end += Character.charCount(text.codePointAt(end))
+                return end
+            }
+            end--
+        }
+        return if (looksLikeEmoji(first) && first >= 0x10000) i + Character.charCount(first) else i
+    }
+
+    /**
+     * `text` cut into (is it emoji, piece), for a voice of their own. `isSign`: this one is among the symbols (★), not the emoji.
+     * What is left beside an emoji without a letter or digit ("." of "Hi 👍.") stays with it.
+     */
+    fun cutEmoji(text: String, table: Map<String, String>, isSign: (Char) -> Boolean): List<Pair<Boolean, String>> {
+        val out = ArrayList<Pair<Boolean, StringBuilder>>()
+        fun add(emoji: Boolean, piece: String) {
+            if (out.lastOrNull()?.first == emoji) out.last().second.append(piece) else out += emoji to StringBuilder(piece)
+        }
+        var i = 0
+        while (i < text.length) {
+            var end = emojiEnd(text, i, table)
+            if (end == i + 1 && isSign(text[i])) end = i
+            if (end > i) { add(true, text.substring(i, end)); i = end } else {
+                val n = Character.charCount(text.codePointAt(i))
+                // between and after emoji: theirs, until a word begins
+                if (out.lastOrNull()?.first == true && !text.codePointAt(i).let { Character.isLetterOrDigit(it) } && text.substring(i).takeWhile { !it.isWhitespace() }.none { it.isLetterOrDigit() })
+                    out.last().second.append(text, i, i + n)
+                else add(false, text.substring(i, i + n))
+                i += n
+            }
+        }
+        val pieces = out.map { it.first to it.second.toString() }
+        // "(👍": the bracket before it is no text either
+        val first = pieces.firstOrNull()
+        return (if (pieces.size > 1 && !first!!.first && first.second.none { it.isLetterOrDigit() }) listOf(true to first.second + pieces[1].second) + pieces.drop(2) else pieces)
+            .map { it.first to it.second.trim() }.filter { it.second.isNotEmpty() }
+    }
+
+    /**
+     * `text` cut into (is it symbols, piece), for a voice of their own: those before, after and between the words that `said` names. A sign
+     * inside a word (don't, and/or), at a number (5%, $5), in a formula or an address belongs to it, as do "C++" and "#tag".
+     * A text of nothing but signs is theirs whole.
+     */
+    fun cutSymbols(text: String, said: (Char) -> Boolean): List<Pair<Boolean, String>> {
+        if (text.none { it.isLetterOrDigit() || it.isSurrogate() || it == '\ufe0f' || it == '\u20e3' } && text.any { TextRules.isSign(it) }) return listOf(true to text.trim())
+        val words = WORD.findAll(text).toList()
+        val out = ArrayList<Pair<Boolean, StringBuilder>>()
+        var from = 0
+        fun add(symbols: Boolean, to: Int) {
+            val piece = text.substring(from, to)
+            if (piece.isNotEmpty()) { if (out.lastOrNull()?.first == symbols) out.last().second.append(piece) else out += symbols to StringBuilder(piece) }
+            from = to
+        }
+        fun mine(c: Char) = TextRules.isSign(c) && said(c)
+        for ((n, m) in words.withIndex()) {
+            val w = m.value
+            val end = m.range.last + 1
+            fun number(k: Int) = words.getOrNull(k)?.value?.any { it.isDigit() } == true
+            if (w.any { it.isDigit() || it.isSurrogate() || it == '\ufe0f' } || "://" in w || '@' in w || w.none { it.isLetter() } && (number(n - 1) || number(n + 1))) { add(false, end); continue }
+            if (w.none { it.isLetter() }) { add(false, m.range.first); add(w.any(::mine), end); continue }
+            var a = 0
+            while (mine(w[a]) && w[a] != '#') a++
+            var b = w.length
+            while (mine(w[b - 1]) && w[b - 1] !in "+#") b--
+            add(false, m.range.first)
+            add(true, m.range.first + a)
+            add(false, m.range.first + b)
+            add(true, end)
+        }
+        add(false, text.length)
+        return out.map { it.first to it.second.toString().trim() }.filter { it.second.isNotEmpty() }
+    }
+
+    /** The alphabet of a text that is one letter ("a", "й", an Arabic letter with its vowel signs), else null. */
+    fun loneLetter(text: String): String? {
+        val t = text.trim()
+        if (t.isEmpty()) return null
+        val first = t.codePointAt(0)
+        val rest = t.substring(Character.charCount(first))
+        return if (rest.all { Character.getType(it).toByte() in listOf(Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK) }) scriptOf(first) else null
+    }
+
+    fun isKazakhLetter(text: String) = text.trim().let { it.length == 1 && it[0] in KAZAKH_LETTERS }
 
     fun emoji(text: String, table: Map<String, String>, read: Boolean, keepSigns: Boolean, repeats: Repeats? = null): String {
         val longest = table.keys.maxOfOrNull { it.length } ?: 1

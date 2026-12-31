@@ -4,7 +4,7 @@ are left out too, unless "all" is the third argument (for tests, with their file
 import json, sys
 from pathlib import Path
 
-LOCALES = {"en": "en-US", "ru": "ru-RU", "fr": "fr-FR", "es": "es-ES", "nl": "nl-NL", "tr": "tr-TR",
+LOCALES = {"ne": "ne-NP", "en": "en-US", "ru": "ru-RU", "fr": "fr-FR", "es": "es-ES", "nl": "nl-NL", "tr": "tr-TR",
            "si": "si-LK", "lg": "lg-UG", "ar": "ar-001", "kk": "kk-KZ"}
 EXTRA = Path(__file__).with_name("extra_catalog.json")  # packages beyond the add-on's (hf_packages.py)
 src = json.loads(Path(sys.argv[1]).read_text())
@@ -25,5 +25,8 @@ gains = json.loads(Path(__file__).with_name("voice_gains.json").read_text())  # 
 for p in packages.values():
     if "voices" in p:
         p["voices"] = [v[:4] + ([gains[v[0]]] if v[0] in gains else []) for v in p["voices"]]
-Path(sys.argv[2]).write_text(json.dumps({"format": 1, "packages": packages}, ensure_ascii=False, indent=1))
+# "version" is the number of the list (publish_list.py raises it): the app reads it from the first lines
+out = Path(sys.argv[2])
+version = json.loads(out.read_text()).get("version", 1) if out.exists() else 1
+out.write_text(json.dumps({"format": 1, "version": version, "packages": packages}, ensure_ascii=False, indent=1))
 print(len(packages), "packages:", ", ".join(packages))

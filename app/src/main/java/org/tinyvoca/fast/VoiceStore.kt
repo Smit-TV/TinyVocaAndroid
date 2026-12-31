@@ -13,9 +13,13 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.locks.ReentrantLock
 import java.util.zip.ZipInputStream
+import kotlin.concurrent.thread
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -33,6 +37,14 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
     }
 
     private val _installed = MutableStateFlow(scan())
+
+    init {
+        // voices installed before the app kept their entries
+        val without = _installed.value.filter { catalog.packages[it]?.imported == false && !catalog.hasEntry(dir(it)) }
+        if (without.isNotEmpty()) runCatching { without.forEach { catalog.storeEntry(it, dir(it)) } }
+            .onFailure { Logs.problem("Could not keep the entries of the installed voices", it) }
+    }
+
     /** Ids of the installed packages; changes when one is installed or removed. */
     val installed: StateFlow<Set<String>> = _installed
 
@@ -52,7 +64,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         return runCatching {
             val m = JSONObject(marker.readText())
             val files = m.getJSONArray("files")
-            m.getString("rev") == p.rev && files.length() == p.files.size &&
+            files.length() == p.files.size &&
                 p.files.indices.all { files.getString(it) == p.files[it].sha256 }
         }.getOrDefault(false)
     }
@@ -112,13 +124,14 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
             val url = if (f.src.startsWith("https://")) f.src else "https://huggingface.co/${p.repo}/resolve/${p.rev}/${f.src}"
             done = download(url, dest, f, done, total, progress, cancelled)
         }
+        catalog.storeEntry(p.id, staging)
         writeMarker(staging, p.rev, p.files.map { it.sha256 })
         target.deleteRecursively()
         if (!staging.renameTo(target)) throw IOException("cannot move ${p.id} into place")
         return done
     }
 
-    private fun download(url: String, dest: File, f: PackageFile, start: Long, total: Long,
+    internal fun download(url: String, dest: File, f: PackageFile, start: Long, total: Long,
                          progress: (Long, Long) -> Unit, cancelled: () -> Boolean): Long {
         dest.parentFile?.mkdirs()
         val part = File(dest.path + ".part")
@@ -132,17 +145,21 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
                     readTimeout = 60_000
                     setRequestProperty("User-Agent", "TinyVocaFast-Android")
                 }
-                connection.inputStream.use { input ->
-                    part.outputStream().use { out ->
-                        val buffer = ByteArray(256 * 1024)
-                        while (true) {
-                            if (cancelled()) throw CancellationException()
-                            val n = input.read(buffer)
-                            if (n < 0) break
-                            out.write(buffer, 0, n)
-                            digest.update(buffer, 0, n)
-                            done += n
-                            progress(done, total)
+                untilCancelled(connection, cancelled) { left ->
+                    connection.inputStream.use { input ->
+                        if (left()) throw CancellationException()
+                        part.outputStream().use { out ->
+                            val buffer = ByteArray(256 * 1024)
+                            while (true) {
+                                if (left()) throw CancellationException()
+                                val n = input.read(buffer)
+                                if (n < 0) break
+                                out.write(buffer, 0, n)
+                                digest.update(buffer, 0, n)
+                                done += n
+                                if (done - start > f.size) throw IOException("${f.dest}: the download does not match the catalog")
+                                progress(done, total)
+                            }
                         }
                     }
                 }
@@ -155,6 +172,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
                 throw e
             } catch (e: IOException) {
                 part.delete()
+                if (cancelled()) throw CancellationException()
                 progress(start, total)
                 lastError = e
                 if (attempt < 2) Thread.sleep(1000L * (attempt + 1))
@@ -163,22 +181,42 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         throw IOException(lastError?.message ?: "download failed", lastError)
     }
 
+    /** Run `read`, which waits for the network; when it is cancelled the connection is closed, so that the wait ends at once. */
+    private fun untilCancelled(connection: HttpURLConnection, cancelled: () -> Boolean, read: (left: () -> Boolean) -> Unit) {
+        val left = AtomicBoolean()
+        val finished = CountDownLatch(1)
+        val outcome = AtomicReference<Throwable?>()
+        // connecting cannot be interrupted, so it is another thread that waits, and is left behind
+        thread(name = "download", isDaemon = true) {
+            try { read(left::get) } catch (e: Throwable) { outcome.set(e) } finally { finished.countDown() }
+        }
+        while (!finished.await(200, TimeUnit.MILLISECONDS)) {
+            if (!cancelled()) continue
+            left.set(true)
+            thread(isDaemon = true) { runCatching { connection.disconnect() } }
+            finished.await(1, TimeUnit.SECONDS)
+            throw CancellationException()
+        }
+        outcome.get()?.let { throw it }
+    }
+
     /** Remove every installed voice, the imported ones and the shared packages too. */
     fun removeAll() {
         for (p in catalog.packages.values.filter { it.imported }) catalog.forgetImported(p.id)
         root.listFiles()?.forEach { it.deleteRecursively() }
+        catalog.reload()
         refresh()
     }
 
-    /** Delete the package, and the hidden ones (the English dictionary) nothing installed needs any more. Vocos is for any voice, and stays. */
+    /** Delete the package, and the hidden ones (the English dictionary) nothing installed needs any more. Vocos and the language detector are for any voice, and stay. */
     fun remove(id: String) {
         dir(id).deleteRecursively()
         File(root, "$id.partial").deleteRecursively()
-        if (catalog.packages[id]?.imported == true) catalog.forgetImported(id)
+        if (catalog.packages[id]?.imported == true) catalog.forgetImported(id) else catalog.removed(id)
         refresh()
         val needed = _installed.value.filter { catalog.packages[it]?.hidden == false }.flatMap { required(it) }.toSet()
         for (p in _installed.value) {
-            if (catalog.packages[p]?.hidden == true && p !in needed && p != Engine.VOCOS) dir(p).deleteRecursively()
+            if (catalog.packages[p]?.hidden == true && p !in needed && p != Engine.VOCOS && p != Detector.PACKAGE.id) dir(p).deleteRecursively()
         }
         refresh()
     }
@@ -199,7 +237,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
                     while (true) {
                         val entry = zip.nextEntry ?: break
                         val name = entry.name.substringAfterLast('/')
-                        if (entry.isDirectory || name !in setOf("model.onnx", "model.json", Streaming.DECODER) || name in found) continue
+                        if (entry.isDirectory || name !in setOf("model.onnx", "model.json", *Engine.CHAIN.toTypedArray()) || name in found) continue
                         val out = File(staging, name)
                         out.outputStream().use { zip.copyTo(it) }
                         found[name] = out
@@ -208,9 +246,12 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
             }
             val model = found["model.onnx"] ?: throw IOException(context.getString(R.string.import_no_model))
             val config = found["model.json"] ?: throw IOException(context.getString(R.string.import_no_model))
+            val chained = JSONObject(config.readText()).optString("arch").startsWith("sakhiya-laya")
+            if (chained) Engine.CHAIN.firstOrNull { it !in found }?.let { throw IOException("${context.getString(R.string.import_no_model)} ($it)") }
+            if (!chained) found.keys.retainAll(setOf("model.onnx", "model.json", Streaming.DECODER))
             // half of a voice that is made in parts: its numbers would be played as sound, a loud noise
             if (Streaming.DECODER !in found && runCatching { Ort.env.createSession(model.path).use { "frames" in it.outputNames } }.getOrDefault(false))
-                throw IOException(context.getString(R.string.import_no_model))
+                throw IOException("${context.getString(R.string.import_no_model)} (${Streaming.DECODER})")
             val frontend = detect(config) ?: throw IOException(context.getString(R.string.import_unknown_language))
             val folder = frontend.removePrefix("fork:")  // "pt_br" is Portuguese as spoken in Brazil
             val language = folder.substringBefore('_').let { if (it == "arz") "ar" else it }
@@ -218,7 +259,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
             val names = meta.optJSONArray("voices") ?: meta.optJSONArray("speakers") ?: JSONArray().put(base)
             var id = importedId(base)
             if (catalog.packages[id]?.imported == false) id += "-2"
-            val files = listOfNotNull(model, config, found[Streaming.DECODER]).map {
+            val files = (listOf(model, config) + Engine.CHAIN.mapNotNull { found[it] }).map {
                 PackageFile(it.name, it.name, it.length(), sha256(it))
             }
             val voices = JSONArray()
@@ -278,7 +319,7 @@ class VoiceStore(private val context: Context, val catalog: Catalog) {
         private val HELPERS = mapOf("en" to listOf("en-phonemizer"), "ar" to listOf("ar-diacritizer"),
             "ar_sa" to listOf("ar-diacritizer", "en-phonemizer"), "ar_lv" to listOf("ar-diacritizer", "en-phonemizer"), "ar_cs" to listOf("ar-diacritizer", "en-phonemizer"),
             "arz" to listOf("arz-g2p", "en-phonemizer"),
-            "ar_hb" to listOf("ar-diacritizer"), "ar_hd" to listOf("ar-diacritizer"), "zh_mx" to listOf("en-phonemizer"), "he" to listOf("he-g2p"), "fa" to listOf("fa-g2p"), "da" to listOf("da-g2p"), "de_ap" to listOf("de-g2p"), "de_at" to listOf("de-g2p"), "de_fr" to listOf("de-words", "de-g2p"), "ja_ch" to listOf("ja-yomi"), "ja_ga" to listOf("ja-yomi"), "ja_ms" to listOf("ja-yomi"))
+            "ar_hb" to listOf("ar-diacritizer"), "ar_hd" to listOf("ar-diacritizer"), "zh_mx" to listOf("en-phonemizer"), "ne" to listOf("ne-words"), "he" to listOf("he-g2p"), "fa" to listOf("fa-g2p"), "da" to listOf("da-g2p"), "de_ap" to listOf("de-g2p"), "de_at" to listOf("de-g2p"), "de_fr" to listOf("de-words", "de-g2p"), "ja_ch" to listOf("ja-yomi"), "ja_ga" to listOf("ja-yomi"), "ja_ms" to listOf("ja-yomi"))
 
         /** The package id of an imported file. Names in other alphabets keep apart by a hash: all of "Дауыс" would be left out. */
         fun importedId(name: String): String {

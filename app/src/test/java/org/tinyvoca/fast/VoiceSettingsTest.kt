@@ -17,6 +17,9 @@ class VoiceSettingsTest {
         val own = VoiceSettings(150, 90, 125)
         assertEquals(own, VoiceSettings.of(own.toText()))
         assertEquals(VoiceSettings(), VoiceSettings.of(""))
+        val one = mapOf("a" to VoiceSettings(vocos = true))
+        assertEquals(listOf(true, false), listOf("a", "b").map(SettingsState(voices = one)::usesVocos))
+        assertEquals(listOf(true, true), listOf("a", "b").map(SettingsState(voices = one, vocosForAll = true)::usesVocos))
         assertEquals(VoiceSettings(vocos = true), VoiceSettings.of(VoiceSettings(vocos = true).toText()))
         assertEquals(own, VoiceSettings.of("150,90,125"))  // as saved before there was Vocos
         assertEquals(VoiceSettings(150, 90, 125, true), VoiceSettings.of("150,90,125,1"))  // as saved before there was inflection

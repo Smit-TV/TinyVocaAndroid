@@ -3,7 +3,9 @@
 Every source is open source, downloaded at a pinned revision and checked against its SHA-256
 (a changed upstream file stops the build). Each is converted to the notation of the app's front end
 (dizione for English, tiny-voca-ru for Russian) and written as a .tvd file (tvf/lexicon.py) to
-app/src/main/assets/dictionaries/, with index.json describing them for the settings.
+build/dictionaries/, with app/src/main/assets/dictionaries/index.json describing them for the settings.
+The files are published in github.com/Smit-TV/TinyVocaResources, where a published one is never changed: a new version
+gets a new id. "src" in index.json is its address there, pinned to a commit.
 
 Only entries that would change what the app says are kept: a word the built-in dictionary already
 pronounces the same way is left out, so each file holds what it adds or corrects.
@@ -28,7 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PY = ROOT / "app/src/main/python"
-OUT = ROOT / "app/src/main/assets/dictionaries"
+OUT = ROOT / "build/dictionaries"
+INDEX = ROOT / "app/src/main/assets/dictionaries/index.json"
 EN_DATA = ROOT / "build/voices/en-phonemizer/phonemizer"  # the en-phonemizer package (built-in dictionary)
 sys.path.insert(0, str(PY))
 
@@ -339,7 +342,7 @@ def main():
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    index_path = OUT / "index.json"
+    index_path = INDEX
     index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {"format": 1, "dictionaries": {}}
     for ident, source in SOURCES.items():
         if args.only and ident not in args.only:
@@ -356,6 +359,8 @@ def main():
         info = {k: v for k, v in source.items() if k != "files"}
         info.update(entries=len(kept), size=target.stat().st_size, sha256=sha256_of(target),
                     sources={name: sha or sha256_of(p) for (name, _, sha), p in zip(source["files"], paths)})
+        before = index["dictionaries"].get(ident, {})
+        info["src"] = before["src"] if before.get("sha256") == info["sha256"] else ""  # to be filled in after publishing
         index["dictionaries"][ident] = info
     index["dictionaries"] = dict(sorted(index["dictionaries"].items(), key=lambda kv: list(SOURCES).index(kv[0])))
     index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

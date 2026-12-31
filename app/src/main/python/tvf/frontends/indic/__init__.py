@@ -326,6 +326,7 @@ class Reader:
     def phonemize(self, text):
         text = "".join(self._letter(c) for c in unicodedata.normalize("NFC", text))
         text = unicodedata.normalize("NFC", self._in_words(text)).translate(_STRIP).replace("ॐ", "ओम्").replace("ॲ", "ऍ").replace("ऩ", "न")
+        text = text.replace("ਕ਼", "ਕ")  # eSpeak would say the name of the dot
         text = "".join((_PUNCT_MAP[c] or " ") if c in _PUNCT_MAP else c for c in text if unicodedata.category(c) != "Cf")
         text = re.sub(r"(?<=\w)['’](?=\w)", "", text)
         text = re.sub(r"\.{3,}", "…", text)
